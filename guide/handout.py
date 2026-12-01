@@ -14,6 +14,7 @@ from guide import build_guide as bg
 from guide.content import UNITS
 from guide.enrich import deepen_units
 from guide.figures import make_figures
+from guide.handout_extras import DETAILS, GRADED, verify_graded
 
 # Per lesson: ideas (name, rule), three quick examples (question, worked answer), traps.
 SUMMARIES: dict[str, dict] = {
@@ -61,7 +62,53 @@ SUMMARIES: dict[str, dict] = {
             "Javob noto'g'ri tomonga o'zgarsa, proporsiya ag'darilgan yoki turi noto'g'ri.",
         ],
     },
+    "1.8": {
+        "ideas": [
+            ("Daraja", "aⁿ — a ning n ta ko'paytuvchisi: 2⁴ = 2 · 2 · 2 · 2 = 16."),
+            ("Ko'paytirish", "Asos bir xil bo'lsa, ko'rsatkichlar qo'shiladi: a^m · a^n = a^(m+n)."),
+            ("Bo'lish", "Ko'rsatkichlar ayriladi: a^m / a^n = a^(m−n)."),
+            ("Darajaning darajasi", "Ko'rsatkichlar ko'paytiriladi: (a^m)^n = a^(m·n)."),
+            ("Ko'paytma va bo'linma", "Daraja har bir ko'paytuvchiga tarqaladi: (ab)^n = a^n · b^n, (a/b)^n = a^n / b^n. Yig'indiga tarqalmaydi."),
+            ("Nol daraja", "a⁰ = 1 (a ≠ 0)."),
+            ("Manfiy daraja", "Teskari son: a^(−n) = 1/a^n; kasr ag'dariladi: (a/b)^(−n) = (b/a)^n."),
+        ],
+        "examples": [
+            ("2³ × 2⁴ = ?", "2^(3+4) = 2⁷ = 128."),
+            ("(3²)³ / 3⁴ = ?", "3⁶ / 3⁴ = 3² = 9."),
+            ("2⁻³ = ?", "1 / 2³ = 1/8. Manfiy emas."),
+        ],
+        "traps": [
+            "Asoslarni qo'shish yoki ko'paytirish: 2³ × 2² = 2⁵, 4⁵ emas.",
+            "Darajaning darajasida ko'rsatkichlarni qo'shish: (3²)³ = 3⁶, 3⁵ emas.",
+            "Manfiy darajani manfiy son deb o'qish: 2⁻³ = 1/8, −8 emas.",
+            "(−2)⁴ = 16 va −2⁴ = −16 ni adashtirish: qavs minusni ham darajaga ko'taradi.",
+            "Darajani yig'indiga tarqatish: (a + b)² ≠ a² + b².",
+        ],
+    },
 }
+
+
+def _worked_example(doc, label: str, example, *, sat: bool) -> None:
+    """A question box, its numbered Uzbek solution and the answer, kept on one page."""
+    lines = [example.prompt_uz]
+    if example.gloss:
+        lines.append("So'zlar: " + example.gloss)
+    lines += [f"{letter}) {uz}" for letter, _en, uz in example.choices]
+    fill, border, left, color = ("FBF7EF", "E4D3A8", "C4A35A", bg.GOLD) if sat else ("F4F8F8", "D5E4E3", "0F6E6B", bg.TEAL)
+    bg._box(doc, lines, fill=fill, border=border, left=left, label=label, label_color=color)
+    for paragraph in doc.tables[-1].cell(0, 0).paragraphs:
+        paragraph.paragraph_format.keep_with_next = True
+    doc.paragraphs[-1].paragraph_format.keep_with_next = True
+    heading = doc.add_paragraph()
+    heading.paragraph_format.keep_with_next = True
+    bg._add_text(heading, "Yechim:", bold=True, color=bg.NAVY, space_after=2)
+    for step_index, (_en, uz) in enumerate(example.steps, start=1):
+        step = doc.add_paragraph()
+        step.paragraph_format.left_indent = bg.Cm(0.4)
+        step.paragraph_format.keep_with_next = True
+        bg._add_text(step, f"{step_index}. {uz}", space_after=3)
+    answer = doc.add_paragraph()
+    bg._add_text(answer, "Javob: " + example.answer, size=12, bold=True, color=bg.NAVY, space_after=10)
 
 
 def build(code: str) -> Path:
@@ -113,6 +160,9 @@ def build_uz(code: str) -> Path:
     if lesson is None:
         raise SystemExit(f"No lesson {code}.")
     summary = SUMMARIES.get(code)
+    problems = verify_graded(code)
+    if problems:
+        raise SystemExit("Extra examples failed the SymPy check:\n" + "\n".join(problems))
     make_figures()
 
     doc = bg._new_doc()
@@ -151,29 +201,21 @@ def build_uz(code: str) -> Path:
         caption.alignment = bg.WD_ALIGN_PARAGRAPH.CENTER
         bg._add_text(caption, lesson.figure_caption_uz, size=10, italic=True, color=bg.TEAL)
 
+    if code in DETAILS:
+        bg._heading(doc, "Qoidalar batafsil", 3)
+        bg._body_chunks(doc, DETAILS[code])
+
     bg._heading(doc, "Yechilgan misollar", 3)
     for index, example in enumerate(lesson.examples, start=1):
         kind = "SAT uslubi" if example.kind == "sat" else "Asosiy"
-        lines = [example.prompt_uz]
-        if example.gloss:
-            lines.append("So'zlar: " + example.gloss)
-        lines += [f"{letter}) {uz}" for letter, _en, uz in example.choices]
-        fill, border, left, color = ("FBF7EF", "E4D3A8", "C4A35A", bg.GOLD) if example.kind == "sat" else ("F4F8F8", "D5E4E3", "0F6E6B", bg.TEAL)
-        bg._box(doc, lines, fill=fill, border=border, left=left, label=f"{index}-MISOL · {kind.upper()}", label_color=color)
-        # Keep the question box, its solution and the answer on one page.
-        for paragraph in doc.tables[-1].cell(0, 0).paragraphs:
-            paragraph.paragraph_format.keep_with_next = True
-        doc.paragraphs[-1].paragraph_format.keep_with_next = True
-        label = doc.add_paragraph()
-        label.paragraph_format.keep_with_next = True
-        bg._add_text(label, "Yechim:", bold=True, color=bg.NAVY, space_after=2)
-        for step_index, (_en, uz) in enumerate(example.steps, start=1):
-            step = doc.add_paragraph()
-            step.paragraph_format.left_indent = bg.Cm(0.4)
-            step.paragraph_format.keep_with_next = True
-            bg._add_text(step, f"{step_index}. {uz}", space_after=3)
-        answer = doc.add_paragraph()
-        bg._add_text(answer, "Javob: " + example.answer, size=12, bold=True, color=bg.NAVY, space_after=10)
+        _worked_example(doc, f"{index}-MISOL · {kind.upper()}", example, sat=example.kind == "sat")
+
+    if code in GRADED:
+        bg._heading(doc, "Misollar: osondan qiyinga", 3)
+        note = doc.add_paragraph()
+        bg._add_text(note, "Har bir misol bosqich bilan belgilangan: Oson, O'rta, Qiyin va SAT uslubi. Javoblar SymPy bilan tekshirilgan.", italic=True, color=bg.MUTED)
+        for index, (level, example) in enumerate(GRADED[code], start=1):
+            _worked_example(doc, f"{index} · {level.upper()}", example, sat=level in ("Qiyin", "SAT"))
 
     bg._heading(doc, "Tez-tez uchraydigan xatolar", 3)
     for index, mistake in enumerate(lesson.mistakes, start=1):
