@@ -62,6 +62,28 @@ SUMMARIES: dict[str, dict] = {
             "Javob noto'g'ri tomonga o'zgarsa, proporsiya ag'darilgan yoki turi noto'g'ri.",
         ],
     },
+    "1.9": {
+        "ideas": [
+            ("Ta'rif", "√a — kvadrati a ga teng manfiy bo'lmagan son: √49 = 7, chunki 7² = 49."),
+            ("Mukammal kvadratlar", "1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144 — ildizi butun son."),
+            ("Ko'paytma", "√(ab) = √a · √b. Shundan soddalashtirish: √18 = √(9 · 2) = 3√2."),
+            ("Kasr", "√(a/b) = √a / √b: √(9/16) = 3/4."),
+            ("Qo'shish", "Faqat ildiz osti bir xil bo'lsa: 5√2 + 2√2 = 7√2. √2 + √3 qo'shilmaydi."),
+            ("Daraja bilan bog'lanish", "√a = a^(1/2), ∛a = a^(1/3): 8^(2/3) = (∛8)² = 4."),
+        ],
+        "examples": [
+            ("√72 = ?", "√(36 · 2) = 6√2."),
+            ("√50 + √8 = ?", "5√2 + 2√2 = 7√2."),
+            ("6/√3 = ?", "6√3 / 3 = 2√3."),
+        ],
+        "traps": [
+            "Ildiz ostida qo'shish: √9 + √16 = 7, √25 = 5 emas.",
+            "Kvadratni ichida qoldirish: √12 tugamagan, 2√3 bo'ladi.",
+            "√49 = ±7 deyish: belgi faqat 7 ni beradi. ±7 — x² = 49 tenglamasining javobi.",
+            "(2√3)² = 6 deyish: 2 ham kvadratga oshadi, javob 12.",
+            "√x = 5 dan x = 5 deyish: x = 25.",
+        ],
+    },
     "1.8": {
         "ideas": [
             ("Daraja", "aⁿ — a ning n ta ko'paytuvchisi: 2⁴ = 2 · 2 · 2 · 2 = 16."),

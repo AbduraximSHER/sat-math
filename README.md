@@ -111,7 +111,7 @@ python3 -m guide.build_guide
 
 Tekshiruv har bir javobni SymPy bilan qayta hisoblaydi. Bankdagi 4 400 savolning 3 700 dan ortig'i savol matnining o'zidan qayta o'qib hisoblanadi, shuning uchun formatdagi xato ham noto'g'ri kalitga aylanmaydi. Xato bo'lsa, Word fayl ham, sayt ma'lumoti ham yozilmaydi.
 
-Bitta dars uchun Word fayl (bir sahifalik qisqa konspekt + batafsil dars), hozircha 1.6 va 1.7 uchun:
+Bitta dars uchun Word fayl (bir sahifalik qisqa konspekt + batafsil dars), qisqa konspekt hozircha 1.6–1.9 uchun:
 
 ```bash
 python3 -m guide.handout 1.7
