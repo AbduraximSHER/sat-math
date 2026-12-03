@@ -121,6 +121,22 @@ Fayl `dist/Dars-1.7.docx` ga yoziladi. Faqat o'zbekcha variant (har misol va mas
 
 `build_guide` buyrug'i `site/data/guide.json`, `site/data/keys.json` va `site/public/figures/*.svg` ni yangilaydi. Mazmun o'zgarsa, shularni ham commit qiling: CI ma'lumot Python manbaiga mos kelmasa, to'xtaydi.
 
+## Video darslar
+
+`videos/Dars-1.9.mp4` — 1.9-darsning o'zbekcha video darsi (15.7 daqiqa, 1080p, ovoz va subtitr bilan). Fayl repoda tayyor holda turadi, qayta yig'ish shart emas.
+
+Qayta yig'ish (ssenariy `guide/video/lesson19.py`, dvigatel `guide/video/engine.py`; ovoz Microsoft Edge neyron TTS orqali, internet kerak; `ffmpeg` o'rnatilgan bo'lishi kerak):
+
+```bash
+python3 -m pip install -r requirements.txt -r requirements-video.txt
+```
+
+```bash
+python3 guide/video/lesson19.py
+```
+
+Matnni o'zgartirsangiz, ovoz shu matn uchun qayta yaratiladi. Yangi dars uchun `lesson19.py` ni nusxalab, sahnalarni almashtiring.
+
 ## Subagent
 
 Loyihadagi mentor: `.cursor/agents/sat-math-mentor.md`.
