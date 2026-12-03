@@ -128,6 +128,8 @@ Video darslar `site/public/videos/` da turadi va dars sahifasida «Video dars» 
 - `Dars-1.9-darslik.mp4` — **to'liq darslik** (30 daqiqa, 900p, ovoz va subtitr bilan): maqsadlar, atamalar, har bir qoidaning geometriyasi va isboti, ildizni baholash, soxta yechimlar, hayotiy misol, SAT mashq, xatolar va uyga vazifa. Ssenariy: `guide/video/lesson19_v2.py`.
 - `Dars-1.9.mp4` — qisqa variant (16 daqiqa, 1080p). Ssenariy: `guide/video/lesson19.py`.
 
+**Oldinga surish.** Cloudflare statik fayllari `Range` so'rovini qabul qilmaydi (butun faylni qaytaradi), shuning uchun video oldinga surilmaydi. Shu sabab sahifa videoni `/video/<fayl>` orqali oladi (`site/src/app/video/[file]/route.ts`): u faylni oqim sifatida o'qib, faqat so'ralgan baytlarni (206) beradi. Fayl hajmi `site/src/lib/videos.ts` dagi `bytes` da turadi; video almashsa, shuni yangilang (test fayl hajmi bilan solishtiradi).
+
 **Hajm chegarasi.** Cloudflare Workers har bir statik faylni 25 MiB gacha beradi. Har bir video shundan kichik bo'lishi kerak. Ssenariy 1080p yozadi, uzun darsni saytga qo'yishdan oldin siqing:
 
 ```bash
