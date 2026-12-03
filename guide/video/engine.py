@@ -94,7 +94,8 @@ def Arrow(x1, y1, x2, y2, color=YEL, width=5):
 
 def Grid(x, y, n, cell, color=CYA, fill=(40, 70, 90)):
     def f(img, d):
-        d.rectangle([x, y, x + n * cell, y + n * cell], fill=fill)
+        if fill is not None:
+            d.rectangle([x, y, x + n * cell, y + n * cell], fill=fill)
         for i in range(n + 1):
             d.line([x + i * cell, y, x + i * cell, y + n * cell], fill=color, width=3)
             d.line([x, y + i * cell, x + n * cell, y + i * cell], fill=color, width=3)
@@ -104,6 +105,35 @@ def Grid(x, y, n, cell, color=CYA, fill=(40, 70, 90)):
 def Circle(cx, cy, r, color=PNK, width=4):
     def f(img, d):
         d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=color, width=width)
+    return f
+
+
+def Poly(points, color=PNK, width=5, fill=None):
+    def f(img, d):
+        d.polygon(points, outline=color, fill=fill, width=width)
+    return f
+
+
+def Rect(x, y, w, h, fill=(40, 70, 90), color=None, width=3):
+    def f(img, d):
+        d.rectangle([x, y, x + w, y + h], fill=fill, outline=color, width=width)
+    return f
+
+
+def Dot(x, y, r=9, color=YEL):
+    def f(img, d):
+        d.ellipse([x - r, y - r, x + r, y + r], fill=color)
+    return f
+
+
+def Key(x, y, w, h, label, color=YEL):
+    """Textbook 'key idea' panel with a coloured tab."""
+    def f(img, d):
+        d.rounded_rectangle([x, y, x + w, y + h], radius=16, fill=PANEL, outline=color, width=5)
+        font = ImageFont.truetype(FONTB, 30)
+        tw = d.textlength(label, font=font)
+        d.rounded_rectangle([x + 28, y - 26, x + 28 + tw + 40, y + 20], radius=12, fill=color)
+        d.text((x + 48, y - 21), label, font=font, fill=(22, 32, 43))
     return f
 
 
@@ -129,13 +159,14 @@ class Scene:
         self.steps.append((list(self.board), list(sentences), pause))
 
 
-def render(scene_title: str, elements, subtitle: str | None, index: str) -> Image.Image:
+def render(scene_title: str, elements, subtitle: str | None, index: str, progress: float = 0.0) -> Image.Image:
     img = Image.new("RGBA", (W, H), BG + (255,))
     d = ImageDraw.Draw(img)
     if scene_title:
         d.text((80, 44), scene_title, font=ImageFont.truetype(FONTB, 40), fill=YEL)
         d.line([80, 108, W - 80, 108], fill=(60, 78, 96), width=3)
         d.text((W - 80, 52), "SAT Math · 1.9", font=ImageFont.truetype(FONT, 28), fill=MUT, anchor="ra")
+        d.line([80, 108, 80 + int((W - 160) * progress), 108], fill=YEL, width=5)
     for e in elements:
         e(img, d)
     if subtitle:
@@ -219,7 +250,7 @@ def build(scenes, out: Path, fps=30):
             parts = sents or [None]
             for j, s in enumerate(parts):
                 k += 1
-                img = render(sc.title, elements, s, f"{si}.{st}.{j}")
+                img = render(sc.title, elements, s, f"{si}.{st}.{j}", (si + 1) / len(scenes))
                 fp = frames_dir / f"{k:04d}.png"
                 img.save(fp)
                 if s is None:
