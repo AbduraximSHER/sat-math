@@ -6,3 +6,9 @@ __pycache__/
 # build outputs (regenerate with: python3 -m guide.build_guide)
 dist/
 guide/assets/
+
+# video build scratch (regenerate with: python3 guide/video/lesson19.py)
+guide/video/cache/
+guide/video/frames/
+guide/video/frames.txt
+guide/video/audio.wav
