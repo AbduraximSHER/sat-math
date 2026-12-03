@@ -57,6 +57,19 @@ await expectPage("/manifest.webmanifest", 200, "SAT Math");
 await expectPage("/figures/parabola.svg", 200, "<svg");
 await expectPage("/sw.js", 200, "sat-math-v1");
 
+// Video lessons must be seekable: the route has to answer Range requests with 206.
+{
+  const response = await fetch(`${base}/video/Dars-1.9.mp4`, { headers: { Range: "bytes=1000-1999" } });
+  const bytes = (await response.arrayBuffer()).byteLength;
+  if (response.status !== 206 || bytes !== 1000 || !/^bytes 1000-1999\/\d+$/.test(response.headers.get("content-range") ?? "")) {
+    failures.push(`video range: status ${response.status}, ${bytes} bytes, content-range ${response.headers.get("content-range")}`);
+  } else console.log("ok  206 /video/Dars-1.9.mp4 (range)");
+  const nothing = await fetch(`${base}/video/Dars-1.9.mp4`, { headers: { Range: "bytes=999999999-" } });
+  if (nothing.status !== 416) failures.push(`video range past end: status ${nothing.status}, expected 416`);
+  else console.log("ok  416 /video/Dars-1.9.mp4 (past the end)");
+  await nothing.arrayBuffer();
+}
+
 await expectJson("check: correct answer", { path: "/api/check", method: "POST", body: { code: "1.1", id: "001", answer: "1" } }, (r, d) =>
   r.ok && d?.result === "correct" ? null : `got ${r.status} ${JSON.stringify(d)}`,
 );
