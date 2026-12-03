@@ -123,7 +123,10 @@ Fayl `dist/Dars-1.7.docx` ga yoziladi. Faqat o'zbekcha variant (har misol va mas
 
 ## Video darslar
 
-`videos/Dars-1.9.mp4` — 1.9-darsning o'zbekcha video darsi (15.7 daqiqa, 1080p, ovoz va subtitr bilan). Fayl repoda tayyor holda turadi, qayta yig'ish shart emas.
+- `videos/Dars-1.9-darslik.mp4` — 1.9-darsning **to'liq darslik** varianti (30 daqiqa, 1080p, ovoz va subtitr bilan): maqsadlar, atamalar, har bir qoidaning geometriyasi va isboti, ildizni baholash, soxta yechimlar, hayotiy misol, SAT mashq, xatolar va uyga vazifa. Ssenariy: `guide/video/lesson19_v2.py`.
+- `videos/Dars-1.9.mp4` — qisqa variant (15.7 daqiqa). Ssenariy: `guide/video/lesson19.py`.
+
+Fayllar repoda tayyor holda turadi, qayta yig'ish shart emas.
 
 Qayta yig'ish (ssenariy `guide/video/lesson19.py`, dvigatel `guide/video/engine.py`; ovoz Microsoft Edge neyron TTS orqali, internet kerak; `ffmpeg` o'rnatilgan bo'lishi kerak):
 
@@ -132,10 +135,10 @@ python3 -m pip install -r requirements.txt -r requirements-video.txt
 ```
 
 ```bash
-python3 guide/video/lesson19.py
+python3 guide/video/lesson19_v2.py
 ```
 
-Matnni o'zgartirsangiz, ovoz shu matn uchun qayta yaratiladi. Yangi dars uchun `lesson19.py` ni nusxalab, sahnalarni almashtiring.
+Matnni o'zgartirsangiz, ovoz shu matn uchun qayta yaratiladi. Yangi dars uchun `lesson19_v2.py` ni nusxalab, sahnalarni almashtiring.
 
 ## Subagent
 
