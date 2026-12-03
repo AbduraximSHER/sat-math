@@ -6,10 +6,12 @@ import { notFound } from "next/navigation";
 import { BankSection } from "@/components/lesson/bank-section";
 import { DoneToggle } from "@/components/lesson/done-toggle";
 import { ExampleCard } from "@/components/lesson/example-card";
+import { LessonVideos } from "@/components/lesson/lesson-videos";
 import { PracticeSection } from "@/components/lesson/practice-section";
 import { Toc, TocChips, type TocItem } from "@/components/lesson/toc";
 import { M, Pair } from "@/components/text";
 import { allLessons, findLesson, neighbors, type Lesson } from "@/lib/guide";
+import { LESSON_VIDEOS } from "@/lib/videos";
 
 export function generateStaticParams() {
   return allLessons().map(({ lesson }) => ({ code: lesson.code }));
@@ -35,6 +37,7 @@ function sectionsFor(lesson: Lesson): TocItem[] {
     { id: "yol", label: "O'qituvchi yo'li" },
     { id: "tushuntirish", label: "Tushuntirish" },
   ];
+  if (LESSON_VIDEOS[lesson.code]?.length) items.push({ id: "video", label: "Video dars" });
   if (lesson.figure) items.push({ id: "rasm", label: "Rasm" });
   if (lesson.extras.includes("error_log")) items.push({ id: "xato-daftari", label: "Xato daftari" });
   lesson.examples.forEach((example, index) =>
@@ -61,6 +64,7 @@ export default async function LessonPage({ params }: { params: Promise<{ code: s
   const near = neighbors(lesson.code);
   const toc = sectionsFor(lesson);
   const showIntro = unit.lessons[0].code === lesson.code;
+  const videos = LESSON_VIDEOS[lesson.code] ?? [];
 
   return (
     <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_13.5rem] xl:gap-12">
@@ -123,6 +127,12 @@ export default async function LessonPage({ params }: { params: Promise<{ code: s
         <Section id="tushuntirish" title="Tushuntirish">
           <Pair enBlocks={lesson.explainEn} uzBlocks={lesson.explainUz} />
         </Section>
+
+        {videos.length > 0 && (
+          <Section id="video" title="Video dars">
+            <LessonVideos videos={videos} />
+          </Section>
+        )}
 
         {lesson.figure && (
           <figure id="rasm" className="avoid-break my-10 scroll-mt-20">

@@ -123,12 +123,18 @@ Fayl `dist/Dars-1.7.docx` ga yoziladi. Faqat o'zbekcha variant (har misol va mas
 
 ## Video darslar
 
-- `videos/Dars-1.9-darslik.mp4` — 1.9-darsning **to'liq darslik** varianti (30 daqiqa, 1080p, ovoz va subtitr bilan): maqsadlar, atamalar, har bir qoidaning geometriyasi va isboti, ildizni baholash, soxta yechimlar, hayotiy misol, SAT mashq, xatolar va uyga vazifa. Ssenariy: `guide/video/lesson19_v2.py`.
-- `videos/Dars-1.9.mp4` — qisqa variant (15.7 daqiqa). Ssenariy: `guide/video/lesson19.py`.
+Video darslar `site/public/videos/` da turadi va dars sahifasida «Video dars» bo'limida o'ynaydi (`site/src/lib/videos.ts` dars kodiga video biriktiradi). Hozir 1.9 uchun ikkita:
 
-Fayllar repoda tayyor holda turadi, qayta yig'ish shart emas.
+- `Dars-1.9-darslik.mp4` — **to'liq darslik** (30 daqiqa, 900p, ovoz va subtitr bilan): maqsadlar, atamalar, har bir qoidaning geometriyasi va isboti, ildizni baholash, soxta yechimlar, hayotiy misol, SAT mashq, xatolar va uyga vazifa. Ssenariy: `guide/video/lesson19_v2.py`.
+- `Dars-1.9.mp4` — qisqa variant (16 daqiqa, 1080p). Ssenariy: `guide/video/lesson19.py`.
 
-Qayta yig'ish (ssenariy `guide/video/lesson19.py`, dvigatel `guide/video/engine.py`; ovoz Microsoft Edge neyron TTS orqali, internet kerak; `ffmpeg` o'rnatilgan bo'lishi kerak):
+**Hajm chegarasi.** Cloudflare Workers har bir statik faylni 25 MiB gacha beradi. Har bir video shundan kichik bo'lishi kerak. Ssenariy 1080p yozadi, uzun darsni saytga qo'yishdan oldin siqing:
+
+```bash
+ffmpeg -i Dars.mp4 -vf scale=1600:900 -c:v libx264 -preset slow -crf 29 -tune stillimage -c:a aac -b:a 48k -ac 1 -movflags +faststart site/public/videos/Dars.mp4
+```
+
+Qayta yig'ish (ovoz Microsoft Edge neyron TTS orqali, internet kerak; `ffmpeg` o'rnatilgan bo'lishi kerak):
 
 ```bash
 python3 -m pip install -r requirements.txt -r requirements-video.txt
@@ -138,7 +144,7 @@ python3 -m pip install -r requirements.txt -r requirements-video.txt
 python3 guide/video/lesson19_v2.py
 ```
 
-Matnni o'zgartirsangiz, ovoz shu matn uchun qayta yaratiladi. Yangi dars uchun `lesson19_v2.py` ni nusxalab, sahnalarni almashtiring.
+Natija `site/public/videos/Dars-1.9-darslik.mp4` ga yoziladi. Matnni o'zgartirsangiz, ovoz shu matn uchun qayta yaratiladi. Yangi dars uchun `lesson19_v2.py` ni nusxalab, sahnalarni almashtiring va `site/src/lib/videos.ts` ga qo'shing.
 
 ## Subagent
 

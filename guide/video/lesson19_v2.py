@@ -695,5 +695,5 @@ s.step([
 S.append(s)
 
 if __name__ == "__main__":
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parents[2] / "videos" / "Dars-1.9-darslik.mp4"
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parents[2] / "site" / "public" / "videos" / "Dars-1.9-darslik.mp4"
     build(S, out)
