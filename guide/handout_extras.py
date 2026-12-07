@@ -29,6 +29,20 @@ DETAILS: dict[str, tuple[str, ...]] = {
         "1.8-dars bilan bog'lanish. √a = a^(1/2). Qayerdan? Darajaning darajasi qoidasi: (a^(1/2))² = a^(1/2 · 2) = a¹ = a. Demak a^(1/2) — kvadrati a ga teng son, ya'ni √a. Xuddi shunday kub ildiz: ∛a = a^(1/3), chunki (a^(1/3))³ = a. Bundan: 8^(2/3) = (∛8)² = 2² = 4, 4^(3/2) = (√4)³ = 2³ = 8.",
         "F: √a = a^(1/2),    ∛a = a^(1/3),    a^(m/n) = (ⁿ√a)^m",
         "Kub ildiz — qaysi sonni o'ziga uch marta ko'paytirsak shu son chiqadi. ∛27 = 3, ∛64 = 4, ∛1000 = 10. Kub ildiz manfiy sondan ham olinadi: ∛(−8) = −2, chunki (−2)³ = −8. Kvadrat ildiz esa manfiy sondan olinmaydi: hech bir haqiqiy sonning kvadrati manfiy emas, shuning uchun √(−4) haqiqiy son emas.",
+        "Atamalar. √49 yozuvidagi √ belgisi — ildiz belgisi (inglizcha radical sign), uning ostidagi 49 — radikand (radicand). SAT savollari inglizcha beriladi, shuning uchun atamalarni ikki tilda biling: mukammal kvadrat — perfect square, soddalashtirilgan ko'rinish — simplest radical form, o'xshash radikallar — like radicals (5√2 va 2√2 kabi, radikandi bir xil). Belgi lotincha radix («ildiz») so'zining r harfidan kelib chiqqan, shuning uchun «radikal» so'zi ham shundan.",
+        "Mukammal kvadratlar qanday o'sadi? Tomoni 4 bo'lgan kvadrat 16 katak. Uni tomoni 5 bo'lgan kvadratgacha kattalashtirish uchun bir qator o'ngga va bir qator pastga qo'shamiz. Bu «burchak» shakli: 5 + 4 = 9 katak. Demak 5² = 16 + 9 = 25. Umuman n² dan (n+1)² ga o'tishda 2n + 1 ta katak qo'shiladi, chunki (n+1)² = n² + 2n + 1. Shuning uchun kvadratlar orasidagi farq doim toq son: 1, 4, 9, 16, 25, 36 ketma-ketligida farqlar 3, 5, 7, 9, 11.",
+        "F: (n + 1)² = n² + 2n + 1",
+        "√2 qayerdan keladi? Katakli qog'ozda tomoni 2 bo'lgan kvadratni oling, yuzi 4. Tomonlarining o'rtalarini tutashtiring: ichida qiyshiq kvadrat hosil bo'ladi. Tashqarida to'rtta uchburchak qoladi, har biri bitta katakning yarmi, jami 2 katak. Demak qiyshiq kvadratning yuzi 4 − 2 = 2. Yuzi 2 bo'lgan kvadratning tomoni ta'rif bo'yicha √2. Bu geometriyadan chiqqan son.",
+        "√2 ning qiymatini siqish usuli bilan topamiz. 1.4² = 1.96 < 2 < 2.25 = 1.5², demak √2 1.4 bilan 1.5 orasida. 1.41² = 1.9881 va 1.42² = 2.0164, demak 1.41 bilan 1.42 orasida. 1.414² = 1.999396 va 1.415² = 2.002225. Har safar bitta yangi raqam aniqlanadi, lekin jarayon hech qachon tugamaydi: √2 = 1.41421356... cheksiz va takrorlanmaydi. Bunday sonlar irratsional deyiladi. Shuning uchun aniq javob faqat ildiz belgisi bilan yoziladi, 1.414 esa taxminiy qiymat.",
+        "Ildizni tez baholash. √30 qayerda turadi? 25 < 30 < 36, ya'ni 5² < 30 < 6², demak 5 < √30 < 6. 30 soni 25 ga 5 ta, 36 ga 6 ta uzoq, ya'ni 25 ga biroz yaqinroq, shuning uchun taxmin 5.5. Aslida √30 ≈ 5.477. Usul: ikkita eng yaqin mukammal kvadratni toping, ularning ildizlarini oling va son qaysi biriga yaqinligiga qarab baholang.",
+        "Bo'linma qoidasining isboti ko'paytma qoidasi isboti bilan bir xil. (√a / √b)² = (√a)² / (√b)² = a / b. Demak √a / √b — kvadrati a/b bo'lgan manfiy bo'lmagan son, ta'rif bo'yicha bu √(a/b) ning o'zi. Shu sababli √(9/16) = √9 / √16 = 3/4 va √18 / √2 = √(18/2) = √9 = 3.",
+        "Soddalashtirishning to'rt qadami. 1) Radikandning eng katta mukammal kvadrat bo'luvchisini toping. 2) Radikandni «kvadrat × qolgan son» ko'rinishida yozing. 3) √(ab) = √a · √b qoidasi bilan ajrating va kvadratning ildizini tashqariga chiqaring. 4) Kvadratga oshirib tekshiring. Misollar: √200 = √(100 · 2) = 10√2, √45 = √(9 · 5) = 3√5, √32 = √(16 · 2) = 4√2. √7 ichida mukammal kvadrat bo'luvchi yo'q, shuning uchun u allaqachon sodda.",
+        "Ehtiyot bo'ling: √(x²) = |x|. Masalan √((−3)²) = √9 = 3, ya'ni −3 emas. Chunki ildiz belgisi manfiy bo'lmagan javob beradi. Shuning uchun √(x²) bu x ning absolyut qiymati, faqat x ≥ 0 bo'lgandagina u x ga teng. SAT da ko'pincha «x musbat» deb beriladi, aynan shu xavfni yo'qotish uchun.",
+        "F: √(x²) = |x|",
+        "Ko'paytirish va kvadratlar ayirmasi. Har qanday ildizni o'ziga ko'paytirsak radikand chiqadi: (√5)² = 5. Shundan (3 + √2)(3 − √2) = 3² − (√2)² = 9 − 2 = 7: qavslarni ochganda o'rtadagi ildizli hadlar bir-birini bekor qiladi, ildiz yo'qoladi. Bu formula a² − b² = (a − b)(a + b) ning o'zi.",
+        "Maxrajdagi ildizdan qutulish ikki xil bo'ladi. Birinchisi, maxrajda bitta ildiz: 10/√5 ni √5/√5 ga ko'paytiramiz (bu kasr 1 ga teng, qiymat o'zgarmaydi): 10√5 / 5 = 2√5. Ikkinchisi, maxrajda ikki had: 4/(√5 − 1) ni qo'shma ifoda (√5 + 1) bilan ko'paytiramiz. Maxrajda kvadratlar ayirmasi chiqadi: (√5 − 1)(√5 + 1) = 5 − 1 = 4, ildiz yo'qoladi va 4 qisqaradi: 4(√5 + 1)/4 = √5 + 1. Maqsad doim bir: maxrajda ildiz qolmasin.",
+        "Ildizli tenglamalar va soxta yechim. Ildizdan qutulish uchun ikkala tomon kvadratga oshiriladi. Lekin bu yangi, asl tenglamaga mos kelmaydigan yechim keltirib chiqarishi mumkin. Misol: √(x + 2) = x. Kvadratga oshiramiz: x + 2 = x², ya'ni x² − x − 2 = 0, (x − 2)(x + 1) = 0, nomzodlar x = 2 va x = −1. Tekshiruv: x = 2 da √4 = 2 to'g'ri. x = −1 da √1 = 1, lekin 1 ≠ −1, bu soxta yechim. Sababi: (−1)² ham 1² ham 1, kvadratga oshirish ishorani «unutdi». Shuning uchun ildizli tenglamada javobni doim asl tenglamaga qo'yib tekshiring.",
+        "Hayotdan. Yuzi 72 m² bo'lgan kvadrat bog'ning tomoni a = √72 = 6√2 ≈ 6 · 1.414 ≈ 8.49 m. Tomoni a bo'lgan kvadratning diagonali Pifagor teoremasi bo'yicha d² = a² + a² = 2a², ya'ni d = a√2. Masalan tomoni 5 bo'lsa, diagonali 5√2 ≈ 7.07. Aniq javob — ildizli ko'rinishda, amaliy o'lchash uchun — taxminiy qiymat.",
         "Tekshirish odati. Har bir javobni kvadratga oshirib tekshiring: 3√2 to'g'rimi? (3√2)² = 9 · 2 = 18 ✓. 6√2 = √72? 36 · 2 = 72 ✓. SAT'da Desmos'ga √72 va 6√2 ni yozing — ikkalasi ham 8.485 bo'lsa, javob to'g'ri.",
     ),
     "1.8": (
@@ -151,6 +165,36 @@ GRADED: dict[str, list[tuple[str, Example]]] = {
             "A — ildiz ostida ayirish (98 − 8). C — √90 ni soddalashtirish (3√10), bu ham A xatosi. D — ishorani qo'shishga almashtirish (7 + 2).",
         ], "B. 5√2", eq("sqrt(98) - sqrt(8)", "5*sqrt(2)", "5√2"),
             choices=(("A", "√90"), ("B", "5√2"), ("C", "3√10"), ("D", "9√2")))),
+        ("O'rta", _ex("foundation", "√((−3)²) ning qiymatini toping.", [
+            "Avval qavs ichini hisoblang: (−3)² = 9.",
+            "Endi √9 = 3. Ildiz belgisi manfiy bo'lmagan javob beradi.",
+            "Demak √((−3)²) = 3, −3 emas. Umuman √(x²) = |x|.",
+        ], "3", value("sqrt((-3)**2)", "3"))),
+        ("O'rta", _ex("foundation", "√200 ni a√b ko'rinishida yozing.", [
+            "200 ni «kvadrat × son» qilib yozing: 200 = 100 · 2.",
+            "√200 = √100 · √2 = 10√2.",
+            "Tekshiruv: (10√2)² = 100 · 2 = 200 ✓.",
+        ], "10√2", eq("sqrt(200)", "10*sqrt(2)", "10√2"))),
+        ("Qiyin", _ex("foundation", "(3 + √2)(3 − √2) ning qiymatini toping.", [
+            "Kvadratlar ayirmasi formulasi: (a + b)(a − b) = a² − b².",
+            "3² − (√2)² = 9 − 2.",
+            "Natija 7. Ildizli hadlar bir-birini bekor qildi.",
+        ], "7", value("(3 + sqrt(2))*(3 - sqrt(2))", "7"))),
+        ("Qiyin", _ex("foundation", "4/(√5 − 1) ni maxrajda ildiz qolmaydigan ko'rinishda yozing.", [
+            "Maxrajning qo'shma ifodasi: √5 + 1. Kasrni (√5 + 1)/(√5 + 1) ga ko'paytiring, bu 1 ga teng.",
+            "Maxraj: (√5 − 1)(√5 + 1) = 5 − 1 = 4. Surat: 4(√5 + 1).",
+            "4 qisqaradi, javob √5 + 1. Tekshiruv: 4/1.236 ≈ 3.236 va √5 + 1 ≈ 3.236 ✓.",
+        ], "√5 + 1", eq("4/(sqrt(5) - 1)", "sqrt(5) + 1", "√5 + 1"))),
+        ("SAT", _ex("sat", "√(x + 2) = x tenglamaning yechimini toping.", [
+            "Ikkala tomonni kvadratga oshiring: x + 2 = x², ya'ni x² − x − 2 = 0.",
+            "(x − 2)(x + 1) = 0, nomzodlar x = 2 va x = −1.",
+            "Tekshiruv: x = 2 da √4 = 2 ✓. x = −1 da √1 = 1 ≠ −1 ✗, bu soxta yechim. Javob faqat x = 2.",
+        ], "x = 2", solve("sqrt(x + 2) - x", "2"))),
+        ("SAT", _ex("sat", "Tomoni 5 bo'lgan kvadratning diagonali necha? Javobni a√b ko'rinishida yozing.", [
+            "Pifagor teoremasi: d² = 5² + 5² = 50.",
+            "d = √50 = √(25 · 2) = 5√2.",
+            "Taxminan 5 · 1.414 = 7.07. Har qanday kvadratning diagonali — tomon × √2.",
+        ], "5√2", eq("sqrt(5**2 + 5**2)", "5*sqrt(2)", "5√2"))),
     ],
     "1.8": [
         ("Oson", _ex("foundation", "3² × 3³ ifodaning qiymatini toping.", [
