@@ -2,6 +2,7 @@ import { ClipboardCheck, KeyRound, PenLine, Printer, Target } from "lucide-react
 import Link from "next/link";
 import { ContinueButton, StudentPanel, UnitLink, UnitProgress } from "@/components/home-progress";
 import { StudyToday } from "@/components/study-today";
+import { AssignmentsPanel } from "@/components/account";
 import { guide } from "@/lib/guide";
 
 const FACTS = [
@@ -71,6 +72,7 @@ export default function HomePage() {
           O&apos;quvchi uchun
         </h2>
         <StudyToday />
+        <AssignmentsPanel />
         <StudentPanel titles={titles} />
       </section>
 

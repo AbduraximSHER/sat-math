@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
-initOpenNextCloudflareForDev();
+// Wrangler bindings (D1 and so on) for `next dev` only. During `next build` several
+// workers would each start a local database and lock each other out.
+if (process.env.NODE_ENV === "development") initOpenNextCloudflareForDev();
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },

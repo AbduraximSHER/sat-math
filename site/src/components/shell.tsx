@@ -2,6 +2,7 @@
 
 import { Dialog } from "@base-ui/react/dialog";
 import { BookA, ChartColumn, CheckCircle2, ClipboardCheck, Home, Menu, Printer, Sigma, Target, X, Timer, RotateCcw } from "lucide-react";
+import { AccountBoot, AccountButton, AnnouncementBar } from "@/components/account";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -150,6 +151,7 @@ export function Shell({ units, children }: { units: IndexUnit[]; children: React
 
   return (
     <div className="min-h-dvh bg-paper text-ink">
+      <AccountBoot />
       <a
         href="#main"
         className="sr-only z-50 rounded-lg bg-selected px-4 py-2 text-on-selected focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
@@ -174,6 +176,7 @@ export function Shell({ units, children }: { units: IndexUnit[]; children: React
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
             <SearchButton />
             <LangSwitch />
+            <AccountButton />
             <KeyToggle />
             <SettingsMenu />
           </div>
@@ -185,10 +188,14 @@ export function Shell({ units, children }: { units: IndexUnit[]; children: React
           <Nav units={units} pathname={pathname} />
         </aside>
         <main id="main" className="app-main mx-auto w-full max-w-[70rem] px-4 pt-8 pb-16 sm:px-6 lg:px-10">
+          <AnnouncementBar />
           {children}
           <footer className="no-print mt-16 border-t border-line pt-6 text-sm leading-relaxed text-ink-muted">
             Original darslar va savollar. College Board bilan bog&apos;liq emas. Har bir kalit javob SymPy bilan qayta
-            hisoblangan.
+            hisoblangan.{" "}
+            <Link href="/admin" className="underline hover:text-ink">
+              Admin panel
+            </Link>
           </footer>
         </main>
       </div>

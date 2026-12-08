@@ -1,5 +1,5 @@
 import type { Tally } from "@/lib/exam-history";
-import type { Progress } from "@/lib/progress";
+import type { Progress } from "@/lib/progress-data";
 
 export type SkillRow = { code: string; correct: number; total: number; share: number };
 
