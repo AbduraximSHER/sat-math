@@ -30,7 +30,7 @@ L61 = Lesson(
         "Raqamli SAT Math — ikki modul. Har modulda 22 savol va 35 daqiqa. Birga 44 savol va 70 daqiqa. Desmos kalkulyatori har bir math savolida ruxsat. Alohida kalkulyatorsiz bo'lim yo'q. Savollarning taxminan to'rtdan uchi to'rt variantli. Qolganida o'quvchi sonning o'zini yozadi. Bu kitob raw sonni scaled ballga aylantirmaydi. O'sha aylantirish imtihonniki va u sinf formulasi emas.",
         "Ikkinchi modul moslashuvchan. Kuchliroq birinchi modul qiyinroq ikkinchi modulga olib boradi. Qiyinroq ikkinchi modul — birinchisi yaxshi o'tganining belgisi. U jazo emas va birinchi modulni shoshqaloq xatolarga yugurtirish uchun sabab emas. Birinchi modul — aniqlik qiyinroq, shipi balandroq ikkinchi modulni sotib oladigan joy.",
         "Taxmin uchun jarima yo'q. Noto'g'ri javob va bo'sh javob bir xil narsa emas: bo'sh joy to'g'ri bo'lib qololmaydi, taxmin esa ba'zan tegadi. Oxirgi daqiqada hech narsani bo'sh qoldirmang. Undan oldin beshta oson savol kutib turganda bitta savolga olti daqiqa sarflamang. Moduldagi har bir savolning ishi — javob olish. Mazmun qiyinligi o'zgaradi. O'quvchi ko'ra oladigan ball birligi ommaviy og'irlik ro'yxati bilan kelmaydi.",
-        "Yaroqli sur'at — savolga taxminan bir yarim daqiqa, bir nechtasi tezroq tugashi uchun uzunlariga joy qolsin. Qolgan 10 savolga 15 daqiqa — har biriga 1.5 daqiqa. Savol taxminan ikki daqiqadan keyin siljimasa, belgilang, modul tugayotgan bo'lsa taxmin qiling va o'ting. Formula varaqasi qiyalikni, foiz o'zgarishini yoki f(4) ning ma'nosini aytmaydi. Ular oldingi darslarda yashaydi.",
+        "Yaroqli sur'at — savolga taxminan bir yarim daqiqa, bir nechtasi tezroq tugashi uchun uzunlariga joy qolsin. Qolgan 10 savolga 15 daqiqa — har biriga 1.5 daqiqa. Savol taxminan ikki daqiqadan keyin siljimasa, belgilang, modul tugayotgan bo'lsa taxmin qiling va o'ting. Formula varaqasi burchak koeffitsientini, foiz o'zgarishini yoki f(4) ning ma'nosini aytmaydi. Ular oldingi darslarda yashaydi.",
     ),
     examples=(
         Example(
@@ -72,11 +72,11 @@ L61 = Lesson(
         ),
         Mistake(
             en="Rushing Module 1 to 'save energy' for Module 2. Careless errors on the first module change which second module you see. Accuracy first, then pace.",
-            uz="Ikkinchi modulga 'kuch saqlash' uchun birinchi modulni yugurish. Birinchi moduldagi shoshqaloq xatolar qaysi ikkinchi modulni ko'rishingizni o'zgartiradi. Avval aniqlik, so'ng sur'at.",
+            uz="Ikkinchi modulga 'kuch saqlash' uchun birinchi modulni shoshib ishlash. Birinchi moduldagi shoshqaloq xatolar qaysi ikkinchi modulni ko'rishingizni o'zgartiradi. Avval aniqlik, so'ng sur'at.",
         ),
         Mistake(
             en="Hunting the reference sheet for slope, percent change, or function notation. Those are not on it. The sheet is area, volume, circles, and special triangles.",
-            uz="Qiyalik, foiz o'zgarishi yoki funksiya yozuvidan varaqani qidirish. Ular u yerda yo'q. Varaqada yuza, hajm, aylana va maxsus uchburchaklar bor.",
+            uz="Burchak koeffitsienti, foiz o'zgarishi yoki funksiya yozuvidan varaqani qidirish. Ular u yerda yo'q. Varaqada yuza, hajm, aylana va maxsus uchburchaklar bor.",
         ),
     ),
     practice=(
@@ -150,7 +150,7 @@ L62 = Lesson(
     explain_uz=(
         "Bu imtihondagi matematika kichik inglizcha gaplar ichiga o'ralgan. Gaplarni o'rganish yana bitta formulani o'rganishchalik foydali. 'What is the value of x?' x turgan sonni so'raydi. 'Which of the following' to'rt variantdan bittasi degani, qolganlari haqiqiy xatolardan qurilgan tuzoq. 'Equivalent' boshqa kiyimdagi bir xil qiymat degani. Siz qayta yozasiz, band ko'ringanini tanlamaysiz.",
         "'In terms of y' javobda y qoladi va x ketadi degani. x + y = 10 dan y orqali x bu 10 − y. 'Satisfies the equation' 'o'rniga qo'ysangiz, rost bo'ladi' degani. x + 4 = 7 uchun 3 qanoatlantiradi, chunki 3 + 4 = 7. 2 qanoatlantirmaydi. 'No solution' gap hech qachon rost emas degani. x + 1 = x + 2 dan x ni ayirsangiz 0 = 1 chiqadi. To'xtang va yechim yo'q deb ayting.",
-        "Sinf yana uchratadigan iboralar: 'how many,' 'the best interpretation,' 'according to the table,' 'according to the graph.' Talqin savollari ikkinchi sir emas. Ular qiyalik, kesishish yoki qoldiq hikoyada nimani anglatishini so'raydi. Daftariga 2 dollar qiyalik — yana bitta daftarning narxi. Kesishish — sanoq nol bo'lgandagi haq.",
+        "Sinf yana uchratadigan iboralar: 'how many,' 'the best interpretation,' 'according to the table,' 'according to the graph.' Talqin savollari ikkinchi sir emas. Ular burchak koeffitsienti, kesishish yoki qoldiq hikoyada nimani anglatishini so'raydi. Daftariga 2 dollar burchak koeffitsienti — yana bitta daftarning narxi. Kesishish — sanoq nol bo'lgandagi haq.",
         "Oxirgi qatorni ikki marta o'qing. U otni aytadi. Noto'g'ri ot uchun to'g'ri tenglama — shu kursdagi eng qimmat inglizcha xato. Sinf tarjimaga muhtoj ekan, hisoblashdan oldin iborani bitta o'zbekcha gapga aylantiring. Keyinroq inglizcha o'zi tura oladi.",
     ),
     examples=(
@@ -272,10 +272,10 @@ L63 = Lesson(
         "Use Desmos when a graph is the object: an intersection, a vertex you want to see, a line of fit you were given as an equation. Use the hand when the object is a reason: why the sign flips, why the second 20% is not the undo of the first, why x = −1 failed the radical. A student who can only tap has nothing to tap when the screen is the wrong tool.",
     ),
     explain_uz=(
-        "Desmos — raqamli imtihonga o'rnatilgan kalkulyator. U grafik chizadi, hisoblaydi va ikki grafik qayerda uchrashishini ko'rsata oladi. U savol nima so'raganini bilmaydi. Sinfda avval qo'l, chunki qiyalikni, almashtirishni yoki umumiy maxrajni tushunadigan qo'l. Imtihon kunida kalkulyator — tekshiruv va ba'zi rasmlarda algebra topa oladigan nuqtaga tezroq yo'l.",
+        "Desmos — raqamli imtihonga o'rnatilgan kalkulyator. U grafik chizadi, hisoblaydi va ikki grafik qayerda uchrashishini ko'rsata oladi. U savol nima so'raganini bilmaydi. Sinfda avval qo'l, chunki burchak koeffitsientini, almashtirishni yoki umumiy maxrajni tushunadigan qo'l. Imtihon kunida kalkulyator — tekshiruv va ba'zi rasmlarda algebra topa oladigan nuqtaga tezroq yo'l.",
         "Sistema — eng ravshan kalkulyator ishi. y = 2x + 1 va y = −x + 7 ni yozing. Chiziqlar (2, 5) da uchrashadi. Qo'lda 2x + 1 = −x + 7, demak 3x = 6, x = 2 va y = 5. Ekran va qo'l kelishmasa, qo'ldagi algebrani ham, ekrandagi noto'g'ri ishorani ham qayta tekshiring. Sababsiz birortasiga ishonmang.",
         "Teng kuchli ifodalarni ikkalasini chizib yoki ayirmani 0 ko'rib tekshirish mumkin. Bu tekshiruv qayta yozishdan keyingi xavfsizlik to'ri. U qayta yozishni o'rganishning yomon yo'li. 80 ning 15 foizi (15/100) × 80 = 12, ma'no mustahkam bo'lsa 0.15 × 80 ni yozish joiz. Manfiy daraja, almashtirilgan tengsizlik va eng kichik hadli kasr hali qo'l ishi. Kalkulyator 7/12 uchun xursand o'nli kasr beradi. Imtihon ko'pincha 7/12 ni afzal ko'radi.",
-        "Grafik obyekt bo'lsa, Desmos ishlating: kesishish, ko'rmoqchi bo'lgan uch, tenglama berilgan mos chiziq. Obyekt sabab bo'lsa, qo'l ishlating: nima uchun belgi almashtiriladi, nima uchun ikkinchi 20% birinchisini qaytarmaydi, nima uchun x = −1 radikalda yiqildi. Faqat bosa oladigan o'quvchining ekran noto'g'ri qurol bo'lganda bosadigan narsasi qolmaydi.",
+        "Grafik obyekt bo'lsa, Desmos ishlating: kesishish, ko'rmoqchi bo'lgan uch, tenglama berilgan mos chiziq. Obyekt sabab bo'lsa, qo'l ishlating: nima uchun belgi almashtiriladi, nima uchun ikkinchi 20% birinchisini qaytarmaydi, nima uchun x = −1 ildizli tenglamani qanoatlantirmadi. Faqat bosa oladigan o'quvchining ekran noto'g'ri qurol bo'lganda bosadigan narsasi qolmaydi.",
     ),
     examples=(
         Example(
@@ -374,7 +374,7 @@ L64 = Lesson(
     title_en="Traps and the error log",
     title_uz="Tuzoqlar va xato daftari",
     goal_en="Name the recurring wrong moves, correct each one, and keep a log the next lesson can start from.",
-    goal_uz="Qayta-qayta chiqadigan noto'g'ri yurishlarni nomlash, har birini tuzatish va keyingi dars boshlanadigan daftarni yuritish.",
+    goal_uz="Qayta-qayta uchraydigan xatolarni nomlash, har birini tuzatish va keyingi dars boshlanadigan daftarni yuritish.",
     prereq_en="Students have met percent change, inequality flips, radius versus diameter, and the difference between x and y.",
     prereq_uz="O'quvchilar foiz o'zgarishi, tengsizlik almashtirishi, radius va diametr farqi hamda x va y farqini ko'rgan.",
     teacher_en=(
@@ -383,7 +383,7 @@ L64 = Lesson(
         "Photocopy the blank log under this lesson. Six rows are enough for a week.",
     ),
     teacher_uz=(
-        "Yangi mavzu o'qitmang. Doskaga har bir tuzoq oilasidan bittadan, beshta noto'g'ri o'quvchi qatorini qo'ying va faqat 'yurish nima edi va tuzatish nima?' deb so'rang. Tuzatish — son. Yurish — nom.",
+        "Yangi mavzu o'qitmang. Doskaga har bir tuzoq oilasidan bittadan, beshta noto'g'ri o'quvchi qatorini qo'ying va faqat 'xato nima edi va tuzatish nima?' deb so'rang. Tuzatish — son. Xato — nom.",
         "SAY: Xato daftari — yangi mavzu emas. Har bir qator: sana, mavzu, men nima qildim, to'g'ri g'oya, qayta sana. Ertangi dars shu daftarning bitta qatoridan boshlanadi.",
         "Shu dars ostidagi bo'sh daftarni nusxa qiling. Haftaga olti qator yetadi.",
     ),
@@ -394,7 +394,7 @@ L64 = Lesson(
         "The log is a table with five columns: date, topic, what I did, the correct idea, and the date I redo it. One row per mistake, in the student's words plus the correction. The next class starts by redoing one row, not by opening a new definition. A mistake that is redone correctly three days later can leave the active list. A mistake that is only admired stays.",
     ),
     explain_uz=(
-        "Bir xil noto'g'ri yurishlar yangi kiyimda qaytadi. Ularni nomlash — ularning kutilmagan bo'lib qolishini to'xtatish. Sonning foizi — son marta foiz, son bo'lingan foiz emas. 50 ning 20 foizi 10, 50/20 emas. Tengsizlik faqat manfiyga ko'paytirganda yoki bo'lganda almashtiriladi. −2x > 6 dan x < −3 chiqadi, x > −3 emas.",
+        "Bir xil xatolar yangi ko'rinishda qaytadi. Ularni nomlash — ularning kutilmagan bo'lib qolishini to'xtatish. Sonning foizi — son marta foiz, son bo'lingan foiz emas. 50 ning 20 foizi 10, 50/20 emas. Tengsizlik faqat manfiyga ko'paytirganda yoki bo'lganda almashtiriladi. −2x > 6 dan x < −3 chiqadi, x > −3 emas.",
         "Aylana yuzi radiusni ishlatadi. Radius 5 bo'lsa, yuza 25π. Yaqin turgani uchun 10 ni, diametrni ishlatish 100π beradi, to'rt baravar katta. Sistema sizga juft beradi. Savol y ni so'rasa va siz x = 3, y = 4 topgan bo'lsangiz, javob 4. x ni ramkalash algebra xatosidek tuyuladigan o'qish xatosi.",
         "Foiz o'zgarishi eskisiga bo'linadi. 50 dan 80 gacha o'zgarish 30 va eski son 50, demak o'sish 30/50 = 60%. Yangi songa bo'lish, 30/80, 37.5% beradi va tartibli ko'rinadi. U boshqa kasrga javob beradi. O'zgarish savolida maxraj — eski son.",
         "Daftar — besh ustunli jadval: sana, mavzu, men nima qildim, to'g'ri g'oya va qayta qilgan sana. Har bir xato uchun bitta qator, o'quvchining so'zlari va tuzatish. Keyingi dars yangi ta'rifdan emas, bitta qatorni qayta qilishdan boshlanadi. Uch kundan keyin to'g'ri qayta qilingan xato faol ro'yxatdan chiqishi mumkin. Faqat qarab qo'yilgan xato qoladi.",
@@ -445,7 +445,7 @@ L64 = Lesson(
         ),
         Mistake(
             en="Calling every arithmetic slip a new topic. A flipped inequality, a diameter used as a radius, and a percent of the new amount are three named moves. They do not need three new chapters.",
-            uz="Har bir hisob sirpanishini yangi mavzu deyish. Almashtirilgan tengsizlik, radius o'rniga diametr va yangi miqdorning foizi — uchta nomlangan yurish. Ularga uchta yangi bob kerak emas.",
+            uz="Har bir hisob sirpanishini yangi mavzu deyish. Almashtirilgan tengsizlik, radius o'rniga diametr va yangi miqdorning foizi — uchta nomlangan xato. Ularga uchta yangi bob kerak emas.",
         ),
     ),
     practice=(

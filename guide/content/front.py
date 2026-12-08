@@ -60,7 +60,7 @@ def front_matter() -> tuple[Prose, ...]:
             rows=(
                 ("0. Ko'prik", "1", "To'rt amalni tasdiqlash, aralash va manfiy kasr"),
                 ("1. Asos", "10", "Imtihon oldindan biladi deb hisoblaydigan son hissi"),
-                ("2. Algebra", "8", "Eng katta domen: tenglama, qiyalik, sistema, funksiya"),
+                ("2. Algebra", "8", "Eng katta domen: tenglama, burchak koeffitsienti, sistema, funksiya"),
                 ("3. Advanced Math", "8", "Ko'phad, kvadrat, teng kuchli ifoda, ildiz"),
                 ("4. Ma'lumot", "6", "Nisbat, jadval, o'rta qiymat, ehtimollik, da'vo"),
                 ("5. Geometriya", "7", "Burchak, uchburchak, trigonometriya, yuza, hajm, aylana"),
@@ -73,7 +73,7 @@ def front_matter() -> tuple[Prose, ...]:
                 "A student who finishes a lesson's five problems cleanly can move on. Do not skip the foundations because a topic looks familiar from school. The test mixes the arithmetic with an English stem, and that mix is the new skill. Fractions stay in the room all year: a percent is a fraction out of 100, a slope is a fraction, a probability is a fraction, and a sine is a fraction."
             ),
             text_uz=(
-                "Besh mashqni toza yechgan o'quvchi oldinga o'tishi mumkin. Mavzu maktabdan tanish ko'ringani uchun asosni tashlab ketmang. Imtihon hisobni inglizcha savol bilan aralashtiradi, yangi mahorat o'sha aralashmaning o'zida. Kasr yil bo'yi xonada qoladi: foiz — 100 dan olingan kasr, qiyalik — kasr, ehtimollik — kasr, sinus ham kasr."
+                "Besh mashqni toza yechgan o'quvchi oldinga o'tishi mumkin. Mavzu maktabdan tanish ko'ringani uchun asosni tashlab ketmang. Imtihon hisobni inglizcha savol bilan aralashtiradi, yangi mahorat o'sha aralashmaning o'zida. Kasr yil bo'yi xonada qoladi: foiz — 100 dan olingan kasr, burchak koeffitsienti — kasr, ehtimollik — kasr, sinus ham kasr."
             ),
         ),
         Prose(kind="h1", text="Mundarija  /  Contents"),
@@ -90,7 +90,7 @@ def formula_sheet() -> tuple[Prose, ...]:
                 "The test hands students a reference sheet of standard area, volume, circle, and special-triangle facts. This page teaches those facts. It is not a copy of the official sheet. The skill on test day is knowing which fact fits the picture. A student who hunts the sheet for a slope formula will not find one: slope is not on it."
             ),
             text_uz=(
-                "Imtihon o'quvchiga yuza, hajm, aylana va maxsus uchburchaklar haqidagi oddiy faktlar yozilgan varaqa beradi. Bu sahifa o'sha faktlarni o'rgatadi. Rasmiy varaqaning nusxasi emas. Imtihon kunidagi mahorat — qaysi fakt rasmga mosligini bilishdir. Qiyalik formulasini varaqadan qidirgan o'quvchi topa olmaydi: qiyalik u yerda yo'q."
+                "Imtihon o'quvchiga yuza, hajm, aylana va maxsus uchburchaklar haqidagi oddiy faktlar yozilgan varaqa beradi. Bu sahifa o'sha faktlarni o'rgatadi. Rasmiy varaqaning nusxasi emas. Imtihon kunidagi mahorat — qaysi fakt rasmga mosligini bilishdir. Burchak koeffitsienti formulasini varaqadan qidirgan o'quvchi topa olmaydi: burchak koeffitsienti u yerda yo'q."
             ),
         ),
         Prose(kind="h2", text="Varaqada bor  /  On the sheet"),
@@ -120,7 +120,7 @@ def formula_sheet() -> tuple[Prose, ...]:
             headers=("G'oya", "Qoida"),
             rows=(
                 ("Foiz o'zgarishi", "(yangi − eski) / eski"),
-                ("Qiyalik", "(y₂ − y₁) / (x₂ − x₁)"),
+                ("Burchak koeffitsienti", "(y₂ − y₁) / (x₂ − x₁)"),
                 ("Daraja", "a^m · a^n = a^(m+n), a^m / a^n = a^(m−n), (a^m)^n = a^(mn)"),
                 ("Nol daraja va manfiy daraja", "a^0 = 1 (a ≠ 0), a^(−n) = 1/a^n"),
                 ("Kvadrat formula", "x = (−b ± √(b² − 4ac)) / (2a)"),

@@ -131,7 +131,7 @@ L42 = Lesson(
     goal_en="Read a row as a pair, test whether a table is linear or proportional, and use the pattern to find a missing value.",
     goal_uz="Qatorni juft deb o'qish, jadval chiziqli yoki proporsional ekanini tekshirish va naqshdan yetishmayotgan qiymatni topish.",
     prereq_en="Students can compute a slope from two points and can recognize a constant increase.",
-    prereq_uz="O'quvchilar ikki nuqtadan qiyalik hisoblay oladi va o'zgarmas o'sishni taniy oladi.",
+    prereq_uz="O'quvchilar ikki nuqtadan burchak koeffitsienti hisoblay oladi va o'zgarmas o'sishni taniy oladi.",
     teacher_en=(
         "Put a three-row table on the board: notebooks 2, 5, 8 and prices 7, 16, 25. Ask what happens to the price when the notebooks increase by 3. Do not give the formula until someone says '9 dollars more, so 3 dollars each.'",
         "SAY: Jadval — nuqtalar ro'yxati. Avval farqni toping. Farq o'zgarmas bo'lsa, chiziq. (0, 0) dan o'tsa yoki y/x o'zgarmas bo'lsa, proporsiya. Keyin yetishmayotgan qiymatni shu qoida bilan toping.",
@@ -150,7 +150,7 @@ L42 = Lesson(
     ),
     explain_uz=(
         "Jadval — nuqtalar ro'yxati. '2 daftar, 7 dollar' qatori — (2, 7) nuqtasi. Pastga qarab o'qishdan oldin yonlama o'qing. Naqshni ko'rish uchun x dagi o'zgarish va y dagi o'zgarishga qarang. x dagi har 1 qadam y ni bir xil miqdorga ko'tarsa, munosabat chiziqli: y = mx + b. Har qatorda y/x bir xil bo'lsa va naqsh (0, 0) dan o'tsa, u proporsional: y = kx, koordinata boshidan o'tgan chiziq.",
-        "Mana daftar jadvali. 2 daftardan 5 gacha narx 7 dan 16 ga o'tadi, yugurish 3 ga ko'tarilish 9, demak daftariga 3 dollar. So'ng 3 × 2 + b = 7, demak b = 1. Qoida: narx = 3n + 1. Uchinchi qatorni tekshiring: 3 × 8 + 1 = 25, mos. Endi 10 daftar 3 × 10 + 1 = 31 dollar. 1 dollar — haq. Jadval shuning uchun chiziqli, lekin proporsional emas: 7/2 soni 16/5 ga teng emas.",
+        "Mana daftar jadvali. 2 daftardan 5 gacha narx 7 dan 16 ga o'tadi, x 3 ga oshganda narx 9 ga oshadi, demak har daftar 3 dollar. So'ng 3 × 2 + b = 7, demak b = 1. Qoida: narx = 3n + 1. Uchinchi qatorni tekshiring: 3 × 8 + 1 = 25, mos. Endi 10 daftar 3 × 10 + 1 = 31 dollar. 1 dollar — haq. Jadval shuning uchun chiziqli, lekin proporsional emas: 7/2 soni 16/5 ga teng emas.",
         "Proporsional jadval, masalan x = 2, 4, 6 va y = 5, 10, 15, da y = (5/2)x. x = 10 da y = 25. Proporsional bo'lmagan chiziqli jadval, x = 1, 2, 3 va y = 5, 8, 11, 3 ga ko'tariladi va kesishishi 2: y = 3x + 2. x = 5 da y = 17. SAT qaysi jadval chiziqli, o'sish necha yoki yetishmayotgan katak nima bo'lishini so'raydi. Qoidani ikki qatordan quring va uchinchi bilan tekshiring.",
         "Ustun yoki grafikdagi nuqta — o'sha juft. Nuqta (3, 12) desa va vaziyat proporsional bo'lsa, birlik qiymat 12/3 = 4. Birlikni ovoz chiqarib ayting: soatiga 4 dollar, 12 emas. Grafik o'qlari birlikni aytadi. Balandlikni o'qib, yorliqni e'tiborsiz qoldirgan o'quvchi noto'g'ri ot uchun to'g'ri sonni olgan bo'ladi.",
     ),
@@ -399,8 +399,8 @@ L44 = Lesson(
         "Sochilma diagramma — nuqtalar buluti, har biri kuzatilgan juft. Musbat bog'lanish degani o'ngga qaraganda bulut ko'tariladi: kattaroq x kattaroq y bilan boradi. Manfiy bog'lanish tushadi. Bog'lanish yo'q — ishonadigan og'ishsiz bulut. Rasm musbat bog'lanishni va y = 1.5x + 0.5 mos chiziqni ko'rsatadi, bu y = (3/2)x + 1/2.",
         "Chiziq — model, har bir nuqta uning ustida o'tirishiga va'da emas. Bashorat qilish uchun kerakli x ni qo'ying. x = 6 da y = (3/2)(6) + 1/2 = 19/2 = 9.5. Bu bashorat chizilgan nuqtalardan naridagi x uchun, shuning uchun uni ekstrapolyatsiya deb ayting va savol so'ragan hisobni baribir qiling.",
         "F: qoldiq = haqiqiy y − bashorat qilingan y",
-        "Mos chiziq y = 2x + 1 bo'lsa, x = 7 dagi bashorat 15. Haqiqiy y 14 bo'lsa, qoldiq 14 − 15 = −1. Nuqta chiziqdan 1 birlik pastda. Musbat qoldiq chiziqdan tepada. SAT bashoratni, qoldiqni yoki bog'lanish yo'nalishini so'raydi. Mos chiziqning qiyaligi — yo'nalish: manfiy qiyalik, manfiy bog'lanish.",
-        "Chetki nuqta — bulutdan uzoq nuqta. Bitta chetki nuqta chiziqni og'dirishi mumkin. Savol o'sha nuqta olib tashlansa qiyalik nima bo'lishini so'rashi mumkin. Kalkulyator retsepti kerak emas. Adashgan nuqta chiziqni o'ng tomonda yuqoriga yoki pastga tortganini ko'rish kerak.",
+        "Mos chiziq y = 2x + 1 bo'lsa, x = 7 dagi bashorat 15. Haqiqiy y 14 bo'lsa, qoldiq 14 − 15 = −1. Nuqta chiziqdan 1 birlik pastda. Musbat qoldiq chiziqdan tepada. SAT bashoratni, qoldiqni yoki bog'lanish yo'nalishini so'raydi. Mos chiziqning burchak koeffitsienti — yo'nalish: manfiy burchak koeffitsienti, manfiy bog'lanish.",
+        "Chetki nuqta — bulutdan uzoq nuqta. Bitta chetki nuqta chiziqni og'dirishi mumkin. Savol o'sha nuqta olib tashlansa burchak koeffitsienti nima bo'lishini so'rashi mumkin. Kalkulyator retsepti kerak emas. Adashgan nuqta chiziqni o'ng tomonda yuqoriga yoki pastga tortganini ko'rish kerak.",
     ),
     figure="scatter",
     figure_caption_en="The points rise overall. The line of fit is y = 1.5x + 0.5.",
@@ -446,7 +446,7 @@ L44 = Lesson(
         ),
         Mistake(
             en="Reading a negative slope as a positive association because the points are in the first quadrant. Direction comes from the tilt, not from the points being positive. Slope −4 is a negative association.",
-            uz="Nuqtalar birinchi chorakda ekani uchun manfiy qiyalikni musbat bog'lanish deb o'qish. Yo'nalish og'ishdan keladi, nuqtalarning musbatligidan emas. −4 qiyalik — manfiy bog'lanish.",
+            uz="Nuqtalar birinchi chorakda ekani uchun manfiy burchak koeffitsientli chiziqni musbat bog'lanish deb o'qish. Yo'nalish og'ishdan keladi, nuqtalarning musbatligidan emas. −4 burchak koeffitsienti — manfiy bog'lanish.",
         ),
         Mistake(
             en="Treating the line of fit as if every point must satisfy it. The line is a summary. A point off the line is ordinary data, and its residual measures the miss.",
@@ -464,10 +464,10 @@ L44 = Lesson(
         ),
         Practice(
             prompt_en="A line of fit has slope −4. By how much does the predicted y change when x increases by 2?",
-            prompt_uz="Mos chiziqning qiyaligi −4. x 2 ga oshganda bashorat qilingan y qanchaga o'zgaradi?",
+            prompt_uz="Mos chiziqning burchak koeffitsienti −4. x 2 ga oshganda bashorat qilingan y qanchaga o'zgaradi?",
             answer="-8",
             solution_en="Change in y = slope × change in x = −4 × 2 = −8. The association is negative.",
-            solution_uz="y dagi o'zgarish = qiyalik × x dagi o'zgarish = −4 × 2 = −8. Bog'lanish manfiy.",
+            solution_uz="y dagi o'zgarish = burchak koeffitsienti × x dagi o'zgarish = −4 × 2 = −8. Bog'lanish manfiy.",
             checks=value("-4*2", "-8"),
         ),
         Practice(
@@ -483,7 +483,7 @@ L44 = Lesson(
             prompt_uz="Mos chiziq (0, 2) va (4, 10) dan o'tadi. x = 6 da nima bashorat qiladi?",
             answer="14",
             solution_en="The slope is (10 − 2)/4 = 2, and the intercept is 2, so y = 2x + 2. At x = 6, y = 14.",
-            solution_uz="Qiyalik (10 − 2)/4 = 2 va kesishish 2, demak y = 2x + 2. x = 6 da y = 14.",
+            solution_uz="Burchak koeffitsienti (10 − 2)/4 = 2, chiziq y o'qini 2 da kesadi, demak y = 2x + 2. x = 6 da y = 14.",
             checks=value("2*6+2", "14"),
         ),
         Practice(

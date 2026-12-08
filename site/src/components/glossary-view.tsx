@@ -40,7 +40,7 @@ export function GlossaryView({ rows }: { rows: Row[] }) {
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="slope, qiyalik, foiz…"
+          placeholder="slope, burchak koeffitsienti, foiz…"
           aria-label="Atama qidirish"
           className="field h-11 pl-9"
         />

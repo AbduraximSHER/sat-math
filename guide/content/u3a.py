@@ -155,7 +155,7 @@ L32 = Lesson(
         "x² + bx + c uchun ko'paytmasi c, yig'indisi b bo'lgan ikki butun son toping. x² + 5x + 6 uchun juft 2 va 3, chunki 2 × 3 = 6 va 2 + 3 = 5. Demak x² + 5x + 6 = (x + 2)(x + 3). x² − 5x + 6 uchun juft −2 va −3: ularning ko'paytmasi musbat 6, yig'indisi −5. Ishoralar qidiruvning qismi, oxiridagi bezak emas.",
         "F: x² − a² = (x − a)(x + a)",
         "Ayirmalar kvadratiga o'rta had kerak emas. x² − 9 = (x − 3)(x + 3). Yetakchi koeffitsiyent 1 bo'lmasa va sonlar kichik bo'lsa, sinash hali ishlaydi. 2x² + 7x + 3 = (2x + 1)(x + 3), chunki 2x × x = 2x², tashqi va ichki 6x + x = 7x beradi va 1 × 3 = 3. Ishonishdan oldin qayta ko'paytiring.",
-        "SAT ajratishni keyingi tenglamani soddalashtirish yoki ifodani qayta yozish uchun ishlatadi. Noto'g'ri juft ko'pincha o'ng o'zgarmasga ko'payadi va noto'g'ri o'rtaga qo'shiladi, yoki teskarisi. Tekshiruv — oldingi darsdagi yoyish. Yoyish mos kelmasa, ko'paytuvchilar tugagan emas.",
+        "SAT ajratishni keyingi tenglamani soddalashtirish yoki ifodani qayta yozish uchun ishlatadi. Noto'g'ri juftning ko'paytmasi ko'pincha ozod hadga to'g'ri keladi, lekin yig'indisi o'rta hadni bermaydi, yoki aksincha. Tekshiruv — oldingi darsdagi qavslarni ochish. Qavslarni ochganda asl ifoda chiqmasa, ko'paytuvchilarga ajratish hali to'g'ri emas.",
     ),
     examples=(
         Example(
@@ -256,7 +256,7 @@ L33 = Lesson(
     goal_en="Solve a quadratic by factoring, by a square root, or by the quadratic formula, and keep both roots when both work.",
     goal_uz="Kvadrat tenglamani ajratish, kvadrat ildiz yoki kvadrat formula bilan yechish va ikkala ildiz ishlasa, ikkalasini ham saqlash.",
     prereq_en="Students can factor a simple trinomial and can take the square root of a perfect square.",
-    prereq_uz="O'quvchilar oddiy uchhadni ajrata oladi va mukammal kvadratning ildizini ola oladi.",
+    prereq_uz="O'quvchilar oddiy uchhadni ajrata oladi va to'la kvadratning ildizini ola oladi.",
     teacher_en=(
         "Write x² − 5x + 6 = 0 and factor before you mention the formula. A product is zero only when a factor is zero. That one sentence solves every factored quadratic.",
         "SAY: Ko'paytma nol bo'lsa, ko'paytuvchilardan biri nol. Ikkala nol ham yoziladi, savol bittasini so'ramasa. Formula — ajratish qiyin bo'lganda, sehrli birinchi urinish emas.",
@@ -265,7 +265,7 @@ L33 = Lesson(
     teacher_uz=(
         "x² − 5x + 6 = 0 yozing va formulaning nomini aytishdan oldin ajrating. Ko'paytma faqat ko'paytuvchi nol bo'lganda nol bo'ladi. O'sha bitta gap har bir ajratilgan kvadratni yechadi.",
         "SAY: Ko'paytma nol bo'lsa, ko'paytuvchilardan biri nol. Ikkala nol ham yoziladi, savol bittasini so'ramasa. Formula — ajratish qiyin bo'lganda, sehrli birinchi urinish emas.",
-        "Diskriminanti mukammal kvadrat bo'lmagan bitta formula misolini yeching, javob radikal ko'rinishda qolsin.",
+        "Diskriminanti to'la kvadrat bo'lmagan bitta formula misolini yeching, javob radikal ko'rinishda qolsin.",
     ),
     explain_en=(
         "A quadratic equation has the shape ax² + bx + c = 0, with a not zero. If it factors, set each factor equal to zero. x² − 5x + 6 = (x − 2)(x − 3) = 0, so x = 2 or x = 3. Both are solutions. Check both, because a sign error in the factors still produces two tidy numbers, just the wrong ones.",

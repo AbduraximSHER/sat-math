@@ -136,12 +136,12 @@ L52 = Lesson(
     prereq_uz="O'quvchilar 180 dan ayira oladi va proporsiyani yecha oladi.",
     teacher_en=(
         "Draw a triangle, label 50° and 60°, and ask for the third before you mention similarity. Then draw a 3-4-5 triangle and a 6-8-10 triangle and ask what stayed the same.",
-        "SAY: Uchburchakning burchaklari 180 ga yig'iladi. O'xshash shakllar — bir xil shakl, boshqa o'lcham. Tomonlar bir xil songa ko'payadi. Burchaklar o'zgarmaydi.",
+        "SAY: Uchburchakning burchaklari 180 ga yig'iladi. O'xshash shakllar — bir xil shakl, boshqa o'lcham. Tomonlar bir xil songa ko'paytiriladi. Burchaklar o'zgarmaydi.",
         "When you scale, write the fraction big/small once and use it on every side. Do not invent a new ratio for each side.",
     ),
     teacher_uz=(
         "Uchburchak chizing, 50° va 60° ni belgilang va o'xshashlikni aytishdan oldin uchinchisini so'rang. So'ng 3-4-5 va 6-8-10 uchburchaklarini chizing va nima o'zgarmaganini so'rang.",
-        "SAY: Uchburchakning burchaklari 180 ga yig'iladi. O'xshash shakllar — bir xil shakl, boshqa o'lcham. Tomonlar bir xil songa ko'payadi. Burchaklar o'zgarmaydi.",
+        "SAY: Uchburchakning burchaklari 180 ga yig'iladi. O'xshash shakllar — bir xil shakl, boshqa o'lcham. Tomonlar bir xil songa ko'paytiriladi. Burchaklar o'zgarmaydi.",
         "Masshtablaganda katta/kichik kasrini bir marta yozing va har bir tomonda ishlating. Har tomon uchun yangi nisbat o'ylab topmang.",
     ),
     explain_en=(
@@ -153,7 +153,7 @@ L52 = Lesson(
     ),
     explain_uz=(
         "Uchburchakning ichki burchaklari yig'indisi 180°. Ikki burchak 50° va 60° bo'lsa, uchinchisi 180 − 50 − 60 = 70°. Teng yonli uchburchakning ikki tomoni teng va o'sha tomonlar qarshisidagi asos burchaklari teng. Uch burchak 40° bo'lsa, ikki asos burchagi qolgan 140° ni bo'lishadi, har biri 70°.",
-        "O'xshash shakllarning shakli bir xil, o'lchami boshqa bo'lishi mumkin. Mos burchaklar teng. Mos tomonlar proporsional, bitta masshtab ko'paytuvchisiga ko'payadi. 3-4-5 va 6-8-10 uchburchaklari masshtab 2 bilan o'xshash. Perimetr ham o'sha ko'paytuvchiga o'sadi: 12 dan 24 ga. Yuza ko'paytuvchining kvadratiga o'sardi, bu keyingi ehtiyot, savol yuza demasa bugungi savol emas.",
+        "O'xshash shakllarning shakli bir xil, o'lchami boshqa bo'lishi mumkin. Mos burchaklar teng. Mos tomonlar proporsional, bitta masshtab ko'paytuvchisiga ko'paytiriladi. 3-4-5 va 6-8-10 uchburchaklari masshtab 2 bilan o'xshash. Perimetr ham o'sha ko'paytuvchiga o'sadi: 12 dan 24 ga. Yuza ko'paytuvchining kvadratiga o'sardi, bu keyingi ehtiyot, savol yuza demasa bugungi savol emas.",
         "F: uchinchi burchak = 180° − qolgan ikkisi",
         "Kichik uchburchakdagi 4 tomon kattadagi 10 tomonga mos bo'lsa, masshtab 10/4 = 5/2. Kichikdagi 6 tomon kattada 6 × 5/2 = 15 ga mos. SAT ikkita o'xshash uchburchak va bitta yetishmayotgan tomon beradi. Tomonlarni ular orasidagi burchaklar yoki masala aytgan tartib bilan juftlang, so'ng bitta nisbatni ishlating.",
         "Tuzoqlar — burchaklarni 180 dan boshqa songa qo'shish, turli tomonlarga turli masshtab ishlatish va perimetrni ko'paytuvchining kvadratiga o'stirish. Perimetr — uzunlik. U bir marta masshtablanadi.",
@@ -279,7 +279,7 @@ L53 = Lesson(
         "45-45-90 uchburchagi teng yonli. Katetlar teng. Har bir katet x bo'lsa, gipotenuza x√2. Gipotenuza 10 bo'lsa, har bir katet 10/√2 = 5√2. 30-60-90 uchburchagining tomonlari x, x√3 va 2x, shu tartibda: 30° qarshisidagi tomon qisqa katet x, 60° qarshisidagi x√3, 90° qarshisidagi 2x. Gipotenuza 12 bo'lsa, qisqa katet 6 va uzun katet 6√3.",
         "F: a² + b² = c², c — gipotenuza",
         "F: 45-45-90 bu x, x, x√2.  30-60-90 bu x, x√3, 2x.",
-        "Har bir uchlik to'g'ri burchakli emas. 7, 8 va 11 uchun 7² + 8² = 49 + 64 = 113, va 11² = 121. Ular teng emas, demak uchburchak to'g'ri burchakli emas. SAT yetishmayotgan tomonni, qaysi tomon gipotenuza ekanini yoki maxsus uchburchak uzunligini sodda radikalda so'raydi. Tuzoqlar — katetlarni kvadrat o'rniga qo'shish, katetni formula dagi c tomoniga qo'yish va 30-60-90 tomonlarini almashtirish.",
+        "Har bir uchlik to'g'ri burchakli emas. 7, 8 va 11 uchun 7² + 8² = 49 + 64 = 113, va 11² = 121. Ular teng emas, demak uchburchak to'g'ri burchakli emas. SAT yetishmayotgan tomonni, qaysi tomon gipotenuza ekanini yoki maxsus uchburchak uzunligini eng sodda ildiz ko'rinishida so'raydi. Tuzoqlar — katetlarni kvadrat o'rniga qo'shish, katetni formula dagi c tomoniga qo'yish va 30-60-90 tomonlarini almashtirish.",
     ),
     figure="triangle",
     figure_caption_en="A 3-4-5 right triangle. The right angle sits between the sides of length 3 and 4. The hypotenuse is 5.",
@@ -313,7 +313,7 @@ L53 = Lesson(
             steps=(
                 ("The hypotenuse is the leg times √2. So x√2 = 10 and x = 10/√2.", "Gipotenuza — katet marta √2. Demak x√2 = 10 va x = 10/√2."),
                 ("Rationalize: 10/√2 × √2/√2 = 10√2 / 2 = 5√2.", "Ratsional qiling: 10/√2 × √2/√2 = 10√2 / 2 = 5√2."),
-                ("A divides by 2 and drops the radical. C multiplies by √2 instead of dividing. Each leg is 5√2.", "A 2 ga bo'ladi va radikalni tashlaydi. C bo'lish o'rniga √2 ga ko'paytiradi. Har bir katet 5√2."),
+                ("A divides by 2 and drops the radical. C multiplies by √2 instead of dividing. Each leg is 5√2.", "A 2 ga bo'ladi va ildizni tashlab yuboradi. C bo'lish o'rniga √2 ga ko'paytiradi. Har bir katet 5√2."),
             ),
             answer="B. 5√2",
             checks=eq("10/sqrt(2)", "5*sqrt(2)", "5√2"),
@@ -393,7 +393,7 @@ L54 = Lesson(
     teacher_uz=(
         "3-4-5 rasmidagi uzunligi 3 bo'lgan tomon qarshisidagi burchakda turing. Qisqartmadan oldin sinf qarama-qarshi, yondosh va gipotenuzani ko'rsatsin. So'ng uchta kasrni yozing.",
         "SAY: Sinus — qarama-qarshi katet bo'lingan gipotenuza. Kosinus — yondosh katet bo'lingan gipotenuza. Tangens — qarama-qarshi bo'lingan yondosh. Uchala si ham kasr. Burchak o'zgarsa, qarama-qarshi va yondosh joy almashadi.",
-        "Pandus — SAT rasmi: ko'tarilish bo'lingan yugurish — tangens. Buni ovoz chiqarib ayting.",
+        "Pandus — SAT dagi tipik rasm: balandlikni gorizontal masofaga bo'lsangiz, tangens chiqadi. Buni ovoz chiqarib ayting.",
     ),
     explain_en=(
         "Pick an acute angle in a right triangle. The opposite side is the leg across from that angle. The adjacent side is the other leg, the one touching the angle. The hypotenuse is still the longest side, opposite the right angle. It is never the adjacent side of an acute angle.",
@@ -649,7 +649,7 @@ L56 = Lesson(
     teacher_uz=(
         "Formuladan oldin 3 ga 4 ga 5 qutini so'z bilan quring: nechta birlik kub. So'ng ayting: silindr — aylanalar to'plami, demak hajm aylana yuzi marta balandlik.",
         "SAY: Hajm — jism egallagan joy. Quti — uzunlik marta en marta balandlik. Silindr — asos yuzi marta balandlik. Konus — xuddi shu silindrning uchdan biri. Shar — (4/3)πr³. Varaqada bor. Qaysi shakl ekanini tanlang.",
-        "Konusni silindr bilan solishtirish — SAT yurishi. Radius bir xil, balandlik bir xil, konus uchdan bir.",
+        "Konusni silindr bilan solishtirish — SAT da tez-tez uchraydigan usul. Radius bir xil, balandlik bir xil, konus uchdan bir.",
     ),
     explain_en=(
         "Volume measures the space a solid fills. A rectangular box is length × width × height. A 3 by 4 by 5 box has volume 60. A cube of side 4 has volume 4³ = 64. Units are cubic: cubic centimeters if the edges are centimeters.",

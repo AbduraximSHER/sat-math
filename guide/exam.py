@@ -247,10 +247,10 @@ def g_slope(rng: random.Random, level: int) -> Q:
         return q(
             skill="2.6",
             en=f"A line in the xy-plane passes through the points ({num(x1)}, {num(y1)}) and ({num(x2)}, {num(y2)}). What is the slope of the line?",
-            uz=f"xy-tekislikdagi to'g'ri chiziq ({num(x1)}, {num(y1)}) va ({num(x2)}, {num(y2)}) nuqtalardan o'tadi. Chiziqning qiyaligi (slope) nechaga teng?",
+            uz=f"xy-tekislikdagi to'g'ri chiziq ({num(x1)}, {num(y1)}) va ({num(x2)}, {num(y2)}) nuqtalardan o'tadi. Chiziqning burchak koeffitsienti (slope) nechaga teng?",
             answer=num(m),
             sen=f"Slope = (change in y)/(change in x) = ({num(y2)} − {par(y1)})/({num(x2)} − {par(x1)}) = {num(rise)}/{run}{'' if num(m) == f'{num(rise)}/{run}' else f' = {num(m)}'}.",
-            suz=f"Qiyalik = (y o'zgarishi)/(x o'zgarishi) = ({num(y2)} − {par(y1)})/({num(x2)} − {par(x1)}) = {num(rise)}/{run}{'' if num(m) == f'{num(rise)}/{run}' else f' = {num(m)}'}.",
+            suz=f"Burchak koeffitsienti = (y o'zgarishi)/(x o'zgarishi) = ({num(y2)} − {par(y1)})/({num(x2)} − {par(x1)}) = {num(rise)}/{run}{'' if num(m) == f'{num(rise)}/{run}' else f' = {num(m)}'}.",
             wrong=wrong,
             check=c_num(m),
         )
@@ -267,7 +267,7 @@ def g_slope(rng: random.Random, level: int) -> Q:
         uz=f"ℓ chiziq ({px}, {num(py)}) nuqtadan o'tadi va y = {lin(m, b0)} chiziqqa {relation_uz}. ℓ chiziqning y o'qini kesish nuqtasi (y-intercept) nechaga teng?",
         answer=num(b),
         sen=f"A {relation} line has slope {num(slope)}. Then {num(py)} = {num(slope)} · {px} + b, so b = {num(b)}.",
-        suz=f"{relation_uz.capitalize()} chiziqning qiyaligi {num(slope)}. {num(py)} = {num(slope)} · {px} + b, demak b = {num(b)}.",
+        suz=f"{relation_uz.capitalize()} chiziqning burchak koeffitsienti {num(slope)}. {num(py)} = {num(slope)} · {px} + b, demak b = {num(b)}.",
         wrong=[num(b0), num(py - (-slope) * px), num(py + slope * px)],
         check=c_num(b),
     )
@@ -294,7 +294,7 @@ def g_line_choice(rng: random.Random, level: int) -> Q:
         uz=f"f chiziqli funksiya uchun f({x1}) = {num(f1)} va f({x2}) = {num(f2)}. f qaysi tenglama bilan berilgan?",
         answer=right,
         sen=f"Slope = ({num(f2)} − {par(f1)})/({x2} − {x1}) = {num(m)}. Then {num(f1)} = {num(m)} · {x1} + b gives b = {num(b)}.",
-        suz=f"Qiyalik = ({num(f2)} − {par(f1)})/({x2} − {x1}) = {num(m)}. {num(f1)} = {num(m)} · {x1} + b dan b = {num(b)}.",
+        suz=f"Burchak koeffitsienti = ({num(f2)} − {par(f1)})/({x2} − {x1}) = {num(m)}. {num(f1)} = {num(m)} · {x1} + b dan b = {num(b)}.",
         wrong=wrong,
     )
 
@@ -344,7 +344,7 @@ def g_system(rng: random.Random, level: int) -> Q:
         uz=f"{a}x + ky = {c}\n{n * a}x + {n * b}y = {c2}\nYuqoridagi sistemada k — o'zgarmas son. Agar sistema {kind_uz}, k nechaga teng?",
         answer=str(k),
         sen=f"The lines must have the same slope: the second equation is {n} times the first on the left, so {n}k = {n * b} and k = {k}.",
-        suz=f"Chiziqlar qiyaligi bir xil bo'lishi kerak: ikkinchi tenglamaning chap tomoni birinchisidan {n} marta katta, demak {n}k = {n * b} va k = {k}.",
+        suz=f"Chiziqlar burchak koeffitsienti bir xil bo'lishi kerak: ikkinchi tenglamaning chap tomoni birinchisidan {n} marta katta, demak {n}k = {n * b} va k = {k}.",
         wrong=[str(n * b), num(sp.Rational(b, n)), str(a)],
         check=c_num(k),
     )
@@ -416,7 +416,7 @@ def g_func(rng: random.Random, level: int) -> Q:
             uz=f"f chiziqli funksiya uchun f({p}) = {num(m * p + b)} va f({r}) = {num(m * r + b)}. f(0) nechaga teng?",
             answer=num(b),
             sen=f"Slope = ({num(m * r + b)} − {par(m * p + b)})/({r} − {p}) = {num(m)}. Going back {p} steps from x = {p}: f(0) = {num(m * p + b)} − {par(m)} · {p} = {num(b)}.",
-            suz=f"Qiyalik = ({num(m * r + b)} − {par(m * p + b)})/({r} − {p}) = {num(m)}. x = {p} dan {p} qadam orqaga: f(0) = {num(m * p + b)} − {par(m)} · {p} = {num(b)}.",
+            suz=f"Burchak koeffitsienti = ({num(m * r + b)} − {par(m * p + b)})/({r} − {p}) = {num(m)}. x = {p} dan {p} qadam orqaga: f(0) = {num(m * p + b)} − {par(m)} · {p} = {num(b)}.",
             wrong=[num(m), num(m * p + b), num(b + m)],
             check=c_num(b),
         )
@@ -1133,7 +1133,7 @@ def g_fit(rng: random.Random, level: int) -> Q:
         uz=f"O'qilgan soatlar x va test bali y sochilma diagrammasi uchun eng mos chiziq y = {s}x + {intercept}. {s} sonining eng to'g'ri talqini qaysi?",
         answer=right[0],
         sen=f"The slope {s} is the predicted change in y for each 1-unit increase in x. A line of fit describes a trend, not every student.",
-        suz=f"Qiyalik {s} — x 1 birlikka oshganda y ning bashorat qilingan o'zgarishi. Moslik chizig'i umumiy tendensiyani ko'rsatadi, har bir o'quvchini emas.",
+        suz=f"Burchak koeffitsienti {s} — x 1 birlikka oshganda y ning bashorat qilingan o'zgarishi. Moslik chizig'i umumiy tendensiyani ko'rsatadi, har bir o'quvchini emas.",
         wrong=[w[0] for w in wrong],
         choices_uz={right[0]: right[1], **{w[0]: w[1] for w in wrong}},
     )
@@ -1249,7 +1249,7 @@ def g_similar(rng: random.Random, level: int) -> Q:
         uz=f"Ikki uchburchak o'xshash. Katta uchburchakning har bir tomoni kichigining mos tomonidan {num(k)} marta katta. Kichik uchburchak yuzi {num(area)}. Katta uchburchak yuzi nechaga teng?",
         answer=num(big),
         sen=f"Areas scale by the square of the factor: {num(area)} · {num(k)}² = {num(big)}.",
-        suz=f"Yuzlar koeffitsientning kvadratiga ko'payadi: {num(area)} · {num(k)}² = {num(big)}.",
+        suz=f"Yuzlar koeffitsientning kvadratiga ko'paytiriladi: {num(area)} · {num(k)}² = {num(big)}.",
         wrong=[num(area * k), num(area * 2 * k), num(area + k * k)],
         check=c_num(big),
     )
@@ -1605,7 +1605,7 @@ PRACTICE_PER_LEVEL = 6
 TOPICS = {
     "g_lin_eq": ("Linear equations", "Chiziqli tenglamalar"),
     "g_lin_word": ("Linear word problems", "Chiziqli matnli masalalar"),
-    "g_slope": ("Slope", "Qiyalik"),
+    "g_slope": ("Slope", "Burchak koeffitsienti"),
     "g_line_choice": ("Equation of a line", "To'g'ri chiziq tenglamasi"),
     "g_system": ("Systems of equations", "Tenglamalar sistemasi"),
     "g_ineq": ("Inequalities", "Tengsizliklar"),

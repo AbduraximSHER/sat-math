@@ -3,6 +3,7 @@ import { NO_DB, isAdmin, json } from "@/lib/auth";
 import { assignmentStatus, summarize, type Assignment } from "@/lib/classroom";
 import { parseState, satSkill, type Announcement } from "@/lib/class-data";
 import { db } from "@/lib/db";
+import { listReports } from "@/lib/reports";
 import { skillTotals } from "@/lib/insights";
 import { dayKey } from "@/lib/study";
 
@@ -18,7 +19,7 @@ export async function GET(request: NextRequest) {
   if (!(await isAdmin(request))) return json({ error: "signed-out" }, 401);
   const today = request.nextUrl.searchParams.get("today") ?? dayKey(Date.now());
 
-  const [classes, students, assignments, announcements] = await Promise.all([
+  const [classes, students, assignments, announcements, reports] = await Promise.all([
     database.prepare("SELECT id, name, code, created_at FROM classes ORDER BY created_at DESC").all<ClassRow>(),
     database
       .prepare(
@@ -27,6 +28,7 @@ export async function GET(request: NextRequest) {
       .all<StudentRow>(),
     database.prepare("SELECT * FROM assignments ORDER BY created_at DESC").all<Assignment>(),
     database.prepare("SELECT id, class_id, text, created_at FROM announcements ORDER BY created_at DESC").all<Announcement>(),
+    listReports(database),
   ]);
 
   const states = new Map(
@@ -92,5 +94,6 @@ export async function GET(request: NextRequest) {
       };
     }),
     announcements: announcements.results,
+    reports,
   });
 }

@@ -28,7 +28,7 @@ L21 = Lesson(
         "The traps are distributing to only the first term, losing the sign on the second term, and combining an x term with a plain number. 2x + 6 is not 8x. The 6 has no x.",
     ),
     explain_uz=(
-        "Ifoda — tenglik belgisiz retsept: 2x + 1 yoki 3(x + 2) − 2x. Tenglama ikki ifoda teng deb da'vo qiladi. Bugun yechadigan narsa yo'q. Soddalashtirish — o'sha qiymatni qisqaroq ko'rinishda yozish. Taqsimlash xossasi: qavs oldidagi son ichkaridagi har bir hadga ko'payadi. 3(x + 2) = 3x + 6. Qavs oldidagi minus ichkaridagi har bir hadni −1 ga ko'paytiradi: −(x − 4) = −x + 4. Ikkinchi hadning ishorasi o'zgaradi.",
+        "Ifoda — tenglik belgisiz retsept: 2x + 1 yoki 3(x + 2) − 2x. Tenglama ikki ifoda teng deb da'vo qiladi. Bugun yechadigan narsa yo'q. Soddalashtirish — o'sha qiymatni qisqaroq ko'rinishda yozish. Taqsimlash xossasi: qavs oldidagi son ichkaridagi har bir hadga ko'paytiriladi. 3(x + 2) = 3x + 6. Qavs oldidagi minus ichkaridagi har bir hadni −1 ga ko'paytiradi: −(x − 4) = −x + 4. Ikkinchi hadning ishorasi o'zgaradi.",
         "O'xshash hadlarning harf qismi bir xil. 3x va −2x o'xshash, ular x beradi. 6 — o'zgarmas had, o'zicha qoladi. Turli hadlar, masalan x va 6, qo'shilmaydi. 3(x + 2) − 2x = 3x + 6 − 2x = x + 6. Bu yangi libosdagi kasr instinkti: faqat bir xil turdagi bo'laklarni qo'shasiz, sakkizdan birlarni sakkizdan birlar bilan qo'shganingizdek.",
         "F: a(b + c) = ab + ac",
         "SAT ning bu yerdagi sevimli so'zi — equivalent, teng kuchli. Ikki ifoda har bir ruxsat etilgan x da bir xil son bersa, teng kuchli. 2(x − 3) + 4x va 6x − 6 teng kuchli. Son qo'yib tekshirish mumkin. x = 1 da birinchisi 2(−2) + 4 = 0, ikkinchisi 6 − 6 = 0. Bitta son noto'g'ri javobni ushlashi mumkin. U o'zi teng kuchlilikni isbotlamaydi, algebra baribir kerak.",
@@ -277,7 +277,7 @@ L23 = Lesson(
     ),
     explain_uz=(
         "Kasr koeffitsiyent — sinf allaqachon qaytara oladigan ko'paytirish. (2/3)x = 10 degani x ning uchdan ikkisi 10. Ikki tomonni teskari kasr 3/2 ga ko'paytiring: x = 10 × 3/2 = 15. Bu ko'prik darsidagi 'sonning to'rtdan uchi 18' gapining o'zi. Yangi bo'lak faqat noma'lumning x deb yozilishi.",
-        "Kasrlar qo'shilganda, ularni bitta yurishda yo'qoting. Har bir hadni umumiy maxrajga ko'paytiring. x/3 + 1/6 = 1/2 da 3, 6 va 2 maxrajlarning umumiy karralisi 6. Tenglamani 6 ga ko'paytiring: 2x + 1 = 3. So'ng 2x = 2 va x = 1. Har bir hadni ko'paytirish shart. 1/6 ni qoldirib ketish muvozanatni buzadi.",
+        "Kasrlar qo'shilganda, ularni bitta amal bilan yo'qoting. Har bir hadni umumiy maxrajga ko'paytiring. x/3 + 1/6 = 1/2 da 3, 6 va 2 maxrajlarning umumiy karralisi 6. Tenglamani 6 ga ko'paytiring: 2x + 1 = 3. So'ng 2x = 2 va x = 1. Har bir hadni ko'paytirish shart. 1/6 ni qoldirib ketish muvozanatni buzadi.",
         "F: agar (a/b)x = c bo'lsa, x = c × (b/a)",
         "x/2 + x/4 = 9 — SAT ko'rinishi. Umumiy maxraj 4. Ko'paytiring: 2x + x = 36, demak 3x = 36 va x = 12. Yoki avval birlashtiring: (2/4)x + (1/4)x = (3/4)x = 9, so'ng x = 9 × 4/3 = 12. Ikki yo'l ham birinchi haftadagi kasr hisobini ishlatadi.",
         "O'rniga qo'yib tekshiring va maxrajlarga qarang. Maxrajni nol qiladigan qiymat, algebra uni chiqargan bo'lsa ham, ruxsat etilmaydi. Bu birinchi tenglamalarda maxrajlar o'zgarmas, xavf tinch. U x maxrajda turganda qaytadi. Hozircha tuzoq — faqat bitta kasrni yo'qotish yoki charchagan o'quvchi 1/2 + 1/3 ni qo'shgandek maxrajlarni qo'shish.",
@@ -318,7 +318,7 @@ L23 = Lesson(
     mistakes=(
         Mistake(
             en="Multiplying only one term by the common denominator. In x/3 + 1/6 = 1/2, every term, including 1/2, is multiplied by 6. Otherwise the two sides are no longer equal.",
-            uz="Faqat bitta hadni umumiy maxrajga ko'paytirish. x/3 + 1/6 = 1/2 da har bir had, 1/2 ham, 6 ga ko'payadi. Aks holda ikki tomon teng bo'lmay qoladi.",
+            uz="Faqat bitta hadni umumiy maxrajga ko'paytirish. x/3 + 1/6 = 1/2 da har bir had, 1/2 ham, 6 ga ko'paytiriladi. Aks holda ikki tomon teng bo'lmay qoladi.",
         ),
         Mistake(
             en="Adding denominators inside an equation. x/2 + x/4 is not x/6. It is 3x/4. Same-sized pieces combine. Different-sized pieces need a common denominator first.",
@@ -522,7 +522,7 @@ L25 = Lesson(
         "The SAT reward is for the translation, not for a harder equation. The algebra is usually two steps. Students lose the point by answering the other quantity: the fee instead of the miles, the larger integer instead of the smaller, the length instead of the width. Circle the last noun. Compute whatever you need, and box only that noun.",
     ),
     explain_uz=(
-        "So'zli masala — tenglama bo'lishni xohlagan gap. Inglizchaning yurishlari oz. 'Is' yoki 'equals' tenglikka aylanadi. 'More than' va 'increased by' qo'shishga aylanadi. 'Less than' tartibni ag'daradi: sondan 4 kam — bu x − 4, 4 − x emas. 'Of' — ko'paytirish, foizdagi o'sha 'of'. 'Per' — tezlik, shuning uchun 3 dollar va har milga 2 dollar oladigan taksi 3 + 2m turadi.",
+        "So'zli masala — tenglama bo'lishni xohlagan gap. Ingliz tilidagi bunday iboralar ko'p emas. 'Is' yoki 'equals' tenglikka aylanadi. 'More than' va 'increased by' qo'shishga aylanadi. 'Less than' tartibni ag'daradi: sondan 4 kam — bu x − 4, 4 − x emas. 'Of' — ko'paytirish, foizdagi o'sha 'of'. 'Per' — tezlik, shuning uchun 3 dollar va har milga 2 dollar oladigan taksi 3 + 2m turadi.",
         "Belgilar yozishdan oldin noma'lumni nomlang. Savol millar sonini so'rasa, m millar bo'lsin, dollar emas. Tenglamani yozing, oxirgi darslardagi muvozanat bilan yeching va savolni qayta o'qing. Ketma-ket butun sonlar n va n + 1. Ularning yig'indisi 47 bo'lsa, n + (n + 1) = 47, demak n = 23 va keyingisi 24. Savol kichigini so'rasa, javob 23, 24 esa tuzoq.",
         "To'g'ri to'rtburchak masalasi perimetr formulasini ishlatadi: tomonlar yig'indisining ikki baravari. Uzunlik enidan 3 ga ortiq va perimetr 26 bo'lsa, 2(w + (w + 3)) = 26. Bu 2w + 3 = 13 ga soddalashadi, demak w = 5 va uzunlik 8. Tekshiruv: 2(5 + 8) = 26.",
         "SAT mukofoti tarjima uchun, qiyinroq tenglama uchun emas. Algebra odatda ikki qadam. O'quvchilar boshqa miqdorga javob berib ochko yo'qotadi: mil o'rniga haq, kichik son o'rniga katta, en o'rniga uzunlik. Oxirgi otni aylana qiling. Nima kerak bo'lsa hisoblang, ramkaga faqat o'sha otni oling.",
@@ -625,20 +625,20 @@ L25 = Lesson(
 L26 = Lesson(
     code="2.6",
     title_en="Slope, intercept, and the graph of a line",
-    title_uz="Qiyalik, kesishish va to'g'ri chiziq grafigi",
+    title_uz="Burchak koeffitsienti, y o'qi bilan kesishish va to'g'ri chiziq grafigi",
     goal_en="Compute a slope as a fraction of rise over run, read an intercept, and write the equation of a line.",
-    goal_uz="Qiyalikni ko'tarilishning yugurishga nisbati kasri deb hisoblash, kesishishni o'qish va to'g'ri chiziq tenglamasini yozish.",
+    goal_uz="Burchak koeffitsientini y o'zgarishining x o'zgarishiga nisbati (Δy/Δx) sifatida hisoblash, y o'qi bilan kesishish nuqtasini o'qish va to'g'ri chiziq tenglamasini yozish.",
     prereq_en="Students can subtract integers, simplify a fraction, and plot a point (x, y).",
     prereq_uz="O'quvchilar butun sonlarni ayira oladi, kasrni qisqartira oladi va (x, y) nuqtasini qo'ya oladi.",
     teacher_en=(
         "Draw the figure first: the line through (0, 1) and (2, 5), with the slope triangle. Ask 'how much up, how much across' before you write a formula. The fraction 4/2 = 2 is a fraction they already simplify.",
-        "SAY: Qiyalik — kasr. Surat ko'tarilish, maxraj yugurish. Yuqoriga musbat, pastga manfiy. O'ngga musbat. Tik chiziqning qiyaligi yo'q, chunki yugurish nol, nolga bo'lish yo'q.",
+        "SAY: Burchak koeffitsienti — kasr. Suratda y ning o'zgarishi, maxrajda x ning o'zgarishi. Yuqoriga musbat, pastga manfiy. O'ngga musbat. Tik chiziqning burchak koeffitsienti yo'q, chunki x o'zgarmaydi, nolga bo'lib bo'lmaydi.",
         "Then change the slope to −1/2 and find the intercept from a point that is not on the y-axis. That is the SAT move.",
     ),
     teacher_uz=(
-        "Avval rasmni chizing: (0, 1) va (2, 5) dan o'tgan chiziq, qiyalik uchburchagi bilan. Formula yozishdan oldin 'qancha yuqoriga, qancha yonlama' deb so'rang. 4/2 = 2 kasrini ular allaqachon qisqartiradi.",
-        "SAY: Qiyalik — kasr. Surat ko'tarilish, maxraj yugurish. Yuqoriga musbat, pastga manfiy. O'ngga musbat. Tik chiziqning qiyaligi yo'q, chunki yugurish nol, nolga bo'lish yo'q.",
-        "So'ng qiyalikni −1/2 qiling va y o'qida yotmagan nuqtadan kesishishni toping. Bu SAT yurishi.",
+        "Avval rasmni chizing: (0, 1) va (2, 5) dan o'tgan chiziq, burchak koeffitsienti uchburchagi bilan. Formula yozishdan oldin 'qancha yuqoriga, qancha yonlama' deb so'rang. 4/2 = 2 kasrini ular allaqachon qisqartiradi.",
+        "SAY: Burchak koeffitsienti — kasr. Suratda y ning o'zgarishi, maxrajda x ning o'zgarishi. Yuqoriga musbat, pastga manfiy. O'ngga musbat. Tik chiziqning burchak koeffitsienti yo'q, chunki x o'zgarmaydi, nolga bo'lib bo'lmaydi.",
+        "So'ng burchak koeffitsientini −1/2 qiling va y o'qida yotmagan nuqtadan kesishishni toping. Bu SAT da tez-tez uchraydigan usul.",
     ),
     explain_en=(
         "A line has a constant slope. Between two points (x1, y1) and (x2, y2), the slope is the fraction (y2 − y1) / (x2 − x1). The numerator is the rise, how much the line climbs. The denominator is the run, how far it moves right. From (0, 1) to (2, 5) the rise is 4 and the run is 2, so the slope is 4/2 = 2. Up 2, right 1, again and again.",
@@ -649,26 +649,26 @@ L26 = Lesson(
         "The SAT asks for the slope from two points, from a graph, or from an equation, and it asks for the intercept. The traps are swapping rise and run, dropping a negative when the line falls, and calling a vertical line's slope 0. Zero is the horizontal one. The vertical one has no slope number at all.",
     ),
     explain_uz=(
-        "To'g'ri chiziqning qiyaligi o'zgarmas. Ikki nuqta (x1, y1) va (x2, y2) orasida qiyalik (y2 − y1) / (x2 − x1) kasri. Surat — ko'tarilish, chiziq qanchaga ko'tarilishi. Maxraj — yugurish, o'ngga qanchaga siljishi. (0, 1) dan (2, 5) gacha ko'tarilish 4, yugurish 2, demak qiyalik 4/2 = 2. Yuqoriga 2, o'ngga 1, qayta-qayta.",
-        "Qiyalik-kesishish ko'rinishi y = mx + b. m — qiyalik. b — y o'qi bilan kesishish, ya'ni x = 0 bo'lgandagi y. Rasmdagi chiziq y = 2x + 1. Musbat qiyalik o'ngga qaraganda ko'tariladi. Manfiy qiyalik tushadi. Gorizontal chiziqning qiyaligi 0, chunki ko'tarilish 0. Tik chiziqning qiyaligi yo'q, chunki yugurish 0 va kasr nolga bo'linardi.",
+        "To'g'ri chiziqning burchak koeffitsienti o'zgarmas. Ikki nuqta (x1, y1) va (x2, y2) orasida burchak koeffitsienti (y2 − y1) / (x2 − x1) kasri. Surat — y ning o'zgarishi (Δy): chiziq qanchaga ko'tariladi. Maxraj — x ning o'zgarishi (Δx): chiziq o'ngga qanchaga siljiydi. (0, 1) dan (2, 5) gacha Δy = 4, Δx = 2, demak burchak koeffitsienti 4/2 = 2. Yuqoriga 2, o'ngga 1, qayta-qayta.",
+        "To'g'ri chiziq tenglamasi y = mx + b. Maktab darsliklarida u y = kx + b deb yoziladi: SAT dagi m — maktabdagi k, ya'ni burchak koeffitsienti. b — chiziqning y o'qi bilan kesishish nuqtasi, ya'ni x = 0 bo'lgandagi y. Rasmdagi chiziq y = 2x + 1. Burchak koeffitsienti musbat bo'lsa, chiziq o'ngga qarab ko'tariladi; manfiy bo'lsa, tushadi. Gorizontal chiziqning burchak koeffitsienti 0, chunki Δy = 0. Tik chiziqning burchak koeffitsienti yo'q, chunki Δx = 0 va kasr nolga bo'linardi.",
         "F: m = (y2 − y1) / (x2 − x1)",
         "F: y − y1 = m(x − x1)",
-        "Qiyalikni va kesishish bo'lmagan bitta nuqtani bilsangiz, nuqta-qiyalik ko'rinishini ishlating va y ni toping. (4, 3) dan o'tgan −1/2 qiyalik: y − 3 = (−1/2)(x − 4). So'ng y − 3 = (−1/2)x + 2, demak y = (−1/2)x + 5. Kesishish 5. −1/2 kasri qiyalikning butun g'oyasi: pastga 1, o'ngga 2.",
-        "SAT ikki nuqtadan, grafikdan yoki tenglamadan qiyalik so'raydi va kesishishni so'raydi. Tuzoqlar — ko'tarilish va yugurishni almashtirish, chiziq tushganda manfiyni tushirib qoldirish va tik chiziqning qiyaligini 0 deyish. Nol — gorizontal chiziqniki. Tik chiziqning qiyalik soni umuman yo'q.",
+        "Burchak koeffitsientini va y o'qida yotmagan bitta nuqtani bilsangiz, y − y₁ = m(x − x₁) ko'rinishini ishlating va y ni toping. (4, 3) dan o'tgan −1/2 burchak koeffitsienti: y − 3 = (−1/2)(x − 4). So'ng y − 3 = (−1/2)x + 2, demak y = (−1/2)x + 5. Chiziq y o'qini 5 da kesadi. −1/2 kasri burchak koeffitsientining butun g'oyasi: pastga 1, o'ngga 2.",
+        "SAT ikki nuqtadan, grafikdan yoki tenglamadan burchak koeffitsientini va y o'qi bilan kesishish nuqtasini so'raydi. Tuzoqlar — Δy va Δx ni almashtirish, chiziq tushganda manfiyni tushirib qoldirish va tik chiziqning burchak koeffitsientini 0 deyish. Nol — gorizontal chiziqniki. Tik chiziqning burchak koeffitsienti umuman mavjud emas.",
     ),
     figure="line_slope",
     figure_caption_en="From (0, 1) to (2, 5), the rise is 4 and the run is 2, so the slope is 2. The equation is y = 2x + 1.",
-    figure_caption_uz="(0, 1) dan (2, 5) gacha ko'tarilish 4, yugurish 2, demak qiyalik 2. Tenglama y = 2x + 1.",
+    figure_caption_uz="(0, 1) dan (2, 5) gacha Δy = 4, Δx = 2, demak burchak koeffitsienti 2. Tenglama y = 2x + 1.",
     examples=(
         Example(
             kind="foundation",
             prompt_en="What is the slope of the line through (0, 1) and (2, 5)?",
-            prompt_uz="(0, 1) va (2, 5) nuqtalardan o'tgan chiziqning qiyaligi necha?",
-            gloss="slope — qiyalik; through — dan o'tgan; line — to'g'ri chiziq",
+            prompt_uz="(0, 1) va (2, 5) nuqtalardan o'tgan chiziqning burchak koeffitsienti necha?",
+            gloss="slope — burchak koeffitsienti; through — dan o'tgan; line — to'g'ri chiziq",
             steps=(
-                ("Rise = 5 − 1 = 4. Run = 2 − 0 = 2.", "Ko'tarilish = 5 − 1 = 4. Yugurish = 2 − 0 = 2."),
-                ("Slope = rise/run = 4/2 = 2.", "Qiyalik = ko'tarilish/yugurish = 4/2 = 2."),
-                ("The line crosses the y-axis at 1, so its equation is y = 2x + 1. The question asked only for the slope.", "Chiziq y o'qini 1 da kesadi, demak tenglamasi y = 2x + 1. Savol faqat qiyalikni so'radi."),
+                ("Rise = 5 − 1 = 4. Run = 2 − 0 = 2.", "Δy = 5 − 1 = 4. Δx = 2 − 0 = 2."),
+                ("Slope = rise/run = 4/2 = 2.", "Burchak koeffitsienti = Δy/Δx = 4/2 = 2."),
+                ("The line crosses the y-axis at 1, so its equation is y = 2x + 1. The question asked only for the slope.", "Chiziq y o'qini 1 da kesadi, demak tenglamasi y = 2x + 1. Savol faqat burchak koeffitsientini so'radi."),
             ),
             answer="2",
             checks=value("(5-1)/(2-0)", "2"),
@@ -676,7 +676,7 @@ L26 = Lesson(
         Example(
             kind="sat",
             prompt_en="A line has slope −1/2 and passes through (4, 3). What is its y-intercept?",
-            prompt_uz="Chiziqning qiyaligi −1/2 va u (4, 3) nuqtadan o'tadi. y o'qi bilan kesishishi necha?",
+            prompt_uz="Chiziqning burchak koeffitsienti −1/2 va u (4, 3) nuqtadan o'tadi. y o'qi bilan kesishishi necha?",
             gloss="passes through — dan o'tadi; y-intercept — y o'qi bilan kesishish",
             choices=(
                 ("A", "1", "1"),
@@ -687,7 +687,7 @@ L26 = Lesson(
             steps=(
                 ("Use y = mx + b with m = −1/2 and the point (4, 3): 3 = (−1/2)(4) + b.", "y = mx + b dan foydalaning, m = −1/2 va nuqta (4, 3): 3 = (−1/2)(4) + b."),
                 ("(−1/2)(4) = −2, so 3 = −2 + b and b = 5.", "(−1/2)(4) = −2, demak 3 = −2 + b va b = 5."),
-                ("A is 3 + (−2) with the sign lost in the other direction, or the rise without the point. C adds 4 and 3. D is the slope written as a whole number.", "A — 3 + (−2), ishora boshqa tomonga yo'qolgan. C 4 va 3 ni qo'shadi. D — butun son qilib yozilgan qiyalik."),
+                ("A is 3 + (−2) with the sign lost in the other direction, or the rise without the point. C adds 4 and 3. D is the slope written as a whole number.", "A — 3 + (−2), ishora boshqa tomonga yo'qolgan. C 4 va 3 ni qo'shadi. D — butun son qilib yozilgan burchak koeffitsienti."),
             ),
             answer="B. 5",
             checks=value("3 - (-1/2)*4", "5"),
@@ -696,53 +696,53 @@ L26 = Lesson(
     mistakes=(
         Mistake(
             en="Swapping rise and run. From (0, 1) to (2, 5) the slope is 4/2, not 2/4. The y-change is the numerator because y is the vertical axis.",
-            uz="Ko'tarilish va yugurishni almashtirish. (0, 1) dan (2, 5) gacha qiyalik 4/2, 2/4 emas. y o'zgarishi suratda, chunki y — tik o'q.",
+            uz="Δy va Δx ni almashtirish. (0, 1) dan (2, 5) gacha burchak koeffitsienti 4/2, 2/4 emas. y o'zgarishi suratda, chunki y — tik o'q.",
         ),
         Mistake(
             en="Calling the slope of a vertical line 0. A horizontal line has slope 0. A vertical line, such as x = 2, has undefined slope because the run is 0.",
-            uz="Tik chiziqning qiyaligini 0 deyish. Gorizontal chiziqning qiyaligi 0. x = 2 kabi tik chiziqning qiyaligi yo'q, chunki yugurish 0.",
+            uz="Tik chiziqning burchak koeffitsientini 0 deyish. Gorizontal chiziqning burchak koeffitsienti 0. x = 2 kabi tik chiziqning burchak koeffitsienti yo'q, chunki Δx = 0.",
         ),
         Mistake(
             en="Reading b from a point that is not on the y-axis. The point (4, 3) is not the intercept when the slope is not 0. You still have to undo the slope's effect, here −2, to reach b = 5.",
-            uz="y o'qida yotmagan nuqtadan b ni o'qish. Qiyalik 0 bo'lmaganda (4, 3) nuqtasi kesishish emas. b = 5 ga yetish uchun qiyalik ta'sirini, bu yerda −2 ni, qaytarish kerak.",
+            uz="y o'qida yotmagan nuqtadan b ni o'qish. Burchak koeffitsienti 0 bo'lmaganda (4, 3) nuqtasi kesishish emas. b = 5 ga yetish uchun burchak koeffitsienti ta'sirini, bu yerda −2 ni, qaytarish kerak.",
         ),
     ),
     practice=(
         Practice(
             prompt_en="What is the slope of the line through (0, 0) and (3, 6)?",
-            prompt_uz="(0, 0) va (3, 6) nuqtalardan o'tgan chiziqning qiyaligi necha?",
+            prompt_uz="(0, 0) va (3, 6) nuqtalardan o'tgan chiziqning burchak koeffitsienti necha?",
             answer="2",
             solution_en="Rise = 6 − 0 = 6 and run = 3 − 0 = 3. The slope is 6/3 = 2.",
-            solution_uz="Ko'tarilish = 6 − 0 = 6 va yugurish = 3 − 0 = 3. Qiyalik 6/3 = 2.",
+            solution_uz="Δy = 6 − 0 = 6 va Δx = 3 − 0 = 3. Burchak koeffitsienti 6/3 = 2.",
             checks=value("(6-0)/(3-0)", "2"),
         ),
         Practice(
             prompt_en="What is the slope of the line through (2, 5) and (2, 9)?",
-            prompt_uz="(2, 5) va (2, 9) nuqtalardan o'tgan chiziqning qiyaligi qanday?",
-            answer="Undefined. Qiyalik yo'q.",
+            prompt_uz="(2, 5) va (2, 9) nuqtalardan o'tgan chiziqning burchak koeffitsienti qanday?",
+            answer="Undefined. Burchak koeffitsienti yo'q.",
             solution_en="The x-coordinates are both 2, so the run is 0. Division by zero is undefined. The line is vertical.",
-            solution_uz="Ikkala x koordinata ham 2, demak yugurish 0. Nolga bo'lishning qiymati yo'q. Chiziq tik.",
+            solution_uz="Ikkala x koordinata ham 2, demak Δx = 0. Nolga bo'lishning qiymati yo'q. Chiziq tik.",
             checks=vertical(),
         ),
         Practice(
             prompt_en="What is the slope of the line through (1, 4) and (5, 4)?",
-            prompt_uz="(1, 4) va (5, 4) nuqtalardan o'tgan chiziqning qiyaligi necha?",
+            prompt_uz="(1, 4) va (5, 4) nuqtalardan o'tgan chiziqning burchak koeffitsienti necha?",
             answer="0",
             solution_en="The rise is 4 − 4 = 0 and the run is 4. The slope is 0/4 = 0. The line is horizontal.",
-            solution_uz="Ko'tarilish 4 − 4 = 0, yugurish 4. Qiyalik 0/4 = 0. Chiziq gorizontal.",
+            solution_uz="Δy = 4 − 4 = 0, Δx = 4. Burchak koeffitsienti 0/4 = 0. Chiziq gorizontal.",
             checks=value("(4-4)/(5-1)", "0"),
         ),
         Practice(
             prompt_en="A line passes through (0, 2) and (1, −1). What is its slope?",
-            prompt_uz="Chiziq (0, 2) va (1, −1) nuqtalardan o'tadi. Qiyaligi necha?",
+            prompt_uz="Chiziq (0, 2) va (1, −1) nuqtalardan o'tadi. Burchak koeffitsienti necha?",
             answer="-3",
             solution_en="Rise = −1 − 2 = −3 and run = 1 − 0 = 1. The slope is −3/1 = −3. The line falls as x grows.",
-            solution_uz="Ko'tarilish = −1 − 2 = −3 va yugurish = 1 − 0 = 1. Qiyalik −3/1 = −3. x o'sganda chiziq tushadi.",
+            solution_uz="Δy = −1 − 2 = −3 va Δx = 1 − 0 = 1. Burchak koeffitsienti −3/1 = −3. x o'sganda chiziq tushadi.",
             checks=value("(-1-2)/(1-0)", "-3"),
         ),
         Practice(
             prompt_en="A line has slope 4 and passes through (2, 1). What is its y-intercept?",
-            prompt_uz="Chiziqning qiyaligi 4 va u (2, 1) dan o'tadi. y o'qi bilan kesishishi necha?",
+            prompt_uz="Chiziqning burchak koeffitsienti 4 va u (2, 1) dan o'tadi. y o'qi bilan kesishishi necha?",
             answer="-7",
             solution_en="1 = 4 × 2 + b, so 1 = 8 + b and b = −7. The intercept is −7.",
             solution_uz="1 = 4 × 2 + b, demak 1 = 8 + b va b = −7. Kesishish −7.",
@@ -767,7 +767,7 @@ L27 = Lesson(
     teacher_uz=(
         "Kesishadigan ikki chiziq chizing va ikkalasida ham yotadigan bitta nuqtani so'rang. O'sha nuqta — yechim. So'ng x + y = 10 va x − y = 2 ni tenglamalarni qo'shib yeching, y yo'qolsin. Buni yo'qotish deb atang.",
         "SAY: Sistema — ikki gap bir vaqtda rost. Yechim — ikkala tenglamaga ham mos keladigan juft. Chiziqlar parallel bo'lsa, kesishish yo'q. Tenglamalar bir xil chiziq bo'lsa, kesishish cheksiz.",
-        "'Yechim yo'q' holatini doskaga qoldiring. Parallel chiziqlar — rasm: qiyalik bir xil, kesishish boshqa.",
+        "'Yechim yo'q' holatini doskaga qoldiring. Parallel chiziqlar — rasm: burchak koeffitsienti bir xil, kesishish boshqa.",
     ),
     explain_en=(
         "A system asks for the pair (x, y) that makes two equations true at once. Graphically it is the intersection of two lines. One intersection means one solution. Parallel lines, same slope and different intercept, never meet: no solution. The same line written twice meets everywhere: infinitely many solutions.",
@@ -776,10 +776,10 @@ L27 = Lesson(
         "No solution looks like x + y = 3 and x + y = 5. The same left side cannot be both 3 and 5. Subtracting gives 0 = 2, which is never true. Infinitely many looks like 2x + 2y = 6 and x + y = 3: the first equation is the second multiplied by 2. Every pair on that line works. The SAT asks 'how many solutions' as often as it asks for the pair. Same slope, different intercept: zero. Same slope, same intercept: infinitely many.",
     ),
     explain_uz=(
-        "Sistema ikkala tenglamani ham bir vaqtda rost qiladigan (x, y) juftini so'raydi. Grafikda bu ikki chiziqning kesishishi. Bitta kesishish — bitta yechim. Parallel chiziqlar, qiyalik bir xil va kesishish boshqa, uchrashmaydi: yechim yo'q. Ikki marta yozilgan bitta chiziq hamma joyda uchrashadi: cheksiz ko'p yechim.",
+        "Sistema ikkala tenglamani ham bir vaqtda rost qiladigan (x, y) juftini so'raydi. Grafikda bu ikki chiziqning kesishishi. Bitta kesishish — bitta yechim. Parallel chiziqlar, burchak koeffitsienti bir xil va kesishish boshqa, uchrashmaydi: yechim yo'q. Ikki marta yozilgan bitta chiziq hamma joyda uchrashadi: cheksiz ko'p yechim.",
         "Yo'qotish tenglamalarni qo'shadi yoki ayiradi, bitta o'zgaruvchi yo'qoladi. x + y = 10 va x − y = 2 qo'shilsa 2x = 12, demak x = 6 va so'ng y = 4. Ikki tenglamani ham tekshiring: 6 + 4 = 10 va 6 − 4 = 2. O'rniga qo'yish bir tenglamadan o'zgaruvchini topadi va o'sha ifodani ikkinchisiga qo'yadi. x − y = 1 bo'lsa, x = y + 1. Buni 2x + 3y = 12 ga qo'ying.",
         "2x + 3y = 12 va x = y + 1 uchun: 2(y + 1) + 3y = 12, demak 2y + 2 + 3y = 12, 5y = 10, y = 2 va x = 3. Tekshiruv: 6 + 6 = 12 va 3 − 2 = 1.",
-        "Yechim yo'qligi x + y = 3 va x + y = 5 ga o'xshaydi. Bir xil chap tomon ham 3, ham 5 bo'la olmaydi. Ayirish 0 = 2 beradi, bu hech qachon rost emas. Cheksiz ko'p yechim 2x + 2y = 6 va x + y = 3 ga o'xshaydi: birinchi tenglama ikkinchisining 2 ga ko'paytmasi. O'sha chiziqdagi har bir juft yaroqli. SAT juftni qanchalik so'rasa, 'nechta yechim' ni ham shunchalik so'raydi. Qiyalik bir xil, kesishish boshqa: nol. Qiyalik bir xil, kesishish bir xil: cheksiz ko'p.",
+        "Yechim yo'qligi x + y = 3 va x + y = 5 ga o'xshaydi. Bir xil chap tomon ham 3, ham 5 bo'la olmaydi. Ayirish 0 = 2 beradi, bu hech qachon rost emas. Cheksiz ko'p yechim 2x + 2y = 6 va x + y = 3 ga o'xshaydi: birinchi tenglama ikkinchisining 2 ga ko'paytmasi. O'sha chiziqdagi har bir juft yaroqli. SAT juftni qanchalik so'rasa, 'nechta yechim' ni ham shunchalik so'raydi. Burchak koeffitsienti bir xil, kesishish boshqa: nol. Burchak koeffitsienti bir xil, kesishish bir xil: cheksiz ko'p.",
     ),
     examples=(
         Example(
@@ -900,10 +900,10 @@ L28 = Lesson(
         "A common miss is to multiply f by the number in the parentheses, as if f(4) meant f × 4. The parentheses here are not multiplication. They hold the input. Read f(4) as 'f of 4' or 'f at 4.'",
     ),
     explain_uz=(
-        "Funksiya har bir ruxsat etilgan kirishni aynan bitta chiqish bilan juftlaydi. Chiziqli funksiyani f(x) = mx + b deb yozamiz. f harfi — qoidaning nomi. f(4) degani 'x o'rniga 4 qo'y va hisobla.' f(x) = 2x − 3 bo'lsa, f(4) = 8 − 3 = 5. Qiyalik hali 2, kesishish hali −3. Funksiya yozuvi chiziqni o'zgartirmadi. Uni nomladi.",
+        "Funksiya har bir ruxsat etilgan kirishni aynan bitta chiqish bilan juftlaydi. Chiziqli funksiyani f(x) = mx + b deb yozamiz. f harfi — qoidaning nomi. f(4) degani 'x o'rniga 4 qo'y va hisobla.' f(x) = 2x − 3 bo'lsa, f(4) = 8 − 3 = 5. Burchak koeffitsienti hali 2, kesishish hali −3. Funksiya yozuvi chiziqni o'zgartirmadi. Uni nomladi.",
         "f(x) = 16 ni yechish degani chiqish 16, kirish noma'lum. 2x − 3 = 16, demak 2x = 19 va x = 19/2. Hikoyada f(n) = 2n + 5 — n ta daftarning narxi: har biri 2 dollar va 5 dollar haq. f(6) = 12 + 5 = 17, olti daftarning narxi. 'Narx 17 bo'lishi uchun n necha?' savoli f(n) = 17, u n = 6 ni qaytaradi.",
         "F: f(a) degani x o'rniga a qo'yish",
-        "f(x + 1) − f(x) ayirmasi chiziqli funksiya uchun qiyalik. f(x) = 3x + 1 bo'lsa, f(x + 1) = 3x + 4 va ayirma har safar 3. O'sha o'zgarmas ayirma grafikning to'g'ri chiziq bo'lishining sababi. SAT f(son) ni, chiqishni beradigan kirishni yoki qiyalik va kesishishning gapdagi ma'nosini so'raydi. 2n + 5 dagi 2 — yana bitta daftarning narxi. 5 — nol daftarning narxi, ya'ni haq.",
+        "f(x + 1) − f(x) ayirmasi chiziqli funksiya uchun burchak koeffitsienti. f(x) = 3x + 1 bo'lsa, f(x + 1) = 3x + 4 va ayirma har safar 3. O'sha o'zgarmas ayirma grafikning to'g'ri chiziq bo'lishining sababi. SAT f(son) ni, chiqishni beradigan kirishni yoki burchak koeffitsienti va kesishishning gapdagi ma'nosini so'raydi. 2n + 5 dagi 2 — yana bitta daftarning narxi. 5 — nol daftarning narxi, ya'ni haq.",
         "Odatiy adashish — qavsdagi songa f ni ko'paytirish, go'yo f(4) degani f × 4. Bu yerdagi qavs ko'paytirish emas. U kirishni ushlaydi. f(4) ni '4 dagi f' deb o'qing.",
     ),
     examples=(
@@ -951,7 +951,7 @@ L28 = Lesson(
         ),
         Mistake(
             en="Mixing up the slope and the fee in a story. In 2n + 5, the 2 is charged per notebook and the 5 is charged once. f(0) = 5 is the fee, the cost of buying nothing else.",
-            uz="Hikoyada qiyalik va haqni aralashtirish. 2n + 5 da 2 har bir daftardan olinadi, 5 bir marta olinadi. f(0) = 5 — haq, boshqa hech narsa sotib olmaslikning narxi.",
+            uz="Hikoyada burchak koeffitsienti va haqni aralashtirish. 2n + 5 da 2 har bir daftardan olinadi, 5 bir marta olinadi. f(0) = 5 — haq, boshqa hech narsa sotib olmaslikning narxi.",
         ),
     ),
     practice=(

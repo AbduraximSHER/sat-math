@@ -17,7 +17,7 @@
    "id": "slope",
    "domain": "algebra",
    "en": "Slope",
-   "uz": "Qiyalik"
+   "uz": "Burchak koeffitsienti"
   },
   {
    "id": "line_choice",
@@ -1300,7 +1300,7 @@
    "skill": "2.6",
    "level": 1,
    "promptEn": "A line in the xy-plane passes through the points (3, −3) and (6, −9). What is the slope of the line?",
-   "promptUz": "xy-tekislikdagi to'g'ri chiziq (3, −3) va (6, −9) nuqtalardan o'tadi. Chiziqning qiyaligi (slope) nechaga teng?",
+   "promptUz": "xy-tekislikdagi to'g'ri chiziq (3, −3) va (6, −9) nuqtalardan o'tadi. Chiziqning burchak koeffitsienti (slope) nechaga teng?",
    "choices": [
     {
      "letter": "A",
@@ -1331,7 +1331,7 @@
    "skill": "2.6",
    "level": 1,
    "promptEn": "A line in the xy-plane passes through the points (−4, 3) and (0, −5). What is the slope of the line?",
-   "promptUz": "xy-tekislikdagi to'g'ri chiziq (−4, 3) va (0, −5) nuqtalardan o'tadi. Chiziqning qiyaligi (slope) nechaga teng?",
+   "promptUz": "xy-tekislikdagi to'g'ri chiziq (−4, 3) va (0, −5) nuqtalardan o'tadi. Chiziqning burchak koeffitsienti (slope) nechaga teng?",
    "choices": [
     {
      "letter": "A",
@@ -1362,7 +1362,7 @@
    "skill": "2.6",
    "level": 1,
    "promptEn": "A line in the xy-plane passes through the points (0, 3) and (5, 13). What is the slope of the line?",
-   "promptUz": "xy-tekislikdagi to'g'ri chiziq (0, 3) va (5, 13) nuqtalardan o'tadi. Chiziqning qiyaligi (slope) nechaga teng?",
+   "promptUz": "xy-tekislikdagi to'g'ri chiziq (0, 3) va (5, 13) nuqtalardan o'tadi. Chiziqning burchak koeffitsienti (slope) nechaga teng?",
    "choices": [
     {
      "letter": "A",
@@ -1393,7 +1393,7 @@
    "skill": "2.6",
    "level": 1,
    "promptEn": "A line in the xy-plane passes through the points (1, −1) and (4, −13). What is the slope of the line?",
-   "promptUz": "xy-tekislikdagi to'g'ri chiziq (1, −1) va (4, −13) nuqtalardan o'tadi. Chiziqning qiyaligi (slope) nechaga teng?",
+   "promptUz": "xy-tekislikdagi to'g'ri chiziq (1, −1) va (4, −13) nuqtalardan o'tadi. Chiziqning burchak koeffitsienti (slope) nechaga teng?",
    "choices": [
     {
      "letter": "A",
@@ -1424,7 +1424,7 @@
    "skill": "2.6",
    "level": 1,
    "promptEn": "A line in the xy-plane passes through the points (1, 5) and (4, 11). What is the slope of the line?",
-   "promptUz": "xy-tekislikdagi to'g'ri chiziq (1, 5) va (4, 11) nuqtalardan o'tadi. Chiziqning qiyaligi (slope) nechaga teng?",
+   "promptUz": "xy-tekislikdagi to'g'ri chiziq (1, 5) va (4, 11) nuqtalardan o'tadi. Chiziqning burchak koeffitsienti (slope) nechaga teng?",
    "choices": [
     {
      "letter": "A",
@@ -1455,7 +1455,7 @@
    "skill": "2.6",
    "level": 1,
    "promptEn": "A line in the xy-plane passes through the points (−3, 3) and (−2, 1). What is the slope of the line?",
-   "promptUz": "xy-tekislikdagi to'g'ri chiziq (−3, 3) va (−2, 1) nuqtalardan o'tadi. Chiziqning qiyaligi (slope) nechaga teng?",
+   "promptUz": "xy-tekislikdagi to'g'ri chiziq (−3, 3) va (−2, 1) nuqtalardan o'tadi. Chiziqning burchak koeffitsienti (slope) nechaga teng?",
    "choices": [
     {
      "letter": "A",
@@ -1486,7 +1486,7 @@
    "skill": "2.6",
    "level": 2,
    "promptEn": "A line in the xy-plane passes through the points (−1, −2) and (4, 2). What is the slope of the line?",
-   "promptUz": "xy-tekislikdagi to'g'ri chiziq (−1, −2) va (4, 2) nuqtalardan o'tadi. Chiziqning qiyaligi (slope) nechaga teng?",
+   "promptUz": "xy-tekislikdagi to'g'ri chiziq (−1, −2) va (4, 2) nuqtalardan o'tadi. Chiziqning burchak koeffitsienti (slope) nechaga teng?",
    "choices": [
     {
      "letter": "A",
@@ -1517,7 +1517,7 @@
    "skill": "2.6",
    "level": 2,
    "promptEn": "A line in the xy-plane passes through the points (0, 3) and (3, 7). What is the slope of the line?",
-   "promptUz": "xy-tekislikdagi to'g'ri chiziq (0, 3) va (3, 7) nuqtalardan o'tadi. Chiziqning qiyaligi (slope) nechaga teng?",
+   "promptUz": "xy-tekislikdagi to'g'ri chiziq (0, 3) va (3, 7) nuqtalardan o'tadi. Chiziqning burchak koeffitsienti (slope) nechaga teng?",
    "choices": [
     {
      "letter": "A",
@@ -1548,7 +1548,7 @@
    "skill": "2.6",
    "level": 2,
    "promptEn": "A line in the xy-plane passes through the points (3, 6) and (5, 3). What is the slope of the line?",
-   "promptUz": "xy-tekislikdagi to'g'ri chiziq (3, 6) va (5, 3) nuqtalardan o'tadi. Chiziqning qiyaligi (slope) nechaga teng?",
+   "promptUz": "xy-tekislikdagi to'g'ri chiziq (3, 6) va (5, 3) nuqtalardan o'tadi. Chiziqning burchak koeffitsienti (slope) nechaga teng?",
    "choices": [
     {
      "letter": "A",
@@ -1579,7 +1579,7 @@
    "skill": "2.6",
    "level": 2,
    "promptEn": "A line in the xy-plane passes through the points (−5, −1) and (0, 2). What is the slope of the line?",
-   "promptUz": "xy-tekislikdagi to'g'ri chiziq (−5, −1) va (0, 2) nuqtalardan o'tadi. Chiziqning qiyaligi (slope) nechaga teng?",
+   "promptUz": "xy-tekislikdagi to'g'ri chiziq (−5, −1) va (0, 2) nuqtalardan o'tadi. Chiziqning burchak koeffitsienti (slope) nechaga teng?",
    "choices": [
     {
      "letter": "A",
@@ -1610,7 +1610,7 @@
    "skill": "2.6",
    "level": 2,
    "promptEn": "A line in the xy-plane passes through the points (3, 4) and (8, 13). What is the slope of the line?",
-   "promptUz": "xy-tekislikdagi to'g'ri chiziq (3, 4) va (8, 13) nuqtalardan o'tadi. Chiziqning qiyaligi (slope) nechaga teng?",
+   "promptUz": "xy-tekislikdagi to'g'ri chiziq (3, 4) va (8, 13) nuqtalardan o'tadi. Chiziqning burchak koeffitsienti (slope) nechaga teng?",
    "choices": [
     {
      "letter": "A",
@@ -1641,7 +1641,7 @@
    "skill": "2.6",
    "level": 2,
    "promptEn": "A line in the xy-plane passes through the points (−1, 5) and (3, −1). What is the slope of the line?",
-   "promptUz": "xy-tekislikdagi to'g'ri chiziq (−1, 5) va (3, −1) nuqtalardan o'tadi. Chiziqning qiyaligi (slope) nechaga teng?",
+   "promptUz": "xy-tekislikdagi to'g'ri chiziq (−1, 5) va (3, −1) nuqtalardan o'tadi. Chiziqning burchak koeffitsienti (slope) nechaga teng?",
    "choices": [
     {
      "letter": "A",

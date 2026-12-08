@@ -32,7 +32,7 @@ GLOSSARY = (
     ("solution", "yechim", "tenglamani rost qiladigan qiymat"),
     ("no solution", "yechim yo'q", "hech qanday son to'g'ri kelmaydi"),
     ("infinitely many solutions", "cheksiz ko'p yechim", "har bir son, yoki butun chiziq"),
-    ("slope", "qiyalik", "ko'tarilish / yugurish"),
+    ("slope", "burchak koeffitsienti", "Δy / Δx; maktabda y = kx + b dagi k (ba'zan «qiyalik» deyiladi)"),
     ("y-intercept", "y o'qi bilan kesishish", "x = 0 bo'lgandagi y"),
     ("function", "funksiya", "har kirishga bitta chiqish"),
     ("system of equations", "tenglamalar sistemasi", "bir vaqtda rost bo'ladigan tenglamalar"),

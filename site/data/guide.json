@@ -37,6 +37,10 @@
             {
               "type": "p",
               "text": "Practice 1–3 is classwork. Practice 4 and 5 go home. Tomorrow, start from whichever of those two came back wrong."
+            },
+            {
+              "type": "say",
+              "text": "Keep the LCD as a written scaffold until the student no longer needs it. Erase it only after three clean problems in a row."
             }
           ],
           "teacherUz": [
@@ -51,6 +55,10 @@
             {
               "type": "p",
               "text": "1–3-mashqlar sinfda. 4 va 5 uyga. Ertaga o'sha ikkisidan qaytib kelgan xatodan boshlang."
+            },
+            {
+              "type": "say",
+              "text": "Umumiy maxrajni o'quvchi uchta toza misolgacha yozib tursin. Keyin o'chiring."
             }
           ],
           "explainEn": [
@@ -89,10 +97,6 @@
             {
               "type": "p",
               "text": "When two fractions share a sign change, rewrite both with a common denominator before you decide which is larger. Crossing numerators alone fails when the denominators carry different signs."
-            },
-            {
-              "type": "say",
-              "text": "Keep the LCD as a written scaffold until the student no longer needs it. Erase it only after three clean problems in a row."
             },
             {
               "type": "p",
@@ -135,10 +139,6 @@
             {
               "type": "p",
               "text": "Ikki kasrda ishora o'zgarsa, qaysi kattaroqligini aytishdan oldin ikkalasini umumiy maxrajga keltiring. Maxrajlar turli ishorali bo'lsa, faqat suratlarni solishtirish xato."
-            },
-            {
-              "type": "say",
-              "text": "Umumiy maxrajni o'quvchi uchta toza misolgacha yozib tursin. Keyin o'chiring."
             },
             {
               "type": "p",
@@ -915,6 +915,10 @@
             {
               "type": "p",
               "text": "Do the distance from −4 to 3 on the figure together. That is the SAT example. Practice 1–3 in class, 4 and 5 at home."
+            },
+            {
+              "type": "say",
+              "text": "Ask out loud: distance from what to what? If the student cannot name both endpoints, they are not ready to compute."
             }
           ],
           "teacherUz": [
@@ -929,6 +933,10 @@
             {
               "type": "p",
               "text": "−4 dan 3 gacha masofani rasmda birga toping. Bu SAT misoli. 1–3 sinfda, 4 va 5 uyda."
+            },
+            {
+              "type": "say",
+              "text": "Baland ovozda so'rang: qayerdan qayergacha masofa? O'quvchi ikkala uchini ayta olmasa, hisoblashga hali erta."
             }
           ],
           "explainEn": [
@@ -959,10 +967,6 @@
             {
               "type": "p",
               "text": "On a number-line stem, mark both points first. The length of the segment is the absolute value; the direction is not."
-            },
-            {
-              "type": "say",
-              "text": "Ask out loud: distance from what to what? If the student cannot name both endpoints, they are not ready to compute."
             }
           ],
           "explainUz": [
@@ -988,15 +992,11 @@
             },
             {
               "type": "p",
-              "text": "Modul — masofa, 'minusni tashlash' emas. |a − b| va |b − a| bir xil son; ichidagi tartib faqat chiziqlar yutgunga qadar ifodaning ishorasini o'zgartiradi."
+              "text": "Modul — masofa, 'minusni tashlash' emas. |a − b| va |b − a| bir xil son; ayirish tartibi faqat modul ichidagi ifodaning ishorasini o'zgartiradi, modul esa ishorani olib tashlaydi."
             },
             {
               "type": "p",
               "text": "Son o'qi savolida avval ikkala nuqtani belgilang. Kesma uzunligi — modul; yo'nalish emas."
-            },
-            {
-              "type": "say",
-              "text": "Baland ovozda so'rang: qayerdan qayergacha masofa? O'quvchi ikkala uchini ayta olmasa, hisoblashga hali erta."
             }
           ],
           "examples": [
@@ -1734,6 +1734,10 @@
             {
               "type": "p",
               "text": "The SAT example is where a student who rushes left to right loses a point they knew. Practice 1 and 2 are a pair: same numbers, different parentheses. Do them side by side."
+            },
+            {
+              "type": "say",
+              "text": "Force one rewrite with parentheses inserted where the student claims the order lives. Wrong parentheses reveal the misconception."
             }
           ],
           "teacherUz": [
@@ -1748,6 +1752,10 @@
             {
               "type": "p",
               "text": "SAT misoli — chapdan o'ngga yugurgan o'quvchi bilgan savolda ochko yo'qotadigan joy. 1 va 2-mashq juft: sonlar bir xil, qavs boshqa. Ularni yonma-yon yeching."
+            },
+            {
+              "type": "say",
+              "text": "O'quvchi tartib bor deb o'ylagan joyga qavs qo'yib qayta yozdiring. Noto'g'ri qavs xato g'oyani ochadi."
             }
           ],
           "explainEn": [
@@ -1778,10 +1786,6 @@
             {
               "type": "p",
               "text": "A fraction bar is a grouping symbol for the whole numerator and the whole denominator. Do those stacks completely before you divide."
-            },
-            {
-              "type": "say",
-              "text": "Force one rewrite with parentheses inserted where the student claims the order lives. Wrong parentheses reveal the misconception."
             }
           ],
           "explainUz": [
@@ -1812,10 +1816,6 @@
             {
               "type": "p",
               "text": "Kasr chizig'i — butun surat va butun maxraj uchun guruhlash. Bo'lishdan oldin ikkala ustunni to'liq hisoblang."
-            },
-            {
-              "type": "say",
-              "text": "O'quvchi tartib bor deb o'ylagan joyga qavs qo'yib qayta yozdiring. Noto'g'ri qavs xato g'oyani ochadi."
             }
           ],
           "examples": [
@@ -2542,7 +2542,7 @@
           "titleEn": "Decimals and fraction conversions",
           "titleUz": "O'nli kasr va kasrga aylantirish",
           "goalEn": "Move between a fraction and a decimal, and compare them, using a point as the decimal mark the way the test does.",
-          "goalUz": "Kasr va o'nli kasr o'rtasida yurish va ularni solishtirish. O'nli belgi imtihondagi kabi nuqta.",
+          "goalUz": "Oddiy kasrni o'nli kasrga va aksincha aylantirish hamda ularni solishtirish. O'nli belgi imtihondagi kabi nuqta.",
           "prereqEn": "Students can simplify fractions and already know that 1/2 is a half of one whole.",
           "prereqUz": "O'quvchilar kasrni qisqartira oladi va 1/2 bitta butunning yarmi ekanini biladi.",
           "teacherEn": [
@@ -2557,6 +2557,10 @@
             {
               "type": "p",
               "text": "Convert 3/8 by dividing, and have them see 0.375 land exactly. Then do the ordering practice together if the room still calls 0.45 'almost a half' without checking."
+            },
+            {
+              "type": "say",
+              "text": "Have the student say the place name out loud: tenths, hundredths, thousandths. Naming the place prevents 0.4 → 4/100."
             }
           ],
           "teacherUz": [
@@ -2571,6 +2575,10 @@
             {
               "type": "p",
               "text": "3/8 ni bo'lib aylantiring va 0.375 aynan tushishini ko'rsating. Xona hali 0.45 ni tekshirmasdan 'deyarli yarim' desa, tartiblash mashqini birga qiling."
+            },
+            {
+              "type": "say",
+              "text": "O'quvchi xona nomini baland aytisin: o'nlik, yuzlik, minglik. Nomlash 0.4 → 4/100 xatosini to'sadi."
             }
           ],
           "explainEn": [
@@ -2601,10 +2609,6 @@
             {
               "type": "p",
               "text": "When a stem mixes a decimal and a fraction, convert both to the same form before you add. Mixing forms mid-step is how signs and place values drift."
-            },
-            {
-              "type": "say",
-              "text": "Have the student say the place name out loud: tenths, hundredths, thousandths. Naming the place prevents 0.4 → 4/100."
             }
           ],
           "explainUz": [
@@ -2635,10 +2639,6 @@
             {
               "type": "p",
               "text": "Savolda o'nli kasr va oddiy kasr aralashsa, qo'shishdan oldin ikkalasini bir xil shaklga keltiring. O'rtada aralashtirish ishora va xona qiymatini yo'qotadi."
-            },
-            {
-              "type": "say",
-              "text": "O'quvchi xona nomini baland aytisin: o'nlik, yuzlik, minglik. Nomlash 0.4 → 4/100 xatosini to'sadi."
             }
           ],
           "examples": [
@@ -3381,7 +3381,7 @@
           "teacherUz": [
             {
               "type": "p",
-              "text": "Ular ishonadigan kasrdan boshlang. 1/4 yozing va o'nli kasr 0.25 ni, so'ng foizni so'rang. Foiz 'yuzdan' degani, shuning uchun yurish doim '100 ga bo'ling' yoki '1/100 ga ko'paytiring.' 80 ning 15 foizini (15/100) × 80 va 0.15 × 80 qilib ko'rsating, ikkalasi ham 12."
+              "text": "Ular ishonadigan kasrdan boshlang. 1/4 yozing va o'nli kasr 0.25 ni, so'ng foizni so'rang. Foiz 'yuzdan' degani, shuning uchun amal doim '100 ga bo'ling' yoki '1/100 ga ko'paytiring.' 80 ning 15 foizini (15/100) × 80 va 0.15 × 80 qilib ko'rsating, ikkalasi ham 12."
             },
             {
               "type": "say",
@@ -4203,6 +4203,10 @@
             {
               "type": "p",
               "text": "Act out 100 growing by 20% and then shrinking by 20%. Leave 96 on the board until someone explains why it did not return to 100."
+            },
+            {
+              "type": "say",
+              "text": "Write the factor 1.08 or 0.92 before you touch the calculator. The factor is the idea; the decimal is only the clothing."
             }
           ],
           "teacherUz": [
@@ -4217,6 +4221,10 @@
             {
               "type": "p",
               "text": "100 ni 20% ga o'stirib, so'ng 20% ga kamaytirib ko'rsating. 96 ni doskada qoldiring, toki kimdir nima uchun 100 ga qaytmaganini tushuntirgunicha."
+            },
+            {
+              "type": "say",
+              "text": "Kalkulyatorga tegishdan oldin 1.08 yoki 0.92 koeffitsientini yozing. G'oya — koeffitsient; o'nli kasr — faqat kiyim."
             }
           ],
           "explainEn": [
@@ -4247,10 +4255,6 @@
             {
               "type": "formula",
               "text": "new = original × (1 ± r/100)"
-            },
-            {
-              "type": "say",
-              "text": "Write the factor 1.08 or 0.92 before you touch the calculator. The factor is the idea; the decimal is only the clothing."
             }
           ],
           "explainUz": [
@@ -4281,10 +4285,6 @@
             {
               "type": "formula",
               "text": "yangi = eski × (1 ± r/100)"
-            },
-            {
-              "type": "say",
-              "text": "Kalkulyatorga tegishdan oldin 1.08 yoki 0.92 koeffitsientini yozing. G'oya — koeffitsient; o'nli kasr — faqat kiyim."
             }
           ],
           "examples": [
@@ -5026,6 +5026,10 @@
             {
               "type": "p",
               "text": "Examples 2 and 3 are board work: the difference problem forces 'one part first', and the better buy forces the same unit on both sides. Example 5 is the exit question. Before anyone divides, ask for the unit of the answer."
+            },
+            {
+              "type": "say",
+              "text": "Underline the two nouns in the stem. Ask aloud: part-to-part, or part of the whole? The answer decides whether you divide by b or by a + b."
             }
           ],
           "teacherUz": [
@@ -5044,6 +5048,10 @@
             {
               "type": "p",
               "text": "2- va 3-misollar doskada ishlanadi: farq masalasi 'avval bitta ulush'ni, arzon xarid esa ikki tomonda bir xil birlikni talab qiladi. 5-misol — darsdan chiqish savoli. Kimdir bo'lishidan oldin javobning birligini so'rang."
+            },
+            {
+              "type": "say",
+              "text": "Savoldagi ikkita otni chizing. Baland so'rang: qism-qismmi, yoki butunning ulushimi? Javob b ga bo'lishni yoki a + b ga bo'lishni belgilaydi."
             }
           ],
           "explainEn": [
@@ -5114,10 +5122,6 @@
             {
               "type": "p",
               "text": "Map and recipe stems are the same scale factor in different clothes. Distance on map / map unit = real distance / real unit; cups / batch size stays constant."
-            },
-            {
-              "type": "say",
-              "text": "Underline the two nouns in the stem. Ask aloud: part-to-part, or part of the whole? The answer decides whether you divide by b or by a + b."
             }
           ],
           "explainUz": [
@@ -5188,10 +5192,6 @@
             {
               "type": "p",
               "text": "Xarita va retsept savollari — turli kiyimdagi bir xil masshtab. Xaritadagi masofa / xarita birligi = haqiqiy masofa / haqiqiy birlik; stakan / partiya o'lchami doimiy."
-            },
-            {
-              "type": "say",
-              "text": "Savoldagi ikkita otni chizing. Baland so'rang: qism-qismmi, yoki butunning ulushimi? Javob b ga bo'lishni yoki a + b ga bo'lishni belgilaydi."
             }
           ],
           "examples": [
@@ -6024,6 +6024,10 @@
             {
               "type": "p",
               "text": "Examples 2 and 3 are board work: the parentheses in example 2 and the map scale in example 3. Example 5 is the exit question. Before anyone computes, ask: if x doubles, what happens to y?"
+            },
+            {
+              "type": "say",
+              "text": "Before cross-multiplying, read the two ratios aloud with their nouns. If the nouns do not line up, rebuild the proportion instead of forcing the arithmetic."
             }
           ],
           "teacherUz": [
@@ -6042,6 +6046,10 @@
             {
               "type": "p",
               "text": "2- va 3-misollar doskada ishlanadi: 2-misoldagi qavs va 3-misoldagi xarita masshtabi. 5-misol — darsdan chiqish savoli. Kimdir hisoblashdan oldin so'rang: x ikki baravar oshsa, y bilan nima bo'ladi?"
+            },
+            {
+              "type": "say",
+              "text": "Chatishtirishdan oldin ikkala nisbatni otlari bilan baland o'qing. Otlar mos kelmasa, hisobni majburlamang — proporsiyani qayta quring."
             }
           ],
           "explainEn": [
@@ -6108,16 +6116,12 @@
             {
               "type": "p",
               "text": "On word problems, write the blank as a variable in the same slot both times. Moving the blank mid-proportion flips the answer."
-            },
-            {
-              "type": "say",
-              "text": "Before cross-multiplying, read the two ratios aloud with their nouns. If the nouns do not line up, rebuild the proportion instead of forcing the arithmetic."
             }
           ],
           "explainUz": [
             {
               "type": "p",
-              "text": "Proporsiya ikki kasr teng deydi. 3/4 = x/20 degani bir xil munosabat ikki o'lchamda. Ikki tomonni 20 ga ko'paytiring — sinf bu teskari kasr yurishini allaqachon biladi: x = 20 × 3/4 = 15. Diagonali bo'yicha ko'paytirish — tenglikning ikki yonida yozilgan o'sha fakt: 4x = 3 × 20, so'ng x = 60/4 = 15. Sinf qaysi rasmni qaytara olsa, o'shanisini ishlating."
+              "text": "Proporsiya ikki kasr teng deydi. 3/4 = x/20 degani bir xil munosabat ikki o'lchamda. Ikki tomonni 20 ga ko'paytiring — sinf teskari kasrga ko'paytirishni allaqachon biladi: x = 20 × 3/4 = 15. Diagonali bo'yicha ko'paytirish — tenglikning ikki yonida yozilgan o'sha fakt: 4x = 3 × 20, so'ng x = 60/4 = 15. Sinf qaysi rasmni qaytara olsa, o'shanisini ishlating."
             },
             {
               "type": "p",
@@ -6169,7 +6173,7 @@
             },
             {
               "type": "p",
-              "text": "Proporsiya — ikkita teng nisbat. Chatishtirib ko'paytirish faqat ikkala nisbatda ot tartibi bir xil bo'lgach qonuniy. Teskari proporsiya ko'paytmasi doimiy: xy = k."
+              "text": "Proporsiya — ikkita teng nisbat. Ayqash ko'paytirish faqat ikkala nisbatda ot tartibi bir xil bo'lgach qonuniy. Teskari proporsiya ko'paytmasi doimiy: xy = k."
             },
             {
               "type": "formula",
@@ -6178,10 +6182,6 @@
             {
               "type": "p",
               "text": "Matnli masalada bo'shliqni har safar bir xil joydagi o'zgaruvchi qilib yozing. Bo'shliqni ko'chirish javobni ag'daradi."
-            },
-            {
-              "type": "say",
-              "text": "Chatishtirishdan oldin ikkala nisbatni otlari bilan baland o'qing. Otlar mos kelmasa, hisobni majburlamang — proporsiyani qayta quring."
             }
           ],
           "examples": [
@@ -6995,7 +6995,7 @@
           "titleEn": "Exponent rules",
           "titleUz": "Daraja qoidalari",
           "goalEn": "Multiply and divide powers with the same base, raise a power to a power, and read a zero or negative exponent as a fraction move.",
-          "goalUz": "Bir xil asosli darajalarni ko'paytirish va bo'lish, darajani darajaga ko'tarish va nol yoki manfiy darajani kasr yurishi deb o'qish.",
+          "goalUz": "Bir xil asosli darajalarni ko'paytirish va bo'lish, darajani darajaga ko'tarish va nol yoki manfiy darajani kasr ko'rinishida o'qish.",
           "prereqEn": "Students know that 2³ means 2 × 2 × 2 and can simplify a fraction such as 1/8.",
           "prereqUz": "O'quvchilar 2³ degani 2 × 2 × 2 ekanini biladi va 1/8 kabi kasrni qisqartira oladi.",
           "teacherEn": [
@@ -7136,7 +7136,7 @@
                 },
                 {
                   "en": "That product is 32. Adding the bases to get 4⁵ would be a different and wrong move.",
-                  "uz": "Ko'paytma 32. Asoslarni qo'shib 4⁵ olish boshqa va noto'g'ri yurish bo'lar edi."
+                  "uz": "Ko'paytma 32. Asoslarni qo'shib 4⁵ olish boshqa amal va noto'g'ri bo'lar edi."
                 }
               ],
               "answer": "32"
@@ -7838,7 +7838,7 @@
           "titleEn": "Square roots and simple radicals",
           "titleUz": "Kvadrat ildiz va oddiy radikallar",
           "goalEn": "Evaluate a perfect-square root, simplify a radical by pulling out squares, and add radicals only when the radicand matches.",
-          "goalUz": "Mukammal kvadratning ildizini hisoblash, kvadratlarni tashqariga chiqarib radikalni soddalashtirish va radikallarni faqat ildiz osti bir xil bo'lganda qo'shish.",
+          "goalUz": "To'la kvadratning ildizini hisoblash, to'la kvadratlarni tashqariga chiqarib ildizni soddalashtirish va ildizlarni faqat ildiz osti bir xil bo'lganda qo'shish.",
           "prereqEn": "Students can list the squares 1, 4, 9, 16, 25, 36, 49, 64, 81, 100 and can multiply fractions.",
           "prereqUz": "O'quvchilar 1, 4, 9, 16, 25, 36, 49, 64, 81, 100 kvadratlarini sana oladi va kasrlarni ko'paytira oladi.",
           "teacherEn": [
@@ -7853,12 +7853,16 @@
             {
               "type": "p",
               "text": "Insist on the positive root today. √49 is 7, not −7, when the symbol is written. The equation x² = 49 will bring both answers later."
+            },
+            {
+              "type": "say",
+              "text": "Before simplifying, ask whether the radicand is a perfect square, a product with a perfect square, or neither."
             }
           ],
           "teacherUz": [
             {
               "type": "p",
-              "text": "√50 ni so'rashdan oldin √49 ni so'rang. Mukammal kvadrat — tayanch. So'ng √18 = √(9 × 2) yozing va 3 ni tashqariga chiqaring. Shundan keyingina √50 va √8 ni qo'shing, sinf nima uchun √50 + √8 bu √58 emasligini ko'rsin."
+              "text": "√50 ni so'rashdan oldin √49 ni so'rang. To'la kvadrat — tayanch. So'ng √18 = √(9 × 2) yozing va 3 ni tashqariga chiqaring. Shundan keyingina √50 va √8 ni qo'shing, sinf nima uchun √50 + √8 bu √58 emasligini ko'rsin."
             },
             {
               "type": "say",
@@ -7867,6 +7871,10 @@
             {
               "type": "p",
               "text": "Bugun musbat ildizda turing. Belgining o'zi yozilsa, √49 bu 7, −7 emas. x² = 49 tenglamasi ikkala javobni keyinroq olib keladi."
+            },
+            {
+              "type": "say",
+              "text": "Soddalashtirishdan oldin so'rang: ildiz osti to'la kvadratmi, to'la kvadrat ko'paytuvchilimi, yoki yo'qmi?"
             }
           ],
           "explainEn": [
@@ -7897,20 +7905,16 @@
             {
               "type": "p",
               "text": "Simplifying √(72) = √(36·2) = 6√2 is factoring out perfect squares, not 'dividing by 2 under the root.'"
-            },
-            {
-              "type": "say",
-              "text": "Before simplifying, ask whether the radicand is a perfect square, a product with a perfect square, or neither."
             }
           ],
           "explainUz": [
             {
               "type": "p",
-              "text": "√a belgisi — kvadrati a ga teng bo'lgan manfiy bo'lmagan son. √49 = 7, chunki 7² = 49. √(4/9) = 2/3, chunki (2/3)² = 4/9. Ildiz ostidagi kasrning surati va maxraji mukammal kvadrat bo'lsa, ildizni yuqorida ham, pastda ham olish mumkin. Kub ildiz faqat 'qaysi sonni uch marta ko'paytirsam shu chiqadi' bo'lib keladi: ∛27 = 3."
+              "text": "√a belgisi — kvadrati a ga teng bo'lgan manfiy bo'lmagan son. √49 = 7, chunki 7² = 49. √(4/9) = 2/3, chunki (2/3)² = 4/9. Ildiz ostidagi kasrning surati va maxraji to'la kvadrat bo'lsa, ildizni yuqorida ham, pastda ham olish mumkin. Kub ildiz faqat 'qaysi sonni uch marta ko'paytirsam shu chiqadi' bo'lib keladi: ∛27 = 3."
             },
             {
               "type": "p",
-              "text": "Ildiz ostidagi sonda kvadrat ko'paytuvchi bo'lsa, o'sha kvadratni tashqariga chiqaring. √18 = √(9 × 2) = 3√2. √12 = √(4 × 3) = 2√3. √32 = √(16 × 2) = 4√2. Ildiz ostida 1 dan boshqa mukammal kvadrat qolmasin. SAT o'sha sodda ko'rinishni 'simplest radical form' deb ataydi."
+              "text": "Ildiz ostidagi sonda kvadrat ko'paytuvchi bo'lsa, o'sha kvadratni tashqariga chiqaring. √18 = √(9 × 2) = 3√2. √12 = √(4 × 3) = 2√3. √32 = √(16 × 2) = 4√2. Ildiz ostida 1 dan boshqa to'la kvadrat qolmasin. SAT o'sha sodda ko'rinishni 'simplest radical form' deb ataydi."
             },
             {
               "type": "formula",
@@ -7918,7 +7922,7 @@
             },
             {
               "type": "p",
-              "text": "Radikallarni faqat ildiz osti bir xil bo'lgandan keyin qo'shasiz. √50 + √8 = √(25 × 2) + √(4 × 2) = 5√2 + 2√2 = 7√2. Bu 5x + 2x = 7x dagi yurish. √2 — umumiy o'xshash had. √50 + √8 bu √58 emas, xuddi 5x + 2y hech narsaning 7 tasi bo'lmaganidek."
+              "text": "Radikallarni faqat ildiz osti bir xil bo'lgandan keyin qo'shasiz. √50 + √8 = √(25 × 2) + √(4 × 2) = 5√2 + 2√2 = 7√2. Bu 5x + 2x = 7x bilan bir xil amal. √2 — umumiy o'xshash had. √50 + √8 bu √58 emas, xuddi 5x + 2y hech narsaning 7 tasi bo'lmaganidek."
             },
             {
               "type": "p",
@@ -7930,11 +7934,7 @@
             },
             {
               "type": "p",
-              "text": "√(72) = √(36·2) = 6√2 — mukammal kvadratlarni ajratish, 'ildiz ostini 2 ga bo'lish' emas."
-            },
-            {
-              "type": "say",
-              "text": "Soddalashtirishdan oldin so'rang: ildiz osti mukammal kvadratmi, mukammal kvadrat ko'paytuvchilimi, yoki yo'qmi?"
+              "text": "√(72) = √(36·2) = 6√2 — to'la kvadratlarni ajratish, 'ildiz ostini 2 ga bo'lish' emas."
             }
           ],
           "examples": [
@@ -8672,6 +8672,10 @@
             {
               "type": "p",
               "text": "Do not convert miles to kilometers unless the question asks. The test mixes systems and wants the unit it named."
+            },
+            {
+              "type": "say",
+              "text": "Write the conversion factor as a fraction equal to 1, with the unwanted unit in the denominator. Cancel units like factors."
             }
           ],
           "teacherUz": [
@@ -8686,6 +8690,10 @@
             {
               "type": "p",
               "text": "Savol so'ramasa, milni kilometrga aylantirmang. Imtihon o'lchov tizimlarini aralashtiradi va o'zi aytgan birlikni kutadi."
+            },
+            {
+              "type": "say",
+              "text": "Aylantirish koeffitsientini 1 ga teng kasr qilib yozing, keraksiz birlik maxrajda. Birliklarni omildek qisqartiring."
             }
           ],
           "explainEn": [
@@ -8716,10 +8724,6 @@
             {
               "type": "p",
               "text": "When two scientific numbers multiply, multiply the leading factors and add the exponents, then renormalize if the leading factor leaves the [1, 10) window."
-            },
-            {
-              "type": "say",
-              "text": "Write the conversion factor as a fraction equal to 1, with the unwanted unit in the denominator. Cancel units like factors."
             }
           ],
           "explainUz": [
@@ -8750,10 +8754,6 @@
             {
               "type": "p",
               "text": "Ikki ilmiy son ko'paytirilganda yetakchi omillarni ko'paytiring va darajalarni qo'shing, yetakchi [1, 10) dan chiqsa qayta normallang."
-            },
-            {
-              "type": "say",
-              "text": "Aylantirish koeffitsientini 1 ga teng kasr qilib yozing, keraksiz birlik maxrajda. Birliklarni omildek qisqartiring."
             }
           ],
           "examples": [
@@ -9486,7 +9486,7 @@
       "introUz": [
         {
           "type": "p",
-          "text": "Eng katta domen uchun sakkiz dars: ifoda, tenglama, kasrli tenglama, tengsizlik, gap, qiyalik, sistema va f(x). Tenglamalar qisqa. Ochko tarjima va oxirgi otda yo'qoladi."
+          "text": "Eng katta domen uchun sakkiz dars: ifoda, tenglama, kasrli tenglama, tengsizlik, gap, burchak koeffitsienti, sistema va f(x). Tenglamalar qisqa. Ochko tarjima va oxirgi otda yo'qoladi."
         }
       ],
       "lessons": [
@@ -9510,6 +9510,10 @@
             {
               "type": "p",
               "text": "The SAT example is an 'equivalent' question. Say that word out loud and translate it before anyone picks a choice."
+            },
+            {
+              "type": "say",
+              "text": "Expand fully before you combine. Students who combine first invent false like terms."
             }
           ],
           "teacherUz": [
@@ -9524,6 +9528,10 @@
             {
               "type": "p",
               "text": "SAT misoli 'equivalent' savoli. Hech kim variant tanlashidan oldin o'sha so'zni ovoz chiqarib ayting va tarjima qiling."
+            },
+            {
+              "type": "say",
+              "text": "Birlashtirishdan oldin to'liq oching. Avval birlashtiradigan o'quvchi soxta o'xshash had yasaydi."
             }
           ],
           "explainEn": [
@@ -9552,10 +9560,6 @@
               "text": "An expression is a noun, not a sentence. Distributing a negative sign flips every term inside the parentheses. Like terms share the exact same variable part, including exponents."
             },
             {
-              "type": "say",
-              "text": "Expand fully before you combine. Students who combine first invent false like terms."
-            },
-            {
               "type": "p",
               "text": "On the SAT, 'which expression is equivalent' often means distribute and collect, then match a choice. Work the algebra before you glance at the options."
             }
@@ -9563,7 +9567,7 @@
           "explainUz": [
             {
               "type": "p",
-              "text": "Ifoda — tenglik belgisiz retsept: 2x + 1 yoki 3(x + 2) − 2x. Tenglama ikki ifoda teng deb da'vo qiladi. Bugun yechadigan narsa yo'q. Soddalashtirish — o'sha qiymatni qisqaroq ko'rinishda yozish. Taqsimlash xossasi: qavs oldidagi son ichkaridagi har bir hadga ko'payadi. 3(x + 2) = 3x + 6. Qavs oldidagi minus ichkaridagi har bir hadni −1 ga ko'paytiradi: −(x − 4) = −x + 4. Ikkinchi hadning ishorasi o'zgaradi."
+              "text": "Ifoda — tenglik belgisiz retsept: 2x + 1 yoki 3(x + 2) − 2x. Tenglama ikki ifoda teng deb da'vo qiladi. Bugun yechadigan narsa yo'q. Soddalashtirish — o'sha qiymatni qisqaroq ko'rinishda yozish. Taqsimlash xossasi: qavs oldidagi son ichkaridagi har bir hadga ko'paytiriladi. 3(x + 2) = 3x + 6. Qavs oldidagi minus ichkaridagi har bir hadni −1 ga ko'paytiradi: −(x − 4) = −x + 4. Ikkinchi hadning ishorasi o'zgaradi."
             },
             {
               "type": "p",
@@ -9584,10 +9588,6 @@
             {
               "type": "p",
               "text": "Ifoda — ot, gap emas. Minus ishorasini tarqatish qavs ichidagi har bir hadning ishorasini o'zgartiradi. O'xshash hadlar o'zgaruvchi qismi, jumladan darajasi, bir xil bo'lgan hadlar."
-            },
-            {
-              "type": "say",
-              "text": "Birlashtirishdan oldin to'liq oching. Avval birlashtiradigan o'quvchi soxta o'xshash had yasaydi."
             },
             {
               "type": "p",
@@ -11148,6 +11148,10 @@
             {
               "type": "p",
               "text": "The SAT example adds x/2 and x/4. Have them name the common denominator, 4, before anyone touches x."
+            },
+            {
+              "type": "say",
+              "text": "Write the LCD above the equation before you multiply. Students who skip that line drop a factor."
             }
           ],
           "teacherUz": [
@@ -11162,6 +11166,10 @@
             {
               "type": "p",
               "text": "SAT misoli x/2 va x/4 ni qo'shadi. Kimdir x ga tegishidan oldin umumiy maxraj 4 ni aytishsin."
+            },
+            {
+              "type": "say",
+              "text": "Ko'paytirishdan oldin UM ni tenglama ustiga yozing. Shu qatorni tashlagan o'quvchi omilni yo'qotadi."
             }
           ],
           "explainEn": [
@@ -11192,10 +11200,6 @@
             {
               "type": "p",
               "text": "Always state the excluded value where a denominator would be zero. An algebraic solution that lands on an excluded value is not a solution."
-            },
-            {
-              "type": "say",
-              "text": "Write the LCD above the equation before you multiply. Students who skip that line drop a factor."
             }
           ],
           "explainUz": [
@@ -11205,7 +11209,7 @@
             },
             {
               "type": "p",
-              "text": "Kasrlar qo'shilganda, ularni bitta yurishda yo'qoting. Har bir hadni umumiy maxrajga ko'paytiring. x/3 + 1/6 = 1/2 da 3, 6 va 2 maxrajlarning umumiy karralisi 6. Tenglamani 6 ga ko'paytiring: 2x + 1 = 3. So'ng 2x = 2 va x = 1. Har bir hadni ko'paytirish shart. 1/6 ni qoldirib ketish muvozanatni buzadi."
+              "text": "Kasrlar qo'shilganda, ularni bitta amal bilan yo'qoting. Har bir hadni umumiy maxrajga ko'paytiring. x/3 + 1/6 = 1/2 da 3, 6 va 2 maxrajlarning umumiy karralisi 6. Tenglamani 6 ga ko'paytiring: 2x + 1 = 3. So'ng 2x = 2 va x = 1. Har bir hadni ko'paytirish shart. 1/6 ni qoldirib ketish muvozanatni buzadi."
             },
             {
               "type": "formula",
@@ -11226,10 +11230,6 @@
             {
               "type": "p",
               "text": "Maxraj nol bo'ladigan qiymatni doim yozing. Shu qiymatga tushgan algebra yechimi — yechim emas."
-            },
-            {
-              "type": "say",
-              "text": "Ko'paytirishdan oldin UM ni tenglama ustiga yozing. Shu qatorni tashlagan o'quvchi omilni yo'qotadi."
             }
           ],
           "examples": [
@@ -11302,7 +11302,7 @@
           "mistakes": [
             {
               "en": "Multiplying only one term by the common denominator. In x/3 + 1/6 = 1/2, every term, including 1/2, is multiplied by 6. Otherwise the two sides are no longer equal.",
-              "uz": "Faqat bitta hadni umumiy maxrajga ko'paytirish. x/3 + 1/6 = 1/2 da har bir had, 1/2 ham, 6 ga ko'payadi. Aks holda ikki tomon teng bo'lmay qoladi."
+              "uz": "Faqat bitta hadni umumiy maxrajga ko'paytirish. x/3 + 1/6 = 1/2 da har bir had, 1/2 ham, 6 ga ko'paytiriladi. Aks holda ikki tomon teng bo'lmay qoladi."
             },
             {
               "en": "Adding denominators inside an equation. x/2 + x/4 is not x/6. It is 3x/4. Same-sized pieces combine. Different-sized pieces need a common denominator first.",
@@ -11967,6 +11967,10 @@
             {
               "type": "p",
               "text": "The SAT example is the flip. Do not let the class leave until someone can say why −3x ≥ −6 becomes x ≤ 2."
+            },
+            {
+              "type": "say",
+              "text": "When you flip the sign, say 'because I divided by a negative' out loud. Ritual prevents silent flips that never happened."
             }
           ],
           "teacherUz": [
@@ -11981,6 +11985,10 @@
             {
               "type": "p",
               "text": "SAT misoli — belgini almashtirish. Sinfdan kimdir −3x ≥ −6 nima uchun x ≤ 2 bo'lishini aytmaguncha qo'yib yubormang."
+            },
+            {
+              "type": "say",
+              "text": "Belgini ag'darganda 'chunki manfiyga bo'ldim' deb ayting. Marosim jim ag'darishni to'sadi."
             }
           ],
           "explainEn": [
@@ -12011,10 +12019,6 @@
             {
               "type": "p",
               "text": "Compound inequalities 'and' take the intersection; 'or' takes the union. Shade carefully — the endpoint open or closed is part of the answer."
-            },
-            {
-              "type": "say",
-              "text": "When you flip the sign, say 'because I divided by a negative' out loud. Ritual prevents silent flips that never happened."
             }
           ],
           "explainUz": [
@@ -12045,10 +12049,6 @@
             {
               "type": "p",
               "text": "Qo'shma tengsizlikda 'va' — kesishma; 'yoki' — birlashma. Uch ochiq yoki yopiqligi javobning qismi."
-            },
-            {
-              "type": "say",
-              "text": "Belgini ag'darganda 'chunki manfiyga bo'ldim' deb ayting. Marosim jim ag'darishni to'sadi."
             }
           ],
           "examples": [
@@ -12786,6 +12786,10 @@
             {
               "type": "p",
               "text": "The taxi example has a flat fee plus a rate. Draw $3, then $2 for each mile, and stop when the total is $19."
+            },
+            {
+              "type": "say",
+              "text": "Underline the quantity the question wants. Circle the quantity you will name x. They are not always the same."
             }
           ],
           "teacherUz": [
@@ -12800,6 +12804,10 @@
             {
               "type": "p",
               "text": "Taksi misolida qat'iy haq va tezlik bor. 3 dollar, so'ng har milga 2 dollar chizing va jami 19 dollar bo'lganda to'xtang."
+            },
+            {
+              "type": "say",
+              "text": "Savol so'rayotgan miqdorni chizing. x deb ataydigan miqdorni aylana qiling. Ular har doim bir xil emas."
             }
           ],
           "explainEn": [
@@ -12826,16 +12834,12 @@
             {
               "type": "p",
               "text": "Read the last noun in the question twice. Many SAT items solve for x correctly and then ask for 2x + 3. The algebra was fine; the target was wrong."
-            },
-            {
-              "type": "say",
-              "text": "Underline the quantity the question wants. Circle the quantity you will name x. They are not always the same."
             }
           ],
           "explainUz": [
             {
               "type": "p",
-              "text": "So'zli masala — tenglama bo'lishni xohlagan gap. Inglizchaning yurishlari oz. 'Is' yoki 'equals' tenglikka aylanadi. 'More than' va 'increased by' qo'shishga aylanadi. 'Less than' tartibni ag'daradi: sondan 4 kam — bu x − 4, 4 − x emas. 'Of' — ko'paytirish, foizdagi o'sha 'of'. 'Per' — tezlik, shuning uchun 3 dollar va har milga 2 dollar oladigan taksi 3 + 2m turadi."
+              "text": "So'zli masala — tenglama bo'lishni xohlagan gap. Ingliz tilidagi bunday iboralar ko'p emas. 'Is' yoki 'equals' tenglikka aylanadi. 'More than' va 'increased by' qo'shishga aylanadi. 'Less than' tartibni ag'daradi: sondan 4 kam — bu x − 4, 4 − x emas. 'Of' — ko'paytirish, foizdagi o'sha 'of'. 'Per' — tezlik, shuning uchun 3 dollar va har milga 2 dollar oladigan taksi 3 + 2m turadi."
             },
             {
               "type": "p",
@@ -12856,10 +12860,6 @@
             {
               "type": "p",
               "text": "Savolning oxirgi otini ikki marta o'qing. Ko'p SAT savollari x ni to'g'ri topadi, lekin 2x + 3 ni so'raydi. Algebra yaxshi; nishon noto'g'ri."
-            },
-            {
-              "type": "say",
-              "text": "Savol so'rayotgan miqdorni chizing. x deb ataydigan miqdorni aylana qiling. Ular har doim bir xil emas."
             }
           ],
           "examples": [
@@ -13580,9 +13580,9 @@
         {
           "code": "2.6",
           "titleEn": "Slope, intercept, and the graph of a line",
-          "titleUz": "Qiyalik, kesishish va to'g'ri chiziq grafigi",
+          "titleUz": "Burchak koeffitsienti, y o'qi bilan kesishish va to'g'ri chiziq grafigi",
           "goalEn": "Compute a slope as a fraction of rise over run, read an intercept, and write the equation of a line.",
-          "goalUz": "Qiyalikni ko'tarilishning yugurishga nisbati kasri deb hisoblash, kesishishni o'qish va to'g'ri chiziq tenglamasini yozish.",
+          "goalUz": "Burchak koeffitsientini y o'zgarishining x o'zgarishiga nisbati (Δy/Δx) sifatida hisoblash, y o'qi bilan kesishish nuqtasini o'qish va to'g'ri chiziq tenglamasini yozish.",
           "prereqEn": "Students can subtract integers, simplify a fraction, and plot a point (x, y).",
           "prereqUz": "O'quvchilar butun sonlarni ayira oladi, kasrni qisqartira oladi va (x, y) nuqtasini qo'ya oladi.",
           "teacherEn": [
@@ -13592,7 +13592,7 @@
             },
             {
               "type": "say",
-              "text": "Qiyalik — kasr. Surat ko'tarilish, maxraj yugurish. Yuqoriga musbat, pastga manfiy. O'ngga musbat. Tik chiziqning qiyaligi yo'q, chunki yugurish nol, nolga bo'lish yo'q."
+              "text": "Burchak koeffitsienti — kasr. Suratda y ning o'zgarishi, maxrajda x ning o'zgarishi. Yuqoriga musbat, pastga manfiy. O'ngga musbat. Tik chiziqning burchak koeffitsienti yo'q, chunki x o'zgarmaydi, nolga bo'lib bo'lmaydi."
             },
             {
               "type": "p",
@@ -13602,15 +13602,15 @@
           "teacherUz": [
             {
               "type": "p",
-              "text": "Avval rasmni chizing: (0, 1) va (2, 5) dan o'tgan chiziq, qiyalik uchburchagi bilan. Formula yozishdan oldin 'qancha yuqoriga, qancha yonlama' deb so'rang. 4/2 = 2 kasrini ular allaqachon qisqartiradi."
+              "text": "Avval rasmni chizing: (0, 1) va (2, 5) dan o'tgan chiziq, burchak koeffitsienti uchburchagi bilan. Formula yozishdan oldin 'qancha yuqoriga, qancha yonlama' deb so'rang. 4/2 = 2 kasrini ular allaqachon qisqartiradi."
             },
             {
               "type": "say",
-              "text": "Qiyalik — kasr. Surat ko'tarilish, maxraj yugurish. Yuqoriga musbat, pastga manfiy. O'ngga musbat. Tik chiziqning qiyaligi yo'q, chunki yugurish nol, nolga bo'lish yo'q."
+              "text": "Burchak koeffitsienti — kasr. Suratda y ning o'zgarishi, maxrajda x ning o'zgarishi. Yuqoriga musbat, pastga manfiy. O'ngga musbat. Tik chiziqning burchak koeffitsienti yo'q, chunki x o'zgarmaydi, nolga bo'lib bo'lmaydi."
             },
             {
               "type": "p",
-              "text": "So'ng qiyalikni −1/2 qiling va y o'qida yotmagan nuqtadan kesishishni toping. Bu SAT yurishi."
+              "text": "So'ng burchak koeffitsientini −1/2 qiling va y o'qida yotmagan nuqtadan kesishishni toping. Bu SAT da tez-tez uchraydigan usul."
             }
           ],
           "explainEn": [
@@ -13654,11 +13654,11 @@
           "explainUz": [
             {
               "type": "p",
-              "text": "To'g'ri chiziqning qiyaligi o'zgarmas. Ikki nuqta (x1, y1) va (x2, y2) orasida qiyalik (y2 − y1) / (x2 − x1) kasri. Surat — ko'tarilish, chiziq qanchaga ko'tarilishi. Maxraj — yugurish, o'ngga qanchaga siljishi. (0, 1) dan (2, 5) gacha ko'tarilish 4, yugurish 2, demak qiyalik 4/2 = 2. Yuqoriga 2, o'ngga 1, qayta-qayta."
+              "text": "To'g'ri chiziqning burchak koeffitsienti o'zgarmas. Ikki nuqta (x1, y1) va (x2, y2) orasida burchak koeffitsienti (y2 − y1) / (x2 − x1) kasri. Surat — y ning o'zgarishi (Δy): chiziq qanchaga ko'tariladi. Maxraj — x ning o'zgarishi (Δx): chiziq o'ngga qanchaga siljiydi. (0, 1) dan (2, 5) gacha Δy = 4, Δx = 2, demak burchak koeffitsienti 4/2 = 2. Yuqoriga 2, o'ngga 1, qayta-qayta."
             },
             {
               "type": "p",
-              "text": "Qiyalik-kesishish ko'rinishi y = mx + b. m — qiyalik. b — y o'qi bilan kesishish, ya'ni x = 0 bo'lgandagi y. Rasmdagi chiziq y = 2x + 1. Musbat qiyalik o'ngga qaraganda ko'tariladi. Manfiy qiyalik tushadi. Gorizontal chiziqning qiyaligi 0, chunki ko'tarilish 0. Tik chiziqning qiyaligi yo'q, chunki yugurish 0 va kasr nolga bo'linardi."
+              "text": "To'g'ri chiziq tenglamasi y = mx + b. Maktab darsliklarida u y = kx + b deb yoziladi: SAT dagi m — maktabdagi k, ya'ni burchak koeffitsienti. b — chiziqning y o'qi bilan kesishish nuqtasi, ya'ni x = 0 bo'lgandagi y. Rasmdagi chiziq y = 2x + 1. Burchak koeffitsienti musbat bo'lsa, chiziq o'ngga qarab ko'tariladi; manfiy bo'lsa, tushadi. Gorizontal chiziqning burchak koeffitsienti 0, chunki Δy = 0. Tik chiziqning burchak koeffitsienti yo'q, chunki Δx = 0 va kasr nolga bo'linardi."
             },
             {
               "type": "formula",
@@ -13670,15 +13670,15 @@
             },
             {
               "type": "p",
-              "text": "Qiyalikni va kesishish bo'lmagan bitta nuqtani bilsangiz, nuqta-qiyalik ko'rinishini ishlating va y ni toping. (4, 3) dan o'tgan −1/2 qiyalik: y − 3 = (−1/2)(x − 4). So'ng y − 3 = (−1/2)x + 2, demak y = (−1/2)x + 5. Kesishish 5. −1/2 kasri qiyalikning butun g'oyasi: pastga 1, o'ngga 2."
+              "text": "Burchak koeffitsientini va y o'qida yotmagan bitta nuqtani bilsangiz, y − y₁ = m(x − x₁) ko'rinishini ishlating va y ni toping. (4, 3) dan o'tgan −1/2 burchak koeffitsienti: y − 3 = (−1/2)(x − 4). So'ng y − 3 = (−1/2)x + 2, demak y = (−1/2)x + 5. Chiziq y o'qini 5 da kesadi. −1/2 kasri burchak koeffitsientining butun g'oyasi: pastga 1, o'ngga 2."
             },
             {
               "type": "p",
-              "text": "SAT ikki nuqtadan, grafikdan yoki tenglamadan qiyalik so'raydi va kesishishni so'raydi. Tuzoqlar — ko'tarilish va yugurishni almashtirish, chiziq tushganda manfiyni tushirib qoldirish va tik chiziqning qiyaligini 0 deyish. Nol — gorizontal chiziqniki. Tik chiziqning qiyalik soni umuman yo'q."
+              "text": "SAT ikki nuqtadan, grafikdan yoki tenglamadan burchak koeffitsientini va y o'qi bilan kesishish nuqtasini so'raydi. Tuzoqlar — Δy va Δx ni almashtirish, chiziq tushganda manfiyni tushirib qoldirish va tik chiziqning burchak koeffitsientini 0 deyish. Nol — gorizontal chiziqniki. Tik chiziqning burchak koeffitsienti umuman mavjud emas."
             },
             {
               "type": "p",
-              "text": "Qiyalik — bir chiziqdagi ikki nuqta orasidagi ko'tarilishning yugurishga nisbati: m = (y₂ − y₁)/(x₂ − x₁). Vertikal chiziqda qiyalik aniqlanmagan; gorizontalda 0. Bu ikki gap alohida tuzoq."
+              "text": "Burchak koeffitsienti — bir chiziqdagi ikki nuqta orasida y o'zgarishining x o'zgarishiga nisbati: m = (y₂ − y₁)/(x₂ − x₁). Vertikal chiziqda burchak koeffitsienti aniqlanmagan; gorizontalda 0. Bu ikki gap alohida tuzoq."
             },
             {
               "type": "formula",
@@ -13686,28 +13686,28 @@
             },
             {
               "type": "p",
-              "text": "Parallel chiziqlar qiyalikni ulashadi; perpendikulyar chiziqlar qiyaliklari −1 ga ko'payadi (biri vertikal bo'lmasa). Hisoblashdan oldin savol qaysi munosabatni so'rashini o'qing."
+              "text": "Parallel chiziqlarning burchak koeffitsientlari teng; perpendikulyar chiziqlar burchak koeffitsientlarining ko'paytmasi −1 ga teng (agar ulardan biri vertikal bo'lmasa). Hisoblashdan oldin savol qaysi munosabatni so'rashini o'qing."
             }
           ],
           "examples": [
             {
               "kind": "foundation",
               "promptEn": "What is the slope of the line through (0, 1) and (2, 5)?",
-              "promptUz": "(0, 1) va (2, 5) nuqtalardan o'tgan chiziqning qiyaligi necha?",
-              "gloss": "slope — qiyalik; through — dan o'tgan; line — to'g'ri chiziq",
+              "promptUz": "(0, 1) va (2, 5) nuqtalardan o'tgan chiziqning burchak koeffitsienti necha?",
+              "gloss": "slope — burchak koeffitsienti; through — dan o'tgan; line — to'g'ri chiziq",
               "choices": [],
               "steps": [
                 {
                   "en": "Rise = 5 − 1 = 4. Run = 2 − 0 = 2.",
-                  "uz": "Ko'tarilish = 5 − 1 = 4. Yugurish = 2 − 0 = 2."
+                  "uz": "Δy = 5 − 1 = 4. Δx = 2 − 0 = 2."
                 },
                 {
                   "en": "Slope = rise/run = 4/2 = 2.",
-                  "uz": "Qiyalik = ko'tarilish/yugurish = 4/2 = 2."
+                  "uz": "Burchak koeffitsienti = Δy/Δx = 4/2 = 2."
                 },
                 {
                   "en": "The line crosses the y-axis at 1, so its equation is y = 2x + 1. The question asked only for the slope.",
-                  "uz": "Chiziq y o'qini 1 da kesadi, demak tenglamasi y = 2x + 1. Savol faqat qiyalikni so'radi."
+                  "uz": "Chiziq y o'qini 1 da kesadi, demak tenglamasi y = 2x + 1. Savol faqat burchak koeffitsientini so'radi."
                 }
               ],
               "answer": "2"
@@ -13715,7 +13715,7 @@
             {
               "kind": "sat",
               "promptEn": "A line has slope −1/2 and passes through (4, 3). What is its y-intercept?",
-              "promptUz": "Chiziqning qiyaligi −1/2 va u (4, 3) nuqtadan o'tadi. y o'qi bilan kesishishi necha?",
+              "promptUz": "Chiziqning burchak koeffitsienti −1/2 va u (4, 3) nuqtadan o'tadi. y o'qi bilan kesishishi necha?",
               "gloss": "passes through — dan o'tadi; y-intercept — y o'qi bilan kesishish",
               "choices": [
                 {
@@ -13750,7 +13750,7 @@
                 },
                 {
                   "en": "A is 3 + (−2) with the sign lost in the other direction, or the rise without the point. C adds 4 and 3. D is the slope written as a whole number.",
-                  "uz": "A — 3 + (−2), ishora boshqa tomonga yo'qolgan. C 4 va 3 ni qo'shadi. D — butun son qilib yozilgan qiyalik."
+                  "uz": "A — 3 + (−2), ishora boshqa tomonga yo'qolgan. C 4 va 3 ni qo'shadi. D — butun son qilib yozilgan burchak koeffitsienti."
                 }
               ],
               "answer": "B. 5"
@@ -13759,41 +13759,41 @@
           "mistakes": [
             {
               "en": "Swapping rise and run. From (0, 1) to (2, 5) the slope is 4/2, not 2/4. The y-change is the numerator because y is the vertical axis.",
-              "uz": "Ko'tarilish va yugurishni almashtirish. (0, 1) dan (2, 5) gacha qiyalik 4/2, 2/4 emas. y o'zgarishi suratda, chunki y — tik o'q."
+              "uz": "Δy va Δx ni almashtirish. (0, 1) dan (2, 5) gacha burchak koeffitsienti 4/2, 2/4 emas. y o'zgarishi suratda, chunki y — tik o'q."
             },
             {
               "en": "Calling the slope of a vertical line 0. A horizontal line has slope 0. A vertical line, such as x = 2, has undefined slope because the run is 0.",
-              "uz": "Tik chiziqning qiyaligini 0 deyish. Gorizontal chiziqning qiyaligi 0. x = 2 kabi tik chiziqning qiyaligi yo'q, chunki yugurish 0."
+              "uz": "Tik chiziqning burchak koeffitsientini 0 deyish. Gorizontal chiziqning burchak koeffitsienti 0. x = 2 kabi tik chiziqning burchak koeffitsienti yo'q, chunki Δx = 0."
             },
             {
               "en": "Reading b from a point that is not on the y-axis. The point (4, 3) is not the intercept when the slope is not 0. You still have to undo the slope's effect, here −2, to reach b = 5.",
-              "uz": "y o'qida yotmagan nuqtadan b ni o'qish. Qiyalik 0 bo'lmaganda (4, 3) nuqtasi kesishish emas. b = 5 ga yetish uchun qiyalik ta'sirini, bu yerda −2 ni, qaytarish kerak."
+              "uz": "y o'qida yotmagan nuqtadan b ni o'qish. Burchak koeffitsienti 0 bo'lmaganda (4, 3) nuqtasi kesishish emas. b = 5 ga yetish uchun burchak koeffitsienti ta'sirini, bu yerda −2 ni, qaytarish kerak."
             }
           ],
           "practice": [
             {
               "promptEn": "What is the slope of the line through (0, 0) and (3, 6)?",
-              "promptUz": "(0, 0) va (3, 6) nuqtalardan o'tgan chiziqning qiyaligi necha?",
+              "promptUz": "(0, 0) va (3, 6) nuqtalardan o'tgan chiziqning burchak koeffitsienti necha?",
               "gloss": ""
             },
             {
               "promptEn": "What is the slope of the line through (2, 5) and (2, 9)?",
-              "promptUz": "(2, 5) va (2, 9) nuqtalardan o'tgan chiziqning qiyaligi qanday?",
+              "promptUz": "(2, 5) va (2, 9) nuqtalardan o'tgan chiziqning burchak koeffitsienti qanday?",
               "gloss": ""
             },
             {
               "promptEn": "What is the slope of the line through (1, 4) and (5, 4)?",
-              "promptUz": "(1, 4) va (5, 4) nuqtalardan o'tgan chiziqning qiyaligi necha?",
+              "promptUz": "(1, 4) va (5, 4) nuqtalardan o'tgan chiziqning burchak koeffitsienti necha?",
               "gloss": ""
             },
             {
               "promptEn": "A line passes through (0, 2) and (1, −1). What is its slope?",
-              "promptUz": "Chiziq (0, 2) va (1, −1) nuqtalardan o'tadi. Qiyaligi necha?",
+              "promptUz": "Chiziq (0, 2) va (1, −1) nuqtalardan o'tadi. Burchak koeffitsienti necha?",
               "gloss": ""
             },
             {
               "promptEn": "A line has slope 4 and passes through (2, 1). What is its y-intercept?",
-              "promptUz": "Chiziqning qiyaligi 4 va u (2, 1) dan o'tadi. y o'qi bilan kesishishi necha?",
+              "promptUz": "Chiziqning burchak koeffitsienti 4 va u (2, 1) dan o'tadi. y o'qi bilan kesishishi necha?",
               "gloss": ""
             }
           ],
@@ -13802,19 +13802,19 @@
               "id": "001",
               "level": "oson",
               "promptEn": "What is the slope of the line through (−3, −2) and (−2, −7)?",
-              "promptUz": "(−3, −2) va (−2, −7) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(−3, −2) va (−2, −7) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "002",
               "level": "oson",
               "promptEn": "What is the slope of the line y = 2x − 7?",
-              "promptUz": "y = 2x − 7 to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "y = 2x − 7 to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "003",
               "level": "oson",
               "promptEn": "What is the slope of the line through (−2, −1) and (0, −5)?",
-              "promptUz": "(−2, −1) va (0, −5) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(−2, −1) va (0, −5) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "004",
@@ -13826,19 +13826,19 @@
               "id": "005",
               "level": "oson",
               "promptEn": "What is the slope of the line through (−1, 0) and (2, −3)?",
-              "promptUz": "(−1, 0) va (2, −3) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(−1, 0) va (2, −3) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "006",
               "level": "oson",
               "promptEn": "What is the slope of the line y = (1/2)x + 3?",
-              "promptUz": "y = (1/2)x + 3 to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "y = (1/2)x + 3 to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "007",
               "level": "oson",
               "promptEn": "What is the slope of the line through (0, 1) and (4, −1)?",
-              "promptUz": "(0, 1) va (4, −1) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(0, 1) va (4, −1) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "008",
@@ -13850,19 +13850,19 @@
               "id": "009",
               "level": "oson",
               "promptEn": "What is the slope of the line through (1, 2) and (6, 1)?",
-              "promptUz": "(1, 2) va (6, 1) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(1, 2) va (6, 1) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "010",
               "level": "oson",
               "promptEn": "What is the slope of the line y = −x − 2?",
-              "promptUz": "y = −x − 2 to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "y = −x − 2 to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "011",
               "level": "oson",
               "promptEn": "What is the slope of the line through (2, 3) and (8, 3)?",
-              "promptUz": "(2, 3) va (8, 3) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(2, 3) va (8, 3) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "012",
@@ -13874,19 +13874,19 @@
               "id": "013",
               "level": "oson",
               "promptEn": "What is the slope of the line through (3, 4) and (4, 5)?",
-              "promptUz": "(3, 4) va (4, 5) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(3, 4) va (4, 5) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "014",
               "level": "oson",
               "promptEn": "What is the slope of the line y = 3x − 7?",
-              "promptUz": "y = 3x − 7 to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "y = 3x − 7 to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "015",
               "level": "oson",
               "promptEn": "What is the slope of the line through (4, −2) and (6, 0)?",
-              "promptUz": "(4, −2) va (6, 0) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(4, −2) va (6, 0) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "016",
@@ -13898,19 +13898,19 @@
               "id": "017",
               "level": "oson",
               "promptEn": "What is the slope of the line through (5, −1) and (8, 2)?",
-              "promptUz": "(5, −1) va (8, 2) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(5, −1) va (8, 2) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "018",
               "level": "oson",
               "promptEn": "What is the slope of the line y = 3 − 2x?",
-              "promptUz": "y = 3 − 2x to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "y = 3 − 2x to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "019",
               "level": "oson",
               "promptEn": "What is the slope of the line through (−3, 0) and (1, 4)?",
-              "promptUz": "(−3, 0) va (1, 4) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(−3, 0) va (1, 4) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "020",
@@ -13922,19 +13922,19 @@
               "id": "021",
               "level": "oson",
               "promptEn": "What is the slope of the line through (−2, 1) and (3, 6)?",
-              "promptUz": "(−2, 1) va (3, 6) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(−2, 1) va (3, 6) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "022",
               "level": "oson",
               "promptEn": "What is the slope of the line y = −(1/3)x − 2?",
-              "promptUz": "y = −(1/3)x − 2 to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "y = −(1/3)x − 2 to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "023",
               "level": "oson",
               "promptEn": "What is the slope of the line through (−1, 2) and (5, −3)?",
-              "promptUz": "(−1, 2) va (5, −3) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(−1, 2) va (5, −3) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "024",
@@ -13946,61 +13946,61 @@
               "id": "025",
               "level": "oson",
               "promptEn": "What is the slope of the line through (0, 3) and (1, −1)?",
-              "promptUz": "(0, 3) va (1, −1) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(0, 3) va (1, −1) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "026",
               "level": "oson",
               "promptEn": "What is the slope of the line through (1, 4) and (3, 1)?",
-              "promptUz": "(1, 4) va (3, 1) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(1, 4) va (3, 1) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "027",
               "level": "oson",
               "promptEn": "What is the slope of the line through (2, −2) and (5, −4)?",
-              "promptUz": "(2, −2) va (5, −4) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(2, −2) va (5, −4) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "028",
               "level": "oson",
               "promptEn": "What is the slope of the line through (3, −1) and (7, −2)?",
-              "promptUz": "(3, −1) va (7, −2) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(3, −1) va (7, −2) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "029",
               "level": "oson",
               "promptEn": "What is the slope of the line through (4, 0) and (9, 2)?",
-              "promptUz": "(4, 0) va (9, 2) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(4, 0) va (9, 2) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "030",
               "level": "oson",
               "promptEn": "What is the slope of the line through (5, 1) and (11, 2)?",
-              "promptUz": "(5, 1) va (11, 2) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(5, 1) va (11, 2) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "031",
               "level": "oson",
               "promptEn": "What is the slope of the line through (−3, 2) and (−2, 4)?",
-              "promptUz": "(−3, 2) va (−2, 4) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(−3, 2) va (−2, 4) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "032",
               "level": "oson",
               "promptEn": "What is the slope of the line through (−2, 3) and (0, 6)?",
-              "promptUz": "(−2, 3) va (0, 6) nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "(−2, 3) va (0, 6) nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "033",
               "level": "oson",
               "promptEn": "What is the slope of the line 5x + 2y = −1?",
-              "promptUz": "5x + 2y = −1 to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "5x + 2y = −1 to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "034",
               "level": "oson",
               "promptEn": "A line has slope 2 and passes through the point (0, 1). What is its y-intercept?",
-              "promptUz": "To'g'ri chiziqning qiyaligi 2 va u (0, 1) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
+              "promptUz": "To'g'ri chiziqning burchak koeffitsienti 2 va u (0, 1) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
             },
             {
               "id": "035",
@@ -14012,13 +14012,13 @@
               "id": "036",
               "level": "oson",
               "promptEn": "What is the slope of the line 6x + 3y = 6?",
-              "promptUz": "6x + 3y = 6 to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "6x + 3y = 6 to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "037",
               "level": "oson",
               "promptEn": "A line has slope −3 and passes through the point (3, 6). What is its y-intercept?",
-              "promptUz": "To'g'ri chiziqning qiyaligi −3 va u (3, 6) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
+              "promptUz": "To'g'ri chiziqning burchak koeffitsienti −3 va u (3, 6) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
             },
             {
               "id": "038",
@@ -14030,13 +14030,13 @@
               "id": "039",
               "level": "oson",
               "promptEn": "What is the slope of the line x − 4y = 13?",
-              "promptUz": "x − 4y = 13 to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "x − 4y = 13 to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "040",
               "level": "oson",
               "promptEn": "A line has slope 4 and passes through the point (−3, −2). What is its y-intercept?",
-              "promptUz": "To'g'ri chiziqning qiyaligi 4 va u (−3, −2) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
+              "promptUz": "To'g'ri chiziqning burchak koeffitsienti 4 va u (−3, −2) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
             },
             {
               "id": "041",
@@ -14048,13 +14048,13 @@
               "id": "042",
               "level": "orta",
               "promptEn": "What is the slope of the line 2x + 5y = −5?",
-              "promptUz": "2x + 5y = −5 to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "2x + 5y = −5 to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "043",
               "level": "orta",
               "promptEn": "A line has slope −1 and passes through the point (0, 3). What is its y-intercept?",
-              "promptUz": "To'g'ri chiziqning qiyaligi −1 va u (0, 3) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
+              "promptUz": "To'g'ri chiziqning burchak koeffitsienti −1 va u (0, 3) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
             },
             {
               "id": "044",
@@ -14066,13 +14066,13 @@
               "id": "045",
               "level": "orta",
               "promptEn": "What is the slope of the line 3x − 2y = 2?",
-              "promptUz": "3x − 2y = 2 to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "3x − 2y = 2 to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "046",
               "level": "orta",
               "promptEn": "A line has slope 3 and passes through the point (3, 8). What is its y-intercept?",
-              "promptUz": "To'g'ri chiziqning qiyaligi 3 va u (3, 8) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
+              "promptUz": "To'g'ri chiziqning burchak koeffitsienti 3 va u (3, 8) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
             },
             {
               "id": "047",
@@ -14084,13 +14084,13 @@
               "id": "048",
               "level": "orta",
               "promptEn": "What is the slope of the line 4x + 6y = 9?",
-              "promptUz": "4x + 6y = 9 to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "4x + 6y = 9 to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "049",
               "level": "orta",
               "promptEn": "A line has slope −2 and passes through the point (−3, 0). What is its y-intercept?",
-              "promptUz": "To'g'ri chiziqning qiyaligi −2 va u (−3, 0) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
+              "promptUz": "To'g'ri chiziqning burchak koeffitsienti −2 va u (−3, 0) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
             },
             {
               "id": "050",
@@ -14102,13 +14102,13 @@
               "id": "051",
               "level": "orta",
               "promptEn": "What is the slope of the line 5x + 4y = 16?",
-              "promptUz": "5x + 4y = 16 to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "5x + 4y = 16 to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "052",
               "level": "orta",
               "promptEn": "A line has slope 5 and passes through the point (0, 5). What is its y-intercept?",
-              "promptUz": "To'g'ri chiziqning qiyaligi 5 va u (0, 5) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
+              "promptUz": "To'g'ri chiziqning burchak koeffitsienti 5 va u (0, 5) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
             },
             {
               "id": "053",
@@ -14120,13 +14120,13 @@
               "id": "054",
               "level": "orta",
               "promptEn": "What is the slope of the line 6x − 3y = −2?",
-              "promptUz": "6x − 3y = −2 to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "6x − 3y = −2 to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "055",
               "level": "orta",
               "promptEn": "A line has slope 1/2 and passes through the point (4, −3). What is its y-intercept?",
-              "promptUz": "To'g'ri chiziqning qiyaligi 1/2 va u (4, −3) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
+              "promptUz": "To'g'ri chiziqning burchak koeffitsienti 1/2 va u (4, −3) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
             },
             {
               "id": "056",
@@ -14138,13 +14138,13 @@
               "id": "057",
               "level": "orta",
               "promptEn": "What is the slope of the line x + 2y = 5?",
-              "promptUz": "x + 2y = 5 to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "x + 2y = 5 to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "058",
               "level": "orta",
               "promptEn": "A line has slope 2 and passes through the point (−3, 2). What is its y-intercept?",
-              "promptUz": "To'g'ri chiziqning qiyaligi 2 va u (−3, 2) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
+              "promptUz": "To'g'ri chiziqning burchak koeffitsienti 2 va u (−3, 2) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
             },
             {
               "id": "059",
@@ -14156,13 +14156,13 @@
               "id": "060",
               "level": "orta",
               "promptEn": "What is the slope of the line 2x + 3y = 12?",
-              "promptUz": "2x + 3y = 12 to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "2x + 3y = 12 to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "061",
               "level": "orta",
               "promptEn": "A line has slope −3 and passes through the point (0, 7). What is its y-intercept?",
-              "promptUz": "To'g'ri chiziqning qiyaligi −3 va u (0, 7) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
+              "promptUz": "To'g'ri chiziqning burchak koeffitsienti −3 va u (0, 7) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
             },
             {
               "id": "062",
@@ -14174,13 +14174,13 @@
               "id": "063",
               "level": "orta",
               "promptEn": "What is the slope of the line 3x − 4y = −6?",
-              "promptUz": "3x − 4y = −6 to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "3x − 4y = −6 to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "064",
               "level": "orta",
               "promptEn": "A line has slope 4 and passes through the point (3, −1). What is its y-intercept?",
-              "promptUz": "To'g'ri chiziqning qiyaligi 4 va u (3, −1) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
+              "promptUz": "To'g'ri chiziqning burchak koeffitsienti 4 va u (3, −1) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
             },
             {
               "id": "065",
@@ -14192,13 +14192,13 @@
               "id": "066",
               "level": "orta",
               "promptEn": "What is the slope of the line 4x + 5y = 1?",
-              "promptUz": "4x + 5y = 1 to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "4x + 5y = 1 to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "067",
               "level": "orta",
               "promptEn": "A line has slope −1 and passes through the point (−3, 4). What is its y-intercept?",
-              "promptUz": "To'g'ri chiziqning qiyaligi −1 va u (−3, 4) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
+              "promptUz": "To'g'ri chiziqning burchak koeffitsienti −1 va u (−3, 4) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
             },
             {
               "id": "068",
@@ -14210,13 +14210,13 @@
               "id": "069",
               "level": "orta",
               "promptEn": "What is the slope of the line 5x − 2y = 8?",
-              "promptUz": "5x − 2y = 8 to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "5x − 2y = 8 to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "070",
               "level": "orta",
               "promptEn": "A line has slope 3 and passes through the point (0, −4). What is its y-intercept?",
-              "promptUz": "To'g'ri chiziqning qiyaligi 3 va u (0, −4) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
+              "promptUz": "To'g'ri chiziqning burchak koeffitsienti 3 va u (0, −4) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?"
             },
             {
               "id": "071",
@@ -14228,7 +14228,7 @@
               "id": "072",
               "level": "orta",
               "promptEn": "What is the slope of the line 6x + 6y = 15?",
-              "promptUz": "6x + 6y = 15 to'g'ri chizig'ining qiyaligi necha?"
+              "promptUz": "6x + 6y = 15 to'g'ri chizig'ining burchak koeffitsienti necha?"
             },
             {
               "id": "073",
@@ -14240,7 +14240,7 @@
               "id": "074",
               "level": "orta",
               "promptEn": "What is the slope of a line perpendicular to y = 2x + 2?",
-              "promptUz": "y = 2x + 2 ga perpendikulyar to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "y = 2x + 2 ga perpendikulyar to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "075",
@@ -14258,7 +14258,7 @@
               "id": "077",
               "level": "orta",
               "promptEn": "What is the slope of a line perpendicular to y = −3x − 4?",
-              "promptUz": "y = −3x − 4 ga perpendikulyar to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "y = −3x − 4 ga perpendikulyar to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "078",
@@ -14276,7 +14276,7 @@
               "id": "080",
               "level": "orta",
               "promptEn": "What is the slope of a line perpendicular to y = (1/2)x − 1?",
-              "promptUz": "y = (1/2)x − 1 ga perpendikulyar to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "y = (1/2)x − 1 ga perpendikulyar to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "081",
@@ -14294,7 +14294,7 @@
               "id": "083",
               "level": "sat",
               "promptEn": "What is the slope of a line perpendicular to y = 4x + 2?",
-              "promptUz": "y = 4x + 2 ga perpendikulyar to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "y = 4x + 2 ga perpendikulyar to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "084",
@@ -14312,7 +14312,7 @@
               "id": "086",
               "level": "sat",
               "promptEn": "What is the slope of a line perpendicular to y = −(2/3)x − 4?",
-              "promptUz": "y = −(2/3)x − 4 ga perpendikulyar to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "y = −(2/3)x − 4 ga perpendikulyar to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "087",
@@ -14330,7 +14330,7 @@
               "id": "089",
               "level": "sat",
               "promptEn": "What is the slope of a line perpendicular to y = 5x − 1?",
-              "promptUz": "y = 5x − 1 ga perpendikulyar to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "y = 5x − 1 ga perpendikulyar to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "090",
@@ -14348,7 +14348,7 @@
               "id": "092",
               "level": "sat",
               "promptEn": "What is the slope of a line perpendicular to y = (3/4)x + 2?",
-              "promptUz": "y = (3/4)x + 2 ga perpendikulyar to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "y = (3/4)x + 2 ga perpendikulyar to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "093",
@@ -14366,7 +14366,7 @@
               "id": "095",
               "level": "sat",
               "promptEn": "What is the slope of a line perpendicular to y = −6x − 4?",
-              "promptUz": "y = −6x − 4 ga perpendikulyar to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "y = −6x − 4 ga perpendikulyar to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "096",
@@ -14384,7 +14384,7 @@
               "id": "098",
               "level": "sat",
               "promptEn": "What is the slope of a line perpendicular to y = −(1/5)x − 1?",
-              "promptUz": "y = −(1/5)x − 1 ga perpendikulyar to'g'ri chiziqning qiyaligi necha?"
+              "promptUz": "y = −(1/5)x − 1 ga perpendikulyar to'g'ri chiziqning burchak koeffitsienti necha?"
             },
             {
               "id": "099",
@@ -14401,7 +14401,7 @@
           ],
           "figure": "line_slope",
           "figureCaptionEn": "From (0, 1) to (2, 5), the rise is 4 and the run is 2, so the slope is 2. The equation is y = 2x + 1.",
-          "figureCaptionUz": "(0, 1) dan (2, 5) gacha ko'tarilish 4, yugurish 2, demak qiyalik 2. Tenglama y = 2x + 1.",
+          "figureCaptionUz": "(0, 1) dan (2, 5) gacha Δy = 4, Δx = 2, demak burchak koeffitsienti 2. Tenglama y = 2x + 1.",
           "extras": []
         },
         {
@@ -14424,6 +14424,10 @@
             {
               "type": "p",
               "text": "Save the 'no solution' case for the board. Parallel lines are the picture: same slope, different intercept."
+            },
+            {
+              "type": "say",
+              "text": "Before substituting, decide which equation isolates more cleanly. The cleaner isolation prevents fraction storms."
             }
           ],
           "teacherUz": [
@@ -14437,7 +14441,11 @@
             },
             {
               "type": "p",
-              "text": "'Yechim yo'q' holatini doskaga qoldiring. Parallel chiziqlar — rasm: qiyalik bir xil, kesishish boshqa."
+              "text": "'Yechim yo'q' holatini doskaga qoldiring. Parallel chiziqlar — rasm: burchak koeffitsienti bir xil, kesishish boshqa."
+            },
+            {
+              "type": "say",
+              "text": "O'rniga qo'yishdan oldin qaysi tenglama tozaroq ajratishini tanlang. Toza ajratish kasr bo'ronini oldini oladi."
             }
           ],
           "explainEn": [
@@ -14464,16 +14472,12 @@
             {
               "type": "p",
               "text": "On the SAT, a contextual system often asks for one variable only. Solve the system, then answer the noun in the question."
-            },
-            {
-              "type": "say",
-              "text": "Before substituting, decide which equation isolates more cleanly. The cleaner isolation prevents fraction storms."
             }
           ],
           "explainUz": [
             {
               "type": "p",
-              "text": "Sistema ikkala tenglamani ham bir vaqtda rost qiladigan (x, y) juftini so'raydi. Grafikda bu ikki chiziqning kesishishi. Bitta kesishish — bitta yechim. Parallel chiziqlar, qiyalik bir xil va kesishish boshqa, uchrashmaydi: yechim yo'q. Ikki marta yozilgan bitta chiziq hamma joyda uchrashadi: cheksiz ko'p yechim."
+              "text": "Sistema ikkala tenglamani ham bir vaqtda rost qiladigan (x, y) juftini so'raydi. Grafikda bu ikki chiziqning kesishishi. Bitta kesishish — bitta yechim. Parallel chiziqlar, burchak koeffitsienti bir xil va kesishish boshqa, uchrashmaydi: yechim yo'q. Ikki marta yozilgan bitta chiziq hamma joyda uchrashadi: cheksiz ko'p yechim."
             },
             {
               "type": "p",
@@ -14485,7 +14489,7 @@
             },
             {
               "type": "p",
-              "text": "Yechim yo'qligi x + y = 3 va x + y = 5 ga o'xshaydi. Bir xil chap tomon ham 3, ham 5 bo'la olmaydi. Ayirish 0 = 2 beradi, bu hech qachon rost emas. Cheksiz ko'p yechim 2x + 2y = 6 va x + y = 3 ga o'xshaydi: birinchi tenglama ikkinchisining 2 ga ko'paytmasi. O'sha chiziqdagi har bir juft yaroqli. SAT juftni qanchalik so'rasa, 'nechta yechim' ni ham shunchalik so'raydi. Qiyalik bir xil, kesishish boshqa: nol. Qiyalik bir xil, kesishish bir xil: cheksiz ko'p."
+              "text": "Yechim yo'qligi x + y = 3 va x + y = 5 ga o'xshaydi. Bir xil chap tomon ham 3, ham 5 bo'la olmaydi. Ayirish 0 = 2 beradi, bu hech qachon rost emas. Cheksiz ko'p yechim 2x + 2y = 6 va x + y = 3 ga o'xshaydi: birinchi tenglama ikkinchisining 2 ga ko'paytmasi. O'sha chiziqdagi har bir juft yaroqli. SAT juftni qanchalik so'rasa, 'nechta yechim' ni ham shunchalik so'raydi. Burchak koeffitsienti bir xil, kesishish boshqa: nol. Burchak koeffitsienti bir xil, kesishish bir xil: cheksiz ko'p."
             },
             {
               "type": "p",
@@ -14494,10 +14498,6 @@
             {
               "type": "p",
               "text": "SAT da kontekstli sistema ko'pincha faqat bitta o'zgaruvchini so'raydi. Sistemani yeching, so'ng savoldagi otga javob bering."
-            },
-            {
-              "type": "say",
-              "text": "O'rniga qo'yishdan oldin qaysi tenglama tozaroq ajratishini tanlang. Toza ajratish kasr bo'ronini oldini oladi."
             }
           ],
           "examples": [
@@ -15235,6 +15235,10 @@
             {
               "type": "p",
               "text": "Use the notebook-cost story so the letters are not empty. The 2 is the price per notebook. The 5 is the fee."
+            },
+            {
+              "type": "say",
+              "text": "Write 'replace x with …' as a spoken step the first week. The notation stops being magic when the replacement is audible."
             }
           ],
           "teacherUz": [
@@ -15249,6 +15253,10 @@
             {
               "type": "p",
               "text": "Harflar bo'sh qolmasligi uchun daftar narxi hikoyasini ishlating. 2 — daftar boshiga narx. 5 — qo'shimcha haq."
+            },
+            {
+              "type": "say",
+              "text": "Birinchi hafta 'x ni … bilan almashtir' ni baland ayting. Almashtirish eshitilganda belgi sehr bo'lishdan toxtaydi."
             }
           ],
           "explainEn": [
@@ -15279,16 +15287,12 @@
             {
               "type": "p",
               "text": "A linear function has constant rate of change. If a table's successive differences in y over differences in x stay constant, the function is linear on that domain."
-            },
-            {
-              "type": "say",
-              "text": "Write 'replace x with …' as a spoken step the first week. The notation stops being magic when the replacement is audible."
             }
           ],
           "explainUz": [
             {
               "type": "p",
-              "text": "Funksiya har bir ruxsat etilgan kirishni aynan bitta chiqish bilan juftlaydi. Chiziqli funksiyani f(x) = mx + b deb yozamiz. f harfi — qoidaning nomi. f(4) degani 'x o'rniga 4 qo'y va hisobla.' f(x) = 2x − 3 bo'lsa, f(4) = 8 − 3 = 5. Qiyalik hali 2, kesishish hali −3. Funksiya yozuvi chiziqni o'zgartirmadi. Uni nomladi."
+              "text": "Funksiya har bir ruxsat etilgan kirishni aynan bitta chiqish bilan juftlaydi. Chiziqli funksiyani f(x) = mx + b deb yozamiz. f harfi — qoidaning nomi. f(4) degani 'x o'rniga 4 qo'y va hisobla.' f(x) = 2x − 3 bo'lsa, f(4) = 8 − 3 = 5. Burchak koeffitsienti hali 2, kesishish hali −3. Funksiya yozuvi chiziqni o'zgartirmadi. Uni nomladi."
             },
             {
               "type": "p",
@@ -15300,7 +15304,7 @@
             },
             {
               "type": "p",
-              "text": "f(x + 1) − f(x) ayirmasi chiziqli funksiya uchun qiyalik. f(x) = 3x + 1 bo'lsa, f(x + 1) = 3x + 4 va ayirma har safar 3. O'sha o'zgarmas ayirma grafikning to'g'ri chiziq bo'lishining sababi. SAT f(son) ni, chiqishni beradigan kirishni yoki qiyalik va kesishishning gapdagi ma'nosini so'raydi. 2n + 5 dagi 2 — yana bitta daftarning narxi. 5 — nol daftarning narxi, ya'ni haq."
+              "text": "f(x + 1) − f(x) ayirmasi chiziqli funksiya uchun burchak koeffitsienti. f(x) = 3x + 1 bo'lsa, f(x + 1) = 3x + 4 va ayirma har safar 3. O'sha o'zgarmas ayirma grafikning to'g'ri chiziq bo'lishining sababi. SAT f(son) ni, chiqishni beradigan kirishni yoki burchak koeffitsienti va kesishishning gapdagi ma'nosini so'raydi. 2n + 5 dagi 2 — yana bitta daftarning narxi. 5 — nol daftarning narxi, ya'ni haq."
             },
             {
               "type": "p",
@@ -15313,10 +15317,6 @@
             {
               "type": "p",
               "text": "Chiziqli funksiyaning o'zgarish tezligi doimiy. Jadvalda y ning ketma-ket ayirmalari x ayirmalariga bo'linganda doimiy qolsa, shu sohada funksiya chiziqli."
-            },
-            {
-              "type": "say",
-              "text": "Birinchi hafta 'x ni … bilan almashtir' ni baland ayting. Almashtirish eshitilganda belgi sehr bo'lishdan toxtaydi."
             }
           ],
           "examples": [
@@ -15397,7 +15397,7 @@
             },
             {
               "en": "Mixing up the slope and the fee in a story. In 2n + 5, the 2 is charged per notebook and the 5 is charged once. f(0) = 5 is the fee, the cost of buying nothing else.",
-              "uz": "Hikoyada qiyalik va haqni aralashtirish. 2n + 5 da 2 har bir daftardan olinadi, 5 bir marta olinadi. f(0) = 5 — haq, boshqa hech narsa sotib olmaslikning narxi."
+              "uz": "Hikoyada burchak koeffitsienti va haqni aralashtirish. 2n + 5 da 2 har bir daftardan olinadi, 5 bir marta olinadi. f(0) = 5 — haq, boshqa hech narsa sotib olmaslikning narxi."
             }
           ],
           "practice": [
@@ -16049,7 +16049,7 @@
       "introUz": [
         {
           "type": "p",
-          "text": "Sakkiz dars: ko'phad, ajratish, kvadrat, parabola, teng kuchli ifoda, ratsional ifoda, radikal va eksponensial o'zgarish. Teng kuchli ifodalar shu domenning yuragi. Istisnolarni saqlagan qayta yozish — mahorat."
+          "text": "Sakkiz dars: ko'phad, ajratish, kvadrat, parabola, teng kuchli ifoda, ratsional ifoda, ildizli ifoda va eksponensial o'zgarish. Teng kuchli ifodalar shu domenning yuragi. Istisnolarni saqlagan qayta yozish — mahorat."
         }
       ],
       "lessons": [
@@ -16073,6 +16073,10 @@
             {
               "type": "p",
               "text": "The SAT example is a difference of squares in disguise. Show the long expansion and the short pattern side by side."
+            },
+            {
+              "type": "say",
+              "text": "Degree and leading coefficient are two different labels. Students conflate them when the leading term is not written first."
             }
           ],
           "teacherUz": [
@@ -16087,6 +16091,10 @@
             {
               "type": "p",
               "text": "SAT misoli niqoblangan ayirmalar kvadrati. Uzun yoyilma va qisqa naqshni yonma-yon ko'rsating."
+            },
+            {
+              "type": "say",
+              "text": "Daraja va yetakchi koeffitsient — ikki xil yorliq. Yetakchi had birinchi yozilmasa, o'quvchilar ularni aralashtiradi."
             }
           ],
           "explainEn": [
@@ -16113,10 +16121,6 @@
             {
               "type": "p",
               "text": "A polynomial is a sum of terms aₙxⁿ with non-negative integer powers. Degree is the highest power with a non-zero coefficient. Adding polynomials merges like terms; multiplying uses distribution or a rectangle."
-            },
-            {
-              "type": "say",
-              "text": "Degree and leading coefficient are two different labels. Students conflate them when the leading term is not written first."
             },
             {
               "type": "p",
@@ -16147,10 +16151,6 @@
             {
               "type": "p",
               "text": "Ko'phad — manfiy bo'lmagan butun darajali aₙxⁿ hadlar yig'indisi. Daraja — noli bo'lmagan koeffitsientli eng yuqori kuch. Qo'shish o'xshash hadlarni birlashtiradi; ko'paytirish tarqatish yoki to'rtburchak."
-            },
-            {
-              "type": "say",
-              "text": "Daraja va yetakchi koeffitsient — ikki xil yorliq. Yetakchi had birinchi yozilmasa, o'quvchilar ularni aralashtiradi."
             },
             {
               "type": "p",
@@ -16892,6 +16892,10 @@
             {
               "type": "p",
               "text": "Always multiply the factors back. That check is the lesson's close."
+            },
+            {
+              "type": "say",
+              "text": "After factoring, multiply back once. The thirty seconds of checking catch the sign errors that cost the point."
             }
           ],
           "teacherUz": [
@@ -16906,6 +16910,10 @@
             {
               "type": "p",
               "text": "Ko'paytuvchilarni doim qayta ko'paytiring. O'sha tekshiruv darsning yopilishi."
+            },
+            {
+              "type": "say",
+              "text": "Ajratgach, bir marta qayta ko'paytiring. O'ttiz soniyalik tekshiruv ochkoni olib ketadigan ishora xatolarini tutadi."
             }
           ],
           "explainEn": [
@@ -16936,10 +16944,6 @@
             {
               "type": "formula",
               "text": "x² − y² = (x − y)(x + y)"
-            },
-            {
-              "type": "say",
-              "text": "After factoring, multiply back once. The thirty seconds of checking catch the sign errors that cost the point."
             }
           ],
           "explainUz": [
@@ -16961,7 +16965,7 @@
             },
             {
               "type": "p",
-              "text": "SAT ajratishni keyingi tenglamani soddalashtirish yoki ifodani qayta yozish uchun ishlatadi. Noto'g'ri juft ko'pincha o'ng o'zgarmasga ko'payadi va noto'g'ri o'rtaga qo'shiladi, yoki teskarisi. Tekshiruv — oldingi darsdagi yoyish. Yoyish mos kelmasa, ko'paytuvchilar tugagan emas."
+              "text": "SAT ajratishni keyingi tenglamani soddalashtirish yoki ifodani qayta yozish uchun ishlatadi. Noto'g'ri juftning ko'paytmasi ko'pincha ozod hadga to'g'ri keladi, lekin yig'indisi o'rta hadni bermaydi, yoki aksincha. Tekshiruv — oldingi darsdagi qavslarni ochish. Qavslarni ochganda asl ifoda chiqmasa, ko'paytuvchilarga ajratish hali to'g'ri emas."
             },
             {
               "type": "p",
@@ -16970,10 +16974,6 @@
             {
               "type": "formula",
               "text": "x² − y² = (x − y)(x + y)"
-            },
-            {
-              "type": "say",
-              "text": "Ajratgach, bir marta qayta ko'paytiring. O'ttiz soniyalik tekshiruv ochkoni olib ketadigan ishora xatolarini tutadi."
             }
           ],
           "examples": [
@@ -17698,7 +17698,7 @@
           "goalEn": "Solve a quadratic by factoring, by a square root, or by the quadratic formula, and keep both roots when both work.",
           "goalUz": "Kvadrat tenglamani ajratish, kvadrat ildiz yoki kvadrat formula bilan yechish va ikkala ildiz ishlasa, ikkalasini ham saqlash.",
           "prereqEn": "Students can factor a simple trinomial and can take the square root of a perfect square.",
-          "prereqUz": "O'quvchilar oddiy uchhadni ajrata oladi va mukammal kvadratning ildizini ola oladi.",
+          "prereqUz": "O'quvchilar oddiy uchhadni ajrata oladi va to'la kvadratning ildizini ola oladi.",
           "teacherEn": [
             {
               "type": "p",
@@ -17724,7 +17724,7 @@
             },
             {
               "type": "p",
-              "text": "Diskriminanti mukammal kvadrat bo'lmagan bitta formula misolini yeching, javob radikal ko'rinishda qolsin."
+              "text": "Diskriminanti to'la kvadrat bo'lmagan bitta formula misolini yeching, javob radikal ko'rinishda qolsin."
             }
           ],
           "explainEn": [
@@ -18530,6 +18530,10 @@
             {
               "type": "p",
               "text": "Read the vertex of y = (x − 2)² + 5 by eye, then earn the same point for y = x² − 4x + 3 with the formula so the class sees they match the figure."
+            },
+            {
+              "type": "say",
+              "text": "Sketch a tiny parabola and mark the vertex before computing. The picture catches sign errors in −b/(2a)."
             }
           ],
           "teacherUz": [
@@ -18544,6 +18548,10 @@
             {
               "type": "p",
               "text": "y = (x − 2)² + 5 ning uchini ko'z bilan o'qing, so'ng y = x² − 4x + 3 uchun o'sha nuqtani formula bilan toping, sinf rasmga mosligini ko'rsin."
+            },
+            {
+              "type": "say",
+              "text": "Hisoblashdan oldin kichik parabola chizib uchni belgilang. Rasm −b/(2a) dagi ishora xatolarini tutadi."
             }
           ],
           "explainEn": [
@@ -18574,10 +18582,6 @@
             {
               "type": "p",
               "text": "Vertex form y = a(x − h)² + k makes the vertex (h, k) obvious. Completing the square converts standard form into vertex form."
-            },
-            {
-              "type": "say",
-              "text": "Sketch a tiny parabola and mark the vertex before computing. The picture catches sign errors in −b/(2a)."
             }
           ],
           "explainUz": [
@@ -18608,10 +18612,6 @@
             {
               "type": "p",
               "text": "Uch shakli y = a(x − h)² + k uchni (h, k) qilib ko'rsatadi. To'liq kvadrat standart shaklni uch shakliga aylantiradi."
-            },
-            {
-              "type": "say",
-              "text": "Hisoblashdan oldin kichik parabola chizib uchni belgilang. Rasm −b/(2a) dagi ishora xatolarini tutadi."
             }
           ],
           "examples": [
@@ -19349,6 +19349,10 @@
             {
               "type": "p",
               "text": "The cancelled fraction (x² − 9)/(x − 3) is the one to slow down on. The class wants to say x + 3 and walk away. Make them add 'x is not 3.'"
+            },
+            {
+              "type": "say",
+              "text": "State the domain whenever you cancel. The SAT loves choices that match except at the hole you canceled."
             }
           ],
           "teacherUz": [
@@ -19363,6 +19367,10 @@
             {
               "type": "p",
               "text": "Qisqargan kasr (x² − 9)/(x − 3) da sekinlashing. Sinf x + 3 deb ketmoqchi. Ularga 'x 3 emas' ni qo'shdiring."
+            },
+            {
+              "type": "say",
+              "text": "Qisqartirganda sohani yozing. SAT siz qisqartirgan teshikdan boshqa joyda mos keladigan variantlarni yaxshi ko'radi."
             }
           ],
           "explainEn": [
@@ -19393,10 +19401,6 @@
             {
               "type": "p",
               "text": "When choices look different, pick a safe test value (not 0, 1, or a root of a denominator) and evaluate. Matching values do not prove equivalence, but mismatching values kill a choice fast."
-            },
-            {
-              "type": "say",
-              "text": "State the domain whenever you cancel. The SAT loves choices that match except at the hole you canceled."
             }
           ],
           "explainUz": [
@@ -19406,7 +19410,7 @@
             },
             {
               "type": "p",
-              "text": "Qayta yozish sinf allaqachon bilgan yurishlarni ishlatadi: qavsni ochish, o'xshash hadlarni birlashtirish, ajratish va kasrdagi umumiy ko'paytuvchini qisqartirish. 4(x + 2) − x = 4x + 8 − x = 3x + 8. (x + 2)² − 4 = x² + 4x + 4 − 4 = x² + 4x = x(x + 4). Ajratilgan ko'rinish va yoyilgan ko'rinish — turli kiyimdagi bitta ifoda."
+              "text": "Qayta yozish sinf allaqachon bilgan amallarni ishlatadi: qavsni ochish, o'xshash hadlarni birlashtirish, ajratish va kasrdagi umumiy ko'paytuvchini qisqartirish. 4(x + 2) − x = 4x + 8 − x = 3x + 8. (x + 2)² − 4 = x² + 4x + 4 − 4 = x² + 4x = x(x + 4). Ajratilgan ko'rinish va yoyilgan ko'rinish — turli kiyimdagi bitta ifoda."
             },
             {
               "type": "formula",
@@ -19427,10 +19431,6 @@
             {
               "type": "p",
               "text": "Variantlar turlicha ko'rinsa, xavfsiz sinov qiymati tanlang (0, 1 yoki maxraj ildizi emas) va hisoblang. Mos qiymatlar tenglikni isbotlamaydi, lekin nomoslik variantni tez o'ldiradi."
-            },
-            {
-              "type": "say",
-              "text": "Qisqartirganda sohani yozing. SAT siz qisqartirgan teshikdan boshqa joyda mos keladigan variantlarni yaxshi ko'radi."
             }
           ],
           "examples": [
@@ -20168,6 +20168,10 @@
             {
               "type": "p",
               "text": "Solve one equation that produces an excluded value, even if today's practice mostly stays safe. The habit has to exist before radicals make it urgent."
+            },
+            {
+              "type": "say",
+              "text": "Factor every denominator before you name the LCD. Unfactored denominators hide the common pieces."
             }
           ],
           "teacherUz": [
@@ -20181,7 +20185,11 @@
             },
             {
               "type": "p",
-              "text": "Istisno qiymat chiqaradigan bitta tenglama yeching, bugungi mashqlar xavfsiz bo'lsa ham. Odat radikal uni shoshilinch qilishidan oldin bo'lishi kerak."
+              "text": "Istisno qiymat chiqaradigan bitta tenglama yeching, bugungi mashqlar xavfsiz bo'lsa ham. Bu odat ildizli tenglamalar boshlanishidan oldin shakllanib qolishi kerak."
+            },
+            {
+              "type": "say",
+              "text": "UM ni aytishdan oldin har bir maxrajni ajrating. Ajratilmagan maxrajlar umumiy bo'laklarni yashiradi."
             }
           ],
           "explainEn": [
@@ -20212,10 +20220,6 @@
             {
               "type": "p",
               "text": "A rational equation is cleared by multiplying by the LCD of the factored denominators, then checking every candidate against the excluded values."
-            },
-            {
-              "type": "say",
-              "text": "Factor every denominator before you name the LCD. Unfactored denominators hide the common pieces."
             }
           ],
           "explainUz": [
@@ -20246,10 +20250,6 @@
             {
               "type": "p",
               "text": "Ratsional tenglama ajratilgan maxrajlarning UM si bilan ko'paytirib tozalanadi, so'ng har bir nomzod taqiqlangan qiymatlarga qarshi tekshiriladi."
-            },
-            {
-              "type": "say",
-              "text": "UM ni aytishdan oldin har bir maxrajni ajrating. Ajratilmagan maxrajlar umumiy bo'laklarni yashiradi."
             }
           ],
           "examples": [
@@ -20987,6 +20987,10 @@
             {
               "type": "p",
               "text": "Do the extraneous example on the board yourself. Students should see −1 fail in public."
+            },
+            {
+              "type": "say",
+              "text": "After raising both sides, write 'check in original' as its own line. Skipping the check is the most common full-credit miss."
             }
           ],
           "teacherUz": [
@@ -21001,6 +21005,10 @@
             {
               "type": "p",
               "text": "Ortiqcha ildiz misolini doskada o'zingiz yeching. O'quvchilar −1 ning yiqilishini ko'rishi kerak."
+            },
+            {
+              "type": "say",
+              "text": "Ikkala tomonni ko'targach, 'aslda tekshir' ni alohida qator qilib yozing. Tekshiruvni tashlash — eng ko'p to'liq ochko yo'qotish."
             }
           ],
           "explainEn": [
@@ -21031,10 +21039,6 @@
             {
               "type": "p",
               "text": "Rational exponents rewrite roots: a^(m/n) = (ⁿ√a)^m. The denominator of the exponent is the root index; the numerator is the power."
-            },
-            {
-              "type": "say",
-              "text": "After raising both sides, write 'check in original' as its own line. Skipping the check is the most common full-credit miss."
             }
           ],
           "explainUz": [
@@ -21065,10 +21069,6 @@
             {
               "type": "p",
               "text": "Ratsional daraja ildizni qayta yozadi: a^(m/n) = (ⁿ√a)^m. Daraja maxraji — ildiz indeksi; surati — daraja."
-            },
-            {
-              "type": "say",
-              "text": "Ikkala tomonni ko'targach, 'aslda tekshir' ni alohida qator qilib yozing. Tekshiruvni tashlash — eng ko'p to'liq ochko yo'qotish."
             }
           ],
           "examples": [
@@ -21806,6 +21806,10 @@
             {
               "type": "p",
               "text": "Keep the nonlinear system to one substitution. This is not a new algebra. It is a quadratic they already solve."
+            },
+            {
+              "type": "say",
+              "text": "Name the growth factor before you plug in t. If the student says 'plus 5%' instead of 'times 1.05', stop and rebuild the model."
             }
           ],
           "teacherUz": [
@@ -21820,6 +21824,10 @@
             {
               "type": "p",
               "text": "Nochiziqli sistemani bitta o'rniga qo'yishda tuting. Bu yangi algebra emas. Bu ular allaqachon yechadigan kvadrat."
+            },
+            {
+              "type": "say",
+              "text": "t ni qo'yishdan oldin o'sish koeffitsientini nomlang. O'quvchi '1.05 ga ko'paytirish' o'rniga '5% qo'shish' desa, to'xtating va modelni qayta quring."
             }
           ],
           "explainEn": [
@@ -21846,10 +21854,6 @@
             {
               "type": "p",
               "text": "A nonlinear system pairing a line and a parabola (or exponential) can have zero, one, or two solutions. Graphing in Desmos is legal and fast; still know the algebra so you can trust the picture."
-            },
-            {
-              "type": "say",
-              "text": "Name the growth factor before you plug in t. If the student says 'plus 5%' instead of 'times 1.05', stop and rebuild the model."
             }
           ],
           "explainUz": [
@@ -21871,15 +21875,11 @@
             },
             {
               "type": "p",
-              "text": "Eksponensial o'zgarish har davrda doimiy koeffitsientga ko'payadi: A = A₀ · rᵗ. Chiziqli o'zgarish doimiy qo'shadi. Savol qaysi birini tasvirlashini o'qish — savolning yarmi."
+              "text": "Eksponensial o'zgarish har davrda doimiy koeffitsientga ko'paytiriladi: A = A₀ · rᵗ. Chiziqli o'zgarish doimiy qo'shadi. Savol qaysi birini tasvirlashini o'qish — savolning yarmi."
             },
             {
               "type": "p",
               "text": "Chiziq va parabola (yoki eksponensial) juftlashgan nochiziqli sistemada nol, bir yoki ikki yechim bo'lishi mumkin. Desmosda chizish qonuniy va tez; baribir algebrani biling — rasmga ishonish uchun."
-            },
-            {
-              "type": "say",
-              "text": "t ni qo'yishdan oldin o'sish koeffitsientini nomlang. O'quvchi '1.05 ga ko'paytirish' o'rniga '5% qo'shish' desa, to'xtating va modelni qayta quring."
             }
           ],
           "examples": [
@@ -22636,6 +22636,10 @@
             {
               "type": "p",
               "text": "The SAT example asks for the total, not the boys. Circle 'total' before the arithmetic ends."
+            },
+            {
+              "type": "say",
+              "text": "Cover the numbers and read only the nouns. If the student cannot say the ratio in words, they are not ready for the digits."
             }
           ],
           "teacherUz": [
@@ -22650,6 +22654,10 @@
             {
               "type": "p",
               "text": "SAT misoli o'g'illarni emas, jami ni so'raydi. Hisob tugashidan oldin 'total' so'zini aylana qiling."
+            },
+            {
+              "type": "say",
+              "text": "Sonlarni yoping va faqat otlarni o'qing. O'quvchi nisbatni so'zda ayta olmasa, raqamlarga hali erta."
             }
           ],
           "explainEn": [
@@ -22676,10 +22684,6 @@
             {
               "type": "p",
               "text": "Proportions in context obey the same cross-multiply rule, but units must cancel. Keep unit labels in the fraction until they cancel — they are part of the algebra."
-            },
-            {
-              "type": "say",
-              "text": "Cover the numbers and read only the nouns. If the student cannot say the ratio in words, they are not ready for the digits."
             }
           ],
           "explainUz": [
@@ -22705,11 +22709,7 @@
             },
             {
               "type": "p",
-              "text": "Kontekstdagi proporsiyalar o'sha chatishtirish qoidasiga bo'ysinadi, lekin birliklar qisqarishi kerak. Birlik yorliqlarini qisqarguncha kasrda saqlang — ular algebraning qismi."
-            },
-            {
-              "type": "say",
-              "text": "Sonlarni yoping va faqat otlarni o'qing. O'quvchi nisbatni so'zda ayta olmasa, raqamlarga hali erta."
+              "text": "Kontekstdagi proporsiyalar o'sha ayqash ko'paytirish qoidasiga bo'ysinadi, lekin birliklar qisqarishi kerak. Birlik yorliqlarini qisqarguncha kasrda saqlang — ular algebraning qismi."
             }
           ],
           "examples": [
@@ -23434,7 +23434,7 @@
           "goalEn": "Read a row as a pair, test whether a table is linear or proportional, and use the pattern to find a missing value.",
           "goalUz": "Qatorni juft deb o'qish, jadval chiziqli yoki proporsional ekanini tekshirish va naqshdan yetishmayotgan qiymatni topish.",
           "prereqEn": "Students can compute a slope from two points and can recognize a constant increase.",
-          "prereqUz": "O'quvchilar ikki nuqtadan qiyalik hisoblay oladi va o'zgarmas o'sishni taniy oladi.",
+          "prereqUz": "O'quvchilar ikki nuqtadan burchak koeffitsienti hisoblay oladi va o'zgarmas o'sishni taniy oladi.",
           "teacherEn": [
             {
               "type": "p",
@@ -23447,6 +23447,10 @@
             {
               "type": "p",
               "text": "Have them check the third row before they trust the rule. A rule that misses a given row is the wrong rule."
+            },
+            {
+              "type": "say",
+              "text": "Point with a finger to the exact cell or tick mark you will use. Vague pointing produces vague arithmetic."
             }
           ],
           "teacherUz": [
@@ -23461,6 +23465,10 @@
             {
               "type": "p",
               "text": "Qoidaga ishonishdan oldin uchinchi qatorni tekshirtiring. Berilgan qatorni qo'ldan chiqargan qoida — noto'g'ri qoida."
+            },
+            {
+              "type": "say",
+              "text": "Ishlatadigan katak yoki belgini barmoq bilan ko'rsating. Noaniq ko'rsatish noaniq hisob beradi."
             }
           ],
           "explainEn": [
@@ -23487,10 +23495,6 @@
             {
               "type": "p",
               "text": "When two rows of a table give a rate, use those two rows — do not invent a third. Extrapolation past the table needs an explicit model the stem must justify."
-            },
-            {
-              "type": "say",
-              "text": "Point with a finger to the exact cell or tick mark you will use. Vague pointing produces vague arithmetic."
             }
           ],
           "explainUz": [
@@ -23500,7 +23504,7 @@
             },
             {
               "type": "p",
-              "text": "Mana daftar jadvali. 2 daftardan 5 gacha narx 7 dan 16 ga o'tadi, yugurish 3 ga ko'tarilish 9, demak daftariga 3 dollar. So'ng 3 × 2 + b = 7, demak b = 1. Qoida: narx = 3n + 1. Uchinchi qatorni tekshiring: 3 × 8 + 1 = 25, mos. Endi 10 daftar 3 × 10 + 1 = 31 dollar. 1 dollar — haq. Jadval shuning uchun chiziqli, lekin proporsional emas: 7/2 soni 16/5 ga teng emas."
+              "text": "Mana daftar jadvali. 2 daftardan 5 gacha narx 7 dan 16 ga o'tadi, x 3 ga oshganda narx 9 ga oshadi, demak har daftar 3 dollar. So'ng 3 × 2 + b = 7, demak b = 1. Qoida: narx = 3n + 1. Uchinchi qatorni tekshiring: 3 × 8 + 1 = 25, mos. Endi 10 daftar 3 × 10 + 1 = 31 dollar. 1 dollar — haq. Jadval shuning uchun chiziqli, lekin proporsional emas: 7/2 soni 16/5 ga teng emas."
             },
             {
               "type": "p",
@@ -23512,15 +23516,11 @@
             },
             {
               "type": "p",
-              "text": "Jadval va grafik — qisqargan hikoyalar. Har qanday songa qaraguncha o'q yorliqlari va birliklarni o'qing. Grafikdan olingan qiyalik — shu birliklardagi ko'tarilish/yugurish."
+              "text": "Jadval va grafik — qisqargan hikoyalar. Har qanday songa qaraguncha o'q yorliqlari va birliklarni o'qing. Grafikdan olingan burchak koeffitsienti — shu birliklardagi Δy/Δx."
             },
             {
               "type": "p",
               "text": "Jadvalning ikki qatori tezlik bersa, o'sha ikkisini ishlating — uchinchisini o'ylab topmang. Jadvaldan tashqariga ekstrapolyatsiya uchun savol asoslagan aniq model kerak."
-            },
-            {
-              "type": "say",
-              "text": "Ishlatadigan katak yoki belgini barmoq bilan ko'rsating. Noaniq ko'rsatish noaniq hisob beradi."
             }
           ],
           "examples": [
@@ -24258,6 +24258,10 @@
             {
               "type": "p",
               "text": "Then hide one number and give the mean. The sum is the lever: mean times the count."
+            },
+            {
+              "type": "say",
+              "text": "Sort the list on paper even when it 'looks sorted.' The median error is almost always an unsorted list."
             }
           ],
           "teacherUz": [
@@ -24272,6 +24276,10 @@
             {
               "type": "p",
               "text": "So'ng bitta sonni yashiring va o'rta arifmetikni bering. Richag — yig'indi: o'rta arifmetik marta soni."
+            },
+            {
+              "type": "say",
+              "text": "Ro'yxat 'tartibli' ko'rinsa ham qog'ozda tartiblang. Mediana xatosi deyarli har doim tartiblanmagan ro'yxat."
             }
           ],
           "explainEn": [
@@ -24302,10 +24310,6 @@
             {
               "type": "p",
               "text": "When a stem asks which measure changes, rebuild only that measure. Students who recompute everything waste time and introduce new errors."
-            },
-            {
-              "type": "say",
-              "text": "Sort the list on paper even when it 'looks sorted.' The median error is almost always an unsorted list."
             }
           ],
           "explainUz": [
@@ -24336,10 +24340,6 @@
             {
               "type": "p",
               "text": "Savol qaysi o'lchov o'zgarishini so'rasa, faqat shuni qayta hisoblang. Hammasini qayta qiladigan o'quvchi vaqt yo'qotadi va yangi xato kiritadi."
-            },
-            {
-              "type": "say",
-              "text": "Ro'yxat 'tartibli' ko'rinsa ham qog'ozda tartiblang. Mediana xatosi deyarli har doim tartiblanmagan ro'yxat."
             }
           ],
           "examples": [
@@ -25077,6 +25077,10 @@
             {
               "type": "p",
               "text": "Compute one residual in public: predicted 15, actual 14, residual −1."
+            },
+            {
+              "type": "say",
+              "text": "Trace the cloud with a finger before you draw a fit line. The shape tells you whether a line is honest."
             }
           ],
           "teacherUz": [
@@ -25091,6 +25095,10 @@
             {
               "type": "p",
               "text": "Bitta qoldiqni hammaga ko'rsatib hisoblang: bashorat 15, haqiqiy 14, qoldiq −1."
+            },
+            {
+              "type": "say",
+              "text": "Mos chiziq chizishdan oldin bulutni barmoq bilan kuzating. Shakl chiziq rostgo'ymi yoki yo'qmi aytadi."
             }
           ],
           "explainEn": [
@@ -25121,10 +25129,6 @@
             {
               "type": "p",
               "text": "Extrapolation beyond the cloud of points is weaker than interpolation inside it. The SAT often asks which claim the scatterplot supports — stay inside what the points show."
-            },
-            {
-              "type": "say",
-              "text": "Trace the cloud with a finger before you draw a fit line. The shape tells you whether a line is honest."
             }
           ],
           "explainUz": [
@@ -25142,11 +25146,11 @@
             },
             {
               "type": "p",
-              "text": "Mos chiziq y = 2x + 1 bo'lsa, x = 7 dagi bashorat 15. Haqiqiy y 14 bo'lsa, qoldiq 14 − 15 = −1. Nuqta chiziqdan 1 birlik pastda. Musbat qoldiq chiziqdan tepada. SAT bashoratni, qoldiqni yoki bog'lanish yo'nalishini so'raydi. Mos chiziqning qiyaligi — yo'nalish: manfiy qiyalik, manfiy bog'lanish."
+              "text": "Mos chiziq y = 2x + 1 bo'lsa, x = 7 dagi bashorat 15. Haqiqiy y 14 bo'lsa, qoldiq 14 − 15 = −1. Nuqta chiziqdan 1 birlik pastda. Musbat qoldiq chiziqdan tepada. SAT bashoratni, qoldiqni yoki bog'lanish yo'nalishini so'raydi. Mos chiziqning burchak koeffitsienti — yo'nalish: manfiy burchak koeffitsienti, manfiy bog'lanish."
             },
             {
               "type": "p",
-              "text": "Chetki nuqta — bulutdan uzoq nuqta. Bitta chetki nuqta chiziqni og'dirishi mumkin. Savol o'sha nuqta olib tashlansa qiyalik nima bo'lishini so'rashi mumkin. Kalkulyator retsepti kerak emas. Adashgan nuqta chiziqni o'ng tomonda yuqoriga yoki pastga tortganini ko'rish kerak."
+              "text": "Chetki nuqta — bulutdan uzoq nuqta. Bitta chetki nuqta chiziqni og'dirishi mumkin. Savol o'sha nuqta olib tashlansa burchak koeffitsienti nima bo'lishini so'rashi mumkin. Kalkulyator retsepti kerak emas. Adashgan nuqta chiziqni o'ng tomonda yuqoriga yoki pastga tortganini ko'rish kerak."
             },
             {
               "type": "p",
@@ -25155,10 +25159,6 @@
             {
               "type": "p",
               "text": "Nuqtalar bulutidan tashqariga ekstrapolyatsiya ichidagi interpolatsiyadan zaifroq. SAT ko'pincha sochilma qaysi da'voni qo'llab-quvvatlashini so'raydi — nuqtalar ko'rsatganidan chiqmang."
-            },
-            {
-              "type": "say",
-              "text": "Mos chiziq chizishdan oldin bulutni barmoq bilan kuzating. Shakl chiziq rostgo'ymi yoki yo'qmi aytadi."
             }
           ],
           "examples": [
@@ -25235,7 +25235,7 @@
             },
             {
               "en": "Reading a negative slope as a positive association because the points are in the first quadrant. Direction comes from the tilt, not from the points being positive. Slope −4 is a negative association.",
-              "uz": "Nuqtalar birinchi chorakda ekani uchun manfiy qiyalikni musbat bog'lanish deb o'qish. Yo'nalish og'ishdan keladi, nuqtalarning musbatligidan emas. −4 qiyalik — manfiy bog'lanish."
+              "uz": "Nuqtalar birinchi chorakda ekani uchun manfiy burchak koeffitsientli chiziqni musbat bog'lanish deb o'qish. Yo'nalish og'ishdan keladi, nuqtalarning musbatligidan emas. −4 burchak koeffitsienti — manfiy bog'lanish."
             },
             {
               "en": "Treating the line of fit as if every point must satisfy it. The line is a summary. A point off the line is ordinary data, and its residual measures the miss.",
@@ -25250,7 +25250,7 @@
             },
             {
               "promptEn": "A line of fit has slope −4. By how much does the predicted y change when x increases by 2?",
-              "promptUz": "Mos chiziqning qiyaligi −4. x 2 ga oshganda bashorat qilingan y qanchaga o'zgaradi?",
+              "promptUz": "Mos chiziqning burchak koeffitsienti −4. x 2 ga oshganda bashorat qilingan y qanchaga o'zgaradi?",
               "gloss": ""
             },
             {
@@ -26715,6 +26715,10 @@
             {
               "type": "p",
               "text": "One practice item is only the arithmetic of the endpoints. Another is the judgment. Do not skip the judgment."
+            },
+            {
+              "type": "say",
+              "text": "Rewrite the claim in one cautious sentence before judging it. Caution is the skill being scored."
             }
           ],
           "teacherUz": [
@@ -26729,6 +26733,10 @@
             {
               "type": "p",
               "text": "Bitta mashq faqat chekkaning hisobi. Boshqasi hukm. Hukmni tashlab ketmang."
+            },
+            {
+              "type": "say",
+              "text": "Da'voni baholashdan oldin ehtiyotkor bitta gap bilan qayta yozing. Ehtiyot — baholanayotgan mahorat."
             }
           ],
           "explainEn": [
@@ -26759,10 +26767,6 @@
             {
               "type": "p",
               "text": "Larger random samples tend to shrink margin of error; biased samples do not become honest by growing. The SAT tests whether you notice the bias, not whether you compute a fancy interval."
-            },
-            {
-              "type": "say",
-              "text": "Rewrite the claim in one cautious sentence before judging it. Caution is the skill being scored."
             }
           ],
           "explainUz": [
@@ -26793,10 +26797,6 @@
             {
               "type": "p",
               "text": "Kattaroq tasodifiy tanlanmalar xato chegarasini kichraytirishga moyil; tarafkash tanlanma kattalashib rostgo'y bo'lmaydi. SAT tarafkashlikni sezishingizni sinaydi, murakkab interval hisoblashingizni emas."
-            },
-            {
-              "type": "say",
-              "text": "Da'voni baholashdan oldin ehtiyotkor bitta gap bilan qayta yozing. Ehtiyot — baholanayotgan mahorat."
             }
           ],
           "examples": [
@@ -27553,6 +27553,10 @@
             {
               "type": "p",
               "text": "The SAT example is an equation hiding in a pair of corresponding angles. Translate 'corresponding' as 'the same job at the other parallel' before solving."
+            },
+            {
+              "type": "say",
+              "text": "Mark the parallel arrows on the diagram before you chase angles. Unmarked parallels are not parallels."
             }
           ],
           "teacherUz": [
@@ -27567,6 +27571,10 @@
             {
               "type": "p",
               "text": "SAT misoli — mos burchaklar juftida yashiringan tenglama. Yechishdan oldin 'corresponding' ni 'ikkinchi parallelning o'sha ishi' deb tarjima qiling."
+            },
+            {
+              "type": "say",
+              "text": "Burchak quvguncha diagrammada parallel strelkalarni belgilang. Belgilanmagan parallellar — parallel emas."
             }
           ],
           "explainEn": [
@@ -27593,10 +27601,6 @@
             {
               "type": "p",
               "text": "Vertical angles are equal; adjacent angles on a straight line sum to 180°. When a transversal crosses parallel lines, corresponding and alternate interior angles match; consecutive interior angles are supplementary."
-            },
-            {
-              "type": "say",
-              "text": "Mark the parallel arrows on the diagram before you chase angles. Unmarked parallels are not parallels."
             },
             {
               "type": "p",
@@ -27627,10 +27631,6 @@
             {
               "type": "p",
               "text": "Vertikal burchaklar teng; to'g'ri chiziqdagi qo'shni burchaklar yig'indisi 180°. Kesuvchi parallel chiziqlarni kesganda mos va almashinuvchi ichki burchaklar teng; ketma-ket ichki burchaklar qo'shimcha."
-            },
-            {
-              "type": "say",
-              "text": "Burchak quvguncha diagrammada parallel strelkalarni belgilang. Belgilanmagan parallellar — parallel emas."
             },
             {
               "type": "p",
@@ -28367,11 +28367,15 @@
             },
             {
               "type": "say",
-              "text": "Uchburchakning burchaklari 180 ga yig'iladi. O'xshash shakllar — bir xil shakl, boshqa o'lcham. Tomonlar bir xil songa ko'payadi. Burchaklar o'zgarmaydi."
+              "text": "Uchburchakning burchaklari 180 ga yig'iladi. O'xshash shakllar — bir xil shakl, boshqa o'lcham. Tomonlar bir xil songa ko'paytiriladi. Burchaklar o'zgarmaydi."
             },
             {
               "type": "p",
               "text": "When you scale, write the fraction big/small once and use it on every side. Do not invent a new ratio for each side."
+            },
+            {
+              "type": "say",
+              "text": "Trace the two triangles with different colors or hatch marks. Correspondence becomes visible when the shapes are marked."
             }
           ],
           "teacherUz": [
@@ -28381,11 +28385,15 @@
             },
             {
               "type": "say",
-              "text": "Uchburchakning burchaklari 180 ga yig'iladi. O'xshash shakllar — bir xil shakl, boshqa o'lcham. Tomonlar bir xil songa ko'payadi. Burchaklar o'zgarmaydi."
+              "text": "Uchburchakning burchaklari 180 ga yig'iladi. O'xshash shakllar — bir xil shakl, boshqa o'lcham. Tomonlar bir xil songa ko'paytiriladi. Burchaklar o'zgarmaydi."
             },
             {
               "type": "p",
               "text": "Masshtablaganda katta/kichik kasrini bir marta yozing va har bir tomonda ishlating. Har tomon uchun yangi nisbat o'ylab topmang."
+            },
+            {
+              "type": "say",
+              "text": "Ikki uchburchakni turli rang yoki chiziqlar bilan belgilang. Shakllar belgilanganda muvofiqlik ko'rinadi."
             }
           ],
           "explainEn": [
@@ -28416,10 +28424,6 @@
             {
               "type": "p",
               "text": "Write the correspondence of vertices in order: △ABC ~ △DEF means A↔D, B↔E, C↔F. A wrong correspondence silently swaps sides."
-            },
-            {
-              "type": "say",
-              "text": "Trace the two triangles with different colors or hatch marks. Correspondence becomes visible when the shapes are marked."
             }
           ],
           "explainUz": [
@@ -28429,7 +28433,7 @@
             },
             {
               "type": "p",
-              "text": "O'xshash shakllarning shakli bir xil, o'lchami boshqa bo'lishi mumkin. Mos burchaklar teng. Mos tomonlar proporsional, bitta masshtab ko'paytuvchisiga ko'payadi. 3-4-5 va 6-8-10 uchburchaklari masshtab 2 bilan o'xshash. Perimetr ham o'sha ko'paytuvchiga o'sadi: 12 dan 24 ga. Yuza ko'paytuvchining kvadratiga o'sardi, bu keyingi ehtiyot, savol yuza demasa bugungi savol emas."
+              "text": "O'xshash shakllarning shakli bir xil, o'lchami boshqa bo'lishi mumkin. Mos burchaklar teng. Mos tomonlar proporsional, bitta masshtab ko'paytuvchisiga ko'paytiriladi. 3-4-5 va 6-8-10 uchburchaklari masshtab 2 bilan o'xshash. Perimetr ham o'sha ko'paytuvchiga o'sadi: 12 dan 24 ga. Yuza ko'paytuvchining kvadratiga o'sardi, bu keyingi ehtiyot, savol yuza demasa bugungi savol emas."
             },
             {
               "type": "formula",
@@ -28450,10 +28454,6 @@
             {
               "type": "p",
               "text": "Uchlar muvofiqligini tartibda yozing: △ABC ~ △DEF demak A↔D, B↔E, C↔F. Noto'g'ri muvofiqlik tomonlarni jim almashtiradi."
-            },
-            {
-              "type": "say",
-              "text": "Ikki uchburchakni turli rang yoki chiziqlar bilan belgilang. Shakllar belgilanganda muvofiqlik ko'rinadi."
             }
           ],
           "examples": [
@@ -29191,6 +29191,10 @@
             {
               "type": "p",
               "text": "Tell them these two special triangles are on the reference sheet. The skill is recognizing which one the picture is."
+            },
+            {
+              "type": "say",
+              "text": "Identify the right angle first, then the hypotenuse. Students who square the wrong side invent a false Pythagorean triple."
             }
           ],
           "teacherUz": [
@@ -29205,6 +29209,10 @@
             {
               "type": "p",
               "text": "Ayting: bu ikki maxsus uchburchak varaqada bor. Mahorat — rasm qaysi biri ekanini tanish."
+            },
+            {
+              "type": "say",
+              "text": "Avval to'g'ri burchakni, so'ng gipotenuzani toping. Noto'g'ri tomonni kvadratga olgan o'quvchi soxta Pifagor uchligini yasaydi."
             }
           ],
           "explainEn": [
@@ -29235,10 +29243,6 @@
             {
               "type": "formula",
               "text": "45-45-90 → x : x : x√2 ·  30-60-90 → x : x√3 : 2x"
-            },
-            {
-              "type": "say",
-              "text": "Identify the right angle first, then the hypotenuse. Students who square the wrong side invent a false Pythagorean triple."
             }
           ],
           "explainUz": [
@@ -29260,7 +29264,7 @@
             },
             {
               "type": "p",
-              "text": "Har bir uchlik to'g'ri burchakli emas. 7, 8 va 11 uchun 7² + 8² = 49 + 64 = 113, va 11² = 121. Ular teng emas, demak uchburchak to'g'ri burchakli emas. SAT yetishmayotgan tomonni, qaysi tomon gipotenuza ekanini yoki maxsus uchburchak uzunligini sodda radikalda so'raydi. Tuzoqlar — katetlarni kvadrat o'rniga qo'shish, katetni formula dagi c tomoniga qo'yish va 30-60-90 tomonlarini almashtirish."
+              "text": "Har bir uchlik to'g'ri burchakli emas. 7, 8 va 11 uchun 7² + 8² = 49 + 64 = 113, va 11² = 121. Ular teng emas, demak uchburchak to'g'ri burchakli emas. SAT yetishmayotgan tomonni, qaysi tomon gipotenuza ekanini yoki maxsus uchburchak uzunligini eng sodda ildiz ko'rinishida so'raydi. Tuzoqlar — katetlarni kvadrat o'rniga qo'shish, katetni formula dagi c tomoniga qo'yish va 30-60-90 tomonlarini almashtirish."
             },
             {
               "type": "p",
@@ -29269,10 +29273,6 @@
             {
               "type": "formula",
               "text": "45-45-90 → x : x : x√2 ·  30-60-90 → x : x√3 : 2x"
-            },
-            {
-              "type": "say",
-              "text": "Avval to'g'ri burchakni, so'ng gipotenuzani toping. Noto'g'ri tomonni kvadratga olgan o'quvchi soxta Pifagor uchligini yasaydi."
             }
           ],
           "examples": [
@@ -29336,7 +29336,7 @@
                 },
                 {
                   "en": "A divides by 2 and drops the radical. C multiplies by √2 instead of dividing. Each leg is 5√2.",
-                  "uz": "A 2 ga bo'ladi va radikalni tashlaydi. C bo'lish o'rniga √2 ga ko'paytiradi. Har bir katet 5√2."
+                  "uz": "A 2 ga bo'ladi va ildizni tashlab yuboradi. C bo'lish o'rniga √2 ga ko'paytiradi. Har bir katet 5√2."
                 }
               ],
               "answer": "B. 5√2"
@@ -30010,6 +30010,10 @@
             {
               "type": "p",
               "text": "A ramp is the SAT picture: rise over run is tangent. Say that out loud."
+            },
+            {
+              "type": "say",
+              "text": "Draw a tiny altitude mark on the opposite side before writing the ratio. The picture locks the definition."
             }
           ],
           "teacherUz": [
@@ -30023,7 +30027,11 @@
             },
             {
               "type": "p",
-              "text": "Pandus — SAT rasmi: ko'tarilish bo'lingan yugurish — tangens. Buni ovoz chiqarib ayting."
+              "text": "Pandus — SAT dagi tipik rasm: balandlikni gorizontal masofaga bo'lsangiz, tangens chiqadi. Buni ovoz chiqarib ayting."
+            },
+            {
+              "type": "say",
+              "text": "Nisbat yozishdan oldin qarama-qarshi tomonga kichik balandlik belgisini qo'ying. Rasm ta'rifni mahkamlaydi."
             }
           ],
           "explainEn": [
@@ -30062,10 +30070,6 @@
             {
               "type": "p",
               "text": "The angle matters: switching which acute angle you stand at swaps opposite and adjacent. Complementary angles swap sine and cosine."
-            },
-            {
-              "type": "say",
-              "text": "Draw a tiny altitude mark on the opposite side before writing the ratio. The picture locks the definition."
             }
           ],
           "explainUz": [
@@ -30104,10 +30108,6 @@
             {
               "type": "p",
               "text": "Burchak muhim: qaysi o'tmas burchakda turishingizni almashtirish qarama-qarshi va yondoshni almashtiradi. Komplementar burchaklar sinus va kosinusni almashtiradi."
-            },
-            {
-              "type": "say",
-              "text": "Nisbat yozishdan oldin qarama-qarshi tomonga kichik balandlik belgisini qo'ying. Rasm ta'rifni mahkamlaydi."
             }
           ],
           "examples": [
@@ -30845,6 +30845,10 @@
             {
               "type": "p",
               "text": "Leave answers in terms of π when the question does. 9π is finished. 28.26 is a different and usually worse answer."
+            },
+            {
+              "type": "say",
+              "text": "Write the name of the formula you will use before the numbers. Naming the tool prevents grabbing the wrong one."
             }
           ],
           "teacherUz": [
@@ -30859,6 +30863,10 @@
             {
               "type": "p",
               "text": "Savol shunday desa, javobni π orqali qoldiring. 9π tugagan. 28.26 odatda yomonroq boshqa javob."
+            },
+            {
+              "type": "say",
+              "text": "Sonlardan oldin ishlatadigan formula nomini yozing. Asbobni nomlash noto'g'risini olishni to'sadi."
             }
           ],
           "explainEn": [
@@ -30889,10 +30897,6 @@
             {
               "type": "p",
               "text": "Composite shapes split into rectangles, triangles, and circles you already know. Draw the split lines; do not invent a new formula for an L-shape."
-            },
-            {
-              "type": "say",
-              "text": "Write the name of the formula you will use before the numbers. Naming the tool prevents grabbing the wrong one."
             }
           ],
           "explainUz": [
@@ -30923,10 +30927,6 @@
             {
               "type": "p",
               "text": "Murakkab shakllar allaqachon bilgan to'rtburchak, uchburchak va aylanalarga bo'linadi. Bo'lish chiziqlarini chizing; L-shakl uchun yangi formula o'ylab topmang."
-            },
-            {
-              "type": "say",
-              "text": "Sonlardan oldin ishlatadigan formula nomini yozing. Asbobni nomlash noto'g'risini olishni to'sadi."
             }
           ],
           "examples": [
@@ -31664,6 +31664,10 @@
             {
               "type": "p",
               "text": "The comparison cone versus cylinder is the SAT move. Same radius, same height, the cone is one third."
+            },
+            {
+              "type": "say",
+              "text": "Circle whether the solid is prism-like or pyramid-like before you reach for 1/3. That binary choice is most of the item."
             }
           ],
           "teacherUz": [
@@ -31677,7 +31681,11 @@
             },
             {
               "type": "p",
-              "text": "Konusni silindr bilan solishtirish — SAT yurishi. Radius bir xil, balandlik bir xil, konus uchdan bir."
+              "text": "Konusni silindr bilan solishtirish — SAT da tez-tez uchraydigan usul. Radius bir xil, balandlik bir xil, konus uchdan bir."
+            },
+            {
+              "type": "say",
+              "text": "1/3 ga qo'l uzatishdan oldin jism prisma tipimi yoki piramida tipimi aylana qiling. Shu ikkilik tanlov — savolning ko'p qismi."
             }
           ],
           "explainEn": [
@@ -31708,10 +31716,6 @@
             {
               "type": "p",
               "text": "Units of volume are cubed. A stem that mixes cm and m needs a conversion before you cube a length."
-            },
-            {
-              "type": "say",
-              "text": "Circle whether the solid is prism-like or pyramid-like before you reach for 1/3. That binary choice is most of the item."
             }
           ],
           "explainUz": [
@@ -31742,10 +31746,6 @@
             {
               "type": "p",
               "text": "Hajm birliklari kubda. sm va m aralashgan savolda uzunlikni kubga olishdan oldin aylantirish kerak."
-            },
-            {
-              "type": "say",
-              "text": "1/3 ga qo'l uzatishdan oldin jism prisma tipimi yoki piramida tipimi aylana qiling. Shu ikkilik tanlov — savolning ko'p qismi."
             }
           ],
           "examples": [
@@ -32483,6 +32483,10 @@
             {
               "type": "p",
               "text": "Read (x − 2)² + (y + 1)² = 16 as center (2, −1) and radius 4. The plus inside the second square is a minus of a negative."
+            },
+            {
+              "type": "say",
+              "text": "Convert the angle to a fraction of the circle before multiplying. Students who multiply by the angle in degrees invent nonsense units."
             }
           ],
           "teacherUz": [
@@ -32497,6 +32501,10 @@
             {
               "type": "p",
               "text": "(x − 2)² + (y + 1)² = 16 ni markaz (2, −1) va radius 4 deb o'qing. Ikkinchi kvadrat ichidagi plus — manfiyning minusi."
+            },
+            {
+              "type": "say",
+              "text": "Ko'paytirishdan oldin burchakni aylana kasriga aylantiring. Gradusdagi burchakka to'g'ridan-to'g'ri ko'paytirgan o'quvchi bema'ni birlik yasaydi."
             }
           ],
           "explainEn": [
@@ -32527,10 +32535,6 @@
             {
               "type": "formula",
               "text": "arc = (θ/360)·2πr ·  sector = (θ/360)·πr²"
-            },
-            {
-              "type": "say",
-              "text": "Convert the angle to a fraction of the circle before multiplying. Students who multiply by the angle in degrees invent nonsense units."
             },
             {
               "type": "p",
@@ -32565,10 +32569,6 @@
             {
               "type": "formula",
               "text": "yoy = (θ/360)·2πr ·  sektor = (θ/360)·πr²"
-            },
-            {
-              "type": "say",
-              "text": "Ko'paytirishdan oldin burchakni aylana kasriga aylantiring. Gradusdagi burchakka to'g'ridan-to'g'ri ko'paytirgan o'quvchi bema'ni birlik yasaydi."
             },
             {
               "type": "p",
@@ -33329,6 +33329,10 @@
             {
               "type": "p",
               "text": "Tell them Module 2 gets harder if Module 1 went well. Do not invent a scaled-score formula. Accuracy on the first module is the lever you can actually teach."
+            },
+            {
+              "type": "say",
+              "text": "After a practice module, ask only one timing question: where did the clock actually hurt? Fix that slice next, not 'everything.'"
             }
           ],
           "teacherUz": [
@@ -33343,6 +33347,10 @@
             {
               "type": "p",
               "text": "Ayting: birinchi modul yaxshi o'tsa, ikkinchisi qiyinlashadi. Scaled ball formulasini o'ylab topmang. Birinchi moduldagi aniqlik — haqiqatan o'rgata oladigan richag."
+            },
+            {
+              "type": "say",
+              "text": "Mashq modulidan keyin faqat bitta vaqt savolini bering: soat qayerda haqiqatan og'ritdi? Keyin 'hammasini' emas, o'sha bo'lakni tuzating."
             }
           ],
           "explainEn": [
@@ -33369,10 +33377,6 @@
             {
               "type": "p",
               "text": "Desmos is available; it does not replace reading. A perfect graph of the wrong equation scores zero. Use the grid to check, not to avoid thinking."
-            },
-            {
-              "type": "say",
-              "text": "After a practice module, ask only one timing question: where did the clock actually hurt? Fix that slice next, not 'everything.'"
             }
           ],
           "explainUz": [
@@ -33390,7 +33394,7 @@
             },
             {
               "type": "p",
-              "text": "Yaroqli sur'at — savolga taxminan bir yarim daqiqa, bir nechtasi tezroq tugashi uchun uzunlariga joy qolsin. Qolgan 10 savolga 15 daqiqa — har biriga 1.5 daqiqa. Savol taxminan ikki daqiqadan keyin siljimasa, belgilang, modul tugayotgan bo'lsa taxmin qiling va o'ting. Formula varaqasi qiyalikni, foiz o'zgarishini yoki f(4) ning ma'nosini aytmaydi. Ular oldingi darslarda yashaydi."
+              "text": "Yaroqli sur'at — savolga taxminan bir yarim daqiqa, bir nechtasi tezroq tugashi uchun uzunlariga joy qolsin. Qolgan 10 savolga 15 daqiqa — har biriga 1.5 daqiqa. Savol taxminan ikki daqiqadan keyin siljimasa, belgilang, modul tugayotgan bo'lsa taxmin qiling va o'ting. Formula varaqasi burchak koeffitsientini, foiz o'zgarishini yoki f(4) ning ma'nosini aytmaydi. Ular oldingi darslarda yashaydi."
             },
             {
               "type": "p",
@@ -33399,10 +33403,6 @@
             {
               "type": "p",
               "text": "Desmos bor; u o'qishning o'rnini bosmaydi. Noto'g'ri tenglamarning mukammal grafigi nol beradi. To'rni tekshirish uchun ishlating, o'ylashdan qochish uchun emas."
-            },
-            {
-              "type": "say",
-              "text": "Mashq modulidan keyin faqat bitta vaqt savolini bering: soat qayerda haqiqatan og'ritdi? Keyin 'hammasini' emas, o'sha bo'lakni tuzating."
             }
           ],
           "examples": [
@@ -33479,11 +33479,11 @@
             },
             {
               "en": "Rushing Module 1 to 'save energy' for Module 2. Careless errors on the first module change which second module you see. Accuracy first, then pace.",
-              "uz": "Ikkinchi modulga 'kuch saqlash' uchun birinchi modulni yugurish. Birinchi moduldagi shoshqaloq xatolar qaysi ikkinchi modulni ko'rishingizni o'zgartiradi. Avval aniqlik, so'ng sur'at."
+              "uz": "Ikkinchi modulga 'kuch saqlash' uchun birinchi modulni shoshib ishlash. Birinchi moduldagi shoshqaloq xatolar qaysi ikkinchi modulni ko'rishingizni o'zgartiradi. Avval aniqlik, so'ng sur'at."
             },
             {
               "en": "Hunting the reference sheet for slope, percent change, or function notation. Those are not on it. The sheet is area, volume, circles, and special triangles.",
-              "uz": "Qiyalik, foiz o'zgarishi yoki funksiya yozuvidan varaqani qidirish. Ular u yerda yo'q. Varaqada yuza, hajm, aylana va maxsus uchburchaklar bor."
+              "uz": "Burchak koeffitsienti, foiz o'zgarishi yoki funksiya yozuvidan varaqani qidirish. Ular u yerda yo'q. Varaqada yuza, hajm, aylana va maxsus uchburchaklar bor."
             }
           ],
           "practice": [
@@ -34140,6 +34140,10 @@
             {
               "type": "p",
               "text": "Then give one tiny equation per phrase so the English is attached to a number they can check."
+            },
+            {
+              "type": "say",
+              "text": "Make the student point to the exact words that become the equation. If they point at empty air, the stem was never read."
             }
           ],
           "teacherUz": [
@@ -34154,6 +34158,10 @@
             {
               "type": "p",
               "text": "So'ng har bir iboraga bitta kichik tenglama bering, inglizcha ular tekshira oladigan songa yopishsin."
+            },
+            {
+              "type": "say",
+              "text": "O'quvchi tenglamaga aylanadigan aniq so'zlarni ko'rsatsin. Bo'sh havoga ko'rsatasa, savol umuman o'qilmagan."
             }
           ],
           "explainEn": [
@@ -34180,10 +34188,6 @@
             {
               "type": "p",
               "text": "Build a two-column habit: left side the English chunk, right side the math chunk. When the columns disagree, the student guessed."
-            },
-            {
-              "type": "say",
-              "text": "Make the student point to the exact words that become the equation. If they point at empty air, the stem was never read."
             }
           ],
           "explainUz": [
@@ -34197,7 +34201,7 @@
             },
             {
               "type": "p",
-              "text": "Sinf yana uchratadigan iboralar: 'how many,' 'the best interpretation,' 'according to the table,' 'according to the graph.' Talqin savollari ikkinchi sir emas. Ular qiyalik, kesishish yoki qoldiq hikoyada nimani anglatishini so'raydi. Daftariga 2 dollar qiyalik — yana bitta daftarning narxi. Kesishish — sanoq nol bo'lgandagi haq."
+              "text": "Sinf yana uchratadigan iboralar: 'how many,' 'the best interpretation,' 'according to the table,' 'according to the graph.' Talqin savollari ikkinchi sir emas. Ular burchak koeffitsienti, kesishish yoki qoldiq hikoyada nimani anglatishini so'raydi. Daftariga 2 dollar burchak koeffitsienti — yana bitta daftarning narxi. Kesishish — sanoq nol bo'lgandagi haq."
             },
             {
               "type": "p",
@@ -34210,10 +34214,6 @@
             {
               "type": "p",
               "text": "Ikki ustun odati: chapda inglizcha bo'lak, o'ngda matematik bo'lak. Ustunlar mos kelmasa, o'quvchi taxmin qilgan."
-            },
-            {
-              "type": "say",
-              "text": "O'quvchi tenglamaga aylanadigan aniq so'zlarni ko'rsatsin. Bo'sh havoga ko'rsatasa, savol umuman o'qilmagan."
             }
           ],
           "examples": [
@@ -34951,6 +34951,10 @@
             {
               "type": "p",
               "text": "Name three jobs for Desmos: a system intersection, a quick check that two expressions match, and a graph of a parabola's vertex. Name three jobs for the hand: a one-step percent, a sign flip, a fraction in lowest terms."
+            },
+            {
+              "type": "say",
+              "text": "Require a handwritten equation before the laptop opens. The hand commits; the screen verifies."
             }
           ],
           "teacherUz": [
@@ -34965,6 +34969,10 @@
             {
               "type": "p",
               "text": "Desmos uchun uch ishni ayting: sistema kesishishi, ikki ifoda mosligini tez tekshirish va parabola uchini chizish. Qo'l uchun uch ish: bir qadamli foiz, ishora almashtirish, eng kichik hadli kasr."
+            },
+            {
+              "type": "say",
+              "text": "Noutbuk ochilishidan oldin qo'lda yozilgan tenglamani talab qiling. Qo'l majburlaydi; ekran tasdiqlaydi."
             }
           ],
           "explainEn": [
@@ -34991,16 +34999,12 @@
             {
               "type": "p",
               "text": "Good Desmos habits: one equation per line, zoom until the feature you care about fills the view, use a table when the stem gives discrete inputs."
-            },
-            {
-              "type": "say",
-              "text": "Require a handwritten equation before the laptop opens. The hand commits; the screen verifies."
             }
           ],
           "explainUz": [
             {
               "type": "p",
-              "text": "Desmos — raqamli imtihonga o'rnatilgan kalkulyator. U grafik chizadi, hisoblaydi va ikki grafik qayerda uchrashishini ko'rsata oladi. U savol nima so'raganini bilmaydi. Sinfda avval qo'l, chunki qiyalikni, almashtirishni yoki umumiy maxrajni tushunadigan qo'l. Imtihon kunida kalkulyator — tekshiruv va ba'zi rasmlarda algebra topa oladigan nuqtaga tezroq yo'l."
+              "text": "Desmos — raqamli imtihonga o'rnatilgan kalkulyator. U grafik chizadi, hisoblaydi va ikki grafik qayerda uchrashishini ko'rsata oladi. U savol nima so'raganini bilmaydi. Sinfda avval qo'l, chunki burchak koeffitsientini, almashtirishni yoki umumiy maxrajni tushunadigan qo'l. Imtihon kunida kalkulyator — tekshiruv va ba'zi rasmlarda algebra topa oladigan nuqtaga tezroq yo'l."
             },
             {
               "type": "p",
@@ -35012,7 +35016,7 @@
             },
             {
               "type": "p",
-              "text": "Grafik obyekt bo'lsa, Desmos ishlating: kesishish, ko'rmoqchi bo'lgan uch, tenglama berilgan mos chiziq. Obyekt sabab bo'lsa, qo'l ishlating: nima uchun belgi almashtiriladi, nima uchun ikkinchi 20% birinchisini qaytarmaydi, nima uchun x = −1 radikalda yiqildi. Faqat bosa oladigan o'quvchining ekran noto'g'ri qurol bo'lganda bosadigan narsasi qolmaydi."
+              "text": "Grafik obyekt bo'lsa, Desmos ishlating: kesishish, ko'rmoqchi bo'lgan uch, tenglama berilgan mos chiziq. Obyekt sabab bo'lsa, qo'l ishlating: nima uchun belgi almashtiriladi, nima uchun ikkinchi 20% birinchisini qaytarmaydi, nima uchun x = −1 ildizli tenglamani qanoatlantirmadi. Faqat bosa oladigan o'quvchining ekran noto'g'ri qurol bo'lganda bosadigan narsasi qolmaydi."
             },
             {
               "type": "p",
@@ -35021,10 +35025,6 @@
             {
               "type": "p",
               "text": "Yaxshi Desmos odati: har qatorda bitta tenglama, sizni qiziqtirgan qism ekranni to'ldirguncha zum qiling, savol diskret kirish bersa jadval ishlating."
-            },
-            {
-              "type": "say",
-              "text": "Noutbuk ochilishidan oldin qo'lda yozilgan tenglamani talab qiling. Qo'l majburlaydi; ekran tasdiqlaydi."
             }
           ],
           "examples": [
@@ -35747,7 +35747,7 @@
           "titleEn": "Traps and the error log",
           "titleUz": "Tuzoqlar va xato daftari",
           "goalEn": "Name the recurring wrong moves, correct each one, and keep a log the next lesson can start from.",
-          "goalUz": "Qayta-qayta chiqadigan noto'g'ri yurishlarni nomlash, har birini tuzatish va keyingi dars boshlanadigan daftarni yuritish.",
+          "goalUz": "Qayta-qayta uchraydigan xatolarni nomlash, har birini tuzatish va keyingi dars boshlanadigan daftarni yuritish.",
           "prereqEn": "Students have met percent change, inequality flips, radius versus diameter, and the difference between x and y.",
           "prereqUz": "O'quvchilar foiz o'zgarishi, tengsizlik almashtirishi, radius va diametr farqi hamda x va y farqini ko'rgan.",
           "teacherEn": [
@@ -35762,12 +35762,16 @@
             {
               "type": "p",
               "text": "Photocopy the blank log under this lesson. Six rows are enough for a week."
+            },
+            {
+              "type": "say",
+              "text": "Start the next lesson with one log row, not a new lecture. Repair beats coverage when the exam is near."
             }
           ],
           "teacherUz": [
             {
               "type": "p",
-              "text": "Yangi mavzu o'qitmang. Doskaga har bir tuzoq oilasidan bittadan, beshta noto'g'ri o'quvchi qatorini qo'ying va faqat 'yurish nima edi va tuzatish nima?' deb so'rang. Tuzatish — son. Yurish — nom."
+              "text": "Yangi mavzu o'qitmang. Doskaga har bir tuzoq oilasidan bittadan, beshta noto'g'ri o'quvchi qatorini qo'ying va faqat 'xato nima edi va tuzatish nima?' deb so'rang. Tuzatish — son. Xato — nom."
             },
             {
               "type": "say",
@@ -35776,6 +35780,10 @@
             {
               "type": "p",
               "text": "Shu dars ostidagi bo'sh daftarni nusxa qiling. Haftaga olti qator yetadi."
+            },
+            {
+              "type": "say",
+              "text": "Keyingi darsni yangi ma'ruza bilan emas, bitta daftar qatori bilan boshlang. Imtihon yaqinida tuzatish qamrovdan ustun."
             }
           ],
           "explainEn": [
@@ -35802,16 +35810,12 @@
             {
               "type": "p",
               "text": "Each log row needs a date, a topic, what you did, the right idea, and a retest date. Without the retest date, the log is a diary, not a tool."
-            },
-            {
-              "type": "say",
-              "text": "Start the next lesson with one log row, not a new lecture. Repair beats coverage when the exam is near."
             }
           ],
           "explainUz": [
             {
               "type": "p",
-              "text": "Bir xil noto'g'ri yurishlar yangi kiyimda qaytadi. Ularni nomlash — ularning kutilmagan bo'lib qolishini to'xtatish. Sonning foizi — son marta foiz, son bo'lingan foiz emas. 50 ning 20 foizi 10, 50/20 emas. Tengsizlik faqat manfiyga ko'paytirganda yoki bo'lganda almashtiriladi. −2x > 6 dan x < −3 chiqadi, x > −3 emas."
+              "text": "Bir xil xatolar yangi ko'rinishda qaytadi. Ularni nomlash — ularning kutilmagan bo'lib qolishini to'xtatish. Sonning foizi — son marta foiz, son bo'lingan foiz emas. 50 ning 20 foizi 10, 50/20 emas. Tengsizlik faqat manfiyga ko'paytirganda yoki bo'lganda almashtiriladi. −2x > 6 dan x < −3 chiqadi, x > −3 emas."
             },
             {
               "type": "p",
@@ -35832,10 +35836,6 @@
             {
               "type": "p",
               "text": "Har bir qatorda sana, mavzu, nima qilganingiz, to'g'ri g'oya va qayta sinov sanasi bo'lishi kerak. Qayta sinov sanasisiz daftar — kundalik, asbob emas."
-            },
-            {
-              "type": "say",
-              "text": "Keyingi darsni yangi ma'ruza bilan emas, bitta daftar qatori bilan boshlang. Imtihon yaqinida tuzatish qamrovdan ustun."
             }
           ],
           "examples": [
@@ -35916,7 +35916,7 @@
             },
             {
               "en": "Calling every arithmetic slip a new topic. A flipped inequality, a diameter used as a radius, and a percent of the new amount are three named moves. They do not need three new chapters.",
-              "uz": "Har bir hisob sirpanishini yangi mavzu deyish. Almashtirilgan tengsizlik, radius o'rniga diametr va yangi miqdorning foizi — uchta nomlangan yurish. Ularga uchta yangi bob kerak emas."
+              "uz": "Har bir hisob sirpanishini yangi mavzu deyish. Almashtirilgan tengsizlik, radius o'rniga diametr va yangi miqdorning foizi — uchta nomlangan xato. Ularga uchta yangi bob kerak emas."
             }
           ],
           "practice": [
@@ -36716,8 +36716,8 @@
     },
     {
       "en": "slope",
-      "uz": "qiyalik",
-      "hint": "ko'tarilish / yugurish"
+      "uz": "burchak koeffitsienti",
+      "hint": "Δy / Δx; maktabda y = kx + b dagi k (ba'zan «qiyalik» deyiladi)"
     },
     {
       "en": "y-intercept",
@@ -36981,7 +36981,7 @@
           "(yangi − eski) / eski"
         ],
         [
-          "Qiyalik",
+          "Burchak koeffitsienti",
           "(y₂ − y₁) / (x₂ − x₁)"
         ],
         [
@@ -37068,9 +37068,9 @@
     },
     {
       "number": 7,
-      "domain": "Qiyalik",
+      "domain": "Burchak koeffitsienti",
       "promptEn": "What is the slope of the line through (−1, 2) and (3, 10)?",
-      "promptUz": "(−1, 2) va (3, 10) nuqtalardan o'tgan chiziqning qiyaligi necha?",
+      "promptUz": "(−1, 2) va (3, 10) nuqtalardan o'tgan chiziqning burchak koeffitsienti necha?",
       "choices": []
     },
     {

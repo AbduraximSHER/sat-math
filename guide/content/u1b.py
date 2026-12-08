@@ -235,7 +235,7 @@ L17 = Lesson(
         "Before you trust an answer, ask whether it moved the right way. More notebooks should cost more; more painters should need fewer days; a longer distance on the map should be a longer real distance. If the answer moved the wrong way, the proportion was set up upside down or as the wrong type. The SAT phrases to watch are 'at the same rate', 'is proportional to', 'varies directly' and 'varies inversely'.",
     ),
     explain_uz=(
-        "Proporsiya ikki kasr teng deydi. 3/4 = x/20 degani bir xil munosabat ikki o'lchamda. Ikki tomonni 20 ga ko'paytiring — sinf bu teskari kasr yurishini allaqachon biladi: x = 20 × 3/4 = 15. Diagonali bo'yicha ko'paytirish — tenglikning ikki yonida yozilgan o'sha fakt: 4x = 3 × 20, so'ng x = 60/4 = 15. Sinf qaysi rasmni qaytara olsa, o'shanisini ishlating.",
+        "Proporsiya ikki kasr teng deydi. 3/4 = x/20 degani bir xil munosabat ikki o'lchamda. Ikki tomonni 20 ga ko'paytiring — sinf teskari kasrga ko'paytirishni allaqachon biladi: x = 20 × 3/4 = 15. Diagonali bo'yicha ko'paytirish — tenglikning ikki yonida yozilgan o'sha fakt: 4x = 3 × 20, so'ng x = 60/4 = 15. Sinf qaysi rasmni qaytara olsa, o'shanisini ishlating.",
         "To'g'ri proporsiya: biri ikki baravar bo'lsa, ikkinchisi ham ikki baravar. Besh daftarning narxi 8 dollar, bittasining narxi 8/5 dollar, o'n beshtasining narxi 15 × 8/5 = 24 dollar. Narx/daftar kasri o'zgarmaydi.",
         "Teskari proporsiya: biri ikki baravar bo'lsa, ikkinchisi yarmiga tushadi. Ko'paytma o'zgarmaydi. To'rt bo'yoqchi 10 kun ishlasa, ish 4 × 10 = 40 bo'yoqchi-kun. Besh bo'yoqchi 40/5 = 8 kun ishlaydi. Ko'proq bo'yoqchi, kamroq kun. Buni to'g'ri deb olib (5/4) × 10 = 12.5 kun hisoblash vaqtni teskari tomonga yuboradi.",
         "SAT 'teskari' so'zini kam aytadi. U vaziyatni tasvirlaydi: ko'proq odam bo'lib bo'linadigan ish, tezroq yuriladigan safar, asosi uzunroq bo'lgan o'zgarmas yuza. Proporsiya yozishdan oldin so'rang: 'biri o'ssa, ikkinchisi o'sadimi?' Javob yo'q bo'lsa, siz o'zgarmas nisbatga emas, o'zgarmas ko'paytmaga qarayapsiz.",
@@ -396,7 +396,7 @@ L18 = Lesson(
     title_en="Exponent rules",
     title_uz="Daraja qoidalari",
     goal_en="Multiply and divide powers with the same base, raise a power to a power, and read a zero or negative exponent as a fraction move.",
-    goal_uz="Bir xil asosli darajalarni ko'paytirish va bo'lish, darajani darajaga ko'tarish va nol yoki manfiy darajani kasr yurishi deb o'qish.",
+    goal_uz="Bir xil asosli darajalarni ko'paytirish va bo'lish, darajani darajaga ko'tarish va nol yoki manfiy darajani kasr ko'rinishida o'qish.",
     prereq_en="Students know that 2³ means 2 × 2 × 2 and can simplify a fraction such as 1/8.",
     prereq_uz="O'quvchilar 2³ degani 2 × 2 × 2 ekanini biladi va 1/8 kabi kasrni qisqartira oladi.",
     teacher_en=(
@@ -437,7 +437,7 @@ L18 = Lesson(
             steps=(
                 ("The bases match, so add the exponents: 2³ × 2² = 2^(3+2) = 2⁵.", "Asoslar bir xil, demak ko'rsatkichlarni qo'shing: 2³ × 2² = 2^(3+2) = 2⁵."),
                 ("2⁵ means five factors of 2: 2 × 2 × 2 × 2 × 2.", "2⁵ degani beshta 2: 2 × 2 × 2 × 2 × 2."),
-                ("That product is 32. Adding the bases to get 4⁵ would be a different and wrong move.", "Ko'paytma 32. Asoslarni qo'shib 4⁵ olish boshqa va noto'g'ri yurish bo'lar edi."),
+                ("That product is 32. Adding the bases to get 4⁵ would be a different and wrong move.", "Ko'paytma 32. Asoslarni qo'shib 4⁵ olish boshqa amal va noto'g'ri bo'lar edi."),
             ),
             answer="32",
             checks=value("2**3 * 2**2", "32"),
@@ -525,7 +525,7 @@ L19 = Lesson(
     title_en="Square roots and simple radicals",
     title_uz="Kvadrat ildiz va oddiy radikallar",
     goal_en="Evaluate a perfect-square root, simplify a radical by pulling out squares, and add radicals only when the radicand matches.",
-    goal_uz="Mukammal kvadratning ildizini hisoblash, kvadratlarni tashqariga chiqarib radikalni soddalashtirish va radikallarni faqat ildiz osti bir xil bo'lganda qo'shish.",
+    goal_uz="To'la kvadratning ildizini hisoblash, to'la kvadratlarni tashqariga chiqarib ildizni soddalashtirish va ildizlarni faqat ildiz osti bir xil bo'lganda qo'shish.",
     prereq_en="Students can list the squares 1, 4, 9, 16, 25, 36, 49, 64, 81, 100 and can multiply fractions.",
     prereq_uz="O'quvchilar 1, 4, 9, 16, 25, 36, 49, 64, 81, 100 kvadratlarini sana oladi va kasrlarni ko'paytira oladi.",
     teacher_en=(
@@ -534,7 +534,7 @@ L19 = Lesson(
         "Insist on the positive root today. √49 is 7, not −7, when the symbol is written. The equation x² = 49 will bring both answers later.",
     ),
     teacher_uz=(
-        "√50 ni so'rashdan oldin √49 ni so'rang. Mukammal kvadrat — tayanch. So'ng √18 = √(9 × 2) yozing va 3 ni tashqariga chiqaring. Shundan keyingina √50 va √8 ni qo'shing, sinf nima uchun √50 + √8 bu √58 emasligini ko'rsin.",
+        "√50 ni so'rashdan oldin √49 ni so'rang. To'la kvadrat — tayanch. So'ng √18 = √(9 × 2) yozing va 3 ni tashqariga chiqaring. Shundan keyingina √50 va √8 ni qo'shing, sinf nima uchun √50 + √8 bu √58 emasligini ko'rsin.",
         "SAY: Ildiz ostida ko'paytma bo'lsa, kvadratni tashqariga chiqaramiz. Qo'shish esa boshqa ish: ildiz osti bir xil bo'lsa, oldidagi sonlar qo'shiladi. √50 + √8 bu √58 emas.",
         "Bugun musbat ildizda turing. Belgining o'zi yozilsa, √49 bu 7, −7 emas. x² = 49 tenglamasi ikkala javobni keyinroq olib keladi.",
     ),
@@ -546,10 +546,10 @@ L19 = Lesson(
         "The symbol itself returns one value, the nonnegative one. Later, the equation x² = 49 has two solutions, 7 and −7, because both square to 49. Do not import those two answers into a plain √49. On multiple choice, a distractor is often the unsimplified root, the sum of the numbers under the roots, or the negative.",
     ),
     explain_uz=(
-        "√a belgisi — kvadrati a ga teng bo'lgan manfiy bo'lmagan son. √49 = 7, chunki 7² = 49. √(4/9) = 2/3, chunki (2/3)² = 4/9. Ildiz ostidagi kasrning surati va maxraji mukammal kvadrat bo'lsa, ildizni yuqorida ham, pastda ham olish mumkin. Kub ildiz faqat 'qaysi sonni uch marta ko'paytirsam shu chiqadi' bo'lib keladi: ∛27 = 3.",
-        "Ildiz ostidagi sonda kvadrat ko'paytuvchi bo'lsa, o'sha kvadratni tashqariga chiqaring. √18 = √(9 × 2) = 3√2. √12 = √(4 × 3) = 2√3. √32 = √(16 × 2) = 4√2. Ildiz ostida 1 dan boshqa mukammal kvadrat qolmasin. SAT o'sha sodda ko'rinishni 'simplest radical form' deb ataydi.",
+        "√a belgisi — kvadrati a ga teng bo'lgan manfiy bo'lmagan son. √49 = 7, chunki 7² = 49. √(4/9) = 2/3, chunki (2/3)² = 4/9. Ildiz ostidagi kasrning surati va maxraji to'la kvadrat bo'lsa, ildizni yuqorida ham, pastda ham olish mumkin. Kub ildiz faqat 'qaysi sonni uch marta ko'paytirsam shu chiqadi' bo'lib keladi: ∛27 = 3.",
+        "Ildiz ostidagi sonda kvadrat ko'paytuvchi bo'lsa, o'sha kvadratni tashqariga chiqaring. √18 = √(9 × 2) = 3√2. √12 = √(4 × 3) = 2√3. √32 = √(16 × 2) = 4√2. Ildiz ostida 1 dan boshqa to'la kvadrat qolmasin. SAT o'sha sodda ko'rinishni 'simplest radical form' deb ataydi.",
         "F: √(ab) = √a × √b,    a va b manfiy bo'lmaganda",
-        "Radikallarni faqat ildiz osti bir xil bo'lgandan keyin qo'shasiz. √50 + √8 = √(25 × 2) + √(4 × 2) = 5√2 + 2√2 = 7√2. Bu 5x + 2x = 7x dagi yurish. √2 — umumiy o'xshash had. √50 + √8 bu √58 emas, xuddi 5x + 2y hech narsaning 7 tasi bo'lmaganidek.",
+        "Radikallarni faqat ildiz osti bir xil bo'lgandan keyin qo'shasiz. √50 + √8 = √(25 × 2) + √(4 × 2) = 5√2 + 2√2 = 7√2. Bu 5x + 2x = 7x bilan bir xil amal. √2 — umumiy o'xshash had. √50 + √8 bu √58 emas, xuddi 5x + 2y hech narsaning 7 tasi bo'lmaganidek.",
         "Belgining o'zi bitta qiymat qaytaradi, manfiy bo'lmaganini. Keyinroq x² = 49 tenglamaning ikki yechimi bor, 7 va −7, chunki ikkalasining kvadrati ham 49. O'sha ikki javobni oddiy √49 ga olib kirmang. Ko'p tanlovda chalg'ituvchi variant ko'pincha soddalashtirilmagan ildiz, ildiz ostidagi sonlarning yig'indisi yoki manfiy son bo'ladi.",
     ),
     examples=(

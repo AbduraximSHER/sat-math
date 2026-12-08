@@ -65,12 +65,12 @@ MINI = (
     ),
     MiniItem(
         number=7,
-        domain="Qiyalik",
+        domain="Burchak koeffitsienti",
         prompt_en="What is the slope of the line through (−1, 2) and (3, 10)?",
-        prompt_uz="(−1, 2) va (3, 10) nuqtalardan o'tgan chiziqning qiyaligi necha?",
+        prompt_uz="(−1, 2) va (3, 10) nuqtalardan o'tgan chiziqning burchak koeffitsienti necha?",
         answer="2",
         analysis_en="Rise = 10 − 2 = 8 and run = 3 − (−1) = 4. The slope is 8/4 = 2.",
-        analysis_uz="Ko'tarilish = 10 − 2 = 8 va yugurish = 3 − (−1) = 4. Qiyalik 8/4 = 2.",
+        analysis_uz="Δy = 10 − 2 = 8 va Δx = 3 − (−1) = 4. Burchak koeffitsienti 8/4 = 2.",
         checks=value("(10-2)/(3-(-1))", "2"),
     ),
     MiniItem(

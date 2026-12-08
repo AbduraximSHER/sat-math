@@ -99,7 +99,7 @@ export function SearchDialog() {
                 setActive(0);
               }}
               onKeyDown={onKeyDown}
-              placeholder="qiyalik, slope, 2.6, foiz…"
+              placeholder="slope, burchak koeffitsienti, 2.6, foiz…"
               className="h-14 w-full bg-transparent text-lg text-ink outline-none placeholder:text-ink-muted/70"
               role="combobox"
               aria-expanded={results.length > 0}

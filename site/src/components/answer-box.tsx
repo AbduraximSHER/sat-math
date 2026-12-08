@@ -4,6 +4,7 @@ import { Check, CircleAlert, Lightbulb, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { M } from "@/components/text";
 import type { Hint, Verdict } from "@/lib/answer-check";
+import { ReportButton } from "@/components/report-button";
 import { markSolutionSeen, recordBankResult, triesFor, TRIES_BEFORE_SOLUTION, useProgress } from "@/lib/progress";
 
 /** What to say when an answer is close but not in the accepted form. Uzbek first, English second. */
@@ -201,6 +202,7 @@ export function AnswerBox({
         </button>
       )}
       {solution && <SolutionPanel solution={solution} />}
+      <ReportButton key={`${code}:${id}`} kind="bank" refId={`${code}:${id}`} />
     </div>
   );
 }

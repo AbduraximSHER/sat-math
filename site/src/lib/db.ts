@@ -85,6 +85,15 @@ const SCHEMA = [
      created_at INTEGER NOT NULL,
      read_at INTEGER
    )`,
+  `CREATE TABLE IF NOT EXISTS reports (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     kind TEXT NOT NULL CHECK (kind IN ('bank', 'sat')),
+     ref TEXT NOT NULL,
+     text TEXT NOT NULL,
+     student_id INTEGER REFERENCES students(id) ON DELETE SET NULL,
+     created_at INTEGER NOT NULL,
+     resolved_at INTEGER
+   )`,
   `CREATE INDEX IF NOT EXISTS students_class ON students(class_id)`,
   `CREATE INDEX IF NOT EXISTS messages_student ON messages(student_id)`,
   `CREATE INDEX IF NOT EXISTS assignments_class ON assignments(class_id)`,

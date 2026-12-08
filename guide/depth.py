@@ -27,7 +27,7 @@ DEPTH: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
             "SAY: Ask out loud: distance from what to what? If the student cannot name both endpoints, they are not ready to compute.",
         ),
         (
-            "Modul — masofa, 'minusni tashlash' emas. |a − b| va |b − a| bir xil son; ichidagi tartib faqat chiziqlar yutgunga qadar ifodaning ishorasini o'zgartiradi.",
+            "Modul — masofa, 'minusni tashlash' emas. |a − b| va |b − a| bir xil son; ayirish tartibi faqat modul ichidagi ifodaning ishorasini o'zgartiradi, modul esa ishorani olib tashlaydi.",
             "Son o'qi savolida avval ikkala nuqtani belgilang. Kesma uzunligi — modul; yo'nalish emas.",
             "SAY: Baland ovozda so'rang: qayerdan qayergacha masofa? O'quvchi ikkala uchini ayta olmasa, hisoblashga hali erta.",
         ),
@@ -100,7 +100,7 @@ DEPTH: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
             "SAY: Before cross-multiplying, read the two ratios aloud with their nouns. If the nouns do not line up, rebuild the proportion instead of forcing the arithmetic.",
         ),
         (
-            "Proporsiya — ikkita teng nisbat. Chatishtirib ko'paytirish faqat ikkala nisbatda ot tartibi bir xil bo'lgach qonuniy. Teskari proporsiya ko'paytmasi doimiy: xy = k.",
+            "Proporsiya — ikkita teng nisbat. Ayqash ko'paytirish faqat ikkala nisbatda ot tartibi bir xil bo'lgach qonuniy. Teskari proporsiya ko'paytmasi doimiy: xy = k.",
             "F: a/b = c/d  ⇒  ad = bc",
             "Matnli masalada bo'shliqni har safar bir xil joydagi o'zgaruvchi qilib yozing. Bo'shliqni ko'chirish javobni ag'daradi.",
             "SAY: Chatishtirishdan oldin ikkala nisbatni otlari bilan baland o'qing. Otlar mos kelmasa, hisobni majburlamang — proporsiyani qayta quring.",
@@ -126,8 +126,8 @@ DEPTH: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
         ),
         (
             "Kvadrat ildiz — kvadrati ildiz ostidagi songa teng bo'lgan manfiy bo'lmagan son. a manfiy bo'lishi mumkin bo'lsa √(a²) = |a|, a emas. SAT da soha cheklovi ildizli tenglamalarda yashirinadi.",
-            "√(72) = √(36·2) = 6√2 — mukammal kvadratlarni ajratish, 'ildiz ostini 2 ga bo'lish' emas.",
-            "SAY: Soddalashtirishdan oldin so'rang: ildiz osti mukammal kvadratmi, mukammal kvadrat ko'paytuvchilimi, yoki yo'qmi?",
+            "√(72) = √(36·2) = 6√2 — to'la kvadratlarni ajratish, 'ildiz ostini 2 ga bo'lish' emas.",
+            "SAY: Soddalashtirishdan oldin so'rang: ildiz osti to'la kvadratmi, to'la kvadrat ko'paytuvchilimi, yoki yo'qmi?",
         ),
     ),
     "1.10": (
@@ -209,9 +209,9 @@ DEPTH: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
             "Parallel lines share slope; perpendicular lines have slopes that multiply to −1 (unless one is vertical). Read the stem for which relationship it wants before you compute.",
         ),
         (
-            "Qiyalik — bir chiziqdagi ikki nuqta orasidagi ko'tarilishning yugurishga nisbati: m = (y₂ − y₁)/(x₂ − x₁). Vertikal chiziqda qiyalik aniqlanmagan; gorizontalda 0. Bu ikki gap alohida tuzoq.",
+            "Burchak koeffitsienti — bir chiziqdagi ikki nuqta orasida y o'zgarishining x o'zgarishiga nisbati: m = (y₂ − y₁)/(x₂ − x₁). Vertikal chiziqda burchak koeffitsienti aniqlanmagan; gorizontalda 0. Bu ikki gap alohida tuzoq.",
             "F: y − y₁ = m(x − x₁) ·  y = mx + b",
-            "Parallel chiziqlar qiyalikni ulashadi; perpendikulyar chiziqlar qiyaliklari −1 ga ko'payadi (biri vertikal bo'lmasa). Hisoblashdan oldin savol qaysi munosabatni so'rashini o'qing.",
+            "Parallel chiziqlarning burchak koeffitsientlari teng; perpendikulyar chiziqlar burchak koeffitsientlarining ko'paytmasi −1 ga teng (agar ulardan biri vertikal bo'lmasa). Hisoblashdan oldin savol qaysi munosabatni so'rashini o'qing.",
         ),
     ),
     "2.7": (
@@ -329,7 +329,7 @@ DEPTH: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
             "SAY: Name the growth factor before you plug in t. If the student says 'plus 5%' instead of 'times 1.05', stop and rebuild the model.",
         ),
         (
-            "Eksponensial o'zgarish har davrda doimiy koeffitsientga ko'payadi: A = A₀ · rᵗ. Chiziqli o'zgarish doimiy qo'shadi. Savol qaysi birini tasvirlashini o'qish — savolning yarmi.",
+            "Eksponensial o'zgarish har davrda doimiy koeffitsientga ko'paytiriladi: A = A₀ · rᵗ. Chiziqli o'zgarish doimiy qo'shadi. Savol qaysi birini tasvirlashini o'qish — savolning yarmi.",
             "Chiziq va parabola (yoki eksponensial) juftlashgan nochiziqli sistemada nol, bir yoki ikki yechim bo'lishi mumkin. Desmosda chizish qonuniy va tez; baribir algebrani biling — rasmga ishonish uchun.",
             "SAY: t ni qo'yishdan oldin o'sish koeffitsientini nomlang. O'quvchi '1.05 ga ko'paytirish' o'rniga '5% qo'shish' desa, to'xtating va modelni qayta quring.",
         ),
@@ -342,7 +342,7 @@ DEPTH: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
         ),
         (
             "Kontekstdagi nisbatlar retsept, xarita, aralashma va tezlik ichida yashirinadi. Sonlardan oldin kasrga otlarni yozing. Otlar almashtirilgan to'g'ri hisob ham noto'g'ri.",
-            "Kontekstdagi proporsiyalar o'sha chatishtirish qoidasiga bo'ysinadi, lekin birliklar qisqarishi kerak. Birlik yorliqlarini qisqarguncha kasrda saqlang — ular algebraning qismi.",
+            "Kontekstdagi proporsiyalar o'sha ayqash ko'paytirish qoidasiga bo'ysinadi, lekin birliklar qisqarishi kerak. Birlik yorliqlarini qisqarguncha kasrda saqlang — ular algebraning qismi.",
             "SAY: Sonlarni yoping va faqat otlarni o'qing. O'quvchi nisbatni so'zda ayta olmasa, raqamlarga hali erta.",
         ),
     ),
@@ -353,7 +353,7 @@ DEPTH: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
             "SAY: Point with a finger to the exact cell or tick mark you will use. Vague pointing produces vague arithmetic.",
         ),
         (
-            "Jadval va grafik — qisqargan hikoyalar. Har qanday songa qaraguncha o'q yorliqlari va birliklarni o'qing. Grafikdan olingan qiyalik — shu birliklardagi ko'tarilish/yugurish.",
+            "Jadval va grafik — qisqargan hikoyalar. Har qanday songa qaraguncha o'q yorliqlari va birliklarni o'qing. Grafikdan olingan burchak koeffitsienti — shu birliklardagi Δy/Δx.",
             "Jadvalning ikki qatori tezlik bersa, o'sha ikkisini ishlating — uchinchisini o'ylab topmang. Jadvaldan tashqariga ekstrapolyatsiya uchun savol asoslagan aniq model kerak.",
             "SAY: Ishlatadigan katak yoki belgini barmoq bilan ko'rsating. Noaniq ko'rsatish noaniq hisob beradi.",
         ),

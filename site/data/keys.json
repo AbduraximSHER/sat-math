@@ -6289,7 +6289,7 @@
           "id": "078",
           "answer": "10890",
           "solutionEn": "Each year multiplies by 1.1: 9000 × 1.1^2 = 10890.",
-          "solutionUz": "Har yili 1.1 ga ko'payadi: 9000 × 1.1^2 = 10890.",
+          "solutionUz": "Har yili 1.1 ga ko'paytiriladi: 9000 × 1.1^2 = 10890.",
           "check": {
             "kind": "number",
             "value": "10890"
@@ -6310,7 +6310,7 @@
           "id": "080",
           "answer": "2250",
           "solutionEn": "Each year multiplies by 1.5: 1000 × 1.5^2 = 2250.",
-          "solutionUz": "Har yili 1.5 ga ko'payadi: 1000 × 1.5^2 = 2250.",
+          "solutionUz": "Har yili 1.5 ga ko'paytiriladi: 1000 × 1.5^2 = 2250.",
           "check": {
             "kind": "number",
             "value": "2250"
@@ -6331,7 +6331,7 @@
           "id": "082",
           "answer": "2205",
           "solutionEn": "Each year multiplies by 1.05: 2000 × 1.05^2 = 2205.",
-          "solutionUz": "Har yili 1.05 ga ko'payadi: 2000 × 1.05^2 = 2205.",
+          "solutionUz": "Har yili 1.05 ga ko'paytiriladi: 2000 × 1.05^2 = 2205.",
           "check": {
             "kind": "number",
             "value": "2205"
@@ -6352,7 +6352,7 @@
           "id": "084",
           "answer": "4320",
           "solutionEn": "Each year multiplies by 1.2: 3000 × 1.2^2 = 4320.",
-          "solutionUz": "Har yili 1.2 ga ko'payadi: 3000 × 1.2^2 = 4320.",
+          "solutionUz": "Har yili 1.2 ga ko'paytiriladi: 3000 × 1.2^2 = 4320.",
           "check": {
             "kind": "number",
             "value": "4320"
@@ -6373,7 +6373,7 @@
           "id": "086",
           "answer": "5324",
           "solutionEn": "Each year multiplies by 1.1: 4000 × 1.1^3 = 5324.",
-          "solutionUz": "Har yili 1.1 ga ko'payadi: 4000 × 1.1^3 = 5324.",
+          "solutionUz": "Har yili 1.1 ga ko'paytiriladi: 4000 × 1.1^3 = 5324.",
           "check": {
             "kind": "number",
             "value": "5324"
@@ -6394,7 +6394,7 @@
           "id": "088",
           "answer": "16875",
           "solutionEn": "Each year multiplies by 1.5: 5000 × 1.5^3 = 16875.",
-          "solutionUz": "Har yili 1.5 ga ko'payadi: 5000 × 1.5^3 = 16875.",
+          "solutionUz": "Har yili 1.5 ga ko'paytiriladi: 5000 × 1.5^3 = 16875.",
           "check": {
             "kind": "number",
             "value": "16875"
@@ -6415,7 +6415,7 @@
           "id": "090",
           "answer": "27783/4",
           "solutionEn": "Each year multiplies by 1.05: 6000 × 1.05^3 = 27783/4.",
-          "solutionUz": "Har yili 1.05 ga ko'payadi: 6000 × 1.05^3 = 27783/4.",
+          "solutionUz": "Har yili 1.05 ga ko'paytiriladi: 6000 × 1.05^3 = 27783/4.",
           "check": {
             "kind": "number",
             "value": "27783/4"
@@ -6425,7 +6425,7 @@
           "id": "091",
           "answer": "12096",
           "solutionEn": "Each year multiplies by 1.2: 7000 × 1.2^3 = 12096.",
-          "solutionUz": "Har yili 1.2 ga ko'payadi: 7000 × 1.2^3 = 12096.",
+          "solutionUz": "Har yili 1.2 ga ko'paytiriladi: 7000 × 1.2^3 = 12096.",
           "check": {
             "kind": "number",
             "value": "12096"
@@ -6435,7 +6435,7 @@
           "id": "092",
           "answer": "9680",
           "solutionEn": "Each year multiplies by 1.1: 8000 × 1.1^2 = 9680.",
-          "solutionUz": "Har yili 1.1 ga ko'payadi: 8000 × 1.1^2 = 9680.",
+          "solutionUz": "Har yili 1.1 ga ko'paytiriladi: 8000 × 1.1^2 = 9680.",
           "check": {
             "kind": "number",
             "value": "9680"
@@ -6445,7 +6445,7 @@
           "id": "093",
           "answer": "20250",
           "solutionEn": "Each year multiplies by 1.5: 9000 × 1.5^2 = 20250.",
-          "solutionUz": "Har yili 1.5 ga ko'payadi: 9000 × 1.5^2 = 20250.",
+          "solutionUz": "Har yili 1.5 ga ko'paytiriladi: 9000 × 1.5^2 = 20250.",
           "check": {
             "kind": "number",
             "value": "20250"
@@ -6455,7 +6455,7 @@
           "id": "094",
           "answer": "2205/2",
           "solutionEn": "Each year multiplies by 1.05: 1000 × 1.05^2 = 2205/2.",
-          "solutionUz": "Har yili 1.05 ga ko'payadi: 1000 × 1.05^2 = 2205/2.",
+          "solutionUz": "Har yili 1.05 ga ko'paytiriladi: 1000 × 1.05^2 = 2205/2.",
           "check": {
             "kind": "number",
             "value": "2205/2"
@@ -6465,7 +6465,7 @@
           "id": "095",
           "answer": "2880",
           "solutionEn": "Each year multiplies by 1.2: 2000 × 1.2^2 = 2880.",
-          "solutionUz": "Har yili 1.2 ga ko'payadi: 2000 × 1.2^2 = 2880.",
+          "solutionUz": "Har yili 1.2 ga ko'paytiriladi: 2000 × 1.2^2 = 2880.",
           "check": {
             "kind": "number",
             "value": "2880"
@@ -6475,7 +6475,7 @@
           "id": "096",
           "answer": "3993",
           "solutionEn": "Each year multiplies by 1.1: 3000 × 1.1^3 = 3993.",
-          "solutionUz": "Har yili 1.1 ga ko'payadi: 3000 × 1.1^3 = 3993.",
+          "solutionUz": "Har yili 1.1 ga ko'paytiriladi: 3000 × 1.1^3 = 3993.",
           "check": {
             "kind": "number",
             "value": "3993"
@@ -6485,7 +6485,7 @@
           "id": "097",
           "answer": "13500",
           "solutionEn": "Each year multiplies by 1.5: 4000 × 1.5^3 = 13500.",
-          "solutionUz": "Har yili 1.5 ga ko'payadi: 4000 × 1.5^3 = 13500.",
+          "solutionUz": "Har yili 1.5 ga ko'paytiriladi: 4000 × 1.5^3 = 13500.",
           "check": {
             "kind": "number",
             "value": "13500"
@@ -6495,7 +6495,7 @@
           "id": "098",
           "answer": "46305/8",
           "solutionEn": "Each year multiplies by 1.05: 5000 × 1.05^3 = 46305/8.",
-          "solutionUz": "Har yili 1.05 ga ko'payadi: 5000 × 1.05^3 = 46305/8.",
+          "solutionUz": "Har yili 1.05 ga ko'paytiriladi: 5000 × 1.05^3 = 46305/8.",
           "check": {
             "kind": "number",
             "value": "46305/8"
@@ -6505,7 +6505,7 @@
           "id": "099",
           "answer": "10368",
           "solutionEn": "Each year multiplies by 1.2: 6000 × 1.2^3 = 10368.",
-          "solutionUz": "Har yili 1.2 ga ko'payadi: 6000 × 1.2^3 = 10368.",
+          "solutionUz": "Har yili 1.2 ga ko'paytiriladi: 6000 × 1.2^3 = 10368.",
           "check": {
             "kind": "number",
             "value": "10368"
@@ -6515,7 +6515,7 @@
           "id": "100",
           "answer": "8470",
           "solutionEn": "Each year multiplies by 1.1: 7000 × 1.1^2 = 8470.",
-          "solutionUz": "Har yili 1.1 ga ko'payadi: 7000 × 1.1^2 = 8470.",
+          "solutionUz": "Har yili 1.1 ga ko'paytiriladi: 7000 × 1.1^2 = 8470.",
           "check": {
             "kind": "number",
             "value": "8470"
@@ -17218,22 +17218,22 @@
         {
           "answer": "2",
           "solutionEn": "Rise = 6 − 0 = 6 and run = 3 − 0 = 3. The slope is 6/3 = 2.",
-          "solutionUz": "Ko'tarilish = 6 − 0 = 6 va yugurish = 3 − 0 = 3. Qiyalik 6/3 = 2."
+          "solutionUz": "Δy = 6 − 0 = 6 va Δx = 3 − 0 = 3. Burchak koeffitsienti 6/3 = 2."
         },
         {
-          "answer": "Undefined. Qiyalik yo'q.",
+          "answer": "Undefined. Burchak koeffitsienti yo'q.",
           "solutionEn": "The x-coordinates are both 2, so the run is 0. Division by zero is undefined. The line is vertical.",
-          "solutionUz": "Ikkala x koordinata ham 2, demak yugurish 0. Nolga bo'lishning qiymati yo'q. Chiziq tik."
+          "solutionUz": "Ikkala x koordinata ham 2, demak Δx = 0. Nolga bo'lishning qiymati yo'q. Chiziq tik."
         },
         {
           "answer": "0",
           "solutionEn": "The rise is 4 − 4 = 0 and the run is 4. The slope is 0/4 = 0. The line is horizontal.",
-          "solutionUz": "Ko'tarilish 4 − 4 = 0, yugurish 4. Qiyalik 0/4 = 0. Chiziq gorizontal."
+          "solutionUz": "Δy = 4 − 4 = 0, Δx = 4. Burchak koeffitsienti 0/4 = 0. Chiziq gorizontal."
         },
         {
           "answer": "-3",
           "solutionEn": "Rise = −1 − 2 = −3 and run = 1 − 0 = 1. The slope is −3/1 = −3. The line falls as x grows.",
-          "solutionUz": "Ko'tarilish = −1 − 2 = −3 va yugurish = 1 − 0 = 1. Qiyalik −3/1 = −3. x o'sganda chiziq tushadi."
+          "solutionUz": "Δy = −1 − 2 = −3 va Δx = 1 − 0 = 1. Burchak koeffitsienti −3/1 = −3. x o'sganda chiziq tushadi."
         },
         {
           "answer": "-7",
@@ -17246,7 +17246,7 @@
           "id": "001",
           "answer": "−5",
           "solutionEn": "Rise = −7 − (−2) = −5. Run = −2 − (−3) = 1. Slope = −5/1.",
-          "solutionUz": "Ko'tarilish = −7 − (−2) = −5. Yugurish = −2 − (−3) = 1. Qiyalik = −5/1.",
+          "solutionUz": "Δy = −7 − (−2) = −5. Δx = −2 − (−3) = 1. Burchak koeffitsienti = −5/1.",
           "check": {
             "kind": "number",
             "value": "-5"
@@ -17256,7 +17256,7 @@
           "id": "002",
           "answer": "2",
           "solutionEn": "In y = mx + b the slope is the number in front of x: m = 2.",
-          "solutionUz": "y = mx + b ko'rinishida qiyalik x oldidagi son: m = 2.",
+          "solutionUz": "y = mx + b ko'rinishida burchak koeffitsienti x oldidagi son: m = 2.",
           "check": {
             "kind": "number",
             "value": "2"
@@ -17266,7 +17266,7 @@
           "id": "003",
           "answer": "−2",
           "solutionEn": "Rise = −5 − (−1) = −4. Run = 0 − (−2) = 2. Slope = −4/2 = −2.",
-          "solutionUz": "Ko'tarilish = −5 − (−1) = −4. Yugurish = 0 − (−2) = 2. Qiyalik = −4/2 = −2.",
+          "solutionUz": "Δy = −5 − (−1) = −4. Δx = 0 − (−2) = 2. Burchak koeffitsienti = −4/2 = −2.",
           "check": {
             "kind": "number",
             "value": "-2"
@@ -17286,7 +17286,7 @@
           "id": "005",
           "answer": "−1",
           "solutionEn": "Rise = −3 − 0 = −3. Run = 2 − (−1) = 3. Slope = −3/3 = −1.",
-          "solutionUz": "Ko'tarilish = −3 − 0 = −3. Yugurish = 2 − (−1) = 3. Qiyalik = −3/3 = −1.",
+          "solutionUz": "Δy = −3 − 0 = −3. Δx = 2 − (−1) = 3. Burchak koeffitsienti = −3/3 = −1.",
           "check": {
             "kind": "number",
             "value": "-1"
@@ -17296,7 +17296,7 @@
           "id": "006",
           "answer": "1/2",
           "solutionEn": "In y = mx + b the slope is the number in front of x: m = 1/2.",
-          "solutionUz": "y = mx + b ko'rinishida qiyalik x oldidagi son: m = 1/2.",
+          "solutionUz": "y = mx + b ko'rinishida burchak koeffitsienti x oldidagi son: m = 1/2.",
           "check": {
             "kind": "number",
             "value": "1/2"
@@ -17306,7 +17306,7 @@
           "id": "007",
           "answer": "−1/2",
           "solutionEn": "Rise = −1 − 1 = −2. Run = 4 − 0 = 4. Slope = −2/4 = −1/2.",
-          "solutionUz": "Ko'tarilish = −1 − 1 = −2. Yugurish = 4 − 0 = 4. Qiyalik = −2/4 = −1/2.",
+          "solutionUz": "Δy = −1 − 1 = −2. Δx = 4 − 0 = 4. Burchak koeffitsienti = −2/4 = −1/2.",
           "check": {
             "kind": "number",
             "value": "-1/2"
@@ -17326,7 +17326,7 @@
           "id": "009",
           "answer": "−1/5",
           "solutionEn": "Rise = 1 − 2 = −1. Run = 6 − 1 = 5. Slope = −1/5.",
-          "solutionUz": "Ko'tarilish = 1 − 2 = −1. Yugurish = 6 − 1 = 5. Qiyalik = −1/5.",
+          "solutionUz": "Δy = 1 − 2 = −1. Δx = 6 − 1 = 5. Burchak koeffitsienti = −1/5.",
           "check": {
             "kind": "number",
             "value": "-1/5"
@@ -17336,7 +17336,7 @@
           "id": "010",
           "answer": "−1",
           "solutionEn": "In y = mx + b the slope is the number in front of x: m = −1.",
-          "solutionUz": "y = mx + b ko'rinishida qiyalik x oldidagi son: m = −1.",
+          "solutionUz": "y = mx + b ko'rinishida burchak koeffitsienti x oldidagi son: m = −1.",
           "check": {
             "kind": "number",
             "value": "-1"
@@ -17346,7 +17346,7 @@
           "id": "011",
           "answer": "0",
           "solutionEn": "Rise = 3 − 3 = 0. Run = 8 − 2 = 6. Slope = 0/6 = 0.",
-          "solutionUz": "Ko'tarilish = 3 − 3 = 0. Yugurish = 8 − 2 = 6. Qiyalik = 0/6 = 0.",
+          "solutionUz": "Δy = 3 − 3 = 0. Δx = 8 − 2 = 6. Burchak koeffitsienti = 0/6 = 0.",
           "check": {
             "kind": "number",
             "value": "0"
@@ -17366,7 +17366,7 @@
           "id": "013",
           "answer": "1",
           "solutionEn": "Rise = 5 − 4 = 1. Run = 4 − 3 = 1. Slope = 1/1.",
-          "solutionUz": "Ko'tarilish = 5 − 4 = 1. Yugurish = 4 − 3 = 1. Qiyalik = 1/1.",
+          "solutionUz": "Δy = 5 − 4 = 1. Δx = 4 − 3 = 1. Burchak koeffitsienti = 1/1.",
           "check": {
             "kind": "number",
             "value": "1"
@@ -17376,7 +17376,7 @@
           "id": "014",
           "answer": "3",
           "solutionEn": "In y = mx + b the slope is the number in front of x: m = 3.",
-          "solutionUz": "y = mx + b ko'rinishida qiyalik x oldidagi son: m = 3.",
+          "solutionUz": "y = mx + b ko'rinishida burchak koeffitsienti x oldidagi son: m = 3.",
           "check": {
             "kind": "number",
             "value": "3"
@@ -17386,7 +17386,7 @@
           "id": "015",
           "answer": "1",
           "solutionEn": "Rise = 0 − (−2) = 2. Run = 6 − 4 = 2. Slope = 2/2 = 1.",
-          "solutionUz": "Ko'tarilish = 0 − (−2) = 2. Yugurish = 6 − 4 = 2. Qiyalik = 2/2 = 1.",
+          "solutionUz": "Δy = 0 − (−2) = 2. Δx = 6 − 4 = 2. Burchak koeffitsienti = 2/2 = 1.",
           "check": {
             "kind": "number",
             "value": "1"
@@ -17406,7 +17406,7 @@
           "id": "017",
           "answer": "1",
           "solutionEn": "Rise = 2 − (−1) = 3. Run = 8 − 5 = 3. Slope = 3/3 = 1.",
-          "solutionUz": "Ko'tarilish = 2 − (−1) = 3. Yugurish = 8 − 5 = 3. Qiyalik = 3/3 = 1.",
+          "solutionUz": "Δy = 2 − (−1) = 3. Δx = 8 − 5 = 3. Burchak koeffitsienti = 3/3 = 1.",
           "check": {
             "kind": "number",
             "value": "1"
@@ -17416,7 +17416,7 @@
           "id": "018",
           "answer": "−2",
           "solutionEn": "In y = mx + b the slope is the number in front of x: m = −2.",
-          "solutionUz": "y = mx + b ko'rinishida qiyalik x oldidagi son: m = −2.",
+          "solutionUz": "y = mx + b ko'rinishida burchak koeffitsienti x oldidagi son: m = −2.",
           "check": {
             "kind": "number",
             "value": "-2"
@@ -17426,7 +17426,7 @@
           "id": "019",
           "answer": "1",
           "solutionEn": "Rise = 4 − 0 = 4. Run = 1 − (−3) = 4. Slope = 4/4 = 1.",
-          "solutionUz": "Ko'tarilish = 4 − 0 = 4. Yugurish = 1 − (−3) = 4. Qiyalik = 4/4 = 1.",
+          "solutionUz": "Δy = 4 − 0 = 4. Δx = 1 − (−3) = 4. Burchak koeffitsienti = 4/4 = 1.",
           "check": {
             "kind": "number",
             "value": "1"
@@ -17446,7 +17446,7 @@
           "id": "021",
           "answer": "1",
           "solutionEn": "Rise = 6 − 1 = 5. Run = 3 − (−2) = 5. Slope = 5/5 = 1.",
-          "solutionUz": "Ko'tarilish = 6 − 1 = 5. Yugurish = 3 − (−2) = 5. Qiyalik = 5/5 = 1.",
+          "solutionUz": "Δy = 6 − 1 = 5. Δx = 3 − (−2) = 5. Burchak koeffitsienti = 5/5 = 1.",
           "check": {
             "kind": "number",
             "value": "1"
@@ -17456,7 +17456,7 @@
           "id": "022",
           "answer": "−1/3",
           "solutionEn": "In y = mx + b the slope is the number in front of x: m = −1/3.",
-          "solutionUz": "y = mx + b ko'rinishida qiyalik x oldidagi son: m = −1/3.",
+          "solutionUz": "y = mx + b ko'rinishida burchak koeffitsienti x oldidagi son: m = −1/3.",
           "check": {
             "kind": "number",
             "value": "-1/3"
@@ -17466,7 +17466,7 @@
           "id": "023",
           "answer": "−5/6",
           "solutionEn": "Rise = −3 − 2 = −5. Run = 5 − (−1) = 6. Slope = −5/6.",
-          "solutionUz": "Ko'tarilish = −3 − 2 = −5. Yugurish = 5 − (−1) = 6. Qiyalik = −5/6.",
+          "solutionUz": "Δy = −3 − 2 = −5. Δx = 5 − (−1) = 6. Burchak koeffitsienti = −5/6.",
           "check": {
             "kind": "number",
             "value": "-5/6"
@@ -17486,7 +17486,7 @@
           "id": "025",
           "answer": "−4",
           "solutionEn": "Rise = −1 − 3 = −4. Run = 1 − 0 = 1. Slope = −4/1.",
-          "solutionUz": "Ko'tarilish = −1 − 3 = −4. Yugurish = 1 − 0 = 1. Qiyalik = −4/1.",
+          "solutionUz": "Δy = −1 − 3 = −4. Δx = 1 − 0 = 1. Burchak koeffitsienti = −4/1.",
           "check": {
             "kind": "number",
             "value": "-4"
@@ -17496,7 +17496,7 @@
           "id": "026",
           "answer": "−3/2",
           "solutionEn": "Rise = 1 − 4 = −3. Run = 3 − 1 = 2. Slope = −3/2.",
-          "solutionUz": "Ko'tarilish = 1 − 4 = −3. Yugurish = 3 − 1 = 2. Qiyalik = −3/2.",
+          "solutionUz": "Δy = 1 − 4 = −3. Δx = 3 − 1 = 2. Burchak koeffitsienti = −3/2.",
           "check": {
             "kind": "number",
             "value": "-3/2"
@@ -17506,7 +17506,7 @@
           "id": "027",
           "answer": "−2/3",
           "solutionEn": "Rise = −4 − (−2) = −2. Run = 5 − 2 = 3. Slope = −2/3.",
-          "solutionUz": "Ko'tarilish = −4 − (−2) = −2. Yugurish = 5 − 2 = 3. Qiyalik = −2/3.",
+          "solutionUz": "Δy = −4 − (−2) = −2. Δx = 5 − 2 = 3. Burchak koeffitsienti = −2/3.",
           "check": {
             "kind": "number",
             "value": "-2/3"
@@ -17516,7 +17516,7 @@
           "id": "028",
           "answer": "−1/4",
           "solutionEn": "Rise = −2 − (−1) = −1. Run = 7 − 3 = 4. Slope = −1/4.",
-          "solutionUz": "Ko'tarilish = −2 − (−1) = −1. Yugurish = 7 − 3 = 4. Qiyalik = −1/4.",
+          "solutionUz": "Δy = −2 − (−1) = −1. Δx = 7 − 3 = 4. Burchak koeffitsienti = −1/4.",
           "check": {
             "kind": "number",
             "value": "-1/4"
@@ -17526,7 +17526,7 @@
           "id": "029",
           "answer": "2/5",
           "solutionEn": "Rise = 2 − 0 = 2. Run = 9 − 4 = 5. Slope = 2/5.",
-          "solutionUz": "Ko'tarilish = 2 − 0 = 2. Yugurish = 9 − 4 = 5. Qiyalik = 2/5.",
+          "solutionUz": "Δy = 2 − 0 = 2. Δx = 9 − 4 = 5. Burchak koeffitsienti = 2/5.",
           "check": {
             "kind": "number",
             "value": "2/5"
@@ -17536,7 +17536,7 @@
           "id": "030",
           "answer": "1/6",
           "solutionEn": "Rise = 2 − 1 = 1. Run = 11 − 5 = 6. Slope = 1/6.",
-          "solutionUz": "Ko'tarilish = 2 − 1 = 1. Yugurish = 11 − 5 = 6. Qiyalik = 1/6.",
+          "solutionUz": "Δy = 2 − 1 = 1. Δx = 11 − 5 = 6. Burchak koeffitsienti = 1/6.",
           "check": {
             "kind": "number",
             "value": "1/6"
@@ -17546,7 +17546,7 @@
           "id": "031",
           "answer": "2",
           "solutionEn": "Rise = 4 − 2 = 2. Run = −2 − (−3) = 1. Slope = 2/1.",
-          "solutionUz": "Ko'tarilish = 4 − 2 = 2. Yugurish = −2 − (−3) = 1. Qiyalik = 2/1.",
+          "solutionUz": "Δy = 4 − 2 = 2. Δx = −2 − (−3) = 1. Burchak koeffitsienti = 2/1.",
           "check": {
             "kind": "number",
             "value": "2"
@@ -17556,7 +17556,7 @@
           "id": "032",
           "answer": "3/2",
           "solutionEn": "Rise = 6 − 3 = 3. Run = 0 − (−2) = 2. Slope = 3/2.",
-          "solutionUz": "Ko'tarilish = 6 − 3 = 3. Yugurish = 0 − (−2) = 2. Qiyalik = 3/2.",
+          "solutionUz": "Δy = 6 − 3 = 3. Δx = 0 − (−2) = 2. Burchak koeffitsienti = 3/2.",
           "check": {
             "kind": "number",
             "value": "3/2"
@@ -17566,7 +17566,7 @@
           "id": "033",
           "answer": "−5/2",
           "solutionEn": "Solve for y: 2y = −5x − 1, so y = −(5/2)x − 1/2. The slope is −5/2.",
-          "solutionUz": "y ni ajrating: 2y = −5x − 1, demak y = −(5/2)x − 1/2. Qiyalik −5/2.",
+          "solutionUz": "y ni ajrating: 2y = −5x − 1, demak y = −(5/2)x − 1/2. Burchak koeffitsienti −5/2.",
           "check": {
             "kind": "number",
             "value": "-5/2"
@@ -17596,7 +17596,7 @@
           "id": "036",
           "answer": "−2",
           "solutionEn": "Solve for y: 3y = −6x + 6, so y = 2 − 2x. The slope is −2.",
-          "solutionUz": "y ni ajrating: 3y = −6x + 6, demak y = 2 − 2x. Qiyalik −2.",
+          "solutionUz": "y ni ajrating: 3y = −6x + 6, demak y = 2 − 2x. Burchak koeffitsienti −2.",
           "check": {
             "kind": "number",
             "value": "-2"
@@ -17626,7 +17626,7 @@
           "id": "039",
           "answer": "1/4",
           "solutionEn": "Solve for y: −4y = −x + 13, so y = (1/4)x − 13/4. The slope is 1/4.",
-          "solutionUz": "y ni ajrating: −4y = −x + 13, demak y = (1/4)x − 13/4. Qiyalik 1/4.",
+          "solutionUz": "y ni ajrating: −4y = −x + 13, demak y = (1/4)x − 13/4. Burchak koeffitsienti 1/4.",
           "check": {
             "kind": "number",
             "value": "1/4"
@@ -17656,7 +17656,7 @@
           "id": "042",
           "answer": "−2/5",
           "solutionEn": "Solve for y: 5y = −2x − 5, so y = −(2/5)x − 1. The slope is −2/5.",
-          "solutionUz": "y ni ajrating: 5y = −2x − 5, demak y = −(2/5)x − 1. Qiyalik −2/5.",
+          "solutionUz": "y ni ajrating: 5y = −2x − 5, demak y = −(2/5)x − 1. Burchak koeffitsienti −2/5.",
           "check": {
             "kind": "number",
             "value": "-2/5"
@@ -17686,7 +17686,7 @@
           "id": "045",
           "answer": "3/2",
           "solutionEn": "Solve for y: −2y = −3x + 2, so y = (3/2)x − 1. The slope is 3/2.",
-          "solutionUz": "y ni ajrating: −2y = −3x + 2, demak y = (3/2)x − 1. Qiyalik 3/2.",
+          "solutionUz": "y ni ajrating: −2y = −3x + 2, demak y = (3/2)x − 1. Burchak koeffitsienti 3/2.",
           "check": {
             "kind": "number",
             "value": "3/2"
@@ -17716,7 +17716,7 @@
           "id": "048",
           "answer": "−2/3",
           "solutionEn": "Solve for y: 6y = −4x + 9, so y = 3/2 − (2/3)x. The slope is −2/3.",
-          "solutionUz": "y ni ajrating: 6y = −4x + 9, demak y = 3/2 − (2/3)x. Qiyalik −2/3.",
+          "solutionUz": "y ni ajrating: 6y = −4x + 9, demak y = 3/2 − (2/3)x. Burchak koeffitsienti −2/3.",
           "check": {
             "kind": "number",
             "value": "-2/3"
@@ -17746,7 +17746,7 @@
           "id": "051",
           "answer": "−5/4",
           "solutionEn": "Solve for y: 4y = −5x + 16, so y = 4 − (5/4)x. The slope is −5/4.",
-          "solutionUz": "y ni ajrating: 4y = −5x + 16, demak y = 4 − (5/4)x. Qiyalik −5/4.",
+          "solutionUz": "y ni ajrating: 4y = −5x + 16, demak y = 4 − (5/4)x. Burchak koeffitsienti −5/4.",
           "check": {
             "kind": "number",
             "value": "-5/4"
@@ -17776,7 +17776,7 @@
           "id": "054",
           "answer": "2",
           "solutionEn": "Solve for y: −3y = −6x − 2, so y = 2x + 2/3. The slope is 2.",
-          "solutionUz": "y ni ajrating: −3y = −6x − 2, demak y = 2x + 2/3. Qiyalik 2.",
+          "solutionUz": "y ni ajrating: −3y = −6x − 2, demak y = 2x + 2/3. Burchak koeffitsienti 2.",
           "check": {
             "kind": "number",
             "value": "2"
@@ -17806,7 +17806,7 @@
           "id": "057",
           "answer": "−1/2",
           "solutionEn": "Solve for y: 2y = −x + 5, so y = 5/2 − (1/2)x. The slope is −1/2.",
-          "solutionUz": "y ni ajrating: 2y = −x + 5, demak y = 5/2 − (1/2)x. Qiyalik −1/2.",
+          "solutionUz": "y ni ajrating: 2y = −x + 5, demak y = 5/2 − (1/2)x. Burchak koeffitsienti −1/2.",
           "check": {
             "kind": "number",
             "value": "-1/2"
@@ -17836,7 +17836,7 @@
           "id": "060",
           "answer": "−2/3",
           "solutionEn": "Solve for y: 3y = −2x + 12, so y = 4 − (2/3)x. The slope is −2/3.",
-          "solutionUz": "y ni ajrating: 3y = −2x + 12, demak y = 4 − (2/3)x. Qiyalik −2/3.",
+          "solutionUz": "y ni ajrating: 3y = −2x + 12, demak y = 4 − (2/3)x. Burchak koeffitsienti −2/3.",
           "check": {
             "kind": "number",
             "value": "-2/3"
@@ -17866,7 +17866,7 @@
           "id": "063",
           "answer": "3/4",
           "solutionEn": "Solve for y: −4y = −3x − 6, so y = (3/4)x + 3/2. The slope is 3/4.",
-          "solutionUz": "y ni ajrating: −4y = −3x − 6, demak y = (3/4)x + 3/2. Qiyalik 3/4.",
+          "solutionUz": "y ni ajrating: −4y = −3x − 6, demak y = (3/4)x + 3/2. Burchak koeffitsienti 3/4.",
           "check": {
             "kind": "number",
             "value": "3/4"
@@ -17896,7 +17896,7 @@
           "id": "066",
           "answer": "−4/5",
           "solutionEn": "Solve for y: 5y = −4x + 1, so y = 1/5 − (4/5)x. The slope is −4/5.",
-          "solutionUz": "y ni ajrating: 5y = −4x + 1, demak y = 1/5 − (4/5)x. Qiyalik −4/5.",
+          "solutionUz": "y ni ajrating: 5y = −4x + 1, demak y = 1/5 − (4/5)x. Burchak koeffitsienti −4/5.",
           "check": {
             "kind": "number",
             "value": "-4/5"
@@ -17926,7 +17926,7 @@
           "id": "069",
           "answer": "5/2",
           "solutionEn": "Solve for y: −2y = −5x + 8, so y = (5/2)x − 4. The slope is 5/2.",
-          "solutionUz": "y ni ajrating: −2y = −5x + 8, demak y = (5/2)x − 4. Qiyalik 5/2.",
+          "solutionUz": "y ni ajrating: −2y = −5x + 8, demak y = (5/2)x − 4. Burchak koeffitsienti 5/2.",
           "check": {
             "kind": "number",
             "value": "5/2"
@@ -17956,7 +17956,7 @@
           "id": "072",
           "answer": "−1",
           "solutionEn": "Solve for y: 6y = −6x + 15, so y = 5/2 − x. The slope is −1.",
-          "solutionUz": "y ni ajrating: 6y = −6x + 15, demak y = 5/2 − x. Qiyalik −1.",
+          "solutionUz": "y ni ajrating: 6y = −6x + 15, demak y = 5/2 − x. Burchak koeffitsienti −1.",
           "check": {
             "kind": "number",
             "value": "-1"
@@ -17966,7 +17966,7 @@
           "id": "073",
           "answer": "1",
           "solutionEn": "Parallel lines have the same slope, 2. Then 1 = 2 × 0 + b, so b = 1.",
-          "solutionUz": "Parallel chiziqlarning qiyaligi bir xil: 2. Unda 1 = 2 × 0 + b, demak b = 1.",
+          "solutionUz": "Parallel chiziqlarning burchak koeffitsienti bir xil: 2. Unda 1 = 2 × 0 + b, demak b = 1.",
           "check": {
             "kind": "number",
             "value": "1"
@@ -17976,7 +17976,7 @@
           "id": "074",
           "answer": "−1/2",
           "solutionEn": "Perpendicular slopes multiply to −1: the slope is the negative reciprocal of 2, which is −1/2.",
-          "solutionUz": "Perpendikulyar chiziqlar qiyaliklarining ko'paytmasi −1: 2 ning teskari ishorali teskarisi −1/2.",
+          "solutionUz": "Perpendikulyar chiziqlar burchak koeffitsientlarining ko'paytmasi −1: 2 ning teskari ishorali teskarisi −1/2.",
           "check": {
             "kind": "number",
             "value": "-1/2"
@@ -17986,7 +17986,7 @@
           "id": "075",
           "answer": "65",
           "solutionEn": "The rate is the slope: (485 − 225)/(7 − 3) = 260/4 = 65.",
-          "solutionUz": "Soatbay haq — qiyalik: (485 − 225)/(7 − 3) = 260/4 = 65.",
+          "solutionUz": "Soatbay haq — burchak koeffitsienti: (485 − 225)/(7 − 3) = 260/4 = 65.",
           "check": {
             "kind": "number",
             "value": "65"
@@ -17996,7 +17996,7 @@
           "id": "076",
           "answer": "15",
           "solutionEn": "Parallel lines have the same slope, −3. Then 6 = −3 × 3 + b, so b = 15.",
-          "solutionUz": "Parallel chiziqlarning qiyaligi bir xil: −3. Unda 6 = −3 × 3 + b, demak b = 15.",
+          "solutionUz": "Parallel chiziqlarning burchak koeffitsienti bir xil: −3. Unda 6 = −3 × 3 + b, demak b = 15.",
           "check": {
             "kind": "number",
             "value": "15"
@@ -18006,7 +18006,7 @@
           "id": "077",
           "answer": "1/3",
           "solutionEn": "Perpendicular slopes multiply to −1: the slope is the negative reciprocal of −3, which is 1/3.",
-          "solutionUz": "Perpendikulyar chiziqlar qiyaliklarining ko'paytmasi −1: −3 ning teskari ishorali teskarisi 1/3.",
+          "solutionUz": "Perpendikulyar chiziqlar burchak koeffitsientlarining ko'paytmasi −1: −3 ning teskari ishorali teskarisi 1/3.",
           "check": {
             "kind": "number",
             "value": "1/3"
@@ -18016,7 +18016,7 @@
           "id": "078",
           "answer": "70",
           "solutionEn": "The rate is the slope: (480 − 130)/(6 − 1) = 350/5 = 70.",
-          "solutionUz": "Soatbay haq — qiyalik: (480 − 130)/(6 − 1) = 350/5 = 70.",
+          "solutionUz": "Soatbay haq — burchak koeffitsienti: (480 − 130)/(6 − 1) = 350/5 = 70.",
           "check": {
             "kind": "number",
             "value": "70"
@@ -18026,7 +18026,7 @@
           "id": "079",
           "answer": "4",
           "solutionEn": "Parallel lines have the same slope, 4. Then 0 = 4 × (−1) + b, so b = 4.",
-          "solutionUz": "Parallel chiziqlarning qiyaligi bir xil: 4. Unda 0 = 4 × (−1) + b, demak b = 4.",
+          "solutionUz": "Parallel chiziqlarning burchak koeffitsienti bir xil: 4. Unda 0 = 4 × (−1) + b, demak b = 4.",
           "check": {
             "kind": "number",
             "value": "4"
@@ -18036,7 +18036,7 @@
           "id": "080",
           "answer": "−2",
           "solutionEn": "Perpendicular slopes multiply to −1: the slope is the negative reciprocal of 1/2, which is −2.",
-          "solutionUz": "Perpendikulyar chiziqlar qiyaliklarining ko'paytmasi −1: 1/2 ning teskari ishorali teskarisi −2.",
+          "solutionUz": "Perpendikulyar chiziqlar burchak koeffitsientlarining ko'paytmasi −1: 1/2 ning teskari ishorali teskarisi −2.",
           "check": {
             "kind": "number",
             "value": "-2"
@@ -18046,7 +18046,7 @@
           "id": "081",
           "answer": "75",
           "solutionEn": "The rate is the slope: (615 − 240)/(7 − 2) = 375/5 = 75.",
-          "solutionUz": "Soatbay haq — qiyalik: (615 − 240)/(7 − 2) = 375/5 = 75.",
+          "solutionUz": "Soatbay haq — burchak koeffitsienti: (615 − 240)/(7 − 2) = 375/5 = 75.",
           "check": {
             "kind": "number",
             "value": "75"
@@ -18056,7 +18056,7 @@
           "id": "082",
           "answer": "7",
           "solutionEn": "Parallel lines have the same slope, −1. Then 5 = −1 × 2 + b, so b = 7.",
-          "solutionUz": "Parallel chiziqlarning qiyaligi bir xil: −1. Unda 5 = −1 × 2 + b, demak b = 7.",
+          "solutionUz": "Parallel chiziqlarning burchak koeffitsienti bir xil: −1. Unda 5 = −1 × 2 + b, demak b = 7.",
           "check": {
             "kind": "number",
             "value": "7"
@@ -18066,7 +18066,7 @@
           "id": "083",
           "answer": "−1/4",
           "solutionEn": "Perpendicular slopes multiply to −1: the slope is the negative reciprocal of 4, which is −1/4.",
-          "solutionUz": "Perpendikulyar chiziqlar qiyaliklarining ko'paytmasi −1: 4 ning teskari ishorali teskarisi −1/4.",
+          "solutionUz": "Perpendikulyar chiziqlar burchak koeffitsientlarining ko'paytmasi −1: 4 ning teskari ishorali teskarisi −1/4.",
           "check": {
             "kind": "number",
             "value": "-1/4"
@@ -18076,7 +18076,7 @@
           "id": "084",
           "answer": "80",
           "solutionEn": "The rate is the slope: (680 − 280)/(8 − 3) = 400/5 = 80.",
-          "solutionUz": "Soatbay haq — qiyalik: (680 − 280)/(8 − 3) = 400/5 = 80.",
+          "solutionUz": "Soatbay haq — burchak koeffitsienti: (680 − 280)/(8 − 3) = 400/5 = 80.",
           "check": {
             "kind": "number",
             "value": "80"
@@ -18086,7 +18086,7 @@
           "id": "085",
           "answer": "5",
           "solutionEn": "Parallel lines have the same slope, 3. Then −1 = 3 × (−2) + b, so b = 5.",
-          "solutionUz": "Parallel chiziqlarning qiyaligi bir xil: 3. Unda −1 = 3 × (−2) + b, demak b = 5.",
+          "solutionUz": "Parallel chiziqlarning burchak koeffitsienti bir xil: 3. Unda −1 = 3 × (−2) + b, demak b = 5.",
           "check": {
             "kind": "number",
             "value": "5"
@@ -18096,7 +18096,7 @@
           "id": "086",
           "answer": "3/2",
           "solutionEn": "Perpendicular slopes multiply to −1: the slope is the negative reciprocal of −2/3, which is 3/2.",
-          "solutionUz": "Perpendikulyar chiziqlar qiyaliklarining ko'paytmasi −1: −2/3 ning teskari ishorali teskarisi 3/2.",
+          "solutionUz": "Perpendikulyar chiziqlar burchak koeffitsientlarining ko'paytmasi −1: −2/3 ning teskari ishorali teskarisi 3/2.",
           "check": {
             "kind": "number",
             "value": "3/2"
@@ -18106,7 +18106,7 @@
           "id": "087",
           "answer": "25",
           "solutionEn": "The rate is the slope: (145 − 95)/(3 − 1) = 50/2 = 25.",
-          "solutionUz": "Soatbay haq — qiyalik: (145 − 95)/(3 − 1) = 50/2 = 25.",
+          "solutionUz": "Soatbay haq — burchak koeffitsienti: (145 − 95)/(3 − 1) = 50/2 = 25.",
           "check": {
             "kind": "number",
             "value": "25"
@@ -18116,7 +18116,7 @@
           "id": "088",
           "answer": "6",
           "solutionEn": "Parallel lines have the same slope, −2. Then 4 = −2 × 1 + b, so b = 6.",
-          "solutionUz": "Parallel chiziqlarning qiyaligi bir xil: −2. Unda 4 = −2 × 1 + b, demak b = 6.",
+          "solutionUz": "Parallel chiziqlarning burchak koeffitsienti bir xil: −2. Unda 4 = −2 × 1 + b, demak b = 6.",
           "check": {
             "kind": "number",
             "value": "6"
@@ -18126,7 +18126,7 @@
           "id": "089",
           "answer": "−1/5",
           "solutionEn": "Perpendicular slopes multiply to −1: the slope is the negative reciprocal of 5, which is −1/5.",
-          "solutionUz": "Perpendikulyar chiziqlar qiyaliklarining ko'paytmasi −1: 5 ning teskari ishorali teskarisi −1/5.",
+          "solutionUz": "Perpendikulyar chiziqlar burchak koeffitsientlarining ko'paytmasi −1: 5 ning teskari ishorali teskarisi −1/5.",
           "check": {
             "kind": "number",
             "value": "-1/5"
@@ -18136,7 +18136,7 @@
           "id": "090",
           "answer": "30",
           "solutionEn": "The rate is the slope: (220 − 160)/(4 − 2) = 60/2 = 30.",
-          "solutionUz": "Soatbay haq — qiyalik: (220 − 160)/(4 − 2) = 60/2 = 30.",
+          "solutionUz": "Soatbay haq — burchak koeffitsienti: (220 − 160)/(4 − 2) = 60/2 = 30.",
           "check": {
             "kind": "number",
             "value": "30"
@@ -18146,7 +18146,7 @@
           "id": "091",
           "answer": "−22",
           "solutionEn": "Parallel lines have the same slope, 5. Then −2 = 5 × 4 + b, so b = −22.",
-          "solutionUz": "Parallel chiziqlarning qiyaligi bir xil: 5. Unda −2 = 5 × 4 + b, demak b = −22.",
+          "solutionUz": "Parallel chiziqlarning burchak koeffitsienti bir xil: 5. Unda −2 = 5 × 4 + b, demak b = −22.",
           "check": {
             "kind": "number",
             "value": "-22"
@@ -18156,7 +18156,7 @@
           "id": "092",
           "answer": "−4/3",
           "solutionEn": "Perpendicular slopes multiply to −1: the slope is the negative reciprocal of 3/4, which is −4/3.",
-          "solutionUz": "Perpendikulyar chiziqlar qiyaliklarining ko'paytmasi −1: 3/4 ning teskari ishorali teskarisi −4/3.",
+          "solutionUz": "Perpendikulyar chiziqlar burchak koeffitsientlarining ko'paytmasi −1: 3/4 ning teskari ishorali teskarisi −4/3.",
           "check": {
             "kind": "number",
             "value": "-4/3"
@@ -18166,7 +18166,7 @@
           "id": "093",
           "answer": "35",
           "solutionEn": "The rate is the slope: (225 − 155)/(5 − 3) = 70/2 = 35.",
-          "solutionUz": "Soatbay haq — qiyalik: (225 − 155)/(5 − 3) = 70/2 = 35.",
+          "solutionUz": "Soatbay haq — burchak koeffitsienti: (225 − 155)/(5 − 3) = 70/2 = 35.",
           "check": {
             "kind": "number",
             "value": "35"
@@ -18176,7 +18176,7 @@
           "id": "094",
           "answer": "3",
           "solutionEn": "Parallel lines have the same slope, −4. Then 3 = −4 × 0 + b, so b = 3.",
-          "solutionUz": "Parallel chiziqlarning qiyaligi bir xil: −4. Unda 3 = −4 × 0 + b, demak b = 3.",
+          "solutionUz": "Parallel chiziqlarning burchak koeffitsienti bir xil: −4. Unda 3 = −4 × 0 + b, demak b = 3.",
           "check": {
             "kind": "number",
             "value": "3"
@@ -18186,7 +18186,7 @@
           "id": "095",
           "answer": "1/6",
           "solutionEn": "Perpendicular slopes multiply to −1: the slope is the negative reciprocal of −6, which is 1/6.",
-          "solutionUz": "Perpendikulyar chiziqlar qiyaliklarining ko'paytmasi −1: −6 ning teskari ishorali teskarisi 1/6.",
+          "solutionUz": "Perpendikulyar chiziqlar burchak koeffitsientlarining ko'paytmasi −1: −6 ning teskari ishorali teskarisi 1/6.",
           "check": {
             "kind": "number",
             "value": "1/6"
@@ -18196,7 +18196,7 @@
           "id": "096",
           "answer": "40",
           "solutionEn": "The rate is the slope: (240 − 120)/(4 − 1) = 120/3 = 40.",
-          "solutionUz": "Soatbay haq — qiyalik: (240 − 120)/(4 − 1) = 120/3 = 40.",
+          "solutionUz": "Soatbay haq — burchak koeffitsienti: (240 − 120)/(4 − 1) = 120/3 = 40.",
           "check": {
             "kind": "number",
             "value": "40"
@@ -18206,7 +18206,7 @@
           "id": "097",
           "answer": "−9",
           "solutionEn": "Parallel lines have the same slope, 2. Then −3 = 2 × 3 + b, so b = −9.",
-          "solutionUz": "Parallel chiziqlarning qiyaligi bir xil: 2. Unda −3 = 2 × 3 + b, demak b = −9.",
+          "solutionUz": "Parallel chiziqlarning burchak koeffitsienti bir xil: 2. Unda −3 = 2 × 3 + b, demak b = −9.",
           "check": {
             "kind": "number",
             "value": "-9"
@@ -18216,7 +18216,7 @@
           "id": "098",
           "answer": "5",
           "solutionEn": "Perpendicular slopes multiply to −1: the slope is the negative reciprocal of −1/5, which is 5.",
-          "solutionUz": "Perpendikulyar chiziqlar qiyaliklarining ko'paytmasi −1: −1/5 ning teskari ishorali teskarisi 5.",
+          "solutionUz": "Perpendikulyar chiziqlar burchak koeffitsientlarining ko'paytmasi −1: −1/5 ning teskari ishorali teskarisi 5.",
           "check": {
             "kind": "number",
             "value": "5"
@@ -18226,7 +18226,7 @@
           "id": "099",
           "answer": "45",
           "solutionEn": "The rate is the slope: (255 − 120)/(5 − 2) = 135/3 = 45.",
-          "solutionUz": "Soatbay haq — qiyalik: (255 − 120)/(5 − 2) = 135/3 = 45.",
+          "solutionUz": "Soatbay haq — burchak koeffitsienti: (255 − 120)/(5 − 2) = 135/3 = 45.",
           "check": {
             "kind": "number",
             "value": "45"
@@ -18236,7 +18236,7 @@
           "id": "100",
           "answer": "−1",
           "solutionEn": "Parallel lines have the same slope, −3. Then 2 = −3 × (−1) + b, so b = −1.",
-          "solutionUz": "Parallel chiziqlarning qiyaligi bir xil: −3. Unda 2 = −3 × (−1) + b, demak b = −1.",
+          "solutionUz": "Parallel chiziqlarning burchak koeffitsienti bir xil: −3. Unda 2 = −3 × (−1) + b, demak b = −1.",
           "check": {
             "kind": "number",
             "value": "-1"
@@ -20358,7 +20358,7 @@
           "id": "082",
           "answer": "−12",
           "solutionEn": "Slope = (−2 − 2)/(3 − 1) = −2. From x = 3 to 8 is 5 steps: −2 + −2 × 5 = −12.",
-          "solutionUz": "Qiyalik = (−2 − 2)/(3 − 1) = −2. x = 3 dan 8 gacha 5 qadam: −2 + −2 × 5 = −12.",
+          "solutionUz": "Burchak koeffitsienti = (−2 − 2)/(3 − 1) = −2. x = 3 dan 8 gacha 5 qadam: −2 + −2 × 5 = −12.",
           "check": {
             "kind": "number",
             "value": "-12"
@@ -20378,7 +20378,7 @@
           "id": "084",
           "answer": "48",
           "solutionEn": "Slope = (24 − 4)/(7 − 2) = 4. From x = 7 to 13 is 6 steps: 24 + 4 × 6 = 48.",
-          "solutionUz": "Qiyalik = (24 − 4)/(7 − 2) = 4. x = 7 dan 13 gacha 6 qadam: 24 + 4 × 6 = 48.",
+          "solutionUz": "Burchak koeffitsienti = (24 − 4)/(7 − 2) = 4. x = 7 dan 13 gacha 6 qadam: 24 + 4 × 6 = 48.",
           "check": {
             "kind": "number",
             "value": "48"
@@ -20398,7 +20398,7 @@
           "id": "086",
           "answer": "69",
           "solutionEn": "Slope = (34 − 14)/(7 − 3) = 5. From x = 7 to 14 is 7 steps: 34 + 5 × 7 = 69.",
-          "solutionUz": "Qiyalik = (34 − 14)/(7 − 3) = 5. x = 7 dan 14 gacha 7 qadam: 34 + 5 × 7 = 69.",
+          "solutionUz": "Burchak koeffitsienti = (34 − 14)/(7 − 3) = 5. x = 7 dan 14 gacha 7 qadam: 34 + 5 × 7 = 69.",
           "check": {
             "kind": "number",
             "value": "69"
@@ -20418,7 +20418,7 @@
           "id": "088",
           "answer": "−43",
           "solutionEn": "Slope = (−19 − (−10))/(7 − 4) = −3. From x = 7 to 15 is 8 steps: −19 + −3 × 8 = −43.",
-          "solutionUz": "Qiyalik = (−19 − (−10))/(7 − 4) = −3. x = 7 dan 15 gacha 8 qadam: −19 + −3 × 8 = −43.",
+          "solutionUz": "Burchak koeffitsienti = (−19 − (−10))/(7 − 4) = −3. x = 7 dan 15 gacha 8 qadam: −19 + −3 × 8 = −43.",
           "check": {
             "kind": "number",
             "value": "-43"
@@ -20438,7 +20438,7 @@
           "id": "090",
           "answer": "23",
           "solutionEn": "Slope = (14 − 8)/(3 − 1) = 3. From x = 3 to 6 is 3 steps: 14 + 3 × 3 = 23.",
-          "solutionUz": "Qiyalik = (14 − 8)/(3 − 1) = 3. x = 3 dan 6 gacha 3 qadam: 14 + 3 × 3 = 23.",
+          "solutionUz": "Burchak koeffitsienti = (14 − 8)/(3 − 1) = 3. x = 3 dan 6 gacha 3 qadam: 14 + 3 × 3 = 23.",
           "check": {
             "kind": "number",
             "value": "23"
@@ -20458,7 +20458,7 @@
           "id": "092",
           "answer": "19",
           "solutionEn": "Slope = (11 − 1)/(7 − 2) = 2. From x = 7 to 11 is 4 steps: 11 + 2 × 4 = 19.",
-          "solutionUz": "Qiyalik = (11 − 1)/(7 − 2) = 2. x = 7 dan 11 gacha 4 qadam: 11 + 2 × 4 = 19.",
+          "solutionUz": "Burchak koeffitsienti = (11 − 1)/(7 − 2) = 2. x = 7 dan 11 gacha 4 qadam: 11 + 2 × 4 = 19.",
           "check": {
             "kind": "number",
             "value": "19"
@@ -20478,7 +20478,7 @@
           "id": "094",
           "answer": "−24",
           "solutionEn": "Slope = (−14 − (−6))/(7 − 3) = −2. From x = 7 to 12 is 5 steps: −14 + −2 × 5 = −24.",
-          "solutionUz": "Qiyalik = (−14 − (−6))/(7 − 3) = −2. x = 7 dan 12 gacha 5 qadam: −14 + −2 × 5 = −24.",
+          "solutionUz": "Burchak koeffitsienti = (−14 − (−6))/(7 − 3) = −2. x = 7 dan 12 gacha 5 qadam: −14 + −2 × 5 = −24.",
           "check": {
             "kind": "number",
             "value": "-24"
@@ -20498,7 +20498,7 @@
           "id": "096",
           "answer": "55",
           "solutionEn": "Slope = (31 − 19)/(7 − 4) = 4. From x = 7 to 13 is 6 steps: 31 + 4 × 6 = 55.",
-          "solutionUz": "Qiyalik = (31 − 19)/(7 − 4) = 4. x = 7 dan 13 gacha 6 qadam: 31 + 4 × 6 = 55.",
+          "solutionUz": "Burchak koeffitsienti = (31 − 19)/(7 − 4) = 4. x = 7 dan 13 gacha 6 qadam: 31 + 4 × 6 = 55.",
           "check": {
             "kind": "number",
             "value": "55"
@@ -20518,7 +20518,7 @@
           "id": "098",
           "answer": "45",
           "solutionEn": "Slope = (10 − 0)/(3 − 1) = 5. From x = 3 to 10 is 7 steps: 10 + 5 × 7 = 45.",
-          "solutionUz": "Qiyalik = (10 − 0)/(3 − 1) = 5. x = 3 dan 10 gacha 7 qadam: 10 + 5 × 7 = 45.",
+          "solutionUz": "Burchak koeffitsienti = (10 − 0)/(3 − 1) = 5. x = 3 dan 10 gacha 7 qadam: 10 + 5 × 7 = 45.",
           "check": {
             "kind": "number",
             "value": "45"
@@ -20538,7 +20538,7 @@
           "id": "100",
           "answer": "−47",
           "solutionEn": "Slope = (−23 − (−8))/(7 − 2) = −3. From x = 7 to 15 is 8 steps: −23 + −3 × 8 = −47.",
-          "solutionUz": "Qiyalik = (−23 − (−8))/(7 − 2) = −3. x = 7 dan 15 gacha 8 qadam: −23 + −3 × 8 = −47.",
+          "solutionUz": "Burchak koeffitsienti = (−23 − (−8))/(7 − 2) = −3. x = 7 dan 15 gacha 8 qadam: −23 + −3 × 8 = −47.",
           "check": {
             "kind": "number",
             "value": "-47"
@@ -32739,7 +32739,7 @@
         {
           "answer": "-8",
           "solutionEn": "Change in y = slope × change in x = −4 × 2 = −8. The association is negative.",
-          "solutionUz": "y dagi o'zgarish = qiyalik × x dagi o'zgarish = −4 × 2 = −8. Bog'lanish manfiy."
+          "solutionUz": "y dagi o'zgarish = burchak koeffitsienti × x dagi o'zgarish = −4 × 2 = −8. Bog'lanish manfiy."
         },
         {
           "answer": "3",
@@ -32749,7 +32749,7 @@
         {
           "answer": "14",
           "solutionEn": "The slope is (10 − 2)/4 = 2, and the intercept is 2, so y = 2x + 2. At x = 6, y = 14.",
-          "solutionUz": "Qiyalik (10 − 2)/4 = 2 va kesishish 2, demak y = 2x + 2. x = 6 da y = 14."
+          "solutionUz": "Burchak koeffitsienti (10 − 2)/4 = 2, chiziq y o'qini 2 da kesadi, demak y = 2x + 2. x = 6 da y = 14."
         },
         {
           "answer": "9",
@@ -33142,7 +33142,7 @@
           "id": "039",
           "answer": "0.5",
           "solutionEn": "The slope is the change in y per unit of x: 0.5 dollars per month.",
-          "solutionUz": "Qiyalik — x bir birlikka oshganda y ning o'zgarishi: oyiga 0.5 dollar.",
+          "solutionUz": "Burchak koeffitsienti — x bir birlikka oshganda y ning o'zgarishi: oyiga 0.5 dollar.",
           "check": {
             "kind": "number",
             "value": "1/2"
@@ -33182,7 +33182,7 @@
           "id": "043",
           "answer": "2.5",
           "solutionEn": "The slope is the change in y per unit of x: 2.5 dollars per month.",
-          "solutionUz": "Qiyalik — x bir birlikka oshganda y ning o'zgarishi: oyiga 2.5 dollar.",
+          "solutionUz": "Burchak koeffitsienti — x bir birlikka oshganda y ning o'zgarishi: oyiga 2.5 dollar.",
           "check": {
             "kind": "number",
             "value": "5/2"
@@ -33222,7 +33222,7 @@
           "id": "047",
           "answer": "1.5",
           "solutionEn": "The slope is the change in y per unit of x: 1.5 dollars per month.",
-          "solutionUz": "Qiyalik — x bir birlikka oshganda y ning o'zgarishi: oyiga 1.5 dollar.",
+          "solutionUz": "Burchak koeffitsienti — x bir birlikka oshganda y ning o'zgarishi: oyiga 1.5 dollar.",
           "check": {
             "kind": "number",
             "value": "3/2"
@@ -33402,7 +33402,7 @@
           "id": "065",
           "answer": "77",
           "solutionEn": "Slope = (45 − 29)/(10 − 6) = 4. y = 45 + 4 × (18 − 10) = 77.",
-          "solutionUz": "Qiyalik = (45 − 29)/(10 − 6) = 4. y = 45 + 4 × (18 − 10) = 77.",
+          "solutionUz": "Burchak koeffitsienti = (45 − 29)/(10 − 6) = 4. y = 45 + 4 × (18 − 10) = 77.",
           "check": {
             "kind": "number",
             "value": "77"
@@ -33422,7 +33422,7 @@
           "id": "067",
           "answer": "13",
           "solutionEn": "Slope = (11 − 9)/(6 − 2) = 1/2. y = 11 + 1/2 × (10 − 6) = 13.",
-          "solutionUz": "Qiyalik = (11 − 9)/(6 − 2) = 1/2. y = 11 + 1/2 × (10 − 6) = 13.",
+          "solutionUz": "Burchak koeffitsienti = (11 − 9)/(6 − 2) = 1/2. y = 11 + 1/2 × (10 − 6) = 13.",
           "check": {
             "kind": "number",
             "value": "13"
@@ -33442,7 +33442,7 @@
           "id": "069",
           "answer": "81",
           "solutionEn": "Slope = (51 − 31)/(8 − 4) = 5. y = 51 + 5 × (14 − 8) = 81.",
-          "solutionUz": "Qiyalik = (51 − 31)/(8 − 4) = 5. y = 51 + 5 × (14 − 8) = 81.",
+          "solutionUz": "Burchak koeffitsienti = (51 − 31)/(8 − 4) = 5. y = 51 + 5 × (14 − 8) = 81.",
           "check": {
             "kind": "number",
             "value": "81"
@@ -33462,7 +33462,7 @@
           "id": "071",
           "answer": "−22",
           "solutionEn": "Slope = (−6 − 2)/(10 − 6) = −2. y = −6 + −2 × (18 − 10) = −22.",
-          "solutionUz": "Qiyalik = (−6 − 2)/(10 − 6) = −2. y = −6 + −2 × (18 − 10) = −22.",
+          "solutionUz": "Burchak koeffitsienti = (−6 − 2)/(10 − 6) = −2. y = −6 + −2 × (18 − 10) = −22.",
           "check": {
             "kind": "number",
             "value": "-22"
@@ -33482,7 +33482,7 @@
           "id": "073",
           "answer": "37",
           "solutionEn": "Slope = (25 − 13)/(6 − 2) = 3. y = 25 + 3 × (10 − 6) = 37.",
-          "solutionUz": "Qiyalik = (25 − 13)/(6 − 2) = 3. y = 25 + 3 × (10 − 6) = 37.",
+          "solutionUz": "Burchak koeffitsienti = (25 − 13)/(6 − 2) = 3. y = 25 + 3 × (10 − 6) = 37.",
           "check": {
             "kind": "number",
             "value": "37"
@@ -33502,7 +33502,7 @@
           "id": "075",
           "answer": "38",
           "solutionEn": "Slope = (26 − 18)/(8 − 4) = 2. y = 26 + 2 × (14 − 8) = 38.",
-          "solutionUz": "Qiyalik = (26 − 18)/(8 − 4) = 2. y = 26 + 2 × (14 − 8) = 38.",
+          "solutionUz": "Burchak koeffitsienti = (26 − 18)/(8 − 4) = 2. y = 26 + 2 × (14 − 8) = 38.",
           "check": {
             "kind": "number",
             "value": "38"
@@ -33522,7 +33522,7 @@
           "id": "077",
           "answer": "85",
           "solutionEn": "Slope = (53 − 37)/(10 − 6) = 4. y = 53 + 4 × (18 − 10) = 85.",
-          "solutionUz": "Qiyalik = (53 − 37)/(10 − 6) = 4. y = 53 + 4 × (18 − 10) = 85.",
+          "solutionUz": "Burchak koeffitsienti = (53 − 37)/(10 − 6) = 4. y = 53 + 4 × (18 − 10) = 85.",
           "check": {
             "kind": "number",
             "value": "85"
@@ -33542,7 +33542,7 @@
           "id": "079",
           "answer": "11",
           "solutionEn": "Slope = (9 − 7)/(6 − 2) = 1/2. y = 9 + 1/2 × (10 − 6) = 11.",
-          "solutionUz": "Qiyalik = (9 − 7)/(6 − 2) = 1/2. y = 9 + 1/2 × (10 − 6) = 11.",
+          "solutionUz": "Burchak koeffitsienti = (9 − 7)/(6 − 2) = 1/2. y = 9 + 1/2 × (10 − 6) = 11.",
           "check": {
             "kind": "number",
             "value": "11"
@@ -33562,7 +33562,7 @@
           "id": "081",
           "answer": "79",
           "solutionEn": "Slope = (49 − 29)/(8 − 4) = 5. y = 49 + 5 × (14 − 8) = 79.",
-          "solutionUz": "Qiyalik = (49 − 29)/(8 − 4) = 5. y = 49 + 5 × (14 − 8) = 79.",
+          "solutionUz": "Burchak koeffitsienti = (49 − 29)/(8 − 4) = 5. y = 49 + 5 × (14 − 8) = 79.",
           "check": {
             "kind": "number",
             "value": "79"
@@ -33582,7 +33582,7 @@
           "id": "083",
           "answer": "−24",
           "solutionEn": "Slope = (−8 − 0)/(10 − 6) = −2. y = −8 + −2 × (18 − 10) = −24.",
-          "solutionUz": "Qiyalik = (−8 − 0)/(10 − 6) = −2. y = −8 + −2 × (18 − 10) = −24.",
+          "solutionUz": "Burchak koeffitsienti = (−8 − 0)/(10 − 6) = −2. y = −8 + −2 × (18 − 10) = −24.",
           "check": {
             "kind": "number",
             "value": "-24"
@@ -33602,7 +33602,7 @@
           "id": "085",
           "answer": "35",
           "solutionEn": "Slope = (23 − 11)/(6 − 2) = 3. y = 23 + 3 × (10 − 6) = 35.",
-          "solutionUz": "Qiyalik = (23 − 11)/(6 − 2) = 3. y = 23 + 3 × (10 − 6) = 35.",
+          "solutionUz": "Burchak koeffitsienti = (23 − 11)/(6 − 2) = 3. y = 23 + 3 × (10 − 6) = 35.",
           "check": {
             "kind": "number",
             "value": "35"
@@ -33622,7 +33622,7 @@
           "id": "087",
           "answer": "36",
           "solutionEn": "Slope = (24 − 16)/(8 − 4) = 2. y = 24 + 2 × (14 − 8) = 36.",
-          "solutionUz": "Qiyalik = (24 − 16)/(8 − 4) = 2. y = 24 + 2 × (14 − 8) = 36.",
+          "solutionUz": "Burchak koeffitsienti = (24 − 16)/(8 − 4) = 2. y = 24 + 2 × (14 − 8) = 36.",
           "check": {
             "kind": "number",
             "value": "36"
@@ -33642,7 +33642,7 @@
           "id": "089",
           "answer": "83",
           "solutionEn": "Slope = (51 − 35)/(10 − 6) = 4. y = 51 + 4 × (18 − 10) = 83.",
-          "solutionUz": "Qiyalik = (51 − 35)/(10 − 6) = 4. y = 51 + 4 × (18 − 10) = 83.",
+          "solutionUz": "Burchak koeffitsienti = (51 − 35)/(10 − 6) = 4. y = 51 + 4 × (18 − 10) = 83.",
           "check": {
             "kind": "number",
             "value": "83"
@@ -33662,7 +33662,7 @@
           "id": "091",
           "answer": "19",
           "solutionEn": "Slope = (17 − 15)/(6 − 2) = 1/2. y = 17 + 1/2 × (10 − 6) = 19.",
-          "solutionUz": "Qiyalik = (17 − 15)/(6 − 2) = 1/2. y = 17 + 1/2 × (10 − 6) = 19.",
+          "solutionUz": "Burchak koeffitsienti = (17 − 15)/(6 − 2) = 1/2. y = 17 + 1/2 × (10 − 6) = 19.",
           "check": {
             "kind": "number",
             "value": "19"
@@ -33672,7 +33672,7 @@
           "id": "092",
           "answer": "77",
           "solutionEn": "Slope = (47 − 27)/(8 − 4) = 5. y = 47 + 5 × (14 − 8) = 77.",
-          "solutionUz": "Qiyalik = (47 − 27)/(8 − 4) = 5. y = 47 + 5 × (14 − 8) = 77.",
+          "solutionUz": "Burchak koeffitsienti = (47 − 27)/(8 − 4) = 5. y = 47 + 5 × (14 − 8) = 77.",
           "check": {
             "kind": "number",
             "value": "77"
@@ -33692,7 +33692,7 @@
           "id": "094",
           "answer": "−26",
           "solutionEn": "Slope = (−10 − (−2))/(10 − 6) = −2. y = −10 + −2 × (18 − 10) = −26.",
-          "solutionUz": "Qiyalik = (−10 − (−2))/(10 − 6) = −2. y = −10 + −2 × (18 − 10) = −26.",
+          "solutionUz": "Burchak koeffitsienti = (−10 − (−2))/(10 − 6) = −2. y = −10 + −2 × (18 − 10) = −26.",
           "check": {
             "kind": "number",
             "value": "-26"
@@ -33712,7 +33712,7 @@
           "id": "096",
           "answer": "43",
           "solutionEn": "Slope = (31 − 19)/(6 − 2) = 3. y = 31 + 3 × (10 − 6) = 43.",
-          "solutionUz": "Qiyalik = (31 − 19)/(6 − 2) = 3. y = 31 + 3 × (10 − 6) = 43.",
+          "solutionUz": "Burchak koeffitsienti = (31 − 19)/(6 − 2) = 3. y = 31 + 3 × (10 − 6) = 43.",
           "check": {
             "kind": "number",
             "value": "43"
@@ -33732,7 +33732,7 @@
           "id": "098",
           "answer": "34",
           "solutionEn": "Slope = (22 − 14)/(8 − 4) = 2. y = 22 + 2 × (14 − 8) = 34.",
-          "solutionUz": "Qiyalik = (22 − 14)/(8 − 4) = 2. y = 22 + 2 × (14 − 8) = 34.",
+          "solutionUz": "Burchak koeffitsienti = (22 − 14)/(8 − 4) = 2. y = 22 + 2 × (14 − 8) = 34.",
           "check": {
             "kind": "number",
             "value": "34"
@@ -33752,7 +33752,7 @@
           "id": "100",
           "answer": "81",
           "solutionEn": "Slope = (49 − 33)/(10 − 6) = 4. y = 49 + 4 × (18 − 10) = 81.",
-          "solutionUz": "Qiyalik = (49 − 33)/(10 − 6) = 4. y = 49 + 4 × (18 − 10) = 81.",
+          "solutionUz": "Burchak koeffitsienti = (49 − 33)/(10 − 6) = 4. y = 49 + 4 × (18 − 10) = 81.",
           "check": {
             "kind": "number",
             "value": "81"
@@ -37736,7 +37736,7 @@
           "id": "081",
           "answer": "9",
           "solutionEn": "Areas scale by the square of the scale factor: 4 × (3/2)² = 4 × 9/4 = 9.",
-          "solutionUz": "Yuzlar masshtabning kvadratiga ko'payadi: 4 × (3/2)² = 4 × 9/4 = 9.",
+          "solutionUz": "Yuzlar masshtabning kvadratiga ko'paytiriladi: 4 × (3/2)² = 4 × 9/4 = 9.",
           "check": {
             "kind": "number",
             "value": "9"
@@ -37756,7 +37756,7 @@
           "id": "083",
           "answer": "256",
           "solutionEn": "Areas scale by the square of the scale factor: 16 × (4)² = 16 × 16 = 256.",
-          "solutionUz": "Yuzlar masshtabning kvadratiga ko'payadi: 16 × (4)² = 16 × 16 = 256.",
+          "solutionUz": "Yuzlar masshtabning kvadratiga ko'paytiriladi: 16 × (4)² = 16 × 16 = 256.",
           "check": {
             "kind": "number",
             "value": "256"
@@ -37776,7 +37776,7 @@
           "id": "085",
           "answer": "175",
           "solutionEn": "Areas scale by the square of the scale factor: 28 × (5/2)² = 28 × 25/4 = 175.",
-          "solutionUz": "Yuzlar masshtabning kvadratiga ko'payadi: 28 × (5/2)² = 28 × 25/4 = 175.",
+          "solutionUz": "Yuzlar masshtabning kvadratiga ko'paytiriladi: 28 × (5/2)² = 28 × 25/4 = 175.",
           "check": {
             "kind": "number",
             "value": "175"
@@ -37796,7 +37796,7 @@
           "id": "087",
           "answer": "1000",
           "solutionEn": "Areas scale by the square of the scale factor: 40 × (5)² = 40 × 25 = 1000.",
-          "solutionUz": "Yuzlar masshtabning kvadratiga ko'payadi: 40 × (5)² = 40 × 25 = 1000.",
+          "solutionUz": "Yuzlar masshtabning kvadratiga ko'paytiriladi: 40 × (5)² = 40 × 25 = 1000.",
           "check": {
             "kind": "number",
             "value": "1000"
@@ -37816,7 +37816,7 @@
           "id": "089",
           "answer": "16",
           "solutionEn": "Areas scale by the square of the scale factor: 4 × (2)² = 4 × 4 = 16.",
-          "solutionUz": "Yuzlar masshtabning kvadratiga ko'payadi: 4 × (2)² = 4 × 4 = 16.",
+          "solutionUz": "Yuzlar masshtabning kvadratiga ko'paytiriladi: 4 × (2)² = 4 × 4 = 16.",
           "check": {
             "kind": "number",
             "value": "16"
@@ -37836,7 +37836,7 @@
           "id": "091",
           "answer": "144",
           "solutionEn": "Areas scale by the square of the scale factor: 16 × (3)² = 16 × 9 = 144.",
-          "solutionUz": "Yuzlar masshtabning kvadratiga ko'payadi: 16 × (3)² = 16 × 9 = 144.",
+          "solutionUz": "Yuzlar masshtabning kvadratiga ko'paytiriladi: 16 × (3)² = 16 × 9 = 144.",
           "check": {
             "kind": "number",
             "value": "144"
@@ -37856,7 +37856,7 @@
           "id": "093",
           "answer": "63",
           "solutionEn": "Areas scale by the square of the scale factor: 28 × (3/2)² = 28 × 9/4 = 63.",
-          "solutionUz": "Yuzlar masshtabning kvadratiga ko'payadi: 28 × (3/2)² = 28 × 9/4 = 63.",
+          "solutionUz": "Yuzlar masshtabning kvadratiga ko'paytiriladi: 28 × (3/2)² = 28 × 9/4 = 63.",
           "check": {
             "kind": "number",
             "value": "63"
@@ -37876,7 +37876,7 @@
           "id": "095",
           "answer": "640",
           "solutionEn": "Areas scale by the square of the scale factor: 40 × (4)² = 40 × 16 = 640.",
-          "solutionUz": "Yuzlar masshtabning kvadratiga ko'payadi: 40 × (4)² = 40 × 16 = 640.",
+          "solutionUz": "Yuzlar masshtabning kvadratiga ko'paytiriladi: 40 × (4)² = 40 × 16 = 640.",
           "check": {
             "kind": "number",
             "value": "640"
@@ -37886,7 +37886,7 @@
           "id": "096",
           "answer": "25",
           "solutionEn": "Areas scale by the square of the scale factor: 4 × (5/2)² = 4 × 25/4 = 25.",
-          "solutionUz": "Yuzlar masshtabning kvadratiga ko'payadi: 4 × (5/2)² = 4 × 25/4 = 25.",
+          "solutionUz": "Yuzlar masshtabning kvadratiga ko'paytiriladi: 4 × (5/2)² = 4 × 25/4 = 25.",
           "check": {
             "kind": "number",
             "value": "25"
@@ -37906,7 +37906,7 @@
           "id": "098",
           "answer": "400",
           "solutionEn": "Areas scale by the square of the scale factor: 16 × (5)² = 16 × 25 = 400.",
-          "solutionUz": "Yuzlar masshtabning kvadratiga ko'payadi: 16 × (5)² = 16 × 25 = 400.",
+          "solutionUz": "Yuzlar masshtabning kvadratiga ko'paytiriladi: 16 × (5)² = 16 × 25 = 400.",
           "check": {
             "kind": "number",
             "value": "400"
@@ -37916,7 +37916,7 @@
           "id": "099",
           "answer": "112",
           "solutionEn": "Areas scale by the square of the scale factor: 28 × (2)² = 28 × 4 = 112.",
-          "solutionUz": "Yuzlar masshtabning kvadratiga ko'payadi: 28 × (2)² = 28 × 4 = 112.",
+          "solutionUz": "Yuzlar masshtabning kvadratiga ko'paytiriladi: 28 × (2)² = 28 × 4 = 112.",
           "check": {
             "kind": "number",
             "value": "112"
@@ -47409,7 +47409,7 @@
       "number": 7,
       "answer": "2",
       "analysisEn": "Rise = 10 − 2 = 8 and run = 3 − (−1) = 4. The slope is 8/4 = 2.",
-      "analysisUz": "Ko'tarilish = 10 − 2 = 8 va yugurish = 3 − (−1) = 4. Qiyalik 8/4 = 2.",
+      "analysisUz": "Δy = 10 − 2 = 8 va Δx = 3 − (−1) = 4. Burchak koeffitsienti 8/4 = 2.",
       "check": {
         "kind": "number",
         "value": "2"

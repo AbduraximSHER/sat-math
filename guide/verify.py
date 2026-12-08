@@ -268,7 +268,7 @@ def _one(answer: str, check: Check, where: str, errors: list[str]) -> None:
 
     if check.kind == "vertical":
         lowered = answer.lower()
-        if "undefined" not in lowered or "qiyalik yo'q" not in lowered:
+        if "undefined" not in lowered or "burchak koeffitsienti yo'q" not in lowered:
             errors.append(f"{where}: vertical slope must be named in both languages")
         return
 
