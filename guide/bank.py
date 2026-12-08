@@ -825,11 +825,11 @@ def g_words(k: int) -> dict:
     number = 3 + ((k // 60) % 20)
     total = 3 * number - gap
     return item(
-        f"Three times a number, decreased by {gap}, is {total}. What is the number?",
-        f"Sonning uch baravaridan {gap} ayirilsa, {total} chiqadi. Son necha?",
+        f"Three times a number, decreased by {gap}, is {num(total)}. What is the number?",
+        f"Sonning uch baravaridan {gap} ayirilsa, {num(total)} chiqadi. Son necha?",
         str(number),
-        f"3x {MINUS} {gap} = {total}, so 3x = {total + gap} and x = {number}.",
-        f"3x {MINUS} {gap} = {total}, demak 3x = {total + gap} va x = {number}.",
+        f"3x {MINUS} {gap} = {num(total)}, so 3x = {total + gap} and x = {number}.",
+        f"3x {MINUS} {gap} = {num(total)}, demak 3x = {total + gap} va x = {number}.",
         c_num(number),
     )
 
@@ -1401,6 +1401,1399 @@ def g_traps(k: int) -> dict:
     return item(f"A circle has radius {r}. A student squares the diameter to find the area. What is the correct area? {en}", f"Aylananing radiusi {r}. O'quvchi yuzani topish uchun diametrni kvadratga oladi. To'g'ri yuza necha? {uz}", pi_text(r * r), f"Area uses the radius, not the diameter: π × {r}² = {pi_text(r * r)}.", f"Yuza diametrni emas, radiusni oladi: π × {r}² = {pi_text(r * r)}.", c_pi(r * r))
 
 
+# --------------------------------------------------------------------------
+# Mixed banks: several question types per lesson, easy to SAT-style.
+#
+# `staged` picks the type from the item's place in the bank (the first 40 are
+# easy, the next 40 medium, the last 20 SAT-style) and rotates through that
+# level's types. Each type gets its own counter `j`, so the numbers change
+# from one item of a type to the next.
+# --------------------------------------------------------------------------
+
+
+def staged(k: int, easy, mid, hard) -> dict:
+    if k < 40:
+        pool, offset = easy, 0
+    elif k < 80:
+        pool, offset = mid, 40
+    else:
+        pool, offset = hard, 80
+    step = k - offset
+    return pool[step % len(pool)](step // len(pool) + offset)
+
+
+def combo(*terms) -> str:
+    """3x − 2y, x + 4, −y: terms written in the order given, no 1x and no + −."""
+    out = ""
+    for coef, var in terms:
+        coef = sp.Rational(coef)
+        if coef == 0:
+            continue
+        size = abs(coef)
+        body = var if (var and size == 1) else num(size) + var
+        out = (MINUS if coef < 0 else "") + body if not out else f"{out} {MINUS if coef < 0 else '+'} {body}"
+    return out or "0"
+
+
+def dec(value) -> str:
+    """A terminating decimal for display: 0.0032, 2.5, 40."""
+    return pct(value)[:-1]
+
+
+def pick(seq, j: int, step: int = 1):
+    return seq[(j * step) % len(seq)]
+
+
+TRIPLES = ((3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29), (9, 40, 41), (12, 35, 37), (6, 8, 10))
+
+
+# 1.9 Square roots --------------------------------------------------------
+
+
+def r_product(j: int) -> dict:
+    f = pick((2, 3, 5, 6, 7, 10), j)
+    m = 1 + (j // 6) % 3
+    n = m + 1 + (j // 18) % 3
+    a, b = f * m * m, f * n * n
+    value = f * m * n
+    return item(
+        f"Evaluate √{a} × √{b}.",
+        f"√{a} × √{b} ni hisoblang.",
+        str(value),
+        f"Multiply under one root: √({a} × {b}) = √{a * b} = {value}.",
+        f"Bitta ildiz ostida ko'paytiring: √({a} × {b}) = √{a * b} = {value}.",
+        c_num(value),
+    )
+
+
+def r_mult(j: int) -> dict:
+    n = ROOT_COMPOSITES[(j * 7) % 40]
+    c = 2 + j % 5
+    coef, rad = sqrt_parts(n)
+    return item(
+        f"Simplify {c}√{n}.",
+        f"{c}√{n} ni soddalashtiring.",
+        radical_text(c * coef, rad),
+        f"√{n} = {radical_text(coef, rad)}, so {c}√{n} = {c} × {radical_text(coef, rad)} = {radical_text(c * coef, rad)}.",
+        f"√{n} = {radical_text(coef, rad)}, demak {c}√{n} = {c} × {radical_text(coef, rad)} = {radical_text(c * coef, rad)}.",
+        c_radical(c * coef, rad),
+    )
+
+
+def r_sum(j: int) -> dict:
+    f = pick((2, 3, 5, 6, 7), j)
+    m = 2 + (j // 5) % 4
+    n = 1 + (j // 20) % 3
+    if n >= m:
+        n = m - 1
+    plus = j % 2 == 0
+    a, b = f * m * m, f * n * n
+    total = m + n if plus else m - n
+    sign = "+" if plus else MINUS
+    return item(
+        f"Simplify √{a} {sign} √{b}.",
+        f"√{a} {sign} √{b} ni soddalashtiring.",
+        radical_text(total, f),
+        f"√{a} = {radical_text(m, f)} and √{b} = {radical_text(n, f)}. Like radicals combine: {m} {sign} {n} = {total}, so the answer is {radical_text(total, f)}.",
+        f"√{a} = {radical_text(m, f)}, √{b} = {radical_text(n, f)}. O'xshash ildizlar qo'shiladi: {m} {sign} {n} = {total}, javob {radical_text(total, f)}.",
+        c_radical(total, f),
+    )
+
+
+def r_quot(j: int) -> dict:
+    b = pick((2, 3, 5, 6), j)
+    q = ROOT_COMPOSITES[(j * 5) % 30] if j % 3 else (2 + j % 9) ** 2
+    a = b * q
+    coef, rad = sqrt_parts(q)
+    return item(
+        f"Simplify √{a}/√{b}.",
+        f"√{a}/√{b} ni soddalashtiring.",
+        radical_text(coef, rad),
+        f"Divide under one root: √({a}/{b}) = √{q} = {radical_text(coef, rad)}.",
+        f"Bitta ildiz ostida bo'ling: √({a}/{b}) = √{q} = {radical_text(coef, rad)}.",
+        c_radical(coef, rad),
+    )
+
+
+def r_square_side(j: int) -> dict:
+    n = ROOT_COMPOSITES[(j * 3 + 1) % 50]
+    coef, rad = sqrt_parts(n)
+    return item(
+        f"A square has an area of {n} square units. What is the length of its side? Give the answer in simplest radical form.",
+        f"Kvadratning yuzi {n} kvadrat birlik. Uning tomoni necha? Javobni eng sodda ildiz ko'rinishida yozing.",
+        radical_text(coef, rad),
+        f"Side² = {n}, so side = √{n} = {radical_text(coef, rad)}.",
+        f"Tomon² = {n}, demak tomon = √{n} = {radical_text(coef, rad)}.",
+        c_radical(coef, rad),
+    )
+
+
+def b_roots(k: int) -> dict:
+    return staged(k, (g_roots, r_product), (r_mult, r_sum), (r_quot, r_square_side))
+
+
+# 2.3 Equations with fractions ---------------------------------------------
+
+
+def f_plus(j: int) -> dict:
+    a = 2 + j % 8
+    t = (j * 3) % 11 - 2
+    b = 1 + (j * 5) % 9
+    c = t + b
+    x0 = a * t
+    return item(
+        f"Solve x/{a} + {b} = {num(c)}.",
+        f"x/{a} + {b} = {num(c)} tenglamasini yeching.",
+        f"x = {num(x0)}",
+        f"Subtract {b}: x/{a} = {num(t)}. Multiply by {a}: x = {num(x0)}.",
+        f"{b} ni ayiring: x/{a} = {num(t)}. {a} ga ko'paytiring: x = {num(x0)}.",
+        c_num(x0),
+    )
+
+
+def f_paren(j: int) -> dict:
+    a = 2 + j % 7
+    b = (j * 3) % 13 - 6
+    if b == 0:
+        b = 5
+    c = (j * 7) % 9 - 2
+    x0 = a * c - b
+    return item(
+        f"Solve ({poly(X + b)})/{a} = {num(c)}.",
+        f"({poly(X + b)})/{a} = {num(c)} tenglamasini yeching.",
+        f"x = {num(x0)}",
+        f"Multiply both sides by {a}: {poly(X + b)} = {num(a * c)}. Then x = {num(a * c)} {MINUS if b > 0 else '+'} {abs(b)} = {num(x0)}.",
+        f"Ikki tomonni {a} ga ko'paytiring: {poly(X + b)} = {num(a * c)}. So'ng x = {num(a * c)} {MINUS if b > 0 else '+'} {abs(b)} = {num(x0)}.",
+        c_num(x0),
+    )
+
+
+def f_two(j: int) -> dict:
+    a, b = pick(((2, 3), (3, 6), (2, 5), (4, 6), (3, 4), (2, 6), (5, 10), (4, 12), (3, 5), (2, 4)), j)
+    lcd = a * b // math.gcd(a, b)
+    t = 1 + (j // 10) % 5 + (j % 3)
+    x0 = lcd * t
+    c = x0 // a + x0 // b
+    return item(
+        f"Solve x/{a} + x/{b} = {c}.",
+        f"x/{a} + x/{b} = {c} tenglamasini yeching.",
+        f"x = {x0}",
+        f"Multiply every term by the common denominator {lcd}: {poly(lcd // a * X)} + {poly(lcd // b * X)} = {c * lcd}, so {lcd // a + lcd // b}x = {c * lcd} and x = {x0}.",
+        f"Har bir hadni umumiy maxraj {lcd} ga ko'paytiring: {poly(lcd // a * X)} + {poly(lcd // b * X)} = {c * lcd}, demak {lcd // a + lcd // b}x = {c * lcd} va x = {x0}.",
+        c_num(x0),
+    )
+
+
+def f_cross(j: int) -> dict:
+    m1 = 2 + j % 5
+    m2 = 3 + (j * 2) % 5
+    if m2 == m1:
+        m2 += 1
+    p = 1 + (j // 3) % 4
+    q = 1 + (j // 2) % 3
+    if p * m2 == q * m1:
+        p += 1
+    x0 = j % 11 - 4
+    v = (j // 5) % 7 - 2
+    b1 = v * m1 - p * x0
+    b2 = v * m2 - q * x0
+    left, right = poly(p * X + b1), poly(q * X + b2)
+    return item(
+        f"Solve ({left})/{m1} = ({right})/{m2}.",
+        f"({left})/{m1} = ({right})/{m2} tenglamasini yeching.",
+        f"x = {num(x0)}",
+        f"Cross-multiply: {m2}({left}) = {m1}({right}), so {poly(m2 * (p * X + b1))} = {poly(m1 * (q * X + b2))}. Collect x: x = {num(x0)}.",
+        f"Ko'ndalang ko'paytiring: {m2}({left}) = {m1}({right}), ya'ni {poly(m2 * (p * X + b1))} = {poly(m1 * (q * X + b2))}. x larni bir tomonga yig'ing: x = {num(x0)}.",
+        c_num(x0),
+    )
+
+
+def f_word(j: int) -> dict:
+    a = 2 + j % 8
+    t = 2 + (j * 3) % 13
+    b = 1 + (j * 7) % 15
+    c = t + b
+    x0 = a * t
+    return item(
+        f"A number is divided by {a}, and then {b} is added. The result is {c}. What is the number?",
+        f"Son {a} ga bo'linadi, so'ng natijaga {b} qo'shiladi. Natija {c}. Son necha?",
+        str(x0),
+        f"Write x/{a} + {b} = {c}. Then x/{a} = {t}, so x = {x0}.",
+        f"x/{a} + {b} = {c} deb yozing. Unda x/{a} = {t}, demak x = {x0}.",
+        c_num(x0),
+    )
+
+
+def b_frac_eq(k: int) -> dict:
+    return staged(k, (g_frac_eq, f_plus), (f_paren, f_two), (f_cross, f_word))
+
+
+# 2.6 Slope and intercept --------------------------------------------------
+
+SLOPES = (2, -3, sp.Rational(1, 2), 4, -1, sp.Rational(-2, 3), 3, sp.Rational(3, 4), -2, 5, sp.Rational(-1, 3), 1)
+
+
+def s_read(j: int) -> dict:
+    m = pick(SLOPES, j)
+    b = (j * 5) % 15 - 7
+    line = poly(m * X + b)
+    if j % 2 == 0:
+        return item(
+            f"What is the slope of the line y = {line}?",
+            f"y = {line} to'g'ri chizig'ining qiyaligi necha?",
+            num(m),
+            f"In y = mx + b the slope is the number in front of x: m = {num(m)}.",
+            f"y = mx + b ko'rinishida qiyalik x oldidagi son: m = {num(m)}.",
+            c_num(m),
+        )
+    return item(
+        f"What is the y-intercept of the line y = {line}?",
+        f"y = {line} to'g'ri chizig'i y o'qini qaysi y qiymatida kesadi?",
+        num(b),
+        f"In y = mx + b the y-intercept is b, the value of y when x = 0: b = {num(b)}.",
+        f"y = mx + b da b — x = 0 bo'lgandagi y qiymati: b = {num(b)}.",
+        c_num(b),
+    )
+
+
+def s_standard(j: int) -> dict:
+    a = 1 + j % 6
+    b = pick((2, 3, -4, 5, -2, 6, 4, -3), j)
+    c = (j * 7) % 25 - 6
+    m = sp.Rational(-a, b)
+    eq = f"{combo((a, 'x'), (b, 'y'))} = {num(c)}"
+    return item(
+        f"What is the slope of the line {eq}?",
+        f"{eq} to'g'ri chizig'ining qiyaligi necha?",
+        num(m),
+        f"Solve for y: {combo((b, 'y'))} = {combo((-a, 'x'), (c, ''))}, so y = {poly(m * X + sp.Rational(c, b))}. The slope is {num(m)}.",
+        f"y ni ajrating: {combo((b, 'y'))} = {combo((-a, 'x'), (c, ''))}, demak y = {poly(m * X + sp.Rational(c, b))}. Qiyalik {num(m)}.",
+        c_num(m),
+    )
+
+
+def s_point_slope(j: int) -> dict:
+    m = pick((2, -3, 4, -1, 3, -2, 5, sp.Rational(1, 2)), j)
+    x1 = (j * 3) % 9 - 3
+    if m == sp.Rational(1, 2) and x1 % 2:
+        x1 += 1
+    y1 = (j * 5) % 13 - 4
+    b = y1 - m * x1
+    return item(
+        f"A line has slope {num(m)} and passes through the point ({num(x1)}, {num(y1)}). What is its y-intercept?",
+        f"To'g'ri chiziqning qiyaligi {num(m)} va u ({num(x1)}, {num(y1)}) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?",
+        num(b),
+        f"Put the point into y = {num(m)}x + b: {num(y1)} = {num(m)} × {par(x1)} + b, so b = {num(b)}.",
+        f"Nuqtani y = {num(m)}x + b ga qo'ying: {num(y1)} = {num(m)} × {par(x1)} + b, demak b = {num(b)}.",
+        c_num(b),
+    )
+
+
+def s_xint(j: int) -> dict:
+    m = pick((2, -3, 4, -1, 3, -2, 5, -4), j)
+    root = (j * 3) % 11 - 5
+    b = -m * root
+    line = poly(m * X + b)
+    return item(
+        f"At what value of x does the line y = {line} cross the x-axis?",
+        f"y = {line} to'g'ri chizig'i x o'qini x ning qaysi qiymatida kesadi?",
+        num(root),
+        f"On the x-axis y = 0: {line} = 0, so x = {num(root)}.",
+        f"x o'qida y = 0: {line} = 0, demak x = {num(root)}.",
+        c_num(root),
+    )
+
+
+def s_parallel(j: int) -> dict:
+    m = pick((2, -3, 4, -1, 3, -2, 5, -4), j)
+    b0 = (j * 7) % 11 - 5
+    x1 = (j * 3) % 7 - 2
+    y1 = (j * 5) % 11 - 3
+    b = y1 - m * x1
+    return item(
+        f"Line ℓ is parallel to the line y = {poly(m * X + b0)} and passes through ({num(x1)}, {num(y1)}). What is the y-intercept of line ℓ?",
+        f"ℓ to'g'ri chiziq y = {poly(m * X + b0)} ga parallel va ({num(x1)}, {num(y1)}) nuqtadan o'tadi. ℓ y o'qini qaysi y qiymatida kesadi?",
+        num(b),
+        f"Parallel lines have the same slope, {num(m)}. Then {num(y1)} = {num(m)} × {par(x1)} + b, so b = {num(b)}.",
+        f"Parallel chiziqlarning qiyaligi bir xil: {num(m)}. Unda {num(y1)} = {num(m)} × {par(x1)} + b, demak b = {num(b)}.",
+        c_num(b),
+    )
+
+
+def s_perp(j: int) -> dict:
+    m = pick((2, -3, sp.Rational(1, 2), 4, sp.Rational(-2, 3), 5, sp.Rational(3, 4), -6, sp.Rational(-1, 5), 3), j)
+    b = (j * 3) % 9 - 4
+    perp = -1 / m
+    return item(
+        f"What is the slope of a line perpendicular to y = {poly(m * X + b)}?",
+        f"y = {poly(m * X + b)} ga perpendikulyar to'g'ri chiziqning qiyaligi necha?",
+        num(perp),
+        f"Perpendicular slopes multiply to −1: the slope is the negative reciprocal of {num(m)}, which is {num(perp)}.",
+        f"Perpendikulyar chiziqlar qiyaliklarining ko'paytmasi −1: {num(m)} ning teskari ishorali teskarisi {num(perp)}.",
+        c_num(perp),
+    )
+
+
+def s_context(j: int) -> dict:
+    rate = 25 + 5 * (j % 12)
+    fee = 30 + 10 * ((j * 3) % 8)
+    h1 = 1 + j % 3
+    h2 = h1 + 2 + (j // 3) % 4
+    c1, c2 = fee + rate * h1, fee + rate * h2
+    return item(
+        f"A plumber charges a fixed fee plus a constant hourly rate. A {h1}-hour job costs ${c1} and a {h2}-hour job costs ${c2}. What is the hourly rate, in dollars?",
+        f"Santexnik qat'iy haq va soatbay haq oladi. {h1} soatlik ish {c1} dollar, {h2} soatlik ish {c2} dollar turadi. Soatbay haq necha dollar?",
+        str(rate),
+        f"The rate is the slope: ({c2} {MINUS} {c1})/({h2} {MINUS} {h1}) = {c2 - c1}/{h2 - h1} = {rate}.",
+        f"Soatbay haq — qiyalik: ({c2} {MINUS} {c1})/({h2} {MINUS} {h1}) = {c2 - c1}/{h2 - h1} = {rate}.",
+        c_num(rate),
+    )
+
+
+def b_slope(k: int) -> dict:
+    return staged(k, (g_slope, s_read), (s_standard, s_point_slope, s_xint), (s_parallel, s_perp, s_context))
+
+
+# 2.7 Systems --------------------------------------------------------------
+
+
+def _xy(j: int) -> tuple[int, int]:
+    return (j * 3) % 13 - 5, (j * 7) % 11 - 4
+
+
+def y_subst(j: int) -> dict:
+    x0, y0 = _xy(j)
+    m = pick((2, -1, 3, -2, 1, 4), j)
+    b = y0 - m * x0
+    a, c = pick(((1, 1), (2, 1), (3, -1), (1, 2), (4, 1), (2, -1)), j, 5)
+    d = a * x0 + c * y0
+    eq2 = f"{combo((a, 'x'), (c, 'y'))} = {num(d)}"
+    return item(
+        f"Solve the system y = {poly(m * X + b)} and {eq2}.",
+        f"y = {poly(m * X + b)} va {eq2} sistemasini yeching.",
+        f"x = {num(x0)}, y = {num(y0)}",
+        f"Substitute y into the second equation and solve: x = {num(x0)}. Then y = {num(m)} × {par(x0)} {'+' if b >= 0 else MINUS} {abs(b)} = {num(y0)}.",
+        f"y ni ikkinchi tenglamaga qo'ying va yeching: x = {num(x0)}. So'ng y = {num(m)} × {par(x0)} {'+' if b >= 0 else MINUS} {abs(b)} = {num(y0)}.",
+        c_pair(x0, y0),
+    )
+
+
+def y_xsub(j: int) -> dict:
+    x0, y0 = _xy(j + 3)
+    m = pick((2, 3, -1, -2, 4), j)
+    b = x0 - m * y0
+    a, c = pick(((3, -1), (1, 1), (2, 3), (1, -2), (2, 1)), j, 3)
+    if a * m + c == 0:  # the two lines would be the same
+        c += 2
+    d = a * x0 + c * y0
+    eq2 = f"{combo((a, 'x'), (c, 'y'))} = {num(d)}"
+    return item(
+        f"Solve the system x = {poly(m * Y + b, Y)} and {eq2}.",
+        f"x = {poly(m * Y + b, Y)} va {eq2} sistemasini yeching.",
+        f"x = {num(x0)}, y = {num(y0)}",
+        f"Put x = {poly(m * Y + b, Y)} into the second equation: y = {num(y0)}. Then x = {num(x0)}.",
+        f"x = {poly(m * Y + b, Y)} ni ikkinchi tenglamaga qo'ying: y = {num(y0)}. So'ng x = {num(x0)}.",
+        c_pair(x0, y0),
+    )
+
+
+def y_elim(j: int) -> dict:
+    x0, y0 = _xy(j + 1)
+    a, b, d, e = pick(((2, 3, 1, -1), (3, 2, 2, -3), (1, 4, 3, -2), (5, 1, 2, 3), (2, -5, 3, 4), (4, 3, 1, 2), (3, -2, 5, 1)), j)
+    c, f = a * x0 + b * y0, d * x0 + e * y0
+    eq1, eq2 = f"{combo((a, 'x'), (b, 'y'))} = {num(c)}", f"{combo((d, 'x'), (e, 'y'))} = {num(f)}"
+    return item(
+        f"Solve the system {eq1} and {eq2}.",
+        f"{eq1} va {eq2} sistemasini yeching.",
+        f"x = {num(x0)}, y = {num(y0)}",
+        f"Multiply the equations so one variable has opposite coefficients, add, and solve: x = {num(x0)}, y = {num(y0)}. Check both equations.",
+        f"Bitta o'zgaruvchining koeffitsientlari qarama-qarshi bo'lsin deb tenglamalarni ko'paytiring, qo'shing va yeching: x = {num(x0)}, y = {num(y0)}. Ikkala tenglamada tekshiring.",
+        c_pair(x0, y0),
+    )
+
+
+def y_value(j: int) -> dict:
+    x0, y0 = _xy(j + 2)
+    a, b = pick(((3, 2), (5, 1), (4, 3), (2, 7), (5, 3), (6, 1)), j)
+    c, d = a * x0 + b * y0, b * x0 + a * y0
+    eq1, eq2 = f"{combo((a, 'x'), (b, 'y'))} = {num(c)}", f"{combo((b, 'x'), (a, 'y'))} = {num(d)}"
+    return item(
+        f"If {eq1} and {eq2}, what is the value of x + y?",
+        f"Agar {eq1} va {eq2} bo'lsa, x + y ning qiymati necha?",
+        num(x0 + y0),
+        f"Add the equations: {a + b}x + {a + b}y = {num(c + d)}. Divide by {a + b}: x + y = {num(x0 + y0)}. No need to find x and y.",
+        f"Tenglamalarni qo'shing: {a + b}x + {a + b}y = {num(c + d)}. {a + b} ga bo'ling: x + y = {num(x0 + y0)}. x va y ni alohida topish shart emas.",
+        c_num(x0 + y0),
+    )
+
+
+def y_tickets(j: int) -> dict:
+    s, a = pick(((5, 8), (4, 9), (6, 10), (3, 7), (5, 12), (7, 11)), j)
+    students = 40 + (j * 13) % 60
+    adults = 20 + (j * 7) % 50
+    total, money = students + adults, s * students + a * adults
+    return item(
+        f"A school sold {total} tickets. Student tickets cost ${s} and adult tickets cost ${a}. The tickets brought in ${money}. How many student tickets were sold?",
+        f"Maktab {total} ta chipta sotdi. O'quvchi chiptasi {s} dollar, kattalar chiptasi {a} dollar. Jami {money} dollar tushdi. Nechta o'quvchi chiptasi sotilgan?",
+        str(students),
+        f"Let s and a be the counts: s + a = {total} and {s}s + {a}a = {money}. Replace a with {total} − s: {s}s + {a}({total} − s) = {money}, so {a - s}s = {a * total - money} and s = {students}.",
+        f"s va a — chiptalar soni: s + a = {total} va {s}s + {a}a = {money}. a = {total} − s ni qo'ying: {s}s + {a}({total} − s) = {money}, demak {a - s}s = {a * total - money} va s = {students}.",
+        c_num(students),
+    )
+
+
+def b_system(k: int) -> dict:
+    return staged(k, (g_system, y_subst), (y_elim, y_xsub), (y_value, y_tickets))
+
+
+# 3.6 Rational expressions and equations -----------------------------------
+
+
+def q_cancel(j: int) -> dict:
+    a = 1 + j % 7
+    b = (j * 3) % 9 - 4
+    if j % 2 == 0:
+        b = -a  # (x² − a²)/(x − a) = x + a
+        top, bottom, keep = X**2 - a * a, X - a, X + a
+    else:
+        top, bottom, keep = sp.expand((X + a) * (X + b)), X + a, X + b
+    return item(
+        f"Simplify ({poly(top)})/({poly(bottom)}), where x ≠ {num(-bottom.subs(X, 0))}.",
+        f"({poly(top)})/({poly(bottom)}) ni soddalashtiring (x ≠ {num(-bottom.subs(X, 0))}).",
+        poly(keep),
+        f"Factor the top: {poly(top)} = ({poly(bottom)})({poly(keep)}). Cancel ({poly(bottom)}): {poly(keep)}.",
+        f"Suratni ko'paytuvchilarga ajrating: {poly(top)} = ({poly(bottom)})({poly(keep)}). ({poly(bottom)}) qisqaradi: {poly(keep)}.",
+        c_expr(keep),
+    )
+
+
+def q_plus(j: int) -> dict:
+    x0 = pick((1, 2, 3, 4, 5, 6, -2, -3, 8, 9), j)
+    m = 1 + (j // 2) % 6
+    a = x0 * m
+    b = 1 + (j * 3) % 8
+    c = b + m
+    return item(
+        f"Solve {num(a)}/x + {b} = {c}.",
+        f"{num(a)}/x + {b} = {c} tenglamasini yeching.",
+        f"x = {num(x0)}",
+        f"Subtract {b}: {num(a)}/x = {m}. So x = {num(a)}/{m} = {num(x0)}. It is not 0, so it is allowed.",
+        f"{b} ni ayiring: {num(a)}/x = {m}. Demak x = {num(a)}/{m} = {num(x0)}. Bu 0 emas, javob o'tadi.",
+        c_num(x0),
+    )
+
+
+def q_shift(j: int) -> dict:
+    c = 1 + j % 5
+    t = pick((2, 3, -1, 4, 6, -2, 5), j)
+    a = c * t
+    b = (j * 5) % 11 - 5
+    if b == 0:
+        b = 3
+    x0 = t - b
+    return item(
+        f"Solve {num(a)}/({poly(X + b)}) = {c}.",
+        f"{num(a)}/({poly(X + b)}) = {c} tenglamasini yeching.",
+        f"x = {num(x0)}",
+        f"Then {poly(X + b)} = {num(a)}/{c} = {num(t)}, so x = {num(x0)}. The denominator is {num(t)}, not 0.",
+        f"Unda {poly(X + b)} = {num(a)}/{c} = {num(t)}, demak x = {num(x0)}. Maxraj {num(t)}, nol emas.",
+        c_num(x0),
+    )
+
+
+def q_two(j: int) -> dict:
+    a = 1 + j % 5
+    b = 1 + (j * 2) % 5
+    c = 2 + (j // 5) % 3
+    d = 1 + (j * 3) % 4
+    x0 = sp.Rational(a * c + b, c * d)
+    return item(
+        f"Solve {a}/x + {b}/({c}x) = {d}.",
+        f"{a}/x + {b}/({c}x) = {d} tenglamasini yeching.",
+        f"x = {num(x0)}",
+        f"Write both over {c}x: ({a * c} + {b})/({c}x) = {d}. So {a * c + b} = {c * d}x and x = {num(x0)}.",
+        f"Ikkalasini {c}x maxrajga keltiring: ({a * c} + {b})/({c}x) = {d}. Demak {a * c + b} = {c * d}x va x = {num(x0)}.",
+        c_num(x0),
+    )
+
+
+def q_work(j: int) -> dict:
+    a, b = pick(((2, 3), (3, 6), (4, 12), (6, 12), (2, 6), (3, 4), (4, 6), (5, 20), (6, 3), (10, 15), (4, 4), (5, 7)), j)
+    hours = sp.Rational(a * b, a + b)
+    return item(
+        f"Pipe A alone fills a tank in {a} hours. Pipe B alone fills it in {b} hours. Working together, how many hours do they take to fill the tank?",
+        f"A quvur hovuzni yolg'iz {a} soatda, B quvur {b} soatda to'ldiradi. Ikkalasi birga necha soatda to'ldiradi?",
+        num(hours),
+        f"Per hour they fill 1/{a} + 1/{b} = {num(sp.Rational(a + b, a * b))} of the tank, so the time is {num(hours)} hours.",
+        f"Bir soatda 1/{a} + 1/{b} = {num(sp.Rational(a + b, a * b))} qismini to'ldiradi, demak vaqt {num(hours)} soat.",
+        c_num(hours),
+    )
+
+
+def b_rational(k: int) -> dict:
+    return staged(k, (g_rational, q_cancel), (q_plus, q_shift), (q_two, q_work))
+
+
+# 4.1 Ratios in context ----------------------------------------------------
+
+
+def c_rate(j: int) -> dict:
+    v = 40 + 5 * (j % 13)
+    t1 = 2 + j % 4
+    t2 = t1 + 1 + (j // 4) % 5
+    return item(
+        f"A car travels {v * t1} kilometers in {t1} hours at a constant speed. How many kilometers does it travel in {t2} hours?",
+        f"Avtomobil o'zgarmas tezlikda {t1} soatda {v * t1} km yuradi. {t2} soatda necha km yuradi?",
+        str(v * t2),
+        f"Unit rate: {v * t1}/{t1} = {v} km per hour. In {t2} hours: {v} × {t2} = {v * t2} km.",
+        f"Birlik tezlik: {v * t1}/{t1} = {v} km/soat. {t2} soatda: {v} × {t2} = {v * t2} km.",
+        c_num(v * t2),
+    )
+
+
+def c_recipe(j: int) -> dict:
+    cups = 2 + j % 4
+    n1 = pick((12, 16, 20, 24, 30), j)
+    n2 = n1 * (2 + j % 3) // 2 + (n1 // 2 if j % 4 == 3 else 0)
+    need = sp.Rational(cups * n2, n1)
+    return item(
+        f"A recipe uses {cups} cups of flour for {n1} cookies. How many cups of flour are needed for {n2} cookies?",
+        f"Retseptda {n1} ta pechenye uchun {cups} stakan un ishlatiladi. {n2} ta pechenye uchun necha stakan un kerak?",
+        num(need),
+        f"Set up the proportion {cups}/{n1} = c/{n2}. Then c = {cups} × {n2}/{n1} = {num(need)}.",
+        f"Proporsiya: {cups}/{n1} = c/{n2}. Demak c = {cups} × {n2}/{n1} = {num(need)}.",
+        c_num(need),
+    )
+
+
+def c_map(j: int) -> dict:
+    a = 1 + j % 3
+    b = a * (5 + 5 * (j % 5))
+    c = 3 + (j * 3) % 14
+    km = sp.Rational(b * c, a)
+    return item(
+        f"On a map, {a} cm represents {b} km. Two towns are {c} cm apart on the map. How many kilometers apart are they?",
+        f"Xaritada {a} sm {b} km ni bildiradi. Ikki shahar xaritada {c} sm uzoqlikda. Ular orasida necha km bor?",
+        num(km),
+        f"Each centimeter is {b}/{a} = {num(sp.Rational(b, a))} km, so {c} cm is {c} × {num(sp.Rational(b, a))} = {num(km)} km.",
+        f"Har santimetr {b}/{a} = {num(sp.Rational(b, a))} km, demak {c} sm = {c} × {num(sp.Rational(b, a))} = {num(km)} km.",
+        c_num(km),
+    )
+
+
+def c_diff(j: int) -> dict:
+    a = 2 + j % 5
+    b = a + 1 + (j // 5) % 3
+    unit = 2 + (j * 3) % 9
+    d = (b - a) * unit
+    total = (a + b) * unit
+    return item(
+        f"The ratio of boys to girls in a club is {a}:{b}. There are {d} more girls than boys. How many members does the club have?",
+        f"To'garakda o'g'il bolalar va qizlar nisbati {a}:{b}. Qizlar o'g'il bolalardan {d} ta ko'p. To'garakda necha a'zo bor?",
+        str(total),
+        f"The difference is {b} {MINUS} {a} = {b - a} shares, so one share is {d}/{b - a} = {unit}. Total: ({a} + {b}) × {unit} = {total}.",
+        f"Farq {b} {MINUS} {a} = {b - a} ulush, bitta ulush {d}/{b - a} = {unit}. Jami: ({a} + {b}) × {unit} = {total}.",
+        c_num(total),
+    )
+
+
+def c_convert(j: int) -> dict:
+    r = 12 + 3 * (j % 11)
+    hours = sp.Rational(1 + j % 4, 1) + (sp.Rational(1, 2) if j % 3 == 1 else 0)
+    total = r * 60 * hours
+    shown = dec(hours)
+    return item(
+        f"A machine fills {r} bottles per minute. How many bottles does it fill in {shown} hours?",
+        f"Mashina daqiqasiga {r} ta shisha to'ldiradi. {shown} soatda nechta shisha to'ldiradi?",
+        num(total),
+        f"{shown} hours = {num(hours * 60)} minutes. {r} × {num(hours * 60)} = {num(total)} bottles.",
+        f"{shown} soat = {num(hours * 60)} daqiqa. {r} × {num(hours * 60)} = {num(total)} ta shisha.",
+        c_num(total),
+    )
+
+
+def b_context_ratio(k: int) -> dict:
+    return staged(k, (g_context_ratio, c_rate), (c_recipe, c_map), (c_diff, c_convert))
+
+
+# 5.2 Triangles and similarity ---------------------------------------------
+
+
+def t_angle(j: int) -> dict:
+    a = 25 + (j * 7) % 60
+    b = 30 + (j * 11) % 70
+    third = 180 - a - b
+    return item(
+        f"Two angles of a triangle measure {a}° and {b}°. What is the measure of the third angle, in degrees?",
+        f"Uchburchakning ikki burchagi {a}° va {b}°. Uchinchi burchak necha gradus?",
+        f"{third}°",
+        f"The angles of a triangle add to 180°: 180 {MINUS} {a} {MINUS} {b} = {third}.",
+        f"Uchburchak burchaklari yig'indisi 180°: 180 {MINUS} {a} {MINUS} {b} = {third}.",
+        c_num(third),
+    )
+
+
+RATIOS = (sp.Rational(3, 2), 2, sp.Rational(5, 2), 3, sp.Rational(4, 3), sp.Rational(1, 2), sp.Rational(5, 3), sp.Rational(3, 4))
+
+
+def t_corr(j: int) -> dict:
+    r = pick(RATIOS, j)
+    ab = r.q * (2 + (j // 8) % 5) if isinstance(r, sp.Rational) else 2 + (j // 8) % 5
+    ab = sp.Rational(ab)
+    bc = 3 + (j * 5) % 11
+    de, ef = ab * r, bc * r
+    return item(
+        f"Triangle ABC is similar to triangle DEF, with A, B, and C matching D, E, and F. AB = {num(ab)}, BC = {bc}, and DE = {num(de)}. What is EF?",
+        f"ABC uchburchak DEF ga o'xshash (A, B, C mos ravishda D, E, F ga). AB = {num(ab)}, BC = {bc}, DE = {num(de)}. EF necha?",
+        num(ef),
+        f"The scale factor is DE/AB = {num(de)}/{num(ab)} = {num(r)}. So EF = {bc} × {num(r)} = {num(ef)}.",
+        f"Masshtab DE/AB = {num(de)}/{num(ab)} = {num(r)}. Demak EF = {bc} × {num(r)} = {num(ef)}.",
+        c_num(ef),
+    )
+
+
+def t_shadow(j: int) -> dict:
+    h = 4 + j % 5
+    s = pick((2, 3, 4, 5, 6), j, 3)
+    big = s * (3 + (j * 2) % 9)
+    tree = sp.Rational(h * big, s)
+    return item(
+        f"A {h}-foot pole casts a {s}-foot shadow. At the same time, a tree casts a {big}-foot shadow. How tall is the tree, in feet?",
+        f"{h} futlik ustun {s} futlik soya tashlaydi. Shu paytda daraxt soyasi {big} fut. Daraxt balandligi necha fut?",
+        num(tree),
+        f"The sun makes similar triangles: height/shadow is the same. {h}/{s} = t/{big}, so t = {h} × {big}/{s} = {num(tree)}.",
+        f"Quyosh o'xshash uchburchaklar hosil qiladi: balandlik/soya bir xil. {h}/{s} = t/{big}, demak t = {h} × {big}/{s} = {num(tree)}.",
+        c_num(tree),
+    )
+
+
+def t_iso(j: int) -> dict:
+    v = 20 + 2 * ((j * 7) % 60)
+    base = (180 - v) // 2
+    return item(
+        f"An isosceles triangle has a vertex angle of {v}°. What is the measure of each base angle, in degrees?",
+        f"Teng yonli uchburchakning uchidagi burchagi {v}°. Asosdagi har bir burchak necha gradus?",
+        f"{base}°",
+        f"The two base angles are equal and share 180 {MINUS} {v} = {180 - v}°, so each is {base}°.",
+        f"Asosdagi ikki burchak teng va 180 {MINUS} {v} = {180 - v}° ni bo'lishadi, har biri {base}°.",
+        c_num(base),
+    )
+
+
+def t_area(j: int) -> dict:
+    k = pick((2, 3, sp.Rational(3, 2), 4, sp.Rational(5, 2), 5), j)
+    small = 4 * (1 + (j * 3) % 12)
+    big = small * sp.Rational(k) ** 2
+    return item(
+        f"Two triangles are similar. Each side of the larger triangle is {num(k)} times the matching side of the smaller one. The smaller triangle has an area of {small}. What is the area of the larger triangle?",
+        f"Ikki uchburchak o'xshash. Katta uchburchakning har bir tomoni kichigining mos tomonidan {num(k)} marta katta. Kichik uchburchak yuzi {small}. Katta uchburchak yuzi necha?",
+        num(big),
+        f"Areas scale by the square of the scale factor: {small} × ({num(k)})² = {small} × {num(sp.Rational(k) ** 2)} = {num(big)}.",
+        f"Yuzlar masshtabning kvadratiga ko'payadi: {small} × ({num(k)})² = {small} × {num(sp.Rational(k) ** 2)} = {num(big)}.",
+        c_num(big),
+    )
+
+
+def t_perim(j: int) -> dict:
+    a, b, c = pick(((3, 4, 5), (5, 6, 8), (4, 7, 9), (6, 8, 11), (5, 12, 13), (7, 8, 10)), j)
+    longest = c * (2 + (j // 6) % 4) if j % 2 == 0 else c + c // 2 * 2
+    perim = sp.Rational((a + b + c) * longest, c)
+    return item(
+        f"Triangle P has sides {a}, {b}, and {c}. Triangle Q is similar to triangle P, and its longest side is {longest}. What is the perimeter of triangle Q?",
+        f"P uchburchakning tomonlari {a}, {b} va {c}. Q uchburchak P ga o'xshash va eng uzun tomoni {longest}. Q ning perimetri necha?",
+        num(perim),
+        f"The scale factor is {longest}/{c} = {num(sp.Rational(longest, c))}. P has perimeter {a + b + c}, so Q has {a + b + c} × {num(sp.Rational(longest, c))} = {num(perim)}.",
+        f"Masshtab {longest}/{c} = {num(sp.Rational(longest, c))}. P ning perimetri {a + b + c}, demak Q niki {a + b + c} × {num(sp.Rational(longest, c))} = {num(perim)}.",
+        c_num(perim),
+    )
+
+
+def b_similar(k: int) -> dict:
+    return staged(k, (g_similar, t_angle), (t_corr, t_shadow, t_iso), (t_area, t_perim))
+
+
+# 5.3 Pythagorean theorem and special triangles ----------------------------
+
+
+def p_hyp(j: int) -> dict:
+    return g_pythag(2 * j)
+
+
+def p_leg(j: int) -> dict:
+    return g_pythag(2 * j + 1)
+
+
+def p_45(j: int) -> dict:
+    n = 2 + (j * 3) % 17
+    if j % 2 == 0:
+        return item(
+            f"An isosceles right triangle has legs of length {n}. What is the length of its hypotenuse? Give the answer in simplest radical form.",
+            f"Teng yonli to'g'ri burchakli uchburchakning katetlari {n}. Gipotenuzasi necha? Javobni eng sodda ildiz ko'rinishida yozing.",
+            f"{n}√2",
+            f"In a 45°-45°-90° triangle the hypotenuse is leg × √2 = {n}√2.",
+            f"45°-45°-90° uchburchakda gipotenuza = katet × √2 = {n}√2.",
+            c_radical(n, 2),
+        )
+    return item(
+        f"An isosceles right triangle has a hypotenuse of length {n}√2. What is the length of each leg?",
+        f"Teng yonli to'g'ri burchakli uchburchakning gipotenuzasi {n}√2. Har bir kateti necha?",
+        str(n),
+        f"The hypotenuse is leg × √2, so the leg is {n}√2 ÷ √2 = {n}.",
+        f"Gipotenuza = katet × √2, demak katet {n}√2 ÷ √2 = {n}.",
+        c_num(n),
+    )
+
+
+def p_30(j: int) -> dict:
+    s = 2 + (j * 5) % 15
+    if j % 2 == 0:
+        return item(
+            f"In a 30°-60°-90° triangle, the shorter leg is {s}. What is the length of the longer leg? Give the answer in simplest radical form.",
+            f"30°-60°-90° uchburchakda kichik katet {s}. Katta katet necha? Javobni eng sodda ildiz ko'rinishida yozing.",
+            f"{s}√3",
+            f"The sides are in the ratio 1 : √3 : 2. The longer leg is {s}√3.",
+            f"Tomonlar nisbati 1 : √3 : 2. Katta katet {s}√3.",
+            c_radical(s, 3),
+        )
+    return item(
+        f"In a 30°-60°-90° triangle, the shorter leg is {s}. What is the length of the hypotenuse?",
+        f"30°-60°-90° uchburchakda kichik katet {s}. Gipotenuza necha?",
+        str(2 * s),
+        f"The sides are in the ratio 1 : √3 : 2, so the hypotenuse is 2 × {s} = {2 * s}.",
+        f"Tomonlar nisbati 1 : √3 : 2, demak gipotenuza 2 × {s} = {2 * s}.",
+        c_num(2 * s),
+    )
+
+
+def p_diag(j: int) -> dict:
+    a, b, c = pick(TRIPLES, j)
+    m = 1 + (j // 8) % 4
+    a, b, c = a * m, b * m, c * m
+    return item(
+        f"A rectangle is {a} units long and {b} units wide. How long is its diagonal?",
+        f"To'g'ri to'rtburchakning bo'yi {a}, eni {b} birlik. Uning diagonali necha?",
+        str(c),
+        f"The diagonal is the hypotenuse: √({a}² + {b}²) = √{c * c} = {c}.",
+        f"Diagonal — gipotenuza: √({a}² + {b}²) = √{c * c} = {c}.",
+        c_num(c),
+    )
+
+
+def p_ladder(j: int) -> dict:
+    a, b, c = pick(TRIPLES[:6], j)
+    m = 1 + (j // 6) % 2
+    foot, height, ladder = a * m, b * m, c * m
+    if j % 2:
+        foot, height = height, foot
+    return item(
+        f"A {ladder}-foot ladder leans against a wall. Its foot is {foot} feet from the wall. How high up the wall does the ladder reach, in feet?",
+        f"{ladder} futlik narvon devorga suyalgan. Uning pastki uchi devordan {foot} fut uzoqda. Narvon devorning qancha balandligiga yetadi (fut)?",
+        str(height),
+        f"Wall, ground and ladder make a right triangle: √({ladder}² {MINUS} {foot}²) = √{height * height} = {height}.",
+        f"Devor, yer va narvon to'g'ri burchakli uchburchak: √({ladder}² {MINUS} {foot}²) = √{height * height} = {height}.",
+        c_num(height),
+    )
+
+
+def p_dist(j: int) -> dict:
+    a, b, c = pick(TRIPLES[:5], j)
+    x1, y1 = (j * 3) % 9 - 4, (j * 5) % 9 - 4
+    sx, sy = (1 if j % 2 else -1), (1 if j % 3 else -1)
+    x2, y2 = x1 + sx * a, y1 + sy * b
+    return item(
+        f"What is the distance between the points ({num(x1)}, {num(y1)}) and ({num(x2)}, {num(y2)})?",
+        f"({num(x1)}, {num(y1)}) va ({num(x2)}, {num(y2)}) nuqtalar orasidagi masofa necha?",
+        str(c),
+        f"The legs are |Δx| = {a} and |Δy| = {b}. Distance = √({a}² + {b}²) = {c}.",
+        f"Katetlar |Δx| = {a} va |Δy| = {b}. Masofa = √({a}² + {b}²) = {c}.",
+        c_num(c),
+    )
+
+
+def b_pythag(k: int) -> dict:
+    return staged(k, (p_hyp, p_leg), (p_45, p_30, p_diag), (p_ladder, p_dist))
+
+
+# 1.10 Units and scientific notation ---------------------------------------
+
+METRIC = (
+    ("kilometers", "meters", 1000, "kilometr", "metr"),
+    ("meters", "centimeters", 100, "metr", "santimetr"),
+    ("grams", "kilograms", sp.Rational(1, 1000), "gramm", "kilogramm"),
+    ("centimeters", "meters", sp.Rational(1, 100), "santimetr", "metr"),
+    ("liters", "milliliters", 1000, "litr", "millilitr"),
+    ("milliliters", "liters", sp.Rational(1, 1000), "millilitr", "litr"),
+)
+
+
+def u_sci(j: int) -> dict:
+    return g_sci(2 * j)
+
+
+def u_hours(j: int) -> dict:
+    return g_sci(2 * j + 1)
+
+
+def u_metric(j: int) -> dict:
+    src, dst, factor, src_uz, dst_uz = pick(METRIC, j)
+    amount = sp.Rational(pick((3, 25, 4, 450, 7, 1250, 12, 60, 2, 375), j, 7)) * (sp.Rational(1, 2) if j % 5 == 4 else 1)
+    result = amount * factor
+    return item(
+        f"Convert {dec(amount)} {src} to {dst}.",
+        f"{dec(amount)} {src_uz}ni {dst_uz}ga aylantiring.",
+        dec(result),
+        f"1 {src[:-1]} = {dec(sp.Rational(factor))} {dst}. {dec(amount)} × {dec(sp.Rational(factor))} = {dec(result)} {dst}.",
+        f"1 {src_uz} = {dec(sp.Rational(factor))} {dst_uz}. {dec(amount)} × {dec(sp.Rational(factor))} = {dec(result)} {dst_uz}.",
+        c_num(result),
+    )
+
+
+def u_neg(j: int) -> dict:
+    tenths = 11 + (j * 7) % 88
+    coeff = sp.Rational(tenths, 10)
+    exp = 1 + j % 5
+    value = coeff / 10**exp
+    return item(
+        f"Write {dec(coeff)} × 10^{MINUS}{exp} as an ordinary number.",
+        f"{dec(coeff)} × 10^{MINUS}{exp} ni oddiy son qilib yozing.",
+        dec(value),
+        f"A negative power moves the decimal point left: {exp} places gives {dec(value)}.",
+        f"Manfiy daraja o'nli nuqtani chapga suradi: {exp} o'rin, natija {dec(value)}.",
+        c_num(value, form="decimal"),
+    )
+
+
+def u_exp(j: int) -> dict:
+    digits = sp.Rational(pick((45, 32, 7, 608, 91, 25, 13, 5), j))
+    power = (j * 3) % 11 - 5
+    value = digits * sp.Rational(10) ** power
+    exponent = 0
+    while value >= 10**exponent * 10:
+        exponent += 1
+    while value < sp.Rational(10) ** exponent:
+        exponent -= 1
+    return item(
+        f"When {dec(value)} is written in scientific notation as a × 10^n with 1 ≤ a < 10, what is n?",
+        f"{dec(value)} soni a × 10^n (1 ≤ a < 10) ko'rinishida yozilsa, n necha?",
+        num(exponent),
+        f"{dec(value)} = {dec(value / sp.Rational(10) ** exponent)} × 10^{num(exponent)}, so n = {num(exponent)}.",
+        f"{dec(value)} = {dec(value / sp.Rational(10) ** exponent)} × 10^{num(exponent)}, demak n = {num(exponent)}.",
+        c_num(exponent),
+    )
+
+
+def u_prod(j: int) -> dict:
+    a = 2 + j % 4
+    b = pick((3, 4, 2, 5, 1.5), j, 3)
+    b = sp.Rational(str(b))
+    m = 2 + j % 3
+    n = 1 + (j // 3) % 3
+    if j % 2 == 0:
+        value = a * b * 10 ** (m + n)
+        return item(
+            f"Compute ({a} × 10^{m}) × ({dec(b)} × 10^{n}). Write the result as an ordinary number.",
+            f"({a} × 10^{m}) × ({dec(b)} × 10^{n}) ni hisoblang. Natijani oddiy son qilib yozing.",
+            dec(value),
+            f"Multiply the numbers and add the exponents: {a} × {dec(b)} = {dec(a * b)}, 10^{m} × 10^{n} = 10^{m + n}. {dec(a * b)} × 10^{m + n} = {dec(value)}.",
+            f"Sonlarni ko'paytiring, darajalarni qo'shing: {a} × {dec(b)} = {dec(a * b)}, 10^{m} × 10^{n} = 10^{m + n}. {dec(a * b)} × 10^{m + n} = {dec(value)}.",
+            c_num(value),
+        )
+    top = a * 4
+    value = sp.Rational(top, 2) * 10 ** (m + n - 1)
+    return item(
+        f"Compute ({top} × 10^{m + n}) ÷ (2 × 10^1). Write the result as an ordinary number.",
+        f"({top} × 10^{m + n}) ÷ (2 × 10^1) ni hisoblang. Natijani oddiy son qilib yozing.",
+        dec(value),
+        f"Divide the numbers and subtract the exponents: {top} ÷ 2 = {top // 2}, 10^{m + n} ÷ 10^1 = 10^{m + n - 1}. The result is {dec(value)}.",
+        f"Sonlarni bo'ling, darajalarni ayiring: {top} ÷ 2 = {top // 2}, 10^{m + n} ÷ 10^1 = 10^{m + n - 1}. Natija {dec(value)}.",
+        c_num(value),
+    )
+
+
+def u_speed(j: int) -> dict:
+    v = 18 * (1 + j % 7)
+    ms = v * 1000 // 3600
+    return item(
+        f"A car travels at {v} kilometers per hour. What is its speed in meters per second?",
+        f"Avtomobil soatiga {v} km tezlikda yuradi. Uning tezligi sekundiga necha metr?",
+        str(ms),
+        f"{v} km/h = {v} × 1000 m ÷ 3600 s = {ms} m/s.",
+        f"{v} km/soat = {v} × 1000 m ÷ 3600 s = {ms} m/s.",
+        c_num(ms),
+    )
+
+
+def u_pump(j: int) -> dict:
+    r = 5 + 5 * (j % 9)
+    hours = 1 + (j // 3) % 5
+    total = r * 60 * hours
+    return item(
+        f"A pump moves {r} liters of water per minute. How many liters does it move in {hours} hours?",
+        f"Nasos daqiqasiga {r} litr suv haydaydi. {hours} soatda necha litr haydaydi?",
+        str(total),
+        f"{hours} hours = {60 * hours} minutes. {r} × {60 * hours} = {total} liters.",
+        f"{hours} soat = {60 * hours} daqiqa. {r} × {60 * hours} = {total} litr.",
+        c_num(total),
+    )
+
+
+def b_sci(k: int) -> dict:
+    return staged(k, (u_sci, u_hours, u_metric), (u_neg, u_exp, u_prod), (u_speed, u_pump))
+
+
+# 1.6 Ratio, rate, unit rate -----------------------------------------------
+
+
+def a_unit(j: int) -> dict:
+    if j % 2 == 0:
+        n = 3 + j % 9
+        p = 2 + (j * 3) % 11
+        return item(
+            f"{n} notebooks cost ${n * p}. What is the cost of one notebook, in dollars?",
+            f"{n} ta daftar {n * p} dollar turadi. Bitta daftar necha dollar?",
+            str(p),
+            f"Unit price: {n * p} ÷ {n} = {p} dollars per notebook.",
+            f"Bitta narxi: {n * p} ÷ {n} = {p} dollar.",
+            c_num(p),
+        )
+    t = 20 + 5 * (j % 9)
+    v = 3 + j % 6
+    return item(
+        f"A runner covers {v * t} meters in {t} seconds. What is the runner's speed, in meters per second?",
+        f"Yuguruvchi {t} sekundda {v * t} metr yuguradi. Uning tezligi sekundiga necha metr?",
+        str(v),
+        f"Speed = distance ÷ time = {v * t} ÷ {t} = {v} m/s.",
+        f"Tezlik = masofa ÷ vaqt = {v * t} ÷ {t} = {v} m/s.",
+        c_num(v),
+    )
+
+
+def a_scale(j: int) -> dict:
+    p = 2 + j % 9
+    n1 = 3 + (j * 2) % 7
+    n2 = n1 + 2 + (j * 5) % 11
+    return item(
+        f"If {n1} notebooks cost ${n1 * p}, how much do {n2} notebooks cost, in dollars?",
+        f"{n1} ta daftar {n1 * p} dollar tursa, {n2} ta daftar necha dollar turadi?",
+        str(n2 * p),
+        f"One notebook costs {n1 * p} ÷ {n1} = {p}. Then {n2} × {p} = {n2 * p}.",
+        f"Bitta daftar {n1 * p} ÷ {n1} = {p}. Unda {n2} × {p} = {n2 * p}.",
+        c_num(n2 * p),
+    )
+
+
+def a_total(j: int) -> dict:
+    a = 1 + j % 6
+    b = a + 1 + (j * 3) % 5
+    unit = 2 + (j * 7) % 11
+    return item(
+        f"Two quantities are in the ratio {a}:{b}. The larger quantity is {b * unit}. What is the sum of the two quantities?",
+        f"Ikki miqdor {a}:{b} nisbatda. Kattasi {b * unit}. Ikkala miqdor yig'indisi necha?",
+        str((a + b) * unit),
+        f"One share is {b * unit} ÷ {b} = {unit}. The sum is ({a} + {b}) × {unit} = {(a + b) * unit}.",
+        f"Bitta ulush {b * unit} ÷ {b} = {unit}. Yig'indi ({a} + {b}) × {unit} = {(a + b) * unit}.",
+        c_num((a + b) * unit),
+    )
+
+
+def a_three(j: int) -> dict:
+    a, b, c = pick(((2, 3, 5), (1, 2, 3), (3, 4, 5), (2, 5, 7), (1, 3, 4), (4, 5, 6), (3, 5, 8)), j)
+    unit = 2 + (j * 3) % 13
+    total = (a + b + c) * unit
+    return item(
+        f"Three parts are in the ratio {a}:{b}:{c} and add up to {total}. What is the middle part?",
+        f"Uch qism {a}:{b}:{c} nisbatda va yig'indisi {total}. O'rtancha qism necha?",
+        str(b * unit),
+        f"There are {a + b + c} shares, so one share is {total} ÷ {a + b + c} = {unit}. The middle part is {b} × {unit} = {b * unit}.",
+        f"Jami {a + b + c} ulush, bitta ulush {total} ÷ {a + b + c} = {unit}. O'rtancha qism {b} × {unit} = {b * unit}.",
+        c_num(b * unit),
+    )
+
+
+def a_time(j: int) -> dict:
+    v = 4 + j % 5
+    t1 = 50 + 10 * (j % 6)
+    d2 = v * (100 + 50 * ((j * 3) % 7))
+    t2 = sp.Rational(d2, v)
+    return item(
+        f"A runner covers {v * t1} meters in {t1} seconds. At the same rate, how many seconds does it take to cover {d2} meters?",
+        f"Yuguruvchi {t1} sekundda {v * t1} metr yuguradi. Shu tezlikda {d2} metrni necha sekundda yuguradi?",
+        num(t2),
+        f"The rate is {v * t1} ÷ {t1} = {v} m/s. Time = {d2} ÷ {v} = {num(t2)} seconds.",
+        f"Tezlik {v * t1} ÷ {t1} = {v} m/s. Vaqt = {d2} ÷ {v} = {num(t2)} sekund.",
+        c_num(t2),
+    )
+
+
+def b_ratio(k: int) -> dict:
+    return staged(k, (g_ratio, a_unit), (a_scale, a_total), (a_three, a_time))
+
+
+# 1.7 Proportions, direct and inverse --------------------------------------
+
+
+def v_prop(j: int) -> dict:
+    return g_prop(4 * (j // 3) + j % 3)
+
+
+def v_painters(j: int) -> dict:
+    return g_prop(4 * j + 3)
+
+
+def v_direct(j: int) -> dict:
+    x1 = 2 + j % 6
+    k = pick((3, 5, sp.Rational(3, 2), 4, 6, sp.Rational(5, 2), 7), j, 2)
+    if isinstance(k, sp.Rational) and k.q == 2 and x1 % 2:
+        x1 += 1
+    x2 = x1 + 2 + (j * 3) % 7
+    y1, y2 = k * x1, k * x2
+    return item(
+        f"y varies directly with x, and y = {num(y1)} when x = {x1}. What is y when x = {x2}?",
+        f"y x ga to'g'ri proporsional va x = {x1} bo'lganda y = {num(y1)}. x = {x2} bo'lganda y necha?",
+        num(y2),
+        f"Direct variation: y = kx with k = {num(y1)}/{x1} = {num(k)}. So y = {num(k)} × {x2} = {num(y2)}.",
+        f"To'g'ri proporsionallik: y = kx, k = {num(y1)}/{x1} = {num(k)}. Demak y = {num(k)} × {x2} = {num(y2)}.",
+        c_num(y2),
+    )
+
+
+def v_inverse(j: int) -> dict:
+    x1 = 2 + j % 7
+    y1 = 3 + (j * 5) % 10
+    product = x1 * y1
+    divisors = [d for d in range(2, product + 1) if product % d == 0 and d != x1]
+    x2 = divisors[(j * 3) % len(divisors)]
+    y2 = sp.Rational(product, x2)
+    return item(
+        f"y varies inversely with x, and y = {y1} when x = {x1}. What is y when x = {x2}?",
+        f"y x ga teskari proporsional va x = {x1} bo'lganda y = {y1}. x = {x2} bo'lganda y necha?",
+        num(y2),
+        f"Inverse variation: xy stays the same, {x1} × {y1} = {product}. So y = {product} ÷ {x2} = {num(y2)}.",
+        f"Teskari proporsionallik: xy o'zgarmaydi, {x1} × {y1} = {product}. Demak y = {product} ÷ {x2} = {num(y2)}.",
+        c_num(y2),
+    )
+
+
+def v_speed(j: int) -> dict:
+    v1, v2 = pick(((60, 90), (40, 80), (50, 75), (60, 40), (80, 120), (45, 60), (90, 60), (30, 45)), j)
+    t1 = 2 + j % 5
+    t2 = sp.Rational(v1 * t1, v2)
+    return item(
+        f"At {v1} km per hour, a trip takes {t1} hours. How many hours does the same trip take at {v2} km per hour?",
+        f"Soatiga {v1} km tezlikda yo'l {t1} soat oladi. Xuddi shu yo'l soatiga {v2} km tezlikda necha soat oladi?",
+        num(t2),
+        f"Speed and time are inversely proportional: distance = {v1} × {t1} = {v1 * t1} km. Time = {v1 * t1} ÷ {v2} = {num(t2)} hours.",
+        f"Tezlik va vaqt teskari proporsional: masofa = {v1} × {t1} = {v1 * t1} km. Vaqt = {v1 * t1} ÷ {v2} = {num(t2)} soat.",
+        c_num(t2),
+    )
+
+
+def v_binom(j: int) -> dict:
+    d, e = pick(((5, 3), (7, 2), (3, 4), (5, 2), (4, 3), (7, 5), (9, 4), (2, 3)), j)
+    m = 1 + (j // 8) % 3 + (j % 2)
+    c = e * m
+    b = (j * 5) % 13 - 6
+    if b == 0:
+        b = 4
+    t = m * d
+    x0 = t - b
+    return item(
+        f"Solve ({poly(X + b)})/{c} = {d}/{e}.",
+        f"({poly(X + b)})/{c} = {d}/{e} tenglamasini yeching.",
+        f"x = {num(x0)}",
+        f"Cross-multiply: {e}({poly(X + b)}) = {c * d}, so {poly(X + b)} = {t} and x = {num(x0)}.",
+        f"Ko'ndalang ko'paytiring: {e}({poly(X + b)}) = {c * d}, demak {poly(X + b)} = {t} va x = {num(x0)}.",
+        c_num(x0),
+    )
+
+
+def b_prop(k: int) -> dict:
+    return staged(k, (v_prop, v_direct), (v_inverse, v_painters), (v_speed, v_binom))
+
+
+# 3.5 Equivalent expressions -----------------------------------------------
+
+
+def e_combine(j: int) -> dict:
+    a = 2 + j % 7
+    b = 1 + (j * 3) % 9
+    c = pick((1, 3, 2, 5, 4), j)
+    if c == a:
+        c = a - 1
+    d = (j * 5) % 11 - 5
+    if d == 0 or d == -b:
+        d = 6
+    value = sp.expand(a * X + b - c * X + d)
+    text = combo((a, "x"), (b, ""), (-c, "x"), (d, ""))
+    return item(
+        f"Simplify {text}.",
+        f"{text} ni soddalashtiring.",
+        poly(value),
+        f"Combine the x terms ({a} {MINUS} {c} = {num(a - c)}) and the numbers ({b} {'+' if d > 0 else MINUS} {abs(d)} = {num(b + d)}): {poly(value)}.",
+        f"x li hadlarni ({a} {MINUS} {c} = {num(a - c)}) va sonlarni ({b} {'+' if d > 0 else MINUS} {abs(d)} = {num(b + d)}) birlashtiring: {poly(value)}.",
+        c_expr(value),
+    )
+
+
+def e_two(j: int) -> dict:
+    a = 2 + j % 5
+    b = (j * 3) % 9 - 4
+    c = 1 + (j * 2) % 4
+    d = (j * 5) % 7 - 3
+    if b == 0:
+        b = 2
+    if d == 0:
+        d = -1
+    value = sp.expand(a * (X + b) - c * (X + d))
+    lead = "" if c == 1 else str(c)
+    text = f"{a}({poly(X + b)}) {MINUS} {lead}({poly(X + d)})"
+    return item(
+        f"Simplify {text}.",
+        f"{text} ni soddalashtiring.",
+        poly(value),
+        f"Distribute, minding the minus sign: {combo((a, 'x'), (a * b, ''), (-c, 'x'), (-c * d, ''))} = {poly(value)}.",
+        f"Qavslarni oching, minus ishorasiga e'tibor bering: {combo((a, 'x'), (a * b, ''), (-c, 'x'), (-c * d, ''))} = {poly(value)}.",
+        c_expr(value),
+    )
+
+
+def e_k(j: int) -> dict:
+    a = 2 + j % 7
+    k = (j * 3) % 13 - 6
+    if k == 0:
+        k = 5
+    return item(
+        f"For what value of k is {a}(x + k) equivalent to {poly(a * X + a * k)} for all x?",
+        f"k ning qanday qiymatida {a}(x + k) barcha x uchun {poly(a * X + a * k)} ga teng kuchli bo'ladi?",
+        num(k),
+        f"{a}(x + k) = {a}x + {a}k. Match the constants: {a}k = {num(a * k)}, so k = {num(k)}.",
+        f"{a}(x + k) = {a}x + {a}k. Ozod hadlarni tenglang: {a}k = {num(a * k)}, demak k = {num(k)}.",
+        c_num(k),
+    )
+
+
+def e_square(j: int) -> dict:
+    a = 1 + j % 5
+    b = pick((3, -2, 5, -4, 1, -3, 6, -5, 2, -1), j)
+    inner = poly(a * X + b)
+    return item(
+        f"For what value of k is ({inner})² equivalent to {num(a * a) if a != 1 else ''}x² + kx + {b * b} for all x?",
+        f"k ning qanday qiymatida ({inner})² barcha x uchun {num(a * a) if a != 1 else ''}x² + kx + {b * b} ga teng kuchli bo'ladi?",
+        num(2 * a * b),
+        f"(px + q)² = p²x² + 2pqx + q². Here the middle coefficient is 2 × {a} × {par(b)} = {num(2 * a * b)}.",
+        f"(px + q)² = p²x² + 2pqx + q². Bu yerda o'rta koeffitsient 2 × {a} × {par(b)} = {num(2 * a * b)}.",
+        c_num(2 * a * b),
+    )
+
+
+def e_value(j: int) -> dict:
+    a = 1 + j % 5
+    b = (j * 3) % 11 - 5
+    c = (j * 7) % 17 - 3
+    m = pick((2, 3, -3, 4, 5, -2), j)
+    left = poly(a * X + b)
+    target = poly(m * (a * X + b))
+    return item(
+        f"If {left} = {num(c)}, what is the value of {target}?",
+        f"Agar {left} = {num(c)} bo'lsa, {target} ning qiymati necha?",
+        num(m * c),
+        f"{target} = {num(m)}({left}). So its value is {num(m)} × {par(c)} = {num(m * c)}. No need to find x.",
+        f"{target} = {num(m)}({left}). Demak uning qiymati {num(m)} × {par(c)} = {num(m * c)}. x ni topish shart emas.",
+        c_num(m * c),
+    )
+
+
+def b_equiv(k: int) -> dict:
+    return staged(k, (g_equiv, e_combine), (e_two, e_k), (e_square, e_value))
+
+
+# 3.7 Radical equations and rational exponents -----------------------------
+
+POWERS = ((4, 2), (9, 2), (16, 2), (25, 2), (8, 3), (27, 3), (64, 3), (16, 4), (81, 4), (32, 5), (125, 3), (36, 2))
+
+
+def _root(base: int, q: int) -> int:
+    r = round(base ** (1 / q))
+    if r**q != base:
+        raise AssertionError(f"{base} is not a perfect {q}th power")
+    return r
+
+
+def x_pow(j: int) -> dict:
+    base, q = pick(POWERS, j)
+    p = 1 + (j // 12) % 3
+    r = _root(base, q)
+    value = r**p
+    return item(
+        f"Evaluate {base}^({p}/{q}).",
+        f"{base}^({p}/{q}) ni hisoblang.",
+        str(value),
+        f"Take the {q}th root first: {base}^(1/{q}) = {r}." + (f" Then raise to the power {p}: {r}^{p} = {value}." if p > 1 else ""),
+        f"Avval {q}-darajali ildiz: {base}^(1/{q}) = {r}." + (f" So'ng {p}-darajaga: {r}^{p} = {value}." if p > 1 else ""),
+        c_num(value),
+    )
+
+
+def x_negpow(j: int) -> dict:
+    base, q = pick(POWERS, j, 5)
+    p = 1 + (j // 12) % 2
+    r = _root(base, q)
+    value = sp.Rational(1, r**p)
+    return item(
+        f"Evaluate {base}^({MINUS}{p}/{q}).",
+        f"{base}^({MINUS}{p}/{q}) ni hisoblang.",
+        num(value),
+        f"A negative exponent means the reciprocal: 1/{base}^({p}/{q}) = 1/{r}^{p} = {num(value)}.",
+        f"Manfiy daraja — teskari son: 1/{base}^({p}/{q}) = 1/{r}^{p} = {num(value)}.",
+        c_num(value),
+    )
+
+
+def x_coef(j: int) -> dict:
+    a = 2 + j % 5
+    r = 2 + (j * 3) % 9
+    x0 = (j * 5) % 13 - 3
+    b = r * r - a * x0
+    inside = poly(a * X + b)
+    return item(
+        f"Solve √({inside}) = {r}.",
+        f"√({inside}) = {r} tenglamasini yeching.",
+        f"x = {num(x0)}",
+        f"Square both sides: {inside} = {r * r}, so {a}x = {num(r * r - b)} and x = {num(x0)}. Check: √{r * r} = {r}.",
+        f"Ikki tomonni kvadratga ko'taring: {inside} = {r * r}, demak {a}x = {num(r * r - b)} va x = {num(x0)}. Tekshiruv: √{r * r} = {r}.",
+        c_num(x0),
+    )
+
+
+def x_frac_exp(j: int) -> dict:
+    r = 2 + j % 4
+    p, q = pick(((3, 2), (2, 3), (3, 4), (5, 2), (4, 3)), j, 3)
+    if r**p > 1000:
+        r = 2
+    v, x0 = r**p, r**q
+    return item(
+        f"Solve x^({p}/{q}) = {v} for x > 0.",
+        f"x > 0 uchun x^({p}/{q}) = {v} tenglamasini yeching.",
+        f"x = {x0}",
+        f"Raise both sides to the power {q}/{p}: x = {v}^({q}/{p}). {v} = {r}^{p}, so x = {r}^{q} = {x0}.",
+        f"Ikki tomonni {q}/{p} darajaga ko'taring: x = {v}^({q}/{p}). {v} = {r}^{p}, demak x = {r}^{q} = {x0}.",
+        c_num(x0),
+    )
+
+
+def x_extr(j: int) -> dict:
+    # At the answer r the root equals s; the other root of the squared
+    # equation gives the right side 1 − s, which is negative once s ≥ 2.
+    s = 2 + j % 5
+    b = 1 + (j * 3) % 6
+    r = s + b
+    a = s * s - r
+    other = 2 * b + 1 - r
+    left, right = poly(X + a), poly(X - b)
+    return item(
+        f"Solve √({left}) = {right}.",
+        f"√({left}) = {right} tenglamasini yeching.",
+        f"x = {r}",
+        f"Square: {left} = ({right})², so {poly(sp.expand((X - b) ** 2 - X - a))} = 0 and x = {r} or x = {num(other)}. "
+        f"Check: x = {num(other)} makes the right side {num(other - b)}, negative, so it is extraneous. Only x = {r} works.",
+        f"Kvadratga ko'taring: {left} = ({right})², ya'ni {poly(sp.expand((X - b) ** 2 - X - a))} = 0, x = {r} yoki x = {num(other)}. "
+        f"Tekshiruv: x = {num(other)} da o'ng tomon {num(other - b)}, manfiy — begona ildiz. Faqat x = {r}.",
+        c_num(r),
+    )
+
+
+def b_radical(k: int) -> dict:
+    return staged(k, (g_radical, x_pow), (x_coef, x_frac_exp), (x_extr, x_negpow))
+
+
+# 6.3 By hand, then Desmos -------------------------------------------------
+
+
+def h_frac(j: int) -> dict:
+    a, b = pick(((3, 4), (2, 3), (5, 6), (3, 8), (4, 5), (7, 10), (5, 12), (2, 9)), j)
+    n = b * (2 + (j * 3) % 9)
+    value = sp.Rational(a, b) * n
+    return item(
+        f"Without a calculator, evaluate {a}/{b} × {n}.",
+        f"Kalkulyatorsiz hisoblang: {a}/{b} × {n}.",
+        num(value),
+        f"Divide first, then multiply: {n} ÷ {b} = {n // b}, and {n // b} × {a} = {num(value)}.",
+        f"Avval bo'ling, keyin ko'paytiring: {n} ÷ {b} = {n // b}, {n // b} × {a} = {num(value)}.",
+        c_num(value),
+    )
+
+
+def h_dec(j: int) -> dict:
+    coef = pick((sp.Rational(1, 4), sp.Rational(1, 2), sp.Rational(3, 4), sp.Rational(1, 5), sp.Rational(3, 2), sp.Rational(2, 5)), j)
+    x0 = coef.q * (1 + (j * 3) % 9)
+    b = 1 + (j * 5) % 12
+    c = coef * x0 + b
+    return item(
+        f"Solve {dec(coef)}x + {b} = {num(c)}.",
+        f"{dec(coef)}x + {b} = {num(c)} tenglamasini yeching.",
+        f"x = {x0}",
+        f"Subtract {b}: {dec(coef)}x = {num(c - b)}. {dec(coef)} = {num(coef)}, so x = {num(c - b)} × {num(1 / coef)} = {x0}.",
+        f"{b} ni ayiring: {dec(coef)}x = {num(c - b)}. {dec(coef)} = {num(coef)}, demak x = {num(c - b)} × {num(1 / coef)} = {x0}.",
+        c_num(x0),
+    )
+
+
+def h_meet(j: int) -> dict:
+    x0 = (j * 3) % 11 - 4
+    m1 = pick((2, 3, 1, -1, 4), j)
+    m2 = pick((-1, -2, 3, 2, -3), j, 2)
+    if m1 == m2:
+        m2 = -m1 - 1
+    y0 = (j * 5) % 9 - 3
+    l1, l2 = poly(m1 * X + y0 - m1 * x0), poly(m2 * X + y0 - m2 * x0)
+    return item(
+        f"The lines y = {l1} and y = {l2} intersect at one point. What is the x-coordinate of that point?",
+        f"y = {l1} va y = {l2} to'g'ri chiziqlari bitta nuqtada kesishadi. Shu nuqtaning x koordinatasi necha?",
+        num(x0),
+        f"Set the right sides equal: {l1} = {l2}, so x = {num(x0)}. In Desmos, type both lines and tap the crossing point.",
+        f"O'ng tomonlarni tenglang: {l1} = {l2}, demak x = {num(x0)}. Desmos'da ikkala chiziqni yozib, kesishish nuqtasini bosing.",
+        c_num(x0),
+    )
+
+
+def h_count(j: int) -> dict:
+    h = (j * 3) % 9 - 4
+    shift = pick((0, 4, -9, 1, -1, 0, 9, -4), j)
+    expr = sp.expand((X - h) ** 2 + shift)
+    count = 1 if shift == 0 else (2 if shift < 0 else 0)
+    disc = sp.Poly(expr, X).discriminant()
+    words = {0: "no real solutions", 1: "one real solution", 2: "two real solutions"}
+    words_uz = {0: "haqiqiy yechim yo'q", 1: "bitta haqiqiy yechim", 2: "ikkita haqiqiy yechim"}
+    return item(
+        f"How many real solutions does the equation {poly(expr)} = 0 have?",
+        f"{poly(expr)} = 0 tenglamasi nechta haqiqiy yechimga ega?",
+        str(count),
+        f"The discriminant b² − 4ac is {num(disc)}, so there are {words[count]}. In Desmos, count where the parabola meets the x-axis.",
+        f"Diskriminant b² − 4ac = {num(disc)}, demak {words_uz[count]}. Desmos'da parabola x o'qini necha joyda kesishini sanang.",
+        c_num(count),
+    )
+
+
+def h_xint(j: int) -> dict:
+    r = 1 + j % 9
+    s = 1 + (j * 4) % 7
+    if r == s:
+        s += 1
+    expr = sp.expand((X - r) * (X + s))
+    return item(
+        f"What is the positive x-intercept of the graph of y = {poly(expr)}?",
+        f"y = {poly(expr)} grafigining musbat x-kesishmasi (x o'qini kesish nuqtasi) necha?",
+        str(r),
+        f"Factor: {poly(expr)} = ({poly(X - r)})({poly(X + s)}). The zeros are {r} and {MINUS}{s}; the positive one is {r}.",
+        f"Ko'paytuvchilarga ajrating: {poly(expr)} = ({poly(X - r)})({poly(X + s)}). Nollari {r} va {MINUS}{s}; musbati {r}.",
+        c_num(r),
+    )
+
+
+def b_hand(k: int) -> dict:
+    return staged(k, (g_hand, h_frac), (h_dec, h_meet), (h_count, h_xint))
+
+
 BUILDERS = {
     "0.1": g_fractions,
     "1.1": g_abs,
@@ -1408,43 +2801,43 @@ BUILDERS = {
     "1.3": g_decimals,
     "1.4": g_percent,
     "1.5": g_change,
-    "1.6": g_ratio,
-    "1.7": g_prop,
+    "1.6": b_ratio,
+    "1.7": b_prop,
     "1.8": g_exp,
-    "1.9": g_roots,
-    "1.10": g_sci,
+    "1.9": b_roots,
+    "1.10": b_sci,
     "2.1": g_expr,
     "2.2": g_linear,
-    "2.3": g_frac_eq,
+    "2.3": b_frac_eq,
     "2.4": g_ineq,
     "2.5": g_words,
-    "2.6": g_slope,
-    "2.7": g_system,
+    "2.6": b_slope,
+    "2.7": b_system,
     "2.8": g_func,
     "3.1": g_poly,
     "3.2": g_factor,
     "3.3": g_quad,
     "3.4": g_vertex,
-    "3.5": g_equiv,
-    "3.6": g_rational,
-    "3.7": g_radical,
+    "3.5": b_equiv,
+    "3.6": b_rational,
+    "3.7": b_radical,
     "3.8": g_exp_growth,
-    "4.1": g_context_ratio,
+    "4.1": b_context_ratio,
     "4.2": g_table,
     "4.3": g_stats,
     "4.4": g_fit,
     "4.5": g_prob,
     "4.6": g_margin,
     "5.1": g_angles,
-    "5.2": g_similar,
-    "5.3": g_pythag,
+    "5.2": b_similar,
+    "5.3": b_pythag,
     "5.4": g_trig,
     "5.5": g_area,
     "5.6": g_volume,
     "5.7": g_circle,
     "6.1": g_timing,
     "6.2": g_stems,
-    "6.3": g_hand,
+    "6.3": b_hand,
     "6.4": g_traps,
 }
 
@@ -1483,8 +2876,333 @@ def _solve_set(equation: str) -> set:
     return {sp.nsimplify(root) for root in sp.solve(to_sympy(lhs) - to_sympy(rhs), X)}
 
 
+def _eq(text: str):
+    lhs, rhs = text.split("=")
+    return to_sympy(lhs) - to_sympy(rhs)
+
+
+_RULES: list[tuple[str, object]] = []
+
+
+def _rule(pattern: str):
+    def wrap(fn):
+        _RULES.append((pattern, fn))
+        return fn
+
+    return wrap
+
+
+@_rule(r"^Simplify \((.+)\)/\((.+)\), where x ≠ (\S+)\.$")
+def _(top, bottom, excluded):
+    if to_sympy(bottom).subs(X, to_sympy(excluded)) != 0:
+        raise AssertionError("the excluded value does not zero the denominator")
+    return sp.cancel(to_sympy(top) / to_sympy(bottom))
+
+
+@_rule(r"^Solve x\^\((\d+)/(\d+)\) = (\d+) for x > 0\.$")
+def _(p, q, v):
+    return {sp.Integer(v) ** sp.Rational(int(q), int(p))}
+
+
+@_rule(r"^Write (\S+) × 10\^([−-]?\d+) as an ordinary number\.$")
+def _(coef, exp):
+    return sp.Rational(coef) * sp.Rational(10) ** int(exp.replace(MINUS, "-"))
+
+
+@_rule(r"^Evaluate √(\d+) × √(\d+)\.$")
+def _(a, b):
+    return sp.sqrt(int(a)) * sp.sqrt(int(b))
+
+
+@_rule(r"^Evaluate (\d+)\^\(([−-]?\d+)/(\d+)\)\.$")
+def _(base, p, q):
+    return sp.Integer(base) ** sp.Rational(int(p.replace(MINUS, "-")), int(q))
+
+
+@_rule(r"^A square has an area of (\d+) square units\. What is the length of its side\?")
+def _(area):
+    return sp.sqrt(int(area))
+
+
+@_rule(r"^A number is divided by (\d+), and then (\d+) is added\. The result is (\d+)\. What is the number\?$")
+def _(a, b, c):
+    return (int(c) - int(b)) * int(a)
+
+
+@_rule(r"^What is the (slope|y-intercept) of the line (.+ = .+)\?$")
+def _(what, equation):
+    y = sp.solve(_eq(equation), Y)[0]
+    return sp.diff(y, X) if what == "slope" else y.subs(X, 0)
+
+
+@_rule(r"^A line has slope (\S+) and passes through the point \((\S+), (\S+)\)\. What is its y-intercept\?$")
+def _(m, x1, y1):
+    return to_sympy(y1) - to_sympy(m) * to_sympy(x1)
+
+
+@_rule(r"^At what value of x does the line y = (.+) cross the x-axis\?$")
+def _(line):
+    return {sp.solve(to_sympy(line), X)[0]}
+
+
+@_rule(r"^Line ℓ is parallel to the line y = (.+) and passes through \((\S+), (\S+)\)\. What is the y-intercept of line ℓ\?$")
+def _(line, x1, y1):
+    m = sp.diff(to_sympy(line), X)
+    return to_sympy(y1) - m * to_sympy(x1)
+
+
+@_rule(r"^What is the slope of a line perpendicular to y = (.+)\?$")
+def _(line):
+    return -1 / sp.diff(to_sympy(line), X)
+
+
+@_rule(r"^A plumber charges .* A (\d+)-hour job costs \$(\d+) and a (\d+)-hour job costs \$(\d+)\.")
+def _(h1, c1, h2, c2):
+    return sp.Rational(int(c2) - int(c1), int(h2) - int(h1))
+
+
+@_rule(r"^Solve the system (.+ = .+) and (.+ = .+)\.$")
+def _(first, second):
+    sol = sp.solve([_eq(first), _eq(second)], [X, Y], dict=True)
+    if len(sol) != 1:
+        raise AssertionError(f"the system has {len(sol)} solutions")
+    return (sol[0][X], sol[0][Y])
+
+
+@_rule(r"^If (.+ = .+) and (.+ = .+), what is the value of (.+)\?$")
+def _(first, second, target):
+    sol = sp.solve([_eq(first), _eq(second)], [X, Y], dict=True)[0]
+    return to_sympy(target).subs(sol)
+
+
+@_rule(r"^A school sold (\d+) tickets\. Student tickets cost \$(\d+) and adult tickets cost \$(\d+)\. The tickets brought in \$(\d+)\.")
+def _(total, s, a, money):
+    students, adults = sp.symbols("students adults")
+    sol = sp.solve([students + adults - int(total), int(s) * students + int(a) * adults - int(money)], [students, adults])
+    return sol[students]
+
+
+@_rule(r"^Pipe A alone fills a tank in (\d+) hours\. Pipe B alone fills it in (\d+) hours\.")
+def _(a, b):
+    return 1 / (sp.Rational(1, int(a)) + sp.Rational(1, int(b)))
+
+
+@_rule(r"^A car travels (\d+) kilometers in (\d+) hours at a constant speed\. How many kilometers does it travel in (\d+) hours\?$")
+def _(d, t1, t2):
+    return sp.Rational(int(d), int(t1)) * int(t2)
+
+
+@_rule(r"^A recipe uses (\d+) cups of flour for (\d+) cookies\. How many cups of flour are needed for (\d+) cookies\?$")
+def _(cups, n1, n2):
+    return sp.Rational(int(cups) * int(n2), int(n1))
+
+
+@_rule(r"^On a map, (\d+) cm represents (\d+) km\. Two towns are (\d+) cm apart")
+def _(a, b, c):
+    return sp.Rational(int(b) * int(c), int(a))
+
+
+@_rule(r"^The ratio of boys to girls in a club is (\d+):(\d+)\. There are (\d+) more girls than boys\.")
+def _(a, b, d):
+    boys = sp.Symbol("boys")
+    girls = boys + int(d)
+    value = sp.solve(int(b) * boys - int(a) * girls, boys)[0]
+    return 2 * value + int(d)
+
+
+@_rule(r"^A machine fills (\d+) bottles per minute\. How many bottles does it fill in (\S+) hours\?$")
+def _(rate, hours):
+    return int(rate) * 60 * sp.Rational(hours)
+
+
+@_rule(r"^Two angles of a triangle measure (\d+)° and (\d+)°\.")
+def _(a, b):
+    return 180 - int(a) - int(b)
+
+
+@_rule(r"^Triangle ABC is similar to triangle DEF, .* AB = (\S+), BC = (\S+), and DE = (\S+)\. What is EF\?$")
+def _(ab, bc, de):
+    return to_sympy(bc) * to_sympy(de) / to_sympy(ab)
+
+
+@_rule(r"^A (\d+)-foot pole casts a (\d+)-foot shadow\. At the same time, a tree casts a (\d+)-foot shadow\.")
+def _(h, s, big):
+    return sp.Rational(int(h) * int(big), int(s))
+
+
+@_rule(r"^An isosceles triangle has a vertex angle of (\d+)°\.")
+def _(v):
+    return sp.Rational(180 - int(v), 2)
+
+
+@_rule(r"^Two triangles are similar\. Each side of the larger triangle is (\S+) times .* area of (\d+)\.")
+def _(k, area):
+    return to_sympy(k) ** 2 * int(area)
+
+
+@_rule(r"^Triangle P has sides (\d+), (\d+), and (\d+)\. Triangle Q is similar to triangle P, and its longest side is (\d+)\.")
+def _(a, b, c, longest):
+    sides = sorted((int(a), int(b), int(c)))
+    return sp.Rational(sum(sides) * int(longest), sides[-1])
+
+
+@_rule(r"^An isosceles right triangle has legs of length (\d+)\.")
+def _(leg):
+    return int(leg) * sp.sqrt(2)
+
+
+@_rule(r"^An isosceles right triangle has a hypotenuse of length (\S+)\.")
+def _(hyp):
+    return to_sympy(hyp) / sp.sqrt(2)
+
+
+@_rule(r"^In a 30°-60°-90° triangle, the shorter leg is (\d+)\. What is the length of the (longer leg|hypotenuse)\?")
+def _(short, which):
+    return int(short) * (sp.sqrt(3) if which == "longer leg" else 2)
+
+
+@_rule(r"^A rectangle is (\d+) units long and (\d+) units wide\. How long is its diagonal\?$")
+def _(a, b):
+    return sp.sqrt(int(a) ** 2 + int(b) ** 2)
+
+
+@_rule(r"^A (\d+)-foot ladder leans against a wall\. Its foot is (\d+) feet from the wall\.")
+def _(ladder, foot):
+    return sp.sqrt(int(ladder) ** 2 - int(foot) ** 2)
+
+
+@_rule(r"^What is the distance between the points \((\S+), (\S+)\) and \((\S+), (\S+)\)\?$")
+def _(x1, y1, x2, y2):
+    x1, y1, x2, y2 = (to_sympy(v) for v in (x1, y1, x2, y2))
+    return sp.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
+
+
+_UNITS = {"kilometers": 1000, "meters": 1, "centimeters": sp.Rational(1, 100), "grams": 1, "kilograms": 1000, "liters": 1000, "milliliters": 1}
+
+
+@_rule(r"^Convert (\S+) (kilometers|meters|centimeters|grams|kilograms|liters|milliliters) to (kilometers|meters|centimeters|grams|kilograms|liters|milliliters)\.$")
+def _(amount, src, dst):
+    return sp.Rational(amount) * _UNITS[src] / _UNITS[dst]
+
+
+@_rule(r"^When (\S+) is written in scientific notation as a × 10\^n with 1 ≤ a < 10, what is n\?$")
+def _(value):
+    return sp.floor(sp.log(sp.Rational(value), 10))
+
+
+@_rule(r"^Compute (.+)\. Write the result as an ordinary number\.$")
+def _(expr):
+    return to_sympy(expr)
+
+
+@_rule(r"^A car travels at (\d+) kilometers per hour\. What is its speed in meters per second\?$")
+def _(v):
+    return sp.Rational(int(v) * 1000, 3600)
+
+
+@_rule(r"^A pump moves (\d+) liters of water per minute\. How many liters does it move in (\d+) hours\?$")
+def _(rate, hours):
+    return int(rate) * 60 * int(hours)
+
+
+@_rule(r"^(\d+) notebooks cost \$(\d+)\. What is the cost of one notebook")
+def _(n, cost):
+    return sp.Rational(int(cost), int(n))
+
+
+@_rule(r"^A runner covers (\d+) meters in (\d+) seconds\. What is the runner's speed")
+def _(d, t):
+    return sp.Rational(int(d), int(t))
+
+
+@_rule(r"^If (\d+) notebooks cost \$(\d+), how much do (\d+) notebooks cost")
+def _(n1, c1, n2):
+    return sp.Rational(int(c1), int(n1)) * int(n2)
+
+
+@_rule(r"^Two quantities are in the ratio (\d+):(\d+)\. The larger quantity is (\d+)\. What is the sum")
+def _(a, b, larger):
+    return sp.Rational(int(larger), max(int(a), int(b))) * (int(a) + int(b))
+
+
+@_rule(r"^Three parts are in the ratio (\d+):(\d+):(\d+) and add up to (\d+)\. What is the middle part\?$")
+def _(a, b, c, total):
+    return sp.Rational(int(total) * int(b), int(a) + int(b) + int(c))
+
+
+@_rule(r"^A runner covers (\d+) meters in (\d+) seconds\. At the same rate, how many seconds does it take to cover (\d+) meters\?$")
+def _(d1, t1, d2):
+    return sp.Rational(int(d2) * int(t1), int(d1))
+
+
+@_rule(r"^y varies (directly|inversely) with x, and y = (\S+) when x = (\S+)\. What is y when x = (\S+)\?$")
+def _(how, y1, x1, x2):
+    y1, x1, x2 = to_sympy(y1), to_sympy(x1), to_sympy(x2)
+    return y1 / x1 * x2 if how == "directly" else y1 * x1 / x2
+
+
+@_rule(r"^(\d+) painters finish a job in (\d+) days\. How many days do (\d+) painters need\?$")
+def _(w1, d1, w2):
+    return sp.Rational(int(w1) * int(d1), int(w2))
+
+
+@_rule(r"^At (\d+) km per hour, a trip takes (\d+) hours\. How many hours does the same trip take at (\d+) km per hour\?$")
+def _(v1, t1, v2):
+    return sp.Rational(int(v1) * int(t1), int(v2))
+
+
+@_rule(r"^For what value of k is (.+) equivalent to (.+) for all x\?$")
+def _(left, right):
+    k = sp.Symbol("k")
+    diff = sp.expand(to_sympy(left) - to_sympy(right))
+    sol = sp.solve(sp.Poly(diff, X).all_coeffs(), k, dict=True)
+    if len(sol) != 1:
+        raise AssertionError("no single k")
+    return sol[0][k]
+
+
+@_rule(r"^If (.+) = (\S+), what is the value of (.+)\?$")
+def _(left, value, target):
+    x0 = sp.solve(to_sympy(left) - to_sympy(value), X)[0]
+    return to_sympy(target).subs(X, x0)
+
+
+@_rule(r"^Without a calculator, evaluate (.+)\.$")
+def _(expr):
+    return to_sympy(expr)
+
+
+@_rule(r"^The lines y = (.+) and y = (.+) intersect at one point\.")
+def _(first, second):
+    return {sp.solve(to_sympy(first) - to_sympy(second), X)[0]}
+
+
+@_rule(r"^How many real solutions does the equation (.+ = .+) have\?$")
+def _(equation):
+    return len([r for r in sp.solve(_eq(equation), X) if r.is_real])
+
+
+@_rule(r"^What is the positive x-intercept of the graph of y = (.+)\?$")
+def _(expr):
+    roots = [r for r in sp.solve(to_sympy(expr), X) if r.is_positive]
+    if len(roots) != 1:
+        raise AssertionError("not one positive intercept")
+    return roots[0]
+
+
+def _recompute_more(prompt: str):
+    for pattern, fn in _RULES:
+        m = re.match(pattern, prompt)
+        if m:
+            return fn(*m.groups())
+    return None
+
+
 def _recompute(code: str, prompt: str):
     """Return what the prompt asks for, computed from the prompt text alone, or None."""
+    found = _recompute_more(prompt)
+    if found is not None:
+        return found
     m = re.match(r"^Find the \w+ (.+) as a simplified fraction\.$", prompt)
     if m:
         return to_sympy(m.group(1))
@@ -1519,7 +3237,7 @@ def _recompute(code: str, prompt: str):
         solved = sp.solve_univariate_inequality(sp.Rel(to_sympy(m.group(1)), to_sympy(m.group(3)), relation), X, relational=False)
         return solved
     m = re.match(r"^Solve (.+ = .+)\.$", prompt)
-    if m and code in ("2.2", "2.3", "3.3", "3.6", "3.7", "1.7"):
+    if m and code in ("2.2", "2.3", "3.3", "3.6", "3.7", "1.7", "6.3"):
         return _solve_set(m.group(1))
     m = re.match(r"^What is the slope of the line through \((\S+), (\S+)\) and \((\S+), (\S+)\)\?$", prompt)
     if m:
@@ -1770,7 +3488,10 @@ def recheck_bank(bank: dict[str, list[dict]]) -> list[str]:
                 continue
             recomputed += 1
             if row["check"]["kind"] == "number" and isinstance(got, set):
-                got = next(iter(got)) if len(got) == 1 else got
+                if len(got) != 1:
+                    errors.append(f"{where}: prompt {row['promptEn']!r} has solutions {got}, key says one number")
+                    continue
+                got = next(iter(got))
             if not _same(got, row["check"]):
                 errors.append(f"{where}: prompt {row['promptEn']!r} gives {got}, key says {row['check']}")
     if recomputed < 2000:
