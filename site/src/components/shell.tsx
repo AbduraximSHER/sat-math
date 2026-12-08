@@ -1,7 +1,7 @@
 "use client";
 
 import { Dialog } from "@base-ui/react/dialog";
-import { BookA, ChartColumn, CheckCircle2, ClipboardCheck, Home, Menu, Printer, Sigma, Target, X } from "lucide-react";
+import { BookA, ChartColumn, CheckCircle2, ClipboardCheck, Home, Menu, Printer, Sigma, Target, X, Timer } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -26,6 +26,7 @@ const LANGS: { id: Lang; label: string; title: string }[] = [
 
 const LINKS = [
   { href: "/", label: "Kirish", icon: Home },
+  { href: "/test", label: "To'liq test", icon: Timer },
   { href: "/mashq", label: "Mashq rejimi", icon: Target },
   { href: "/natijam", label: "Natijalarim", icon: ChartColumn },
   { href: "/formulalar", label: "Formulalar", icon: Sigma },

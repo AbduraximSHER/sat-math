@@ -141,10 +141,10 @@ export function Pair({
 export function Prompt({ en, uz, className = "" }: { en: string; uz: string; className?: string }) {
   return (
     <div className={className}>
-      <p lang="en" className="lang-en font-medium leading-relaxed text-ink">
+      <p lang="en" className="lang-en font-medium leading-relaxed whitespace-pre-line text-ink">
         <M>{en}</M>
       </p>
-      <p lang="uz" className="lang-uz mt-0.5 leading-relaxed text-uz">
+      <p lang="uz" className="lang-uz mt-0.5 leading-relaxed whitespace-pre-line text-uz">
         <M>{uz}</M>
       </p>
     </div>

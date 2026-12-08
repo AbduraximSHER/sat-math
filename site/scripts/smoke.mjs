@@ -50,6 +50,9 @@ await expectPage("/dars/9.9", 404);
 await expectPage("/mini", 200, "Mini-test");
 await expectPage("/mashq?dars=1.9", 200, "Mashq rejimi");
 await expectPage("/natijam", 200, "Natijalarim");
+await expectPage("/test", 200, "To'liq amaliy test");
+await expectPage("/test/1", 200, "1-variant");
+await expectPage("/test/9", 404);
 await expectPage("/lugat", 200, "Atamalar");
 await expectPage("/formulalar", 200, "Formula varaqasi");
 await expectPage("/varaq?dars=3.2&soni=5&variant=7", 200, "Dars 3.2");
@@ -99,6 +102,12 @@ await expectJson("keys: no grading specs leak", { path: "/api/keys?code=2.6" }, 
   if (d.bank?.length !== 100) return "bank keys missing";
   return d.bank.some((row) => "check" in row) ? "grading spec sent to the browser" : null;
 });
+await expectJson("exam: route step sends no answers", { path: "/api/exam", method: "POST", body: { form: 1, step: "route", m1: {} } }, (r, d) =>
+  r.ok && d?.route === "easy" && Object.keys(d).length === 1 ? null : `got ${r.status} ${JSON.stringify(d)}`,
+);
+await expectJson("exam: finish grades both modules", { path: "/api/exam", method: "POST", body: { form: 1, step: "finish", m1: {}, m2: {} } }, (r, d) =>
+  r.ok && Object.keys(d?.results ?? {}).length === 44 && d?.score?.point === 200 ? null : `got ${r.status} ${JSON.stringify(d).slice(0, 200)}`,
+);
 await expectJson("teacher: status", { path: "/api/teacher" }, (r, d) =>
   r.ok && typeof d?.required === "boolean" ? null : `got ${r.status}`,
 );

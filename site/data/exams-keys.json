@@ -1,0 +1,1360 @@
+{
+  "forms": {
+    "1": {
+      "1-m1-01": {
+        "answer": "5",
+        "solutionEn": "Undo the 10 first: 8x = 40. Then divide by 8: x = 5.",
+        "solutionUz": "Avval 10 ni olib tashlang: 8x = 40. Keyin 8 ga bo'ling: x = 5.",
+        "check": {
+          "kind": "number",
+          "value": "5"
+        }
+      },
+      "1-m1-02": {
+        "answer": "−6",
+        "solutionEn": "A square is never negative, so the least value happens when x = 7 and equals −6.",
+        "solutionUz": "Kvadrat hech qachon manfiy emas, shuning uchun eng kichik qiymat x = 7 da bo'ladi va −6 ga teng.",
+        "check": {
+          "kind": "number",
+          "value": "-6"
+        }
+      },
+      "1-m1-03": {
+        "answer": "27",
+        "solutionEn": "Scale factor = DE/AB = 24/8 = 3. EF = 9 · 3 = 27.",
+        "solutionUz": "O'xshashlik koeffitsienti = DE/AB = 24/8 = 3. EF = 9 · 3 = 27.",
+        "check": {
+          "kind": "number",
+          "value": "27"
+        }
+      },
+      "1-m1-04": {
+        "answer": "4",
+        "solutionEn": "V = lwh, so h = 140/(5 · 7) = 4.",
+        "solutionUz": "V = lwh, demak h = 140/(5 · 7) = 4.",
+        "check": {
+          "kind": "number",
+          "value": "4"
+        }
+      },
+      "1-m1-05": {
+        "answer": "4",
+        "solutionEn": "Multiply both sides by x + 1: 25 = 5(x + 1), so x + 1 = 5 and x = 4.",
+        "solutionUz": "Ikkala tomonni x + 1 ga ko'paytiring: 25 = 5(x + 1), demak x + 1 = 5 va x = 4.",
+        "check": {
+          "kind": "number",
+          "value": "4"
+        }
+      },
+      "1-m1-06": {
+        "answer": "2",
+        "solutionEn": "Factor: (x − 2)(x + 3) = 0, so x = 2 or x = −3. The positive one is 2.",
+        "solutionUz": "Ko'paytuvchilarga ajrating: (x − 2)(x + 3) = 0, demak x = 2 yoki x = −3. Musbati 2.",
+        "correct": "D"
+      },
+      "1-m1-07": {
+        "answer": "−2",
+        "solutionEn": "Add the equations: 2x = −4, so x = −2.",
+        "solutionUz": "Tenglamalarni qo'shing: 2x = −4, demak x = −2.",
+        "correct": "B"
+      },
+      "1-m1-08": {
+        "answer": "The cost for each mile of the ride",
+        "solutionEn": "18 multiplies the variable, so it is the change for each one unit: a rate.",
+        "solutionUz": "18 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik.",
+        "correct": "D"
+      },
+      "1-m1-09": {
+        "answer": "f(x) = −x − 1",
+        "solutionEn": "Slope = (−4 − (−2))/(3 − 1) = −1. Then −2 = −1 · 1 + b gives b = −1.",
+        "solutionUz": "Qiyalik = (−4 − (−2))/(3 − 1) = −1. −2 = −1 · 1 + b dan b = −1.",
+        "correct": "C"
+      },
+      "1-m1-10": {
+        "answer": "86.4",
+        "solutionEn": "80 · 1.2 · 0.9 = 86.4. Percents of different prices do not simply cancel.",
+        "solutionUz": "80 · 1.2 · 0.9 = 86.4. Turli narxlardan olingan foizlar shunchaki qisqarmaydi.",
+        "correct": "C"
+      },
+      "1-m1-11": {
+        "answer": "9",
+        "solutionEn": "Complete the squares: (x + 3)² + (y − 2)² = 9 + 4 + 68 = 81. Radius = 9.",
+        "solutionUz": "To'liq kvadratga keltiring: (x + 3)² + (y − 2)² = 9 + 4 + 68 = 81. Radius = 9.",
+        "correct": "A"
+      },
+      "1-m1-12": {
+        "answer": "(x + 1)(x + 7)",
+        "solutionEn": "Find two numbers with product 7 and sum 8: 1 and 7.",
+        "solutionUz": "Ko'paytmasi 7 va yig'indisi 8 bo'lgan ikki son: 1 va 7.",
+        "correct": "B"
+      },
+      "1-m1-13": {
+        "answer": "−x² − 7x − 14",
+        "solutionEn": "The minus applies to every term of the second polynomial. Subtract like terms: (4 − 5)x² + (−5 − 2)x + (−7 − 7) = −x² − 7x − 14.",
+        "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (4 − 5)x² + (−5 − 2)x + (−7 − 7) = −x² − 7x − 14.",
+        "correct": "C"
+      },
+      "1-m1-14": {
+        "answer": "64.4",
+        "solutionEn": "Substitute x = 8: 1.8 · 8 + 50 = 64.4.",
+        "solutionUz": "x = 8 ni qo'ying: 1.8 · 8 + 50 = 64.4.",
+        "correct": "A"
+      },
+      "1-m1-15": {
+        "answer": "−1",
+        "solutionEn": "Set them equal: x² + x − 6 = 0. The solutions add up to −b/a = −1.",
+        "solutionUz": "Tenglashtiring: x² + x − 6 = 0. Yechimlar yig'indisi −b/a = −1.",
+        "correct": "D"
+      },
+      "1-m1-16": {
+        "answer": "40",
+        "solutionEn": "Power of a power: multiply, 9 · 5 = 45. Then 45 + (−5) = 40.",
+        "solutionUz": "Darajaning darajasi: ko'paytiring, 9 · 5 = 45. Keyin 45 + (−5) = 40.",
+        "check": {
+          "kind": "number",
+          "value": "40"
+        }
+      },
+      "1-m1-17": {
+        "answer": "4",
+        "solutionEn": "60 + 6n = 20 + 16n, so 40 = 10n and n = 4.",
+        "solutionUz": "60 + 6n = 20 + 16n, demak 40 = 10n va n = 4.",
+        "correct": "A"
+      },
+      "1-m1-18": {
+        "answer": "7",
+        "solutionEn": "Squaring gives x² − 3x − 28 = 0, so x = 7 or x = −4. Check: x = −4 makes the right side −5, negative, but a square root is never negative. Only x = 7 works.",
+        "solutionUz": "Kvadratga oshirsak x² − 3x − 28 = 0, demak x = 7 yoki x = −4. Tekshiruv: x = −4 da o'ng tomon −5, manfiy, ildiz esa manfiy bo'lmaydi. Faqat x = 7 mos.",
+        "correct": "C"
+      },
+      "1-m1-19": {
+        "answer": "10",
+        "solutionEn": "36 km/h · 1000 m/km ÷ 3600 s/h = 10 m/s.",
+        "solutionUz": "36 km/soat · 1000 m/km ÷ 3600 s/soat = 10 m/s.",
+        "correct": "B"
+      },
+      "1-m1-20": {
+        "answer": "−1",
+        "solutionEn": "Subtract 3 and divide by 3 in all three parts: −3 < x ≤ −1. Of the choices, only −1 works.",
+        "solutionUz": "Uchala qismdan 3 ni ayiring va 3 ga bo'ling: −3 < x ≤ −1. Variantlardan faqat −1 mos keladi.",
+        "correct": "C"
+      },
+      "1-m1-21": {
+        "answer": "3",
+        "solutionEn": "g(−1) = 2f(0) + 5 = 2(0² − 1) + 5 = 2 · (−1) + 5 = 3.",
+        "solutionUz": "g(−1) = 2f(0) + 5 = 2(0² − 1) + 5 = 2 · (−1) + 5 = 3.",
+        "correct": "C"
+      },
+      "1-m1-22": {
+        "answer": "19/3",
+        "solutionEn": "A perpendicular line has slope 1/3. Then 8 = 1/3 · 5 + b, so b = 19/3.",
+        "solutionUz": "Perpendikulyar chiziqning qiyaligi 1/3. 8 = 1/3 · 5 + b, demak b = 19/3.",
+        "correct": "B"
+      },
+      "1-m2-hard-01": {
+        "answer": "8",
+        "solutionEn": "V = lwh, so h = 64/(2 · 4) = 8.",
+        "solutionUz": "V = lwh, demak h = 64/(2 · 4) = 8.",
+        "check": {
+          "kind": "number",
+          "value": "8"
+        }
+      },
+      "1-m2-hard-02": {
+        "answer": "17",
+        "solutionEn": "c² = 8² + 15² = 289, so c = 17.",
+        "solutionUz": "c² = 8² + 15² = 289, demak c = 17.",
+        "check": {
+          "kind": "number",
+          "value": "17"
+        }
+      },
+      "1-m2-hard-03": {
+        "answer": "6",
+        "solutionEn": "Same denominator: 6/x = 1, so x = 6/1 = 6.",
+        "solutionUz": "Maxraj bir xil: 6/x = 1, demak x = 6/1 = 6.",
+        "correct": "B"
+      },
+      "1-m2-hard-04": {
+        "answer": "9",
+        "solutionEn": "Slope = (5 − 8)/(4 − 1) = −1. Going back 1 steps from x = 1: f(0) = 8 − (−1) · 1 = 9.",
+        "solutionUz": "Qiyalik = (5 − 8)/(4 − 1) = −1. x = 1 dan 1 qadam orqaga: f(0) = 8 − (−1) · 1 = 9.",
+        "check": {
+          "kind": "number",
+          "value": "9"
+        }
+      },
+      "1-m2-hard-05": {
+        "answer": "86.5",
+        "solutionEn": "Substitute x = 13: 4.5 · 13 + 28 = 86.5.",
+        "solutionUz": "x = 13 ni qo'ying: 4.5 · 13 + 28 = 86.5.",
+        "correct": "A"
+      },
+      "1-m2-hard-06": {
+        "answer": "9",
+        "solutionEn": "Power of a power: multiply, 3 · 5 = 15. Then 15 + (−6) = 9.",
+        "solutionUz": "Darajaning darajasi: ko'paytiring, 3 · 5 = 15. Keyin 15 + (−6) = 9.",
+        "correct": "D"
+      },
+      "1-m2-hard-07": {
+        "answer": "(x − 5)(x + 4)",
+        "solutionEn": "Find two numbers with product −20 and sum −1: −5 and 4.",
+        "solutionUz": "Ko'paytmasi −20 va yig'indisi −1 bo'lgan ikki son: −5 va 4.",
+        "correct": "D"
+      },
+      "1-m2-hard-08": {
+        "answer": "5/2",
+        "solutionEn": "Slope = (change in y)/(change in x) = (3 − (−2))/(2 − 0) = 5/2.",
+        "solutionUz": "Qiyalik = (y o'zgarishi)/(x o'zgarishi) = (3 − (−2))/(2 − 0) = 5/2.",
+        "check": {
+          "kind": "number",
+          "value": "5/2"
+        }
+      },
+      "1-m2-hard-09": {
+        "answer": "f(x) = 5x + 7",
+        "solutionEn": "Slope = (37 − 17)/(6 − 2) = 5. Then 17 = 5 · 2 + b gives b = 7.",
+        "solutionUz": "Qiyalik = (37 − 17)/(6 − 2) = 5. 17 = 5 · 2 + b dan b = 7.",
+        "correct": "C"
+      },
+      "1-m2-hard-10": {
+        "answer": "6",
+        "solutionEn": "Distribute: 5x + 25 = 3x + 37. Collect x: 2x = 12, so x = 6.",
+        "solutionUz": "Qavsni oching: 5x + 25 = 3x + 37. x larni bir tomonga yig'ing: 2x = 12, demak x = 6.",
+        "correct": "B"
+      },
+      "1-m2-hard-11": {
+        "answer": "−18",
+        "solutionEn": "Only two products give an x term: 2x · 1 and 5 · −4x. r = 2 + (−20) = −18.",
+        "solutionUz": "x li had faqat ikki ko'paytmadan chiqadi: 2x · 1 va 5 · −4x. r = 2 + (−20) = −18.",
+        "correct": "A"
+      },
+      "1-m2-hard-12": {
+        "answer": "7",
+        "solutionEn": "The lines must have the same slope: the second equation is 3 times the first on the left, so 3k = 21 and k = 7.",
+        "solutionUz": "Chiziqlar qiyaligi bir xil bo'lishi kerak: ikkinchi tenglamaning chap tomoni birinchisidan 3 marta katta, demak 3k = 21 va k = 7.",
+        "check": {
+          "kind": "number",
+          "value": "7"
+        }
+      },
+      "1-m2-hard-13": {
+        "answer": "The cost for each mile of the ride",
+        "solutionEn": "12 multiplies the variable, so it is the change for each one unit: a rate.",
+        "solutionUz": "12 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik.",
+        "correct": "A"
+      },
+      "1-m2-hard-14": {
+        "answer": "Between 35% and 41% of all voters in the city support the proposal.",
+        "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 38 ± 3, that is 35% to 41%. In the sample itself the share is exactly 38%.",
+        "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 38 ± 3, ya'ni 35% dan 41% gacha. Tanlanmaning o'zida ulush aynan 38%.",
+        "correct": "B"
+      },
+      "1-m2-hard-15": {
+        "answer": "10",
+        "solutionEn": "30 + 2n = 10 + 4n, so 20 = 2n and n = 10.",
+        "solutionUz": "30 + 2n = 10 + 4n, demak 20 = 2n va n = 10.",
+        "correct": "A"
+      },
+      "1-m2-hard-16": {
+        "answer": "9",
+        "solutionEn": "Squaring gives x² − 7x − 18 = 0, so x = 9 or x = −2. Check: x = −2 makes the right side −5, negative, but a square root is never negative. Only x = 9 works.",
+        "solutionUz": "Kvadratga oshirsak x² − 7x − 18 = 0, demak x = 9 yoki x = −2. Tekshiruv: x = −2 da o'ng tomon −5, manfiy, ildiz esa manfiy bo'lmaydi. Faqat x = 9 mos.",
+        "check": {
+          "kind": "number",
+          "value": "9"
+        }
+      },
+      "1-m2-hard-17": {
+        "answer": "64",
+        "solutionEn": "One solution means the discriminant is 0: (16)² − 4c = 0, so c = 64. Then x² − 16x + 64 = (x − 8)².",
+        "solutionUz": "Bitta yechim — diskriminant 0: (16)² − 4c = 0, demak c = 64. Shunda x² − 16x + 64 = (x − 8)².",
+        "correct": "A"
+      },
+      "1-m2-hard-18": {
+        "answer": "Exactly two",
+        "solutionEn": "x² − 4 = −2x − 1 gives x² + 2x − 3 = 0. Discriminant: 4 − 4 · (−3) = 16, so the system has exactly two solutions.",
+        "solutionUz": "x² − 4 = −2x − 1 dan x² + 2x − 3 = 0. Diskriminant: 4 − 4 · (−3) = 16, demak sistema aynan ikkita yechimga ega.",
+        "correct": "C"
+      },
+      "1-m2-hard-19": {
+        "answer": "It decreases by 15% each year",
+        "solutionEn": "The base 0.85 = 1 − 0.15: each year the amount is multiplied by it, a 15% decrease.",
+        "solutionUz": "Asos 0.85 = 1 − 0.15: har yili miqdor shu songa ko'paytiriladi, ya'ni 15% kamayish.",
+        "correct": "D"
+      },
+      "1-m2-hard-20": {
+        "answer": "36/79",
+        "solutionEn": "Favorable: 13 + 23 = 36. Total: 79. Probability = 36/79.",
+        "solutionUz": "Qulay holatlar: 13 + 23 = 36. Jami: 79. Ehtimol = 36/79.",
+        "correct": "A"
+      },
+      "1-m2-hard-21": {
+        "answer": "10π/3",
+        "solutionEn": "The arc is 150/360 of the circumference: 150/360 · 2π · 4 = 10π/3.",
+        "solutionUz": "Yoy aylana uzunligining 150/360 qismi: 150/360 · 2π · 4 = 10π/3.",
+        "correct": "B"
+      },
+      "1-m2-hard-22": {
+        "answer": "0",
+        "solutionEn": "Subtract 1 and divide by 2 in all three parts: −2 < x ≤ 0. Of the choices, only 0 works.",
+        "solutionUz": "Uchala qismdan 1 ni ayiring va 2 ga bo'ling: −2 < x ≤ 0. Variantlardan faqat 0 mos keladi.",
+        "correct": "C"
+      },
+      "1-m2-easy-01": {
+        "answer": "1",
+        "solutionEn": "Multiply both sides by x + 4: 10 = 2(x + 4), so x + 4 = 5 and x = 1.",
+        "solutionUz": "Ikkala tomonni x + 4 ga ko'paytiring: 10 = 2(x + 4), demak x + 4 = 5 va x = 1.",
+        "check": {
+          "kind": "number",
+          "value": "1"
+        }
+      },
+      "1-m2-easy-02": {
+        "answer": "(x − 3)(x + 3)",
+        "solutionEn": "x² − 9 = x² − 3² is a difference of squares.",
+        "solutionUz": "x² − 9 = x² − 3² — kvadratlar ayirmasi.",
+        "correct": "B"
+      },
+      "1-m2-easy-03": {
+        "answer": "−1",
+        "solutionEn": "Slope = (change in y)/(change in x) = (−7 − (−4))/(1 − (−2)) = −3/3 = −1.",
+        "solutionUz": "Qiyalik = (y o'zgarishi)/(x o'zgarishi) = (−7 − (−4))/(1 − (−2)) = −3/3 = −1.",
+        "check": {
+          "kind": "number",
+          "value": "-1"
+        }
+      },
+      "1-m2-easy-04": {
+        "answer": "89.5",
+        "solutionEn": "Substitute x = 25: 2.5 · 25 + 27 = 89.5.",
+        "solutionUz": "x = 25 ni qo'ying: 2.5 · 25 + 27 = 89.5.",
+        "check": {
+          "kind": "number",
+          "value": "179/2"
+        }
+      },
+      "1-m2-easy-05": {
+        "answer": "9π",
+        "solutionEn": "Area = πr² = π · 3² = 9π.",
+        "solutionUz": "Yuz = πr² = π · 3² = 9π.",
+        "correct": "C"
+      },
+      "1-m2-easy-06": {
+        "answer": "9",
+        "solutionEn": "Factor: (x − 9)(x + 3) = 0, so x = 9 or x = −3. The positive one is 9.",
+        "solutionUz": "Ko'paytuvchilarga ajrating: (x − 9)(x + 3) = 0, demak x = 9 yoki x = −3. Musbati 9.",
+        "correct": "B"
+      },
+      "1-m2-easy-07": {
+        "answer": "1",
+        "solutionEn": "Square both sides: x + 8 = 9, so x = 1.",
+        "solutionUz": "Ikkala tomonni kvadratga oshiring: x + 8 = 9, demak x = 1.",
+        "correct": "A"
+      },
+      "1-m2-easy-08": {
+        "answer": "7",
+        "solutionEn": "Undo the 6 first: 7x = 49. Then divide by 7: x = 7.",
+        "solutionUz": "Avval 6 ni olib tashlang: 7x = 49. Keyin 7 ga bo'ling: x = 7.",
+        "check": {
+          "kind": "number",
+          "value": "7"
+        }
+      },
+      "1-m2-easy-09": {
+        "answer": "The cost of the ride before any miles are driven",
+        "solutionEn": "3 is the value when the variable is 0: the starting or fixed amount.",
+        "solutionUz": "3 — o'zgaruvchi 0 bo'lgandagi qiymat: boshlang'ich yoki doimiy miqdor.",
+        "correct": "A"
+      },
+      "1-m2-easy-10": {
+        "answer": "14",
+        "solutionEn": "25 + 6n = 109, so 6n = 84 and n = 14.",
+        "solutionUz": "25 + 6n = 109, demak 6n = 84 va n = 14.",
+        "correct": "D"
+      },
+      "1-m2-easy-11": {
+        "answer": "−x² − x + 2",
+        "solutionEn": "The minus applies to every term of the second polynomial. Subtract like terms: (3 − 4)x² + (7 − 8)x + (5 − 3) = −x² − x + 2.",
+        "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (3 − 4)x² + (7 − 8)x + (5 − 3) = −x² − x + 2.",
+        "correct": "B"
+      },
+      "1-m2-easy-12": {
+        "answer": "2520",
+        "solutionEn": "28/2 = 14 pages per minute; 3 hour = 180 minutes; 14 · 180 = 2520.",
+        "solutionUz": "Daqiqasiga 28/2 = 14 bet; 3 soat = 180 daqiqa; 14 · 180 = 2520.",
+        "check": {
+          "kind": "number",
+          "value": "2520"
+        }
+      },
+      "1-m2-easy-13": {
+        "answer": "100π",
+        "solutionEn": "V = πr²h = π · 5² · 4 = 100π.",
+        "solutionUz": "V = πr²h = π · 5² · 4 = 100π.",
+        "correct": "D"
+      },
+      "1-m2-easy-14": {
+        "answer": "19",
+        "solutionEn": "Alternate interior angles are equal: 2x + 5 = 3x − 2, so x = 7 and each angle is 19°.",
+        "solutionUz": "Ichki almashinuvchi burchaklar teng: 2x + 5 = 3x − 2, demak x = 7 va har bir burchak 19°.",
+        "correct": "B"
+      },
+      "1-m2-easy-15": {
+        "answer": "−4",
+        "solutionEn": "Set them equal: x² + 4x − 2 = 0. The solutions add up to −b/a = −4.",
+        "solutionUz": "Tenglashtiring: x² + 4x − 2 = 0. Yechimlar yig'indisi −b/a = −4.",
+        "correct": "C"
+      },
+      "1-m2-easy-16": {
+        "answer": "−2",
+        "solutionEn": "Solve by elimination or substitution: x = −1, y = −1, so x + y = −2.",
+        "solutionUz": "Qo'shish yoki o'rniga qo'yish usuli bilan: x = −1, y = −1, demak x + y = −2.",
+        "check": {
+          "kind": "number",
+          "value": "-2"
+        }
+      },
+      "1-m2-easy-17": {
+        "answer": "720",
+        "solutionEn": "500 · 1.2² = 720.",
+        "solutionUz": "500 · 1.2² = 720.",
+        "correct": "D"
+      },
+      "1-m2-easy-18": {
+        "answer": "−1",
+        "solutionEn": "Slope = (19 − 14)/(4 − 3) = 5. Going back 3 steps from x = 3: f(0) = 14 − 5 · 3 = −1.",
+        "solutionUz": "Qiyalik = (19 − 14)/(4 − 3) = 5. x = 3 dan 3 qadam orqaga: f(0) = 14 − 5 · 3 = −1.",
+        "correct": "A"
+      },
+      "1-m2-easy-19": {
+        "answer": "−5",
+        "solutionEn": "x = −b/(2a) = −10/2 = −5.",
+        "solutionUz": "x = −b/(2a) = −10/2 = −5.",
+        "correct": "C"
+      },
+      "1-m2-easy-20": {
+        "answer": "15/38",
+        "solutionEn": "Favorable: 16 + 14 = 30. Total: 76. Probability = 15/38.",
+        "solutionUz": "Qulay holatlar: 16 + 14 = 30. Jami: 76. Ehtimol = 15/38.",
+        "correct": "D"
+      },
+      "1-m2-easy-21": {
+        "answer": "f(x) = 2x − 6",
+        "solutionEn": "Slope = (4 − 0)/(5 − 3) = 2. Then 0 = 2 · 3 + b gives b = −6.",
+        "solutionUz": "Qiyalik = (4 − 0)/(5 − 3) = 2. 0 = 2 · 3 + b dan b = −6.",
+        "correct": "A"
+      },
+      "1-m2-easy-22": {
+        "answer": "7",
+        "solutionEn": "Subtract (−3) and divide by 2 in all three parts: 6 < x ≤ 7. Of the choices, only 7 works.",
+        "solutionUz": "Uchala qismdan (−3) ni ayiring va 2 ga bo'ling: 6 < x ≤ 7. Variantlardan faqat 7 mos keladi.",
+        "correct": "A"
+      }
+    },
+    "2": {
+      "2-m1-01": {
+        "answer": "−4",
+        "solutionEn": "Slope = (change in y)/(change in x) = (−11 − 1)/(−2 − (−5)) = −12/3 = −4.",
+        "solutionUz": "Qiyalik = (y o'zgarishi)/(x o'zgarishi) = (−11 − 1)/(−2 − (−5)) = −12/3 = −4.",
+        "check": {
+          "kind": "number",
+          "value": "-4"
+        }
+      },
+      "2-m1-02": {
+        "answer": "5",
+        "solutionEn": "c² = 3² + 4² = 25, so c = 5.",
+        "solutionUz": "c² = 3² + 4² = 25, demak c = 5.",
+        "check": {
+          "kind": "number",
+          "value": "5"
+        }
+      },
+      "2-m1-03": {
+        "answer": "4",
+        "solutionEn": "V = lwh, so h = 36/(3 · 3) = 4.",
+        "solutionUz": "V = lwh, demak h = 36/(3 · 3) = 4.",
+        "check": {
+          "kind": "number",
+          "value": "4"
+        }
+      },
+      "2-m1-04": {
+        "answer": "The fixed cost of renting the boat, before any hours",
+        "solutionEn": "3 is the value when the variable is 0: the starting or fixed amount.",
+        "solutionUz": "3 — o'zgaruvchi 0 bo'lgandagi qiymat: boshlang'ich yoki doimiy miqdor.",
+        "correct": "B"
+      },
+      "2-m1-05": {
+        "answer": "−8",
+        "solutionEn": "A square is never negative, so the least value happens when x = 6 and equals −8.",
+        "solutionUz": "Kvadrat hech qachon manfiy emas, shuning uchun eng kichik qiymat x = 6 da bo'ladi va −8 ga teng.",
+        "check": {
+          "kind": "number",
+          "value": "-8"
+        }
+      },
+      "2-m1-06": {
+        "answer": "2",
+        "solutionEn": "Set them equal: x² − 2x − 6 = 0. The solutions add up to −b/a = 2.",
+        "solutionUz": "Tenglashtiring: x² − 2x − 6 = 0. Yechimlar yig'indisi −b/a = 2.",
+        "correct": "A"
+      },
+      "2-m1-07": {
+        "answer": "10",
+        "solutionEn": "Multiply: add exponents, 8 + 5 = 13. Divide: subtract, 13 − 3 = 10.",
+        "solutionUz": "Ko'paytirishda darajalar qo'shiladi: 8 + 5 = 13. Bo'lishda ayriladi: 13 − 3 = 10.",
+        "correct": "B"
+      },
+      "2-m1-08": {
+        "answer": "f(x) = −x − 3",
+        "solutionEn": "Slope = (−9 − (−5))/(6 − 2) = −1. Then −5 = −1 · 2 + b gives b = −3.",
+        "solutionUz": "Qiyalik = (−9 − (−5))/(6 − 2) = −1. −5 = −1 · 2 + b dan b = −3.",
+        "correct": "D"
+      },
+      "2-m1-09": {
+        "answer": "10",
+        "solutionEn": "Slope = (−15 − 0)/(5 − 2) = −5. Going back 2 steps from x = 2: f(0) = 0 − (−5) · 2 = 10.",
+        "solutionUz": "Qiyalik = (−15 − 0)/(5 − 2) = −5. x = 2 dan 2 qadam orqaga: f(0) = 0 − (−5) · 2 = 10.",
+        "correct": "D"
+      },
+      "2-m1-10": {
+        "answer": "−5",
+        "solutionEn": "Distribute: 2x + 6 = 4x + 16. Collect x: −2x = 10, so x = −5.",
+        "solutionUz": "Qavsni oching: 2x + 6 = 4x + 16. x larni bir tomonga yig'ing: −2x = 10, demak x = −5.",
+        "correct": "C"
+      },
+      "2-m1-11": {
+        "answer": "6x² − 2x + 3",
+        "solutionEn": "The minus applies to every term of the second polynomial. Subtract like terms: (7 − 1)x² + (2 − 4)x + (4 − 1) = 6x² − 2x + 3.",
+        "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (7 − 1)x² + (2 − 4)x + (4 − 1) = 6x² − 2x + 3.",
+        "correct": "D"
+      },
+      "2-m1-12": {
+        "answer": "7/5",
+        "solutionEn": "Factor: (5x − 7)(x + 1) = 0. So 5x − 7 = 0 gives x = 7/5; the other solution, −1, is negative.",
+        "solutionUz": "Ko'paytuvchilarga ajrating: (5x − 7)(x + 1) = 0. 5x − 7 = 0 dan x = 7/5; ikkinchi yechim −1 manfiy.",
+        "check": {
+          "kind": "number",
+          "value": "7/5"
+        }
+      },
+      "2-m1-13": {
+        "answer": "1210",
+        "solutionEn": "1000 · 1.1² = 1210.",
+        "solutionUz": "1000 · 1.1² = 1210.",
+        "correct": "A"
+      },
+      "2-m1-14": {
+        "answer": "12",
+        "solutionEn": "Solve by elimination or substitution: x = 5, y = 7, so x + y = 12.",
+        "solutionUz": "Qo'shish yoki o'rniga qo'yish usuli bilan: x = 5, y = 7, demak x + y = 12.",
+        "correct": "C"
+      },
+      "2-m1-15": {
+        "answer": "152",
+        "solutionEn": "Substitute x = 28: 4.5 · 28 + 26 = 152.",
+        "solutionUz": "x = 28 ni qo'ying: 4.5 · 28 + 26 = 152.",
+        "correct": "B"
+      },
+      "2-m1-16": {
+        "answer": "4",
+        "solutionEn": "4√x = 8, so √x = 2 and x = 4.",
+        "solutionUz": "4√x = 8, demak √x = 2 va x = 4.",
+        "check": {
+          "kind": "number",
+          "value": "4"
+        }
+      },
+      "2-m1-17": {
+        "answer": "33/76",
+        "solutionEn": "Favorable: 16 + 17 = 33. Total: 76. Probability = 33/76.",
+        "solutionUz": "Qulay holatlar: 16 + 17 = 33. Jami: 76. Ehtimol = 33/76.",
+        "correct": "A"
+      },
+      "2-m1-18": {
+        "answer": "10",
+        "solutionEn": "80 + 5n = 60 + 7n, so 20 = 2n and n = 10.",
+        "solutionUz": "80 + 5n = 60 + 7n, demak 20 = 2n va n = 10.",
+        "correct": "B"
+      },
+      "2-m1-19": {
+        "answer": "0",
+        "solutionEn": "Subtract (−3) and divide by 3 in all three parts: −1 < x ≤ 6. Of the choices, only 0 works.",
+        "solutionUz": "Uchala qismdan (−3) ni ayiring va 3 ga bo'ling: −1 < x ≤ 6. Variantlardan faqat 0 mos keladi.",
+        "correct": "B"
+      },
+      "2-m1-20": {
+        "answer": "16x² + 40x + 25",
+        "solutionEn": "(a + b)² = a² + 2ab + b²: (4x + 5)² = 16x² + 40x + 25. The middle term 2 · 4x · 5 is easy to forget.",
+        "solutionUz": "(a + b)² = a² + 2ab + b²: (4x + 5)² = 16x² + 40x + 25. O'rtadagi 2 · 4x · 5 hadni unutish oson.",
+        "correct": "B"
+      },
+      "2-m1-21": {
+        "answer": "58",
+        "solutionEn": "Alternate interior angles are equal: 2x + 36 = 4x + 14, so x = 11 and each angle is 58°.",
+        "solutionUz": "Ichki almashinuvchi burchaklar teng: 2x + 36 = 4x + 14, demak x = 11 va har bir burchak 58°.",
+        "correct": "B"
+      },
+      "2-m1-22": {
+        "answer": "60",
+        "solutionEn": "The sale price is 90% of the original: 0.9p = 54, so p = 60.",
+        "solutionUz": "Chegirmali narx asl narxning 90% i: 0.9p = 54, demak p = 60.",
+        "correct": "A"
+      },
+      "2-m2-hard-01": {
+        "answer": "It increases by 4% each year",
+        "solutionEn": "The base 1.04 = 1 + 0.04: each year the amount is multiplied by it, a 4% increase.",
+        "solutionUz": "Asos 1.04 = 1 + 0.04: har yili miqdor shu songa ko'paytiriladi, ya'ni 4% oshish.",
+        "correct": "A"
+      },
+      "2-m2-hard-02": {
+        "answer": "20",
+        "solutionEn": "Scale factor = DE/AB = 16/4 = 4. EF = 5 · 4 = 20.",
+        "solutionUz": "O'xshashlik koeffitsienti = DE/AB = 16/4 = 4. EF = 5 · 4 = 20.",
+        "check": {
+          "kind": "number",
+          "value": "20"
+        }
+      },
+      "2-m2-hard-03": {
+        "answer": "6",
+        "solutionEn": "x = −b/(2a) = 12/2 = 6.",
+        "solutionUz": "x = −b/(2a) = 12/2 = 6.",
+        "check": {
+          "kind": "number",
+          "value": "6"
+        }
+      },
+      "2-m2-hard-04": {
+        "answer": "4",
+        "solutionEn": "−6x ≤ 0. Dividing by a negative number flips the sign: x ≥ 0. Of the choices, only 4 works.",
+        "solutionUz": "−6x ≤ 0. Manfiy songa bo'linganda belgi teskari bo'ladi: x ≥ 0. Variantlardan faqat 4 mos keladi.",
+        "correct": "D"
+      },
+      "2-m2-hard-05": {
+        "answer": "9/2",
+        "solutionEn": "Slope = (change in y)/(change in x) = (12 − 3)/(3 − 1) = 9/2.",
+        "solutionUz": "Qiyalik = (y o'zgarishi)/(x o'zgarishi) = (12 − 3)/(3 − 1) = 9/2.",
+        "check": {
+          "kind": "number",
+          "value": "9/2"
+        }
+      },
+      "2-m2-hard-06": {
+        "answer": "−x² − 13x − 11",
+        "solutionEn": "The minus applies to every term of the second polynomial. Subtract like terms: (2 − 3)x² + (−7 − 6)x + (−9 − 2) = −x² − 13x − 11.",
+        "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (2 − 3)x² + (−7 − 6)x + (−9 − 2) = −x² − 13x − 11.",
+        "correct": "C"
+      },
+      "2-m2-hard-07": {
+        "answer": "3/2",
+        "solutionEn": "Factor: (2x − 3)(x + 6) = 0. So 2x − 3 = 0 gives x = 3/2; the other solution, −6, is negative.",
+        "solutionUz": "Ko'paytuvchilarga ajrating: (2x − 3)(x + 6) = 0. 2x − 3 = 0 dan x = 3/2; ikkinchi yechim −6 manfiy.",
+        "check": {
+          "kind": "number",
+          "value": "3/2"
+        }
+      },
+      "2-m2-hard-08": {
+        "answer": "46.8",
+        "solutionEn": "40 · 1.3 · 0.9 = 46.8. Percents of different prices do not simply cancel.",
+        "solutionUz": "40 · 1.3 · 0.9 = 46.8. Turli narxlardan olingan foizlar shunchaki qisqarmaydi.",
+        "check": {
+          "kind": "number",
+          "value": "234/5"
+        }
+      },
+      "2-m2-hard-09": {
+        "answer": "540",
+        "solutionEn": "36/4 = 9 pages per minute; 1 hour = 60 minutes; 9 · 60 = 540.",
+        "solutionUz": "Daqiqasiga 36/4 = 9 bet; 1 soat = 60 daqiqa; 9 · 60 = 540.",
+        "correct": "B"
+      },
+      "2-m2-hard-10": {
+        "answer": "−3",
+        "solutionEn": "Distribute: 2x + 2 = x − 1. Collect x: x = −3, so x = −3.",
+        "solutionUz": "Qavsni oching: 2x + 2 = x − 1. x larni bir tomonga yig'ing: x = −3, demak x = −3.",
+        "correct": "C"
+      },
+      "2-m2-hard-11": {
+        "answer": "124",
+        "solutionEn": "Alternate interior angles are equal: 3x − 17 = 2x + 30, so x = 47 and each angle is 124°.",
+        "solutionUz": "Ichki almashinuvchi burchaklar teng: 3x − 17 = 2x + 30, demak x = 47 va har bir burchak 124°.",
+        "correct": "A"
+      },
+      "2-m2-hard-12": {
+        "answer": "5",
+        "solutionEn": "The lines must have the same slope: the second equation is 4 times the first on the left, so 4k = 20 and k = 5.",
+        "solutionUz": "Chiziqlar qiyaligi bir xil bo'lishi kerak: ikkinchi tenglamaning chap tomoni birinchisidan 4 marta katta, demak 4k = 20 va k = 5.",
+        "check": {
+          "kind": "number",
+          "value": "5"
+        }
+      },
+      "2-m2-hard-13": {
+        "answer": "9x² + 6x + 1",
+        "solutionEn": "(a + b)² = a² + 2ab + b²: (3x + 1)² = 9x² + 6x + 1. The middle term 2 · 3x · 1 is easy to forget.",
+        "solutionUz": "(a + b)² = a² + 2ab + b²: (3x + 1)² = 9x² + 6x + 1. O'rtadagi 2 · 3x · 1 hadni unutish oson.",
+        "correct": "B"
+      },
+      "2-m2-hard-14": {
+        "answer": "8",
+        "solutionEn": "The acute angles of a right triangle add up to 90°: 8k + 26 = 90, so k = 8.",
+        "solutionUz": "To'g'ri burchakli uchburchakning o'tkir burchaklari yig'indisi 90°: 8k + 26 = 90, demak k = 8.",
+        "correct": "A"
+      },
+      "2-m2-hard-15": {
+        "answer": "−8",
+        "solutionEn": "g(−2) = 2f(0) − 6 = 2(0² − 1) − 6 = 2 · (−1) − 6 = −8.",
+        "solutionUz": "g(−2) = 2f(0) − 6 = 2(0² − 1) − 6 = 2 · (−1) − 6 = −8.",
+        "correct": "C"
+      },
+      "2-m2-hard-16": {
+        "answer": "Exactly one",
+        "solutionEn": "x² − 3 = −2x − 4 gives x² + 2x + 1 = 0. Discriminant: 4 − 4 · 1 = 0, so the system has exactly one solution.",
+        "solutionUz": "x² − 3 = −2x − 4 dan x² + 2x + 1 = 0. Diskriminant: 4 − 4 · 1 = 0, demak sistema aynan bitta yechimga ega.",
+        "correct": "B"
+      },
+      "2-m2-hard-17": {
+        "answer": "f(x) = 8 − 3x",
+        "solutionEn": "Slope = (−10 − 2)/(6 − 2) = −3. Then 2 = −3 · 2 + b gives b = 8.",
+        "solutionUz": "Qiyalik = (−10 − 2)/(6 − 2) = −3. 2 = −3 · 2 + b dan b = 8.",
+        "correct": "B"
+      },
+      "2-m2-hard-18": {
+        "answer": "10",
+        "solutionEn": "Cross-multiply: 4(x − 1) = 6(x − 4), so −2x = −20 and x = 10. It does not make a denominator zero.",
+        "solutionUz": "Ko'ndalang ko'paytiring: 4(x − 1) = 6(x − 4), demak −2x = −20 va x = 10. U maxrajni nolga aylantirmaydi.",
+        "correct": "C"
+      },
+      "2-m2-hard-19": {
+        "answer": "6",
+        "solutionEn": "Squaring gives x² − 7x + 6 = 0, so x = 6 or x = 1. Check: x = 1 makes the right side −2, negative, but a square root is never negative. Only x = 6 works.",
+        "solutionUz": "Kvadratga oshirsak x² − 7x + 6 = 0, demak x = 6 yoki x = 1. Tekshiruv: x = 1 da o'ng tomon −2, manfiy, ildiz esa manfiy bo'lmaydi. Faqat x = 6 mos.",
+        "correct": "A"
+      },
+      "2-m2-hard-20": {
+        "answer": "Each additional hour of study is associated with a score about 3.5 points higher.",
+        "solutionEn": "The slope 3.5 is the predicted change in y for each 1-unit increase in x. A line of fit describes a trend, not every student.",
+        "solutionUz": "Qiyalik 3.5 — x 1 birlikka oshganda y ning bashorat qilingan o'zgarishi. Moslik chizig'i umumiy tendensiyani ko'rsatadi, har bir o'quvchini emas.",
+        "correct": "A"
+      },
+      "2-m2-hard-21": {
+        "answer": "The number of centimeters the plant grows each week",
+        "solutionEn": "2 multiplies the variable, so it is the change for each one unit: a rate.",
+        "solutionUz": "2 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik.",
+        "correct": "D"
+      },
+      "2-m2-hard-22": {
+        "answer": "5",
+        "solutionEn": "40 + 3n = 30 + 5n, so 10 = 2n and n = 5.",
+        "solutionUz": "40 + 3n = 30 + 5n, demak 10 = 2n va n = 5.",
+        "correct": "D"
+      },
+      "2-m2-easy-01": {
+        "answer": "16",
+        "solutionEn": "Scale factor = DE/AB = 10/5 = 2. EF = 8 · 2 = 16.",
+        "solutionUz": "O'xshashlik koeffitsienti = DE/AB = 10/5 = 2. EF = 8 · 2 = 16.",
+        "check": {
+          "kind": "number",
+          "value": "16"
+        }
+      },
+      "2-m2-easy-02": {
+        "answer": "4",
+        "solutionEn": "Undo the 13 first: 9x = 36. Then divide by 9: x = 4.",
+        "solutionUz": "Avval 13 ni olib tashlang: 9x = 36. Keyin 9 ga bo'ling: x = 4.",
+        "check": {
+          "kind": "number",
+          "value": "4"
+        }
+      },
+      "2-m2-easy-03": {
+        "answer": "The height of the plant when it was first measured",
+        "solutionEn": "4 is the value when the variable is 0: the starting or fixed amount.",
+        "solutionUz": "4 — o'zgaruvchi 0 bo'lgandagi qiymat: boshlang'ich yoki doimiy miqdor.",
+        "correct": "C"
+      },
+      "2-m2-easy-04": {
+        "answer": "25",
+        "solutionEn": "Square both sides: x + 11 = 36, so x = 25.",
+        "solutionUz": "Ikkala tomonni kvadratga oshiring: x + 11 = 36, demak x = 25.",
+        "check": {
+          "kind": "number",
+          "value": "25"
+        }
+      },
+      "2-m2-easy-05": {
+        "answer": "15",
+        "solutionEn": "Sum 75 divided by 5 values = 15.",
+        "solutionUz": "Yig'indi 75 ni 5 ta qiymatga bo'ling: 15.",
+        "check": {
+          "kind": "number",
+          "value": "15"
+        }
+      },
+      "2-m2-easy-06": {
+        "answer": "16",
+        "solutionEn": "f(3) = 2 · 3 + 10 = 16.",
+        "solutionUz": "f(3) = 2 · 3 + 10 = 16.",
+        "correct": "C"
+      },
+      "2-m2-easy-07": {
+        "answer": "Between 43% and 53% of all voters in the city support the proposal.",
+        "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 48 ± 5, that is 43% to 53%. In the sample itself the share is exactly 48%.",
+        "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 48 ± 5, ya'ni 43% dan 53% gacha. Tanlanmaning o'zida ulush aynan 48%.",
+        "correct": "B"
+      },
+      "2-m2-easy-08": {
+        "answer": "It increases by 20% each year",
+        "solutionEn": "The base 1.2 = 1 + 0.2: each year the amount is multiplied by it, a 20% increase.",
+        "solutionUz": "Asos 1.2 = 1 + 0.2: har yili miqdor shu songa ko'paytiriladi, ya'ni 20% oshish.",
+        "correct": "A"
+      },
+      "2-m2-easy-09": {
+        "answer": "3",
+        "solutionEn": "A square is never negative, so the least value happens when x = 4 and equals 3.",
+        "solutionUz": "Kvadrat hech qachon manfiy emas, shuning uchun eng kichik qiymat x = 4 da bo'ladi va 3 ga teng.",
+        "correct": "D"
+      },
+      "2-m2-easy-10": {
+        "answer": "2",
+        "solutionEn": "Add the equations: 2x = 4, so x = 2.",
+        "solutionUz": "Tenglamalarni qo'shing: 2x = 4, demak x = 2.",
+        "correct": "D"
+      },
+      "2-m2-easy-11": {
+        "answer": "2/3",
+        "solutionEn": "Slope = (change in y)/(change in x) = (4 − 2)/(2 − (−1)) = 2/3.",
+        "solutionUz": "Qiyalik = (y o'zgarishi)/(x o'zgarishi) = (4 − 2)/(2 − (−1)) = 2/3.",
+        "correct": "B"
+      },
+      "2-m2-easy-12": {
+        "answer": "x² − x − 11",
+        "solutionEn": "The minus applies to every term of the second polynomial. Subtract like terms: (5 − 4)x² + (−4 − (−3))x + (−3 − 8) = x² − x − 11.",
+        "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (5 − 4)x² + (−4 − (−3))x + (−3 − 8) = x² − x − 11.",
+        "correct": "A"
+      },
+      "2-m2-easy-13": {
+        "answer": "f(x) = 6x + 7",
+        "solutionEn": "Slope = (43 − 25)/(6 − 3) = 6. Then 25 = 6 · 3 + b gives b = 7.",
+        "solutionUz": "Qiyalik = (43 − 25)/(6 − 3) = 6. 25 = 6 · 3 + b dan b = 7.",
+        "correct": "A"
+      },
+      "2-m2-easy-14": {
+        "answer": "3/5",
+        "solutionEn": "Factor: (5x − 3)(x + 4) = 0. So 5x − 3 = 0 gives x = 3/5; the other solution, −4, is negative.",
+        "solutionUz": "Ko'paytuvchilarga ajrating: (5x − 3)(x + 4) = 0. 5x − 3 = 0 dan x = 3/5; ikkinchi yechim −4 manfiy.",
+        "correct": "C"
+      },
+      "2-m2-easy-15": {
+        "answer": "5/13",
+        "solutionEn": "For angle A: opposite side BC = 5, adjacent side AC = 12, hypotenuse AB = 13. sin A = 5/13.",
+        "solutionUz": "A burchak uchun: qarama-qarshi tomon BC = 5, yopishgan tomon AC = 12, gipotenuza AB = 13. sin A = 5/13.",
+        "correct": "B"
+      },
+      "2-m2-easy-16": {
+        "answer": "165.5",
+        "solutionEn": "Substitute x = 19: 4.5 · 19 + 80 = 165.5.",
+        "solutionUz": "x = 19 ni qo'ying: 4.5 · 19 + 80 = 165.5.",
+        "check": {
+          "kind": "number",
+          "value": "331/2"
+        }
+      },
+      "2-m2-easy-17": {
+        "answer": "14",
+        "solutionEn": "Power of a power: multiply, 4 · 4 = 16. Then 16 + (−2) = 14.",
+        "solutionUz": "Darajaning darajasi: ko'paytiring, 4 · 4 = 16. Keyin 16 + (−2) = 14.",
+        "correct": "D"
+      },
+      "2-m2-easy-18": {
+        "answer": "−1",
+        "solutionEn": "−3x ≤ 6. Dividing by a negative number flips the sign: x ≥ −2. Of the choices, only −1 works.",
+        "solutionUz": "−3x ≤ 6. Manfiy songa bo'linganda belgi teskari bo'ladi: x ≥ −2. Variantlardan faqat −1 mos keladi.",
+        "correct": "A"
+      },
+      "2-m2-easy-19": {
+        "answer": "1",
+        "solutionEn": "Set them equal: x² − x − 6 = 0. The solutions add up to −b/a = 1.",
+        "solutionUz": "Tenglashtiring: x² − x − 6 = 0. Yechimlar yig'indisi −b/a = 1.",
+        "correct": "A"
+      },
+      "2-m2-easy-20": {
+        "answer": "20",
+        "solutionEn": "Cross-multiply: 4(x) = 5(x − 4), so −x = −20 and x = 20. It does not make a denominator zero.",
+        "solutionUz": "Ko'ndalang ko'paytiring: 4(x) = 5(x − 4), demak −x = −20 va x = 20. U maxrajni nolga aylantirmaydi.",
+        "check": {
+          "kind": "number",
+          "value": "20"
+        }
+      },
+      "2-m2-easy-21": {
+        "answer": "7√2",
+        "solutionEn": "In a 45°-45°-90° triangle the hypotenuse is leg · √2 = 7√2.",
+        "solutionUz": "45°-45°-90° uchburchakda gipotenuza = katet · √2 = 7√2.",
+        "correct": "D"
+      },
+      "2-m2-easy-22": {
+        "answer": "3",
+        "solutionEn": "60 + 2n = 30 + 12n, so 30 = 10n and n = 3.",
+        "solutionUz": "60 + 2n = 30 + 12n, demak 30 = 10n va n = 3.",
+        "correct": "B"
+      }
+    },
+    "3": {
+      "3-m1-01": {
+        "answer": "(x − 4)(x + 4)",
+        "solutionEn": "x² − 16 = x² − 4² is a difference of squares.",
+        "solutionUz": "x² − 16 = x² − 4² — kvadratlar ayirmasi.",
+        "correct": "C"
+      },
+      "3-m1-02": {
+        "answer": "6",
+        "solutionEn": "Multiply both sides by x + 6: 48 = 4(x + 6), so x + 6 = 12 and x = 6.",
+        "solutionUz": "Ikkala tomonni x + 6 ga ko'paytiring: 48 = 4(x + 6), demak x + 6 = 12 va x = 6.",
+        "check": {
+          "kind": "number",
+          "value": "6"
+        }
+      },
+      "3-m1-03": {
+        "answer": "f(x) = −3x − 9",
+        "solutionEn": "Slope = (−21 − (−15))/(4 − 2) = −3. Then −15 = −3 · 2 + b gives b = −9.",
+        "solutionUz": "Qiyalik = (−21 − (−15))/(4 − 2) = −3. −15 = −3 · 2 + b dan b = −9.",
+        "correct": "A"
+      },
+      "3-m1-04": {
+        "answer": "45",
+        "solutionEn": "Scale factor = DE/AB = 40/8 = 5. EF = 9 · 5 = 45.",
+        "solutionUz": "O'xshashlik koeffitsienti = DE/AB = 40/8 = 5. EF = 9 · 5 = 45.",
+        "check": {
+          "kind": "number",
+          "value": "45"
+        }
+      },
+      "3-m1-05": {
+        "answer": "12",
+        "solutionEn": "3x > 24, so x > 8. Of the choices, only 12 works.",
+        "solutionUz": "3x > 24, demak x > 8. Variantlardan faqat 12 mos keladi.",
+        "correct": "B"
+      },
+      "3-m1-06": {
+        "answer": "−2",
+        "solutionEn": "Set them equal: x² + 2x − 2 = 0. The solutions add up to −b/a = −2.",
+        "solutionUz": "Tenglashtiring: x² + 2x − 2 = 0. Yechimlar yig'indisi −b/a = −2.",
+        "check": {
+          "kind": "number",
+          "value": "-2"
+        }
+      },
+      "3-m1-07": {
+        "answer": "8",
+        "solutionEn": "Add the equations: 2x = 16, so x = 8.",
+        "solutionUz": "Tenglamalarni qo'shing: 2x = 16, demak x = 8.",
+        "correct": "B"
+      },
+      "3-m1-08": {
+        "answer": "4/3",
+        "solutionEn": "Factor: (3x − 4)(x + 6) = 0. So 3x − 4 = 0 gives x = 4/3; the other solution, −6, is negative.",
+        "solutionUz": "Ko'paytuvchilarga ajrating: (3x − 4)(x + 6) = 0. 3x − 4 = 0 dan x = 4/3; ikkinchi yechim −6 manfiy.",
+        "check": {
+          "kind": "number",
+          "value": "4/3"
+        }
+      },
+      "3-m1-09": {
+        "answer": "12100",
+        "solutionEn": "10000 · 1.1² = 12100.",
+        "solutionUz": "10000 · 1.1² = 12100.",
+        "correct": "B"
+      },
+      "3-m1-10": {
+        "answer": "61",
+        "solutionEn": "Old sum = 7 · 29 = 203. New sum = 8 · 33 = 264. Added number = 61.",
+        "solutionUz": "Eski yig'indi = 7 · 29 = 203. Yangi yig'indi = 8 · 33 = 264. Qo'shilgan son = 61.",
+        "correct": "C"
+      },
+      "3-m1-11": {
+        "answer": "8",
+        "solutionEn": "Slope = (−16 − 5)/(8 − 1) = −3. Going back 1 steps from x = 1: f(0) = 5 − (−3) · 1 = 8.",
+        "solutionUz": "Qiyalik = (−16 − 5)/(8 − 1) = −3. x = 1 dan 1 qadam orqaga: f(0) = 5 − (−3) · 1 = 8.",
+        "correct": "C"
+      },
+      "3-m1-12": {
+        "answer": "8",
+        "solutionEn": "Distribute: 2x − 2 = x + 6. Collect x: x = 8, so x = 8.",
+        "solutionUz": "Qavsni oching: 2x − 2 = x + 6. x larni bir tomonga yig'ing: x = 8, demak x = 8.",
+        "check": {
+          "kind": "number",
+          "value": "8"
+        }
+      },
+      "3-m1-13": {
+        "answer": "54π",
+        "solutionEn": "V = πr²h = π · 3² · 6 = 54π.",
+        "solutionUz": "V = πr²h = π · 3² · 6 = 54π.",
+        "correct": "D"
+      },
+      "3-m1-14": {
+        "answer": "12",
+        "solutionEn": "50 + 25n = 350, so 25n = 300 and n = 12.",
+        "solutionUz": "50 + 25n = 350, demak 25n = 300 va n = 12.",
+        "correct": "A"
+      },
+      "3-m1-15": {
+        "answer": "The cost for each mile of the ride",
+        "solutionEn": "4 multiplies the variable, so it is the change for each one unit: a rate.",
+        "solutionUz": "4 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik.",
+        "correct": "B"
+      },
+      "3-m1-16": {
+        "answer": "21/40",
+        "solutionEn": "Only the art column counts: 19 + 21 = 40 students, of whom 21 are in grade 11. Probability = 21/40 = 21/40.",
+        "solutionUz": "Faqat san'at ustuni hisobga olinadi: 19 + 21 = 40 o'quvchi, ulardan 21 tasi 11-sinfda. Ehtimol = 21/40 = 21/40.",
+        "correct": "B"
+      },
+      "3-m1-17": {
+        "answer": "14",
+        "solutionEn": "The acute angles of a right triangle add up to 90°: 7k − 8 = 90, so k = 14.",
+        "solutionUz": "To'g'ri burchakli uchburchakning o'tkir burchaklari yig'indisi 90°: 7k − 8 = 90, demak k = 14.",
+        "correct": "C"
+      },
+      "3-m1-18": {
+        "answer": "16",
+        "solutionEn": "The zeros are −5 and 3; the vertex is halfway, at x = −1. g(−1) = 16.",
+        "solutionUz": "Nollari −5 va 3; uchi ularning o'rtasida, x = −1 da. g(−1) = 16.",
+        "correct": "D"
+      },
+      "3-m1-19": {
+        "answer": "−13/2",
+        "solutionEn": "A perpendicular line has slope 1/2. Then −4 = 1/2 · 5 + b, so b = −13/2.",
+        "solutionUz": "Perpendikulyar chiziqning qiyaligi 1/2. −4 = 1/2 · 5 + b, demak b = −13/2.",
+        "correct": "D"
+      },
+      "3-m1-20": {
+        "answer": "5",
+        "solutionEn": "Squaring gives x² − x − 20 = 0, so x = 5 or x = −4. Check: x = −4 makes the right side −4, negative, but a square root is never negative. Only x = 5 works.",
+        "solutionUz": "Kvadratga oshirsak x² − x − 20 = 0, demak x = 5 yoki x = −4. Tekshiruv: x = −4 da o'ng tomon −4, manfiy, ildiz esa manfiy bo'lmaydi. Faqat x = 5 mos.",
+        "check": {
+          "kind": "number",
+          "value": "5"
+        }
+      },
+      "3-m1-21": {
+        "answer": "15",
+        "solutionEn": "54 km/h · 1000 m/km ÷ 3600 s/h = 15 m/s.",
+        "solutionUz": "54 km/soat · 1000 m/km ÷ 3600 s/soat = 15 m/s.",
+        "correct": "D"
+      },
+      "3-m1-22": {
+        "answer": "√(x^5)",
+        "solutionEn": "x^(m/k) is the k-th root of x^m: the denominator 2 is the root, the numerator 5 is the power.",
+        "solutionUz": "x^(m/k) — x^m ning k-darajali ildizi: maxraj 2 — ildiz, surat 5 — daraja.",
+        "correct": "D"
+      },
+      "3-m2-hard-01": {
+        "answer": "(x − 8)(x + 8)",
+        "solutionEn": "x² − 64 = x² − 8² is a difference of squares.",
+        "solutionUz": "x² − 64 = x² − 8² — kvadratlar ayirmasi.",
+        "correct": "A"
+      },
+      "3-m2-hard-02": {
+        "answer": "−6",
+        "solutionEn": "A square is never negative, so the least value happens when x = −1 and equals −6.",
+        "solutionUz": "Kvadrat hech qachon manfiy emas, shuning uchun eng kichik qiymat x = −1 da bo'ladi va −6 ga teng.",
+        "check": {
+          "kind": "number",
+          "value": "-6"
+        }
+      },
+      "3-m2-hard-03": {
+        "answer": "16",
+        "solutionEn": "2√x = 8, so √x = 4 and x = 16.",
+        "solutionUz": "2√x = 8, demak √x = 4 va x = 16.",
+        "check": {
+          "kind": "number",
+          "value": "16"
+        }
+      },
+      "3-m2-hard-04": {
+        "answer": "f(x) = x + 4",
+        "solutionEn": "Slope = (9 − 6)/(5 − 2) = 1. Then 6 = 1 · 2 + b gives b = 4.",
+        "solutionUz": "Qiyalik = (9 − 6)/(5 − 2) = 1. 6 = 1 · 2 + b dan b = 4.",
+        "correct": "B"
+      },
+      "3-m2-hard-05": {
+        "answer": "9/5",
+        "solutionEn": "Slope = (change in y)/(change in x) = (10 − 1)/(1 − (−4)) = 9/5.",
+        "solutionUz": "Qiyalik = (y o'zgarishi)/(x o'zgarishi) = (10 − 1)/(1 − (−4)) = 9/5.",
+        "correct": "C"
+      },
+      "3-m2-hard-06": {
+        "answer": "32",
+        "solutionEn": "Alternate interior angles are equal: 2x + 18 = 4x + 4, so x = 7 and each angle is 32°.",
+        "solutionUz": "Ichki almashinuvchi burchaklar teng: 2x + 18 = 4x + 4, demak x = 7 va har bir burchak 32°.",
+        "correct": "B"
+      },
+      "3-m2-hard-07": {
+        "answer": "3",
+        "solutionEn": "−6x ≤ 6. Dividing by a negative number flips the sign: x ≥ −1. Of the choices, only 3 works.",
+        "solutionUz": "−6x ≤ 6. Manfiy songa bo'linganda belgi teskari bo'ladi: x ≥ −1. Variantlardan faqat 3 mos keladi.",
+        "correct": "D"
+      },
+      "3-m2-hard-08": {
+        "answer": "−8",
+        "solutionEn": "Slope = (−29 − (−17))/(7 − 3) = −3. Going back 3 steps from x = 3: f(0) = −17 − (−3) · 3 = −8.",
+        "solutionUz": "Qiyalik = (−29 − (−17))/(7 − 3) = −3. x = 3 dan 3 qadam orqaga: f(0) = −17 − (−3) · 3 = −8.",
+        "check": {
+          "kind": "number",
+          "value": "-8"
+        }
+      },
+      "3-m2-hard-09": {
+        "answer": "8",
+        "solutionEn": "Same denominator: 8/x = 1, so x = 8/1 = 8.",
+        "solutionUz": "Maxraj bir xil: 8/x = 1, demak x = 8/1 = 8.",
+        "correct": "D"
+      },
+      "3-m2-hard-10": {
+        "answer": "1/3",
+        "solutionEn": "Factor: (3x − 1)(x + 4) = 0. So 3x − 1 = 0 gives x = 1/3; the other solution, −4, is negative.",
+        "solutionUz": "Ko'paytuvchilarga ajrating: (3x − 1)(x + 4) = 0. 3x − 1 = 0 dan x = 1/3; ikkinchi yechim −4 manfiy.",
+        "correct": "D"
+      },
+      "3-m2-hard-11": {
+        "answer": "10",
+        "solutionEn": "50 + 8n = 20 + 11n, so 30 = 3n and n = 10.",
+        "solutionUz": "50 + 8n = 20 + 11n, demak 30 = 3n va n = 10.",
+        "correct": "D"
+      },
+      "3-m2-hard-12": {
+        "answer": "16",
+        "solutionEn": "The acute angles of a right triangle add up to 90°: 6k − 6 = 90, so k = 16.",
+        "solutionUz": "To'g'ri burchakli uchburchakning o'tkir burchaklari yig'indisi 90°: 6k − 6 = 90, demak k = 16.",
+        "check": {
+          "kind": "number",
+          "value": "16"
+        }
+      },
+      "3-m2-hard-13": {
+        "answer": "25",
+        "solutionEn": "90 km/h · 1000 m/km ÷ 3600 s/h = 25 m/s.",
+        "solutionUz": "90 km/soat · 1000 m/km ÷ 3600 s/soat = 25 m/s.",
+        "correct": "B"
+      },
+      "3-m2-hard-14": {
+        "answer": "∛(x^5)",
+        "solutionEn": "x^(m/k) is the k-th root of x^m: the denominator 3 is the root, the numerator 5 is the power.",
+        "solutionUz": "x^(m/k) — x^m ning k-darajali ildizi: maxraj 3 — ildiz, surat 5 — daraja.",
+        "correct": "D"
+      },
+      "3-m2-hard-15": {
+        "answer": "Each additional hour of study is associated with a score about 2.5 points higher.",
+        "solutionEn": "The slope 2.5 is the predicted change in y for each 1-unit increase in x. A line of fit describes a trend, not every student.",
+        "solutionUz": "Qiyalik 2.5 — x 1 birlikka oshganda y ning bashorat qilingan o'zgarishi. Moslik chizig'i umumiy tendensiyani ko'rsatadi, har bir o'quvchini emas.",
+        "correct": "A"
+      },
+      "3-m2-hard-16": {
+        "answer": "π",
+        "solutionEn": "The arc is 30/360 of the circumference: 30/360 · 2π · 6 = π.",
+        "solutionUz": "Yoy aylana uzunligining 30/360 qismi: 30/360 · 2π · 6 = π.",
+        "check": {
+          "kind": "pi",
+          "value": "1"
+        }
+      },
+      "3-m2-hard-17": {
+        "answer": "4",
+        "solutionEn": "Only two products give an x term: 4x · (−2) and (−3) · −4x. r = −8 + 12 = 4.",
+        "solutionUz": "x li had faqat ikki ko'paytmadan chiqadi: 4x · (−2) va (−3) · −4x. r = −8 + 12 = 4.",
+        "correct": "D"
+      },
+      "3-m2-hard-18": {
+        "answer": "The cost per hour of renting the boat",
+        "solutionEn": "2 multiplies the variable, so it is the change for each one unit: a rate.",
+        "solutionUz": "2 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik.",
+        "correct": "B"
+      },
+      "3-m2-hard-19": {
+        "answer": "The mean decreases and the median decreases.",
+        "solutionEn": "Before: mean 188/7, median 20. After: mean 109/6, median 39/2. An outlier moves the mean much more than the median.",
+        "solutionUz": "Oldin: o'rta arifmetik 188/7, mediana 20. Keyin: o'rta arifmetik 109/6, mediana 39/2. Chetdagi qiymat o'rta arifmetikni medianadan ko'ra ko'proq siljitadi.",
+        "correct": "B"
+      },
+      "3-m2-hard-20": {
+        "answer": "88",
+        "solutionEn": "6x + 22 = 3(2x + 7) + 1 = 3 · 29 + 1 = 88. There is no need to find x.",
+        "solutionUz": "6x + 22 = 3(2x + 7) + 1 = 3 · 29 + 1 = 88. x ni topish shart emas.",
+        "check": {
+          "kind": "number",
+          "value": "88"
+        }
+      },
+      "3-m2-hard-21": {
+        "answer": "6",
+        "solutionEn": "The lines must have the same slope: the second equation is 2 times the first on the left, so 2k = 12 and k = 6.",
+        "solutionUz": "Chiziqlar qiyaligi bir xil bo'lishi kerak: ikkinchi tenglamaning chap tomoni birinchisidan 2 marta katta, demak 2k = 12 va k = 6.",
+        "correct": "B"
+      },
+      "3-m2-hard-22": {
+        "answer": "Exactly one",
+        "solutionEn": "x² + 6 = 4x + 2 gives x² − 4x + 4 = 0. Discriminant: 16 − 4 · 4 = 0, so the system has exactly one solution.",
+        "solutionUz": "x² + 6 = 4x + 2 dan x² − 4x + 4 = 0. Diskriminant: 16 − 4 · 4 = 0, demak sistema aynan bitta yechimga ega.",
+        "correct": "A"
+      },
+      "3-m2-easy-01": {
+        "answer": "21",
+        "solutionEn": "Angles on a line add up to 180°: 9x − 9 = 180, so x = 21.",
+        "solutionUz": "To'g'ri chiziqdagi burchaklar yig'indisi 180°: 9x − 9 = 180, demak x = 21.",
+        "check": {
+          "kind": "number",
+          "value": "21"
+        }
+      },
+      "3-m2-easy-02": {
+        "answer": "5",
+        "solutionEn": "5x > 20, so x > 4. Of the choices, only 5 works.",
+        "solutionUz": "5x > 20, demak x > 4. Variantlardan faqat 5 mos keladi.",
+        "correct": "A"
+      },
+      "3-m2-easy-03": {
+        "answer": "(x − 3)(x + 3)",
+        "solutionEn": "x² − 9 = x² − 3² is a difference of squares.",
+        "solutionUz": "x² − 9 = x² − 3² — kvadratlar ayirmasi.",
+        "correct": "C"
+      },
+      "3-m2-easy-04": {
+        "answer": "−4",
+        "solutionEn": "Add the equations: 2x = −8, so x = −4.",
+        "solutionUz": "Tenglamalarni qo'shing: 2x = −8, demak x = −4.",
+        "check": {
+          "kind": "number",
+          "value": "-4"
+        }
+      },
+      "3-m2-easy-05": {
+        "answer": "4",
+        "solutionEn": "Undo the 12 first: 5x = 20. Then divide by 5: x = 4.",
+        "solutionUz": "Avval 12 ni olib tashlang: 5x = 20. Keyin 5 ga bo'ling: x = 4.",
+        "check": {
+          "kind": "number",
+          "value": "4"
+        }
+      },
+      "3-m2-easy-06": {
+        "answer": "2",
+        "solutionEn": "Multiply both sides by x + 6: 40 = 5(x + 6), so x + 6 = 8 and x = 2.",
+        "solutionUz": "Ikkala tomonni x + 6 ga ko'paytiring: 40 = 5(x + 6), demak x + 6 = 8 va x = 2.",
+        "correct": "A"
+      },
+      "3-m2-easy-07": {
+        "answer": "4",
+        "solutionEn": "A square is never negative, so the least value happens when x = 7 and equals 4.",
+        "solutionUz": "Kvadrat hech qachon manfiy emas, shuning uchun eng kichik qiymat x = 7 da bo'ladi va 4 ga teng.",
+        "correct": "A"
+      },
+      "3-m2-easy-08": {
+        "answer": "201.5",
+        "solutionEn": "Substitute x = 29: 4.5 · 29 + 71 = 201.5.",
+        "solutionUz": "x = 29 ni qo'ying: 4.5 · 29 + 71 = 201.5.",
+        "check": {
+          "kind": "number",
+          "value": "403/2"
+        }
+      },
+      "3-m2-easy-09": {
+        "answer": "8/17",
+        "solutionEn": "For angle A: opposite side BC = 8, adjacent side AC = 15, hypotenuse AB = 17. sin A = 8/17.",
+        "solutionUz": "A burchak uchun: qarama-qarshi tomon BC = 8, yopishgan tomon AC = 15, gipotenuza AB = 17. sin A = 8/17.",
+        "correct": "A"
+      },
+      "3-m2-easy-10": {
+        "answer": "6",
+        "solutionEn": "20 + 25n = 170, so 25n = 150 and n = 6.",
+        "solutionUz": "20 + 25n = 170, demak 25n = 150 va n = 6.",
+        "correct": "A"
+      },
+      "3-m2-easy-11": {
+        "answer": "x² + x + 7",
+        "solutionEn": "The minus applies to every term of the second polynomial. Subtract like terms: (3 − 2)x² + (2 − 1)x + (8 − 1) = x² + x + 7.",
+        "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (3 − 2)x² + (2 − 1)x + (8 − 1) = x² + x + 7.",
+        "correct": "C"
+      },
+      "3-m2-easy-12": {
+        "answer": "43.2",
+        "solutionEn": "40 · 1.2 · 0.9 = 43.2. Percents of different prices do not simply cancel.",
+        "solutionUz": "40 · 1.2 · 0.9 = 43.2. Turli narxlardan olingan foizlar shunchaki qisqarmaydi.",
+        "check": {
+          "kind": "number",
+          "value": "216/5"
+        }
+      },
+      "3-m2-easy-13": {
+        "answer": "180π",
+        "solutionEn": "V = πr²h = π · 6² · 5 = 180π.",
+        "solutionUz": "V = πr²h = π · 6² · 5 = 180π.",
+        "correct": "A"
+      },
+      "3-m2-easy-14": {
+        "answer": "The cost per hour of renting the boat",
+        "solutionEn": "3 multiplies the variable, so it is the change for each one unit: a rate.",
+        "solutionUz": "3 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik.",
+        "correct": "A"
+      },
+      "3-m2-easy-15": {
+        "answer": "11",
+        "solutionEn": "Slope = (53 − 17)/(7 − 1) = 6. Going back 1 steps from x = 1: f(0) = 17 − 6 · 1 = 11.",
+        "solutionUz": "Qiyalik = (53 − 17)/(7 − 1) = 6. x = 1 dan 1 qadam orqaga: f(0) = 17 − 6 · 1 = 11.",
+        "correct": "B"
+      },
+      "3-m2-easy-16": {
+        "answer": "1440",
+        "solutionEn": "60/5 = 12 pages per minute; 2 hour = 120 minutes; 12 · 120 = 1440.",
+        "solutionUz": "Daqiqasiga 60/5 = 12 bet; 2 soat = 120 daqiqa; 12 · 120 = 1440.",
+        "check": {
+          "kind": "number",
+          "value": "1440"
+        }
+      },
+      "3-m2-easy-17": {
+        "answer": "5/3",
+        "solutionEn": "Slope = (change in y)/(change in x) = (4 − (−1))/(−1 − (−4)) = 5/3.",
+        "solutionUz": "Qiyalik = (y o'zgarishi)/(x o'zgarishi) = (4 − (−1))/(−1 − (−4)) = 5/3.",
+        "correct": "B"
+      },
+      "3-m2-easy-18": {
+        "answer": "3/2",
+        "solutionEn": "Factor: (2x − 3)(x + 6) = 0. So 2x − 3 = 0 gives x = 3/2; the other solution, −6, is negative.",
+        "solutionUz": "Ko'paytuvchilarga ajrating: (2x − 3)(x + 6) = 0. 2x − 3 = 0 dan x = 3/2; ikkinchi yechim −6 manfiy.",
+        "correct": "B"
+      },
+      "3-m2-easy-19": {
+        "answer": "720",
+        "solutionEn": "500 · 1.2² = 720.",
+        "solutionUz": "500 · 1.2² = 720.",
+        "correct": "D"
+      },
+      "3-m2-easy-20": {
+        "answer": "f(x) = 4x − 7",
+        "solutionEn": "Slope = (5 − (−3))/(3 − 1) = 4. Then −3 = 4 · 1 + b gives b = −7.",
+        "solutionUz": "Qiyalik = (5 − (−3))/(3 − 1) = 4. −3 = 4 · 1 + b dan b = −7.",
+        "correct": "B"
+      },
+      "3-m2-easy-21": {
+        "answer": "Exactly one",
+        "solutionEn": "x² + 5 = 6x − 4 gives x² − 6x + 9 = 0. Discriminant: 36 − 4 · 9 = 0, so the system has exactly one solution.",
+        "solutionUz": "x² + 5 = 6x − 4 dan x² − 6x + 9 = 0. Diskriminant: 36 − 4 · 9 = 0, demak sistema aynan bitta yechimga ega.",
+        "correct": "D"
+      },
+      "3-m2-easy-22": {
+        "answer": "4",
+        "solutionEn": "Squaring gives x² − 5x + 4 = 0, so x = 4 or x = 1. Check: x = 1 makes the right side −1, negative, but a square root is never negative. Only x = 4 works.",
+        "solutionUz": "Kvadratga oshirsak x² − 5x + 4 = 0, demak x = 4 yoki x = 1. Tekshiruv: x = 1 da o'ng tomon −1, manfiy, ildiz esa manfiy bo'lmaydi. Faqat x = 4 mos.",
+        "correct": "B"
+      }
+    }
+  }
+}
