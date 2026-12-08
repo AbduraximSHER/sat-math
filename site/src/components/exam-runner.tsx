@@ -7,6 +7,7 @@ import { ExamResults } from "@/components/exam-results";
 import { ExamTools } from "@/components/exam-tools";
 import { M, Prompt } from "@/components/text";
 import { exams, findForm, secondModule, type ExamItem, type Route } from "@/lib/exam";
+import { recordActivity } from "@/lib/progress";
 import { readSession, saveAttempt, writeSession, type ExamAttempt, type ExamOutcome, type ExamSession } from "@/lib/exam-history";
 
 const MODULE_MS = exams.minutes * 60 * 1000;
@@ -184,6 +185,7 @@ export function ExamRunner({ form }: { form: number }) {
           seconds: Math.round((Date.now() - session.startedAt) / 1000),
         };
         saveAttempt(attempt);
+        recordActivity(Object.values(result.results).filter((row) => row.result !== "blank").length);
         writeSession(null);
         setSession(null);
         setOutcome(attempt);

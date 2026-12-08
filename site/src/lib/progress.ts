@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { createStore, readItem, writeItem } from "@/lib/local-store";
+import { addActivity, dayKey, DEFAULT_GOAL, isDayKey, scheduleReview, type Days, type Review } from "@/lib/study";
 
 /** What one browser remembers about its own work. Nothing is sent to a server. */
 export type BankStatus = "ok" | "no" | "seen";
@@ -22,12 +23,20 @@ export type Progress = {
   tries: Record<string, Record<string, number>>;
   /** SAT-style practice results by question id: "ok" when the latest answer was right. */
   sat: Record<string, SatStatus>;
+  /** Items to see again, keyed "b:<lesson>:<id>" or "s:<id>", with the day each is due. */
+  review: Review;
+  /** Questions answered per local day, for the daily goal and the streak. */
+  days: Days;
+  /** Questions a day the student aims for. */
+  goal: number;
+  /** The student's SAT date, "YYYY-MM-DD". */
+  examDate?: string;
   /** The lesson opened most recently, for "continue". */
   last?: string;
 };
 
 const KEY = "sat-progress-v1";
-const EMPTY: Progress = { done: {}, bank: {}, tries: {}, sat: {} };
+const EMPTY: Progress = { done: {}, bank: {}, tries: {}, sat: {}, review: {}, days: {}, goal: DEFAULT_GOAL };
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -56,7 +65,20 @@ export function normalizeProgress(input: unknown): Progress {
     }
   const sat: Progress["sat"] = {};
   if (isObject(input.sat)) for (const [id, status] of Object.entries(input.sat)) if (status === "ok" || status === "no") sat[id] = status;
-  return { done, bank, tries, sat, last: typeof input.last === "string" ? input.last : undefined };
+  const review: Review = {};
+  if (isObject(input.review))
+    for (const [key, entry] of Object.entries(input.review))
+      if (isObject(entry) && isDayKey(entry.due) && typeof entry.step === "number" && entry.step >= 0 && entry.step < 3)
+        review[key] = { step: Math.floor(entry.step), due: entry.due };
+  const days: Days = {};
+  if (isObject(input.days))
+    for (const [day, count] of Object.entries(input.days))
+      if (isDayKey(day) && typeof count === "number" && Number.isFinite(count) && count > 0) days[day] = Math.floor(count);
+  const goal = typeof input.goal === "number" && input.goal >= 1 && input.goal <= 200 ? Math.floor(input.goal) : DEFAULT_GOAL;
+  const progress: Progress = { done, bank, tries, sat, review, days, goal };
+  if (isDayKey(input.examDate)) progress.examDate = input.examDate;
+  if (typeof input.last === "string") progress.last = input.last;
+  return progress;
 }
 
 function readProgress(): Progress {
@@ -81,7 +103,7 @@ export function setLessonDone(code: string, done: boolean): void {
 }
 
 /** The pure step behind recordBankResult, kept separate for tests. */
-export function withBankResult(previous: Progress, code: string, id: string, correct: boolean): Progress {
+export function withBankResult(previous: Progress, code: string, id: string, correct: boolean, now = Date.now()): Progress {
   const lesson = { ...(previous.bank[code] ?? {}) };
   const tries = { ...(previous.tries[code] ?? {}) };
   if (correct) {
@@ -91,7 +113,14 @@ export function withBankResult(previous: Progress, code: string, id: string, cor
     if (lesson[id] === undefined) lesson[id] = "no";
     tries[id] = (tries[id] ?? 0) + 1;
   }
-  return { ...previous, bank: { ...previous.bank, [code]: lesson }, tries: { ...previous.tries, [code]: tries } };
+  const today = dayKey(now);
+  return {
+    ...previous,
+    bank: { ...previous.bank, [code]: lesson },
+    tries: { ...previous.tries, [code]: tries },
+    review: scheduleReview(previous.review, `b:${code}:${id}`, correct, today),
+    days: addActivity(previous.days, today),
+  };
 }
 
 export function recordBankResult(code: string, id: string, correct: boolean): void {
@@ -99,10 +128,13 @@ export function recordBankResult(code: string, id: string, correct: boolean): vo
 }
 
 /** The pure step behind markSolutionSeen. A solved item stays solved. */
-export function withSolutionSeen(previous: Progress, code: string, id: string): Progress {
+export function withSolutionSeen(previous: Progress, code: string, id: string, now = Date.now()): Progress {
   const lesson = { ...(previous.bank[code] ?? {}) };
-  if (lesson[id] !== "ok") lesson[id] = "seen";
-  return { ...previous, bank: { ...previous.bank, [code]: lesson } };
+  if (lesson[id] === "ok") return previous;
+  lesson[id] = "seen";
+  // Reading the solution is not remembering it: see the question again tomorrow.
+  const review = scheduleReview(previous.review, `b:${code}:${id}`, false, dayKey(now));
+  return { ...previous, bank: { ...previous.bank, [code]: lesson }, review };
 }
 
 export function markSolutionSeen(code: string, id: string): void {
@@ -110,8 +142,32 @@ export function markSolutionSeen(code: string, id: string): void {
 }
 
 /** The latest answer decides: a question answered wrong stays in "Xatolarim" until answered right. */
-export function withSatResult(previous: Progress, id: string, correct: boolean): Progress {
-  return { ...previous, sat: { ...previous.sat, [id]: correct ? "ok" : "no" } };
+export function withSatResult(previous: Progress, id: string, correct: boolean, now = Date.now()): Progress {
+  const today = dayKey(now);
+  return {
+    ...previous,
+    sat: { ...previous.sat, [id]: correct ? "ok" : "no" },
+    review: scheduleReview(previous.review, `s:${id}`, correct, today),
+    days: addActivity(previous.days, today),
+  };
+}
+
+/** Count questions answered outside the banks, such as a finished practice test. */
+export function recordActivity(count: number): void {
+  progressStore.set((previous) => ({ ...previous, days: addActivity(previous.days, dayKey(Date.now()), count) }));
+}
+
+export function setGoal(goal: number): void {
+  progressStore.set((previous) => ({ ...previous, goal: Math.min(200, Math.max(1, Math.round(goal) || 1)) }));
+}
+
+export function setExamDate(day: string | null): void {
+  progressStore.set((previous) => {
+    const next = { ...previous };
+    if (day && isDayKey(day)) next.examDate = day;
+    else delete next.examDate;
+    return next;
+  });
 }
 
 export function recordSatResult(id: string, correct: boolean): void {
@@ -191,5 +247,16 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     }
   const sat: Progress["sat"] = { ...b.sat };
   for (const [id, status] of Object.entries(a.sat)) if (status === "ok" || sat[id] === undefined) sat[id] = status;
-  return { done: { ...a.done, ...b.done }, bank, tries, sat, last: a.last ?? b.last };
+  // The earlier review step is the cautious one: keep seeing the item until both copies agree.
+  const review: Review = { ...b.review };
+  for (const [key, entry] of Object.entries(a.review))
+    if (!review[key] || entry.step < review[key].step || (entry.step === review[key].step && entry.due < review[key].due)) review[key] = entry;
+  const days: Days = { ...b.days };
+  for (const [day, count] of Object.entries(a.days)) days[day] = Math.max(days[day] ?? 0, count);
+  const merged: Progress = { done: { ...a.done, ...b.done }, bank, tries, sat, review, days, goal: a.goal };
+  const examDate = a.examDate ?? b.examDate;
+  if (examDate) merged.examDate = examDate;
+  const last = a.last ?? b.last;
+  if (last) merged.last = last;
+  return merged;
 }
