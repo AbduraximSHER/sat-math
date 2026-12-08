@@ -7,6 +7,7 @@ import { historyStore, writeSession, type ExamAttempt } from "@/lib/exam-history
 import { mergeProgress, normalizeProgress, progressStore, type Progress } from "@/lib/progress";
 
 export type Announcement = { id: number; class_id: number | null; text: string; created_at: number };
+export type Message = { id: number; text: string; created_at: number; read_at: number | null };
 export type StudentInfo = { name: string; className: string; classCode: string };
 export type AssignmentView = Assignment & { status: AssignmentStatus };
 export type Me = {
@@ -15,6 +16,8 @@ export type Me = {
   state?: { progress: Progress; exams: ExamAttempt[] };
   assignments?: AssignmentView[];
   announcements: Announcement[];
+  /** Private messages from the teacher, unread first. Only for signed-in students. */
+  messages?: Message[];
 };
 export type Account = { loaded: boolean; me: Me | null; syncing: boolean; syncError: boolean };
 
@@ -135,6 +138,14 @@ export async function signOut(): Promise<void> {
   historyStore.set([]);
   writeSession(null);
   setAccount({ me: account.me ? { ...account.me, student: null, assignments: [], state: undefined } : null });
+}
+
+/** Mark a teacher's message as read, on the server and on this page. */
+export async function markRead(id: number): Promise<void> {
+  if (!account.me) return;
+  const at = Date.now();
+  setAccount({ me: { ...account.me, messages: account.me.messages?.map((row) => (row.id === id ? { ...row, read_at: at } : row)) } });
+  await fetch("/api/me", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "read", id }) }).catch(() => undefined);
 }
 
 export function syncNow(): Promise<void> {

@@ -67,6 +67,18 @@ export async function announcementsFor(database: D1, classId: number | null): Pr
   return result.results;
 }
 
+/** A private message from the teacher to one student. */
+export type Message = { id: number; text: string; created_at: number; read_at: number | null };
+
+/** A student's newest messages, unread first. */
+export async function messagesFor(database: D1, studentId: number, limit = 10): Promise<Message[]> {
+  const result = await database
+    .prepare("SELECT id, text, created_at, read_at FROM messages WHERE student_id = ? ORDER BY read_at IS NOT NULL, created_at DESC LIMIT ?")
+    .bind(studentId, limit)
+    .all<Message>();
+  return result.results;
+}
+
 export async function assignmentsFor(database: D1, classId: number): Promise<Assignment[]> {
   const result = await database
     .prepare("SELECT * FROM assignments WHERE class_id = ? ORDER BY COALESCE(due, '9999') ASC, created_at DESC")

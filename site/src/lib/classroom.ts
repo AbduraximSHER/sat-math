@@ -34,6 +34,8 @@ export type StudentSummary = {
   lessonsDone: number;
   activity: number[];
   weak: SkillRow[];
+  /** The newest test results, newest first. */
+  recentTests: { form: number; point: number; finishedAt: number }[];
 };
 
 const isObject = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -78,6 +80,7 @@ export function summarize(progress: Progress, exams: ExamAttempt[], satSkill: Re
     lessonsDone: Object.keys(progress.done).length,
     activity: Array.from({ length: 14 }, (_, index) => progress.days[addDays(today, index - 13)] ?? 0),
     weak: weakSkills(skillTotals(progress, satSkill, exams.slice(0, 3).map((row) => row.skills)), 5),
+    recentTests: exams.slice(0, 5).map((row) => ({ form: row.form, point: row.score.point, finishedAt: row.finishedAt })),
   };
 }
 

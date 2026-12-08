@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { NO_DB, isAdmin, json } from "@/lib/auth";
 import { summarize } from "@/lib/classroom";
-import { loadState, satSkill } from "@/lib/class-data";
+import { loadState, messagesFor, satSkill } from "@/lib/class-data";
 import { db } from "@/lib/db";
 import { skillTotals } from "@/lib/insights";
 import { dayKey } from "@/lib/study";
@@ -27,5 +27,6 @@ export async function GET(request: NextRequest) {
     lessons: skillTotals(state.progress, satSkill, state.exams.slice(0, 3).map((row) => row.skills)),
     exams: state.exams.map((row) => ({ form: row.form, finishedAt: row.finishedAt, score: row.score, route: row.route, m1Correct: row.m1Correct, m2Correct: row.m2Correct, domains: row.domains })),
     updatedAt: state.updated_at,
+    messages: await messagesFor(database, id, 30),
   });
 }

@@ -131,6 +131,12 @@ await expectJson("admin: actions need sign-in", { path: "/api/admin/action", met
 await expectJson("student: unknown class code", { path: "/api/me", method: "POST", body: { action: "login", code: "ZZZZZZ", name: "Smoke", pin: "1234" } }, (r, d) =>
   (r.status === 401 && d?.error === "no-class") || r.status === 503 ? null : `got ${r.status} ${JSON.stringify(d)}`,
 );
+await expectJson("admin: messages need sign-in", { path: "/api/admin/action", method: "POST", body: { type: "sendMessage", studentId: 1, text: "x" } }, (r) =>
+  [401, 503].includes(r.status) ? null : `got ${r.status}`,
+);
+await expectJson("student: marking a message read needs sign-in", { path: "/api/me", method: "POST", body: { action: "read", id: 1 } }, (r) =>
+  [401, 503].includes(r.status) ? null : `got ${r.status}`,
+);
 await expectJson("teacher: status", { path: "/api/teacher" }, (r, d) =>
   r.ok && typeof d?.required === "boolean" ? null : `got ${r.status}`,
 );

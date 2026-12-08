@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { STUDENT_COOKIE, clearCookie, currentStudent, endSession, joinOrSignIn, json, readJson, signInStudent, text, NO_DB } from "@/lib/auth";
 import { assignmentStatus } from "@/lib/classroom";
-import { announcementsFor, assignmentsFor, loadState, syncState, type StoredState } from "@/lib/class-data";
+import { announcementsFor, assignmentsFor, loadState, messagesFor, syncState, type StoredState } from "@/lib/class-data";
 import { db, type D1 } from "@/lib/db";
 import type { StudentRow } from "@/lib/auth";
 
@@ -18,6 +18,7 @@ async function view(database: D1, student: StudentRow, state: StoredState) {
     state,
     assignments,
     announcements: await announcementsFor(database, student.class_id),
+    messages: await messagesFor(database, student.id, 5),
   };
 }
 
@@ -33,6 +34,7 @@ export async function GET(request: NextRequest) {
 /**
  * { action: "login", code, name, pin }   sign in, or join the class with a new name
  * { action: "sync", progress, exams }    merge this browser's work into the account
+ * { action: "read", id }                 mark one of the teacher's messages as read
  */
 export async function POST(request: NextRequest) {
   const body = await readJson(request);
@@ -61,6 +63,17 @@ export async function POST(request: NextRequest) {
     const state = await syncState(signedIn.database, signedIn.student.id, body.progress, body.exams);
     if (!state) return json({ error: "too-large" }, 413);
     return json(await view(signedIn.database, signedIn.student, state));
+  }
+
+  if (body.action === "read") {
+    const signedIn = await currentStudent(request);
+    if (!signedIn) return json({ error: "signed-out" }, 401);
+    const messageId = typeof body.id === "number" && Number.isInteger(body.id) ? body.id : -1;
+    await signedIn.database
+      .prepare("UPDATE messages SET read_at = ? WHERE id = ? AND student_id = ? AND read_at IS NULL")
+      .bind(Date.now(), messageId, signedIn.student.id)
+      .run();
+    return json({ ok: true, messages: await messagesFor(signedIn.database, signedIn.student.id, 5) });
   }
 
   return json({ error: "unknown action" }, 400);
