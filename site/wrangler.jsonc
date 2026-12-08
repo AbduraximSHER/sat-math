@@ -8,6 +8,9 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  // The classroom database. Wrangler creates it on the first deploy (no id needed);
+  // the app creates its tables on the first request.
+  "d1_databases": [{ "binding": "DB", "database_name": "sat-math-classroom" }],
   "observability": {
     "enabled": true
   }

@@ -56,7 +56,7 @@ Sayt `site/` papkasida (Next.js, Cloudflare Workers).
 - Bugun (bosh sahifa va `/natijam`): kunlik maqsad (savollar soni), maqsad bajarilgan kunlar seriyasi, bugun takrorlanadigan savollar va SAT kunigacha qolgan kunlar.
 - Natijalarim (`/natijam`): zaif mavzular (dars savollari, SAT savollari va oxirgi 3 test bo'yicha 75% dan past darslar), kunlik maqsad va imtihon sanasi sozlamasi, oxirgi 14 kun faolligi; darslar bo'yicha yechilgan savollar, xatolar ro'yxati va natijani boshqa qurilmaga ko'chirish kodi.
 - Mini-test (`/mini`): 35 daqiqalik taymer, topshirgandan keyin natija va har bir xato uchun takrorlash kerak bo'lgan dars.
-- Natijalar shu brauzerda saqlanadi. Hech qanday ro'yxatdan o'tish yo'q.
+- Natijalar shu brauzerda saqlanadi. Ro'yxatdan o'tish shart emas; sinfga qo'shilgan o'quvchining natijalari o'qituvchiga ham boradi (pastda «Admin panel»).
 - Telefonda «Bosh ekranga qo'shish» mumkin. Ochilgan darslar internet uzilganda ham ochiladi.
 
 ### PIN qo'yish
@@ -69,6 +69,25 @@ npx wrangler secret put TEACHER_PIN
 ```
 
 Kamida 6 belgili PIN tanlang. PIN o'zgarsa, barcha qurilmalardan kalit qayta so'raladi.
+
+### Admin panel
+
+`/admin` — o'qituvchi uchun panel (Cloudflare D1 bazasida):
+
+- **Statistika**: sinflar, o'quvchilar, oxirgi 7 kunda faol bo'lganlar, testlar va o'rtacha ball, eng qiyin darslar.
+- **Sinflar**: sinf yaratish, har sinfning 6 belgili kodi, o'quvchilar jadvali (bugungi maqsad, seriya, bank va SAT natijalari, oxirgi test), o'quvchi tafsilotlari, PIN'ni tiklash, nomini o'zgartirish, o'chirish.
+- **Topshiriqlar**: dars savollari, SAT uslubidagi mavzu yoki to'liq amaliy test; muddat bilan. Har o'quvchining bajarilishi ko'rinadi.
+- **E'lonlar**: hammaga yoki bitta sinfga; saytning yuqorisida chiqadi.
+
+O'quvchi `/kirish` sahifasida sinf kodi, ism va 4–8 raqamli PIN bilan kiradi (birinchi kirishda shu bilan sinfga qo'shiladi). Shundan keyin natijalari avtomatik saqlanadi va boshqa qurilmada ham ochiladi. Chiqishda shu qurilmadagi natijalar tozalanadi.
+
+**Deploydan keyin darhol** `/admin` ni oching va admin parolini o'rnating: birinchi o'rnatgan kishi admin bo'ladi. Buni xavfsizroq qilish uchun `TEACHER_PIN` qo'ying — u bo'lsa, parol o'rnatishda so'raladi. Parolni unutsangiz: Cloudflare → D1 → `sat-math-classroom` → Console:
+
+```sql
+DELETE FROM admin;
+```
+
+So'ng `/admin` da yangi parol o'rnating. Baza (`sat-math-classroom`) birinchi deployda avtomatik yaratiladi, jadvallar birinchi so'rovda paydo bo'ladi.
 
 ### Kompyuterda ishga tushirish
 

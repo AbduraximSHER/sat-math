@@ -1,0 +1,834 @@
+"use client";
+
+import {
+  ChartColumn,
+  Copy,
+  KeyRound,
+  LogOut,
+  Megaphone,
+  Pencil,
+  Plus,
+  RefreshCw,
+  School,
+  Settings,
+  Trash2,
+  UserRound,
+  X,
+  ClipboardList,
+} from "lucide-react";
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { assignmentHref, shortDay } from "@/components/account";
+import type { Assignment, AssignmentStatus, StudentSummary } from "@/lib/classroom";
+import type { SkillRow } from "@/lib/insights";
+import { dayKey } from "@/lib/study";
+
+type Option = { value: string; label: string };
+export type AdminOptions = { lessons: Option[]; topics: Option[]; forms: Option[]; titles: Record<string, string> };
+
+type Session = { database: boolean; setup: boolean; signedIn: boolean; needsTeacherPin?: boolean };
+type StudentView = { id: number; name: string; lastSeen: number | null; hasPin: boolean; summary: StudentSummary };
+type ClassView = {
+  id: number;
+  name: string;
+  code: string;
+  created_at: number;
+  students: StudentView[];
+  assignments: (Assignment & { statuses: Record<string, AssignmentStatus> })[];
+};
+type Note = { id: number; class_id: number | null; text: string; created_at: number };
+type Data = {
+  stats: {
+    classes: number;
+    students: number;
+    activeWeek: number;
+    tests: number;
+    averageScore: number | null;
+    hardest: { code: string; correct: number; total: number; share: number }[];
+  };
+  classes: ClassView[];
+  announcements: Note[];
+};
+type Tab = "stats" | "classes" | "tasks" | "notes" | "settings";
+
+const TABS: { id: Tab; label: string; icon: typeof School }[] = [
+  { id: "stats", label: "Statistika", icon: ChartColumn },
+  { id: "classes", label: "Sinflar", icon: School },
+  { id: "tasks", label: "Topshiriqlar", icon: ClipboardList },
+  { id: "notes", label: "E'lonlar", icon: Megaphone },
+  { id: "settings", label: "Sozlamalar", icon: Settings },
+];
+
+async function call<T = Record<string, unknown>>(url: string, body?: unknown, method = body ? "POST" : "GET"): Promise<{ ok: boolean; status: number; data: T }> {
+  const response = await fetch(url, {
+    method,
+    headers: body ? { "Content-Type": "application/json" } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+    cache: "no-store",
+  });
+  const data = (await response.json().catch(() => ({}))) as T;
+  return { ok: response.ok, status: response.status, data };
+}
+
+function ago(time: number | null): string {
+  if (!time) return "hech qachon";
+  const minutes = Math.round((Date.now() - time) / 60_000);
+  if (minutes < 2) return "hozir";
+  if (minutes < 60) return `${minutes} daqiqa oldin`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours} soat oldin`;
+  const days = Math.round(hours / 24);
+  return days < 30 ? `${days} kun oldin` : new Date(time).toLocaleDateString("en-GB");
+}
+
+const percent = (share: number) => `${Math.round(share * 100)}%`;
+
+// ---------------------------------------------------------------------------
+// Sign-in screens
+
+function Gate({ session, onDone }: { session: Session; onDone: () => void }) {
+  const [password, setPassword] = useState("");
+  const [again, setAgain] = useState("");
+  const [teacherPin, setTeacherPin] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const setup = !session.setup;
+
+  async function submit(event: React.FormEvent) {
+    event.preventDefault();
+    setError("");
+    if (setup && password !== again) return setError("Parollar bir xil emas.");
+    if (setup && password.length < 8) return setError("Parol kamida 8 belgidan iborat bo'lsin.");
+    setBusy(true);
+    const result = await call("/api/admin/session", { action: setup ? "setup" : "login", password, teacherPin });
+    setBusy(false);
+    if (result.ok) return onDone();
+    const code = (result.data as { error?: string }).error;
+    setError(
+      code === "wrong"
+        ? "Parol noto'g'ri."
+        : code === "teacher-pin"
+          ? "O'qituvchi PIN'i noto'g'ri."
+          : code === "already-set"
+            ? "Admin paroli allaqachon o'rnatilgan. Sahifani yangilang."
+            : "Xatolik. Qayta urinib ko'ring.",
+    );
+  }
+
+  return (
+    <form onSubmit={submit} className="card mt-6 max-w-md space-y-4 p-5">
+      <h2 className="font-serif text-2xl text-heading">{setup ? "Admin parolini o'rnating" : "Admin sifatida kirish"}</h2>
+      {setup && (
+        <p className="text-sm leading-relaxed text-ink-muted">
+          Bu birinchi kirish. Tanlagan parolingiz bilan keyin faqat siz kirasiz. Uni xavfsiz joyda saqlang: tiklash uchun Cloudflare panelida
+          bazadagi admin yozuvini o&apos;chirish kerak bo&apos;ladi.
+        </p>
+      )}
+      {setup && session.needsTeacherPin && (
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-semibold text-heading">O&apos;qituvchi PIN&apos;i (saytda o&apos;rnatilgan)</span>
+          <input type="password" value={teacherPin} onChange={(event) => setTeacherPin(event.target.value)} className="field h-11" required />
+        </label>
+      )}
+      <label className="flex flex-col gap-1 text-sm">
+        <span className="font-semibold text-heading">Parol</span>
+        <input
+          type="password"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          autoComplete={setup ? "new-password" : "current-password"}
+          className="field h-11"
+          required
+        />
+      </label>
+      {setup && (
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-semibold text-heading">Parolni takrorlang</span>
+          <input type="password" value={again} onChange={(event) => setAgain(event.target.value)} autoComplete="new-password" className="field h-11" required />
+        </label>
+      )}
+      {error && (
+        <p role="alert" className="text-sm text-bad">
+          {error}
+        </p>
+      )}
+      <button type="submit" className="btn-primary w-full" disabled={busy}>
+        {busy ? "…" : setup ? "Parolni saqlash va kirish" : "Kirish"}
+      </button>
+    </form>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Statistics
+
+function Stats({ data, titles }: { data: Data; titles: Record<string, string> }) {
+  const tiles = [
+    ["Sinflar", data.stats.classes],
+    ["O'quvchilar", data.stats.students],
+    ["Shu hafta faol", data.stats.activeWeek],
+    ["Topshirilgan testlar", data.stats.tests],
+    ["O'rtacha test balli", data.stats.averageScore ?? "—"],
+  ] as const;
+  const allStudents = data.classes.flatMap((klass) => klass.students.map((student) => ({ ...student, className: klass.name })));
+  const topToday = [...allStudents].sort((a, b) => b.summary.today - a.summary.today).filter((row) => row.summary.today > 0).slice(0, 5);
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+        {tiles.map(([label, value]) => (
+          <div key={label} className="card p-4">
+            <p className="font-serif text-3xl tabular-nums text-heading">{value}</p>
+            <p className="text-sm text-ink-muted">{label}</p>
+          </div>
+        ))}
+      </div>
+      <section className="card p-5">
+        <h3 className="font-serif text-xl text-heading">Eng qiyin darslar</h3>
+        <p className="text-sm text-ink-muted">Barcha o&apos;quvchilar javoblari bo&apos;yicha, kamida 5 ta javob bor darslar.</p>
+        {data.stats.hardest.length ? (
+          <ul className="mt-3 space-y-2">
+            {data.stats.hardest.map((row) => (
+              <li key={row.code} className="flex items-center gap-3 text-sm">
+                <span className="w-10 font-bold tabular-nums text-brand">{row.code}</span>
+                <Link href={`/dars/${row.code}`} className="min-w-0 flex-1 truncate text-heading hover:underline">
+                  {titles[row.code] ?? row.code}
+                </Link>
+                <span className="h-2 w-24 overflow-hidden rounded-full bg-hover">
+                  <span className={`block h-full rounded-full ${row.share < 0.5 ? "bg-bad" : row.share < 0.75 ? "bg-warn" : "bg-good"}`} style={{ width: percent(row.share) }} />
+                </span>
+                <span className="w-24 text-right tabular-nums text-ink-muted">
+                  {row.correct}/{row.total} · {percent(row.share)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-3 text-sm text-ink-muted">Hali yetarli javob yo&apos;q.</p>
+        )}
+      </section>
+      <section className="card p-5">
+        <h3 className="font-serif text-xl text-heading">Bugun eng faollar</h3>
+        {topToday.length ? (
+          <ol className="mt-3 space-y-1 text-sm">
+            {topToday.map((row) => (
+              <li key={row.id} className="flex justify-between">
+                <span>
+                  {row.name} <span className="text-ink-muted">· {row.className}</span>
+                </span>
+                <span className="tabular-nums text-heading">{row.summary.today} ta savol</span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p className="mt-2 text-sm text-ink-muted">Bugun hali hech kim savol yechmagan.</p>
+        )}
+      </section>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// One student in detail
+
+type Detail = {
+  student: { id: number; name: string; class_name: string; created_at: number; last_seen: number | null };
+  summary: StudentSummary;
+  lessons: SkillRow[];
+  exams: { form: number; finishedAt: number; score: { point: number; low: number; high: number; raw: number }; route: string }[];
+};
+
+function StudentDrawer({ id, titles, onClose }: { id: number; titles: Record<string, string>; onClose: () => void }) {
+  const [detail, setDetail] = useState<Detail | null>(null);
+  useEffect(() => {
+    void call<Detail>(`/api/admin/student?id=${id}&today=${dayKey(Date.now())}`).then((result) => result.ok && setDetail(result.data));
+  }, [id]);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+  const s = detail?.summary;
+  const top = s ? Math.max(1, s.goal, ...s.activity) : 1;
+  return (
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/40" onClick={onClose}>
+      <aside role="dialog" aria-label="O'quvchi" className="h-full w-full max-w-xl overflow-y-auto bg-surface p-5 shadow-2xl" onClick={(event) => event.stopPropagation()}>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="font-serif text-2xl text-heading">{detail?.student.name ?? "…"}</p>
+            {detail && (
+              <p className="text-sm text-ink-muted">
+                {detail.student.class_name} · oxirgi faollik {ago(detail.student.last_seen)}
+              </p>
+            )}
+          </div>
+          <button type="button" className="btn size-9 px-0" onClick={onClose} aria-label="Yopish">
+            <X className="size-4" aria-hidden />
+          </button>
+        </div>
+        {!detail || !s ? (
+          <p className="mt-6 text-ink-muted">Yuklanmoqda…</p>
+        ) : (
+          <div className="mt-5 space-y-6">
+            <div className="grid grid-cols-3 gap-2 text-center text-sm">
+              {[
+                ["Bugun", `${s.today}/${s.goal}`],
+                ["Seriya", `${s.streak} kun`],
+                ["Takrorlash", s.reviewsDue],
+                ["Bank yechilgan", s.bankSolved],
+                ["SAT to'g'ri", `${s.satCorrect}/${s.satAnswered}`],
+                ["Eng yaxshi test", s.bestScore ?? "—"],
+              ].map(([label, value]) => (
+                <div key={label} className="rounded-lg bg-surface-2 p-2">
+                  <p className="font-serif text-xl tabular-nums text-heading">{value}</p>
+                  <p className="text-xs text-ink-muted">{label}</p>
+                </div>
+              ))}
+            </div>
+            {s.examDate && <p className="text-sm text-ink-muted">SAT sanasi: {s.examDate}</p>}
+            <div>
+              <p className="text-sm font-semibold text-heading">Oxirgi 14 kun</p>
+              <div className="mt-2 flex h-20 items-end gap-1">
+                {s.activity.map((count, index) => (
+                  <div key={index} className="flex h-full flex-1 flex-col justify-end" title={`${count} ta`}>
+                    <div className={`rounded-t ${count >= s.goal ? "bg-good" : count ? "bg-brand/60" : "bg-hover"}`} style={{ height: `${Math.max(4, (count / top) * 100)}%` }} />
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-heading">Testlar</p>
+              {detail.exams.length ? (
+                <ul className="mt-2 divide-y divide-line rounded-lg border border-line text-sm">
+                  {detail.exams.map((row) => (
+                    <li key={row.finishedAt} className="flex justify-between px-3 py-2">
+                      <span>
+                        {row.form}-variant · {new Date(row.finishedAt).toLocaleDateString("en-GB")}
+                      </span>
+                      <span className="font-semibold tabular-nums text-heading">
+                        {row.score.point} <span className="font-normal text-ink-muted">({row.score.raw}/44)</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-1 text-sm text-ink-muted">Hali test topshirilmagan.</p>
+              )}
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-heading">Darslar bo&apos;yicha</p>
+              {detail.lessons.length ? (
+                <ul className="mt-2 space-y-1 text-sm">
+                  {[...detail.lessons]
+                    .sort((a, b) => a.share - b.share)
+                    .map((row) => (
+                      <li key={row.code} className="flex items-center gap-2">
+                        <span className="w-10 font-semibold tabular-nums text-brand">{row.code}</span>
+                        <span className="min-w-0 flex-1 truncate">{titles[row.code]}</span>
+                        <span className={`tabular-nums ${row.share < 0.5 ? "text-bad" : row.share < 0.75 ? "text-warn" : "text-good"}`}>
+                          {row.correct}/{row.total}
+                        </span>
+                      </li>
+                    ))}
+                </ul>
+              ) : (
+                <p className="mt-1 text-sm text-ink-muted">Hali javob yo&apos;q.</p>
+              )}
+            </div>
+          </div>
+        )}
+      </aside>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Classes
+
+function Classes({ data, titles, act }: { data: Data; titles: Record<string, string>; act: (body: Record<string, unknown>, confirmText?: string) => Promise<boolean> }) {
+  const [name, setName] = useState("");
+  const [open, setOpen] = useState<number | null>(null);
+  const [copied, setCopied] = useState("");
+  return (
+    <div className="space-y-5">
+      <form
+        className="card flex flex-wrap items-end gap-2 p-4"
+        onSubmit={async (event) => {
+          event.preventDefault();
+          if (await act({ type: "createClass", name })) setName("");
+        }}
+      >
+        <label className="flex min-w-[14rem] flex-1 flex-col gap-1 text-sm">
+          <span className="font-semibold text-heading">Yangi sinf nomi</span>
+          <input value={name} onChange={(event) => setName(event.target.value)} placeholder="masalan 11-A yoki Kechki guruh" className="field h-10" required minLength={2} />
+        </label>
+        <button type="submit" className="btn-primary h-10">
+          <Plus className="size-4" aria-hidden /> Sinf yaratish
+        </button>
+      </form>
+
+      {data.classes.length === 0 && <p className="text-ink-muted">Hali sinf yo&apos;q. Sinf yarating va o&apos;quvchilarga uning kodini bering.</p>}
+
+      {data.classes.map((klass) => (
+        <section key={klass.id} className="card p-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-serif text-xl text-heading">{klass.name}</h3>
+            <span className="text-sm text-ink-muted">{klass.students.length} o&apos;quvchi</span>
+            <div className="ml-auto flex flex-wrap items-center gap-1.5">
+              <span className="rounded-md bg-surface-2 px-2 py-1 font-mono text-lg font-bold tracking-widest text-heading" title="Sinf kodi">
+                {klass.code}
+              </span>
+              <button
+                type="button"
+                className="btn h-8 px-2 text-xs"
+                onClick={async () => {
+                  await navigator.clipboard.writeText(`${window.location.origin}/kirish — sinf kodi: ${klass.code}`).catch(() => undefined);
+                  setCopied(klass.code);
+                  window.setTimeout(() => setCopied(""), 1500);
+                }}
+              >
+                <Copy className="size-3.5" aria-hidden /> {copied === klass.code ? "Nusxalandi" : "Nusxa"}
+              </button>
+              <button type="button" className="btn h-8 px-2 text-xs" title="Yangi kod" onClick={() => act({ type: "newCode", id: klass.id }, "Eski kod ishlamay qoladi. Yangi kod yaratilsinmi?")}>
+                <RefreshCw className="size-3.5" aria-hidden />
+              </button>
+              <button
+                type="button"
+                className="btn h-8 px-2 text-xs"
+                title="Nomini o'zgartirish"
+                onClick={() => {
+                  const next = window.prompt("Sinfning yangi nomi", klass.name);
+                  if (next) void act({ type: "renameClass", id: klass.id, name: next });
+                }}
+              >
+                <Pencil className="size-3.5" aria-hidden />
+              </button>
+              <button
+                type="button"
+                className="btn h-8 px-2 text-xs text-bad"
+                title="Sinfni o'chirish"
+                onClick={() => act({ type: "deleteClass", id: klass.id }, `«${klass.name}» sinfi, undagi barcha o'quvchilar va ularning natijalari o'chiriladi. Davom etilsinmi?`)}
+              >
+                <Trash2 className="size-3.5" aria-hidden />
+              </button>
+            </div>
+          </div>
+
+          {klass.students.length === 0 ? (
+            <p className="mt-3 text-sm text-ink-muted">
+              Hali o&apos;quvchi yo&apos;q. O&apos;quvchilar <span className="font-semibold">/kirish</span> sahifasida shu kod, o&apos;z ismi va PIN bilan
+              qo&apos;shiladi.
+            </p>
+          ) : (
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full min-w-[44rem] text-sm">
+                <thead>
+                  <tr className="border-b border-line text-left text-xs text-ink-muted">
+                    <th className="py-2 pr-2 font-semibold">O&apos;quvchi</th>
+                    <th className="px-2 font-semibold">Faollik</th>
+                    <th className="px-2 font-semibold">Bugun</th>
+                    <th className="px-2 font-semibold">Seriya</th>
+                    <th className="px-2 font-semibold">Bank</th>
+                    <th className="px-2 font-semibold">SAT</th>
+                    <th className="px-2 font-semibold">Test</th>
+                    <th className="px-2 font-semibold">Zaif darslar</th>
+                    <th className="pl-2" />
+                  </tr>
+                </thead>
+                <tbody>
+                  {klass.students.map((student) => {
+                    const s = student.summary;
+                    return (
+                      <tr key={student.id} className="border-b border-line/60 align-top">
+                        <td className="py-2 pr-2">
+                          <button type="button" className="text-left font-semibold text-heading hover:underline" onClick={() => setOpen(student.id)}>
+                            {student.name}
+                          </button>
+                          {!student.hasPin && <span className="ml-1 text-xs text-warn">PIN tiklangan</span>}
+                        </td>
+                        <td className="px-2 py-2 text-ink-muted">{ago(student.lastSeen)}</td>
+                        <td className={`px-2 py-2 tabular-nums ${s.today >= s.goal ? "text-good" : ""}`}>
+                          {s.today}/{s.goal}
+                        </td>
+                        <td className="px-2 py-2 tabular-nums">{s.streak}</td>
+                        <td className="px-2 py-2 tabular-nums">{s.bankSolved}</td>
+                        <td className="px-2 py-2 tabular-nums">
+                          {s.satCorrect}/{s.satAnswered}
+                        </td>
+                        <td className="px-2 py-2 tabular-nums">{s.lastScore ?? "—"}</td>
+                        <td className="px-2 py-2">
+                          <span className="flex flex-wrap gap-1">
+                            {s.weak.slice(0, 3).map((row) => (
+                              <span key={row.code} className="rounded bg-bad-bg px-1.5 text-xs text-bad" title={titles[row.code]}>
+                                {row.code} · {percent(row.share)}
+                              </span>
+                            ))}
+                          </span>
+                        </td>
+                        <td className="py-2 pl-2 whitespace-nowrap">
+                          <button type="button" className="btn h-7 px-1.5" title="Batafsil" onClick={() => setOpen(student.id)}>
+                            <UserRound className="size-3.5" aria-hidden />
+                          </button>{" "}
+                          <button
+                            type="button"
+                            className="btn h-7 px-1.5"
+                            title="PIN'ni tiklash"
+                            onClick={() => act({ type: "resetPin", studentId: student.id }, `${student.name}ning PIN'i tiklansinmi? Keyingi kirishda u yangi PIN tanlaydi.`)}
+                          >
+                            <KeyRound className="size-3.5" aria-hidden />
+                          </button>{" "}
+                          <button
+                            type="button"
+                            className="btn h-7 px-1.5 text-bad"
+                            title="O'chirish"
+                            onClick={() => act({ type: "deleteStudent", studentId: student.id }, `${student.name} va uning barcha natijalari o'chirilsinmi?`)}
+                          >
+                            <Trash2 className="size-3.5" aria-hidden />
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      ))}
+      {open !== null && <StudentDrawer id={open} titles={titles} onClose={() => setOpen(null)} />}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Assignments
+
+function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act: (body: Record<string, unknown>, confirmText?: string) => Promise<boolean> }) {
+  const [classId, setClassId] = useState<number>(data.classes[0]?.id ?? 0);
+  const [kind, setKind] = useState<"lesson" | "sat" | "test">("lesson");
+  const choices = kind === "lesson" ? options.lessons : kind === "sat" ? options.topics : options.forms;
+  const [ref, setRef] = useState(choices[0]?.value ?? "");
+  const [target, setTarget] = useState(10);
+  const [due, setDue] = useState("");
+  const [open, setOpen] = useState<number | null>(null);
+
+  useEffect(() => setRef(choices[0]?.value ?? ""), [kind, choices]);
+  useEffect(() => {
+    if (!data.classes.some((row) => row.id === classId)) setClassId(data.classes[0]?.id ?? 0);
+  }, [data.classes, classId]);
+
+  if (!data.classes.length) return <p className="text-ink-muted">Avval «Sinflar» bo&apos;limida sinf yarating.</p>;
+
+  return (
+    <div className="space-y-5">
+      <form
+        className="card grid gap-3 p-4 sm:grid-cols-2"
+        onSubmit={async (event) => {
+          event.preventDefault();
+          if (await act({ type: "createAssignment", classId, kind, ref, target, due })) setDue("");
+        }}
+      >
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-semibold text-heading">Sinf</span>
+          <select value={classId} onChange={(event) => setClassId(Number(event.target.value))} className="field h-10">
+            {data.classes.map((row) => (
+              <option key={row.id} value={row.id}>
+                {row.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-semibold text-heading">Turi</span>
+          <select value={kind} onChange={(event) => setKind(event.target.value as typeof kind)} className="field h-10">
+            <option value="lesson">Dars savollari (bank)</option>
+            <option value="sat">SAT uslubidagi mavzu</option>
+            <option value="test">To&apos;liq amaliy test</option>
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-sm sm:col-span-2">
+          <span className="font-semibold text-heading">{kind === "lesson" ? "Dars" : kind === "sat" ? "Mavzu" : "Variant"}</span>
+          <select value={ref} onChange={(event) => setRef(event.target.value)} className="field h-10">
+            {choices.map((row) => (
+              <option key={row.value} value={row.value}>
+                {row.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        {kind !== "test" && (
+          <label className="flex flex-col gap-1 text-sm">
+            <span className="font-semibold text-heading">Nechta to&apos;g&apos;ri javob</span>
+            <input type="number" min={1} max={kind === "sat" ? 18 : 100} value={target} onChange={(event) => setTarget(Number(event.target.value))} className="field h-10" />
+          </label>
+        )}
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-semibold text-heading">Muddat (ixtiyoriy)</span>
+          <input type="date" value={due} onChange={(event) => setDue(event.target.value)} className="field h-10" />
+        </label>
+        <div className="sm:col-span-2">
+          <button type="submit" className="btn-primary">
+            <Plus className="size-4" aria-hidden /> Topshiriq berish
+          </button>
+        </div>
+      </form>
+
+      {data.classes.map((klass) => (
+        <section key={klass.id}>
+          <h3 className="font-serif text-xl text-heading">{klass.name}</h3>
+          {klass.assignments.length === 0 ? (
+            <p className="mt-1 text-sm text-ink-muted">Topshiriq yo&apos;q.</p>
+          ) : (
+            <ul className="mt-2 space-y-2">
+              {klass.assignments.map((assignment) => {
+                const statuses = klass.students.map((student) => ({ student, status: assignment.statuses[student.id] }));
+                const doneCount = statuses.filter((row) => row.status?.complete).length;
+                const expanded = open === assignment.id;
+                return (
+                  <li key={assignment.id} className="card p-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button type="button" className="min-w-0 flex-1 text-left" onClick={() => setOpen(expanded ? null : assignment.id)} aria-expanded={expanded}>
+                        <span className="block font-semibold text-heading">{assignment.title}</span>
+                        <span className="text-xs text-ink-muted">
+                          {assignment.kind === "test" ? "topshirish" : `${assignment.target} ta to'g'ri`}
+                          {assignment.due && ` · muddat ${shortDay(assignment.due)}`} · {doneCount}/{klass.students.length} bajardi
+                        </span>
+                      </button>
+                      <span className="h-2 w-24 overflow-hidden rounded-full bg-hover">
+                        <span className="block h-full rounded-full bg-good" style={{ width: `${klass.students.length ? (doneCount / klass.students.length) * 100 : 0}%` }} />
+                      </span>
+                      <Link href={assignmentHref(assignment)} className="btn h-8 px-2 text-xs">
+                        Ochish
+                      </Link>
+                      <button type="button" className="btn h-8 px-2 text-xs text-bad" aria-label="O'chirish" onClick={() => act({ type: "deleteAssignment", id: assignment.id }, "Topshiriq o'chirilsinmi?")}>
+                        <Trash2 className="size-3.5" aria-hidden />
+                      </button>
+                    </div>
+                    {expanded && (
+                      <ul className="mt-3 grid gap-1 border-t border-line pt-3 text-sm sm:grid-cols-2">
+                        {statuses.map(({ student, status }) => (
+                          <li key={student.id} className="flex justify-between gap-2">
+                            <span className={status?.complete ? "text-good" : "text-ink"}>{student.name}</span>
+                            <span className="tabular-nums text-ink-muted">
+                              {assignment.kind === "test" ? (status?.score ?? "—") : `${status?.done ?? 0}/${status?.target ?? assignment.target}`}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+      ))}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Announcements
+
+function Notes({ data, act }: { data: Data; act: (body: Record<string, unknown>, confirmText?: string) => Promise<boolean> }) {
+  const [message, setMessage] = useState("");
+  const [target, setTarget] = useState("all");
+  const className = useMemo(() => Object.fromEntries(data.classes.map((row) => [row.id, row.name])), [data.classes]);
+  return (
+    <div className="space-y-5">
+      <form
+        className="card space-y-3 p-4"
+        onSubmit={async (event) => {
+          event.preventDefault();
+          if (await act({ type: "createAnnouncement", text: message, classId: target === "all" ? null : Number(target) })) setMessage("");
+        }}
+      >
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-semibold text-heading">E&apos;lon matni</span>
+          <textarea value={message} onChange={(event) => setMessage(event.target.value)} maxLength={500} rows={3} className="field py-2" required />
+        </label>
+        <div className="flex flex-wrap items-end gap-2">
+          <label className="flex flex-col gap-1 text-sm">
+            <span className="font-semibold text-heading">Kimga</span>
+            <select value={target} onChange={(event) => setTarget(event.target.value)} className="field h-10">
+              <option value="all">Hammaga (saytning barcha sahifalarida)</option>
+              {data.classes.map((row) => (
+                <option key={row.id} value={row.id}>
+                  Faqat {row.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button type="submit" className="btn-primary h-10">
+            <Megaphone className="size-4" aria-hidden /> E&apos;lon qilish
+          </button>
+        </div>
+      </form>
+      {data.announcements.length === 0 ? (
+        <p className="text-ink-muted">E&apos;lon yo&apos;q.</p>
+      ) : (
+        <ul className="space-y-2">
+          {data.announcements.map((note) => (
+            <li key={note.id} className="card flex items-start gap-3 p-3">
+              <div className="min-w-0 flex-1">
+                <p className="whitespace-pre-line text-ink">{note.text}</p>
+                <p className="mt-1 text-xs text-ink-muted">
+                  {note.class_id === null ? "Hammaga" : (className[note.class_id] ?? "sinf")} · {ago(note.created_at)}
+                </p>
+              </div>
+              <button type="button" className="btn h-8 px-2 text-bad" aria-label="O'chirish" onClick={() => act({ type: "deleteAnnouncement", id: note.id }, "E'lon o'chirilsinmi?")}>
+                <Trash2 className="size-3.5" aria-hidden />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Settings
+
+function SettingsTab({ onSignedOut }: { onSignedOut: () => void }) {
+  const [password, setPassword] = useState("");
+  const [next, setNext] = useState("");
+  const [message, setMessage] = useState("");
+  return (
+    <div className="space-y-5">
+      <form
+        className="card max-w-md space-y-3 p-4"
+        onSubmit={async (event) => {
+          event.preventDefault();
+          if (next.length < 8) return setMessage("Yangi parol kamida 8 belgi bo'lsin.");
+          const result = await call("/api/admin/session", { action: "password", password, next });
+          setMessage(result.ok ? "Parol o'zgardi. Boshqa qurilmalardagi admin sessiyalari yopildi." : "Joriy parol noto'g'ri.");
+          if (result.ok) {
+            setPassword("");
+            setNext("");
+          }
+        }}
+      >
+        <h3 className="font-serif text-xl text-heading">Parolni o&apos;zgartirish</h3>
+        <input type="password" placeholder="Joriy parol" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" className="field h-10" required />
+        <input type="password" placeholder="Yangi parol (kamida 8 belgi)" value={next} onChange={(event) => setNext(event.target.value)} autoComplete="new-password" className="field h-10" required />
+        {message && <p className="text-sm text-ink-muted">{message}</p>}
+        <button type="submit" className="btn-primary">
+          Saqlash
+        </button>
+      </form>
+      <button
+        type="button"
+        className="btn"
+        onClick={async () => {
+          await call("/api/admin/session", undefined, "DELETE");
+          onSignedOut();
+        }}
+      >
+        <LogOut className="size-4" aria-hidden /> Admin paneldan chiqish
+      </button>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+
+export function AdminPanel({ options }: { options: AdminOptions }) {
+  const [session, setSession] = useState<Session | null>(null);
+  const [data, setData] = useState<Data | null>(null);
+  const [tab, setTab] = useState<Tab>("classes");
+  const [error, setError] = useState("");
+
+  const loadSession = useCallback(async () => {
+    const result = await call<Session>("/api/admin/session");
+    setSession(result.ok ? result.data : { database: false, setup: false, signedIn: false });
+  }, []);
+
+  const loadData = useCallback(async () => {
+    const result = await call<Data>(`/api/admin/data?today=${dayKey(Date.now())}`);
+    if (result.status === 401) return loadSession();
+    if (result.ok) setData(result.data);
+    else setError("Ma'lumotlarni yuklab bo'lmadi.");
+  }, [loadSession]);
+
+  useEffect(() => {
+    void loadSession();
+  }, [loadSession]);
+  useEffect(() => {
+    if (session?.signedIn) void loadData();
+  }, [session?.signedIn, loadData]);
+
+  const act = useCallback(
+    async (body: Record<string, unknown>, confirmText?: string) => {
+      if (confirmText && !window.confirm(confirmText)) return false;
+      setError("");
+      const result = await call("/api/admin/action", body);
+      if (result.status === 401) {
+        await loadSession();
+        return false;
+      }
+      if (!result.ok) {
+        const code = (result.data as { error?: string }).error;
+        setError(code === "taken" ? "Bu sinfda shu ismli o'quvchi bor." : "Amalni bajarib bo'lmadi. Maydonlarni tekshiring.");
+        return false;
+      }
+      await loadData();
+      return true;
+    },
+    [loadData, loadSession],
+  );
+
+  if (!session) return <p className="mt-8 text-ink-muted">Yuklanmoqda…</p>;
+  if (!session.database) {
+    return (
+      <div className="card mt-6 space-y-2 p-6 text-ink-muted">
+        <p className="font-semibold text-heading">Ma&apos;lumotlar bazasi ulanmagan.</p>
+        <p className="text-sm leading-relaxed">
+          Admin panel Cloudflare D1 bazasida ishlaydi (Worker&apos;dagi <code>DB</code> bog&apos;lanishi). Baza birinchi deploy paytida avtomatik
+          yaratiladi. Agar bu xabar deploydan keyin ham chiqsa, Cloudflare panelida Worker sozlamalarini tekshiring.
+        </p>
+      </div>
+    );
+  }
+  if (!session.signedIn) return <Gate session={session} onDone={() => void loadSession()} />;
+
+  return (
+    <div className="mt-6">
+      <nav className="flex flex-wrap gap-1 rounded-lg border border-line bg-surface p-1" aria-label="Admin bo'limlari">
+        {TABS.map(({ id, label, icon: Icon }) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setTab(id)}
+            aria-current={tab === id ? "page" : undefined}
+            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm ${tab === id ? "bg-selected font-semibold text-on-selected" : "text-ink hover:bg-hover"}`}
+          >
+            <Icon className="size-4" aria-hidden /> {label}
+          </button>
+        ))}
+        <button type="button" className="ml-auto inline-flex items-center gap-1 rounded-md px-2 text-sm text-ink-muted hover:bg-hover" onClick={() => void loadData()} title="Yangilash">
+          <RefreshCw className="size-4" aria-hidden />
+        </button>
+      </nav>
+      {error && (
+        <p role="alert" className="mt-3 rounded-lg border border-bad/40 bg-bad-bg px-3 py-2 text-sm text-bad">
+          {error}
+        </p>
+      )}
+      <div className="mt-5">
+        {!data ? (
+          <p className="text-ink-muted">Yuklanmoqda…</p>
+        ) : tab === "stats" ? (
+          <Stats data={data} titles={options.titles} />
+        ) : tab === "classes" ? (
+          <Classes data={data} titles={options.titles} act={act} />
+        ) : tab === "tasks" ? (
+          <Tasks data={data} options={options} act={act} />
+        ) : tab === "notes" ? (
+          <Notes data={data} act={act} />
+        ) : (
+          <SettingsTab onSignedOut={() => void loadSession()} />
+        )}
+      </div>
+    </div>
+  );
+}

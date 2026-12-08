@@ -119,6 +119,18 @@ await expectJson("sat: check a choice", { path: "/api/sat", method: "POST", body
 await expectJson("sat: rejects a bad choice", { path: "/api/sat", method: "POST", body: { id: "slope-11", choice: "E" } }, (r) =>
   r.status === 400 ? null : `got ${r.status}`,
 );
+await expectPage("/admin", 200, "Admin panel");
+await expectPage("/kirish", 200, "Sinf kodi");
+await expectJson("classroom: status", { path: "/api/me" }, (r, d) =>
+  r.ok && typeof d?.database === "boolean" && d?.student === null ? null : `got ${r.status} ${JSON.stringify(d)}`,
+);
+await expectJson("admin: data needs sign-in", { path: "/api/admin/data" }, (r) => ([401, 503].includes(r.status) ? null : `got ${r.status}`));
+await expectJson("admin: actions need sign-in", { path: "/api/admin/action", method: "POST", body: { type: "createClass", name: "x" } }, (r) =>
+  [401, 503].includes(r.status) ? null : `got ${r.status}`,
+);
+await expectJson("student: unknown class code", { path: "/api/me", method: "POST", body: { action: "login", code: "ZZZZZZ", name: "Smoke", pin: "1234" } }, (r, d) =>
+  (r.status === 401 && d?.error === "no-class") || r.status === 503 ? null : `got ${r.status} ${JSON.stringify(d)}`,
+);
 await expectJson("teacher: status", { path: "/api/teacher" }, (r, d) =>
   r.ok && typeof d?.required === "boolean" ? null : `got ${r.status}`,
 );

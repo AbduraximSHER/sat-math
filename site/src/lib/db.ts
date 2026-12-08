@@ -1,0 +1,107 @@
+import "server-only";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+
+/**
+ * Cloudflare D1, the classroom database.
+ *
+ * The Worker gets a D1 binding named DB (see wrangler.jsonc). Wrangler creates
+ * the database on the first deploy; the tables below are created here on the
+ * first request, so there is no migration step to run by hand. Without the
+ * binding (next build, tests, a copy deployed without it) every helper reports
+ * "no database" and the admin pages say so instead of failing.
+ */
+
+export type D1Value = string | number | null;
+export type D1Result<T> = { results: T[]; meta?: { changes?: number; last_row_id?: number } };
+export type D1Statement = {
+  bind: (...values: D1Value[]) => D1Statement;
+  first: <T = Record<string, unknown>>() => Promise<T | null>;
+  all: <T = Record<string, unknown>>() => Promise<D1Result<T>>;
+  run: () => Promise<D1Result<unknown>>;
+};
+export type D1 = {
+  prepare: (sql: string) => D1Statement;
+  batch: (statements: D1Statement[]) => Promise<D1Result<unknown>[]>;
+};
+
+const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS admin (
+     id INTEGER PRIMARY KEY CHECK (id = 1),
+     pass_hash TEXT NOT NULL,
+     salt TEXT NOT NULL,
+     created_at INTEGER NOT NULL
+   )`,
+  `CREATE TABLE IF NOT EXISTS sessions (
+     token_hash TEXT PRIMARY KEY,
+     kind TEXT NOT NULL CHECK (kind IN ('admin', 'student')),
+     student_id INTEGER,
+     expires_at INTEGER NOT NULL
+   )`,
+  `CREATE TABLE IF NOT EXISTS classes (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     name TEXT NOT NULL,
+     code TEXT NOT NULL UNIQUE,
+     created_at INTEGER NOT NULL
+   )`,
+  `CREATE TABLE IF NOT EXISTS students (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     class_id INTEGER NOT NULL REFERENCES classes(id) ON DELETE CASCADE,
+     name TEXT NOT NULL,
+     name_key TEXT NOT NULL,
+     pin_hash TEXT,
+     salt TEXT,
+     failed INTEGER NOT NULL DEFAULT 0,
+     locked_until INTEGER NOT NULL DEFAULT 0,
+     created_at INTEGER NOT NULL,
+     last_seen INTEGER,
+     UNIQUE (class_id, name_key)
+   )`,
+  `CREATE TABLE IF NOT EXISTS student_state (
+     student_id INTEGER PRIMARY KEY REFERENCES students(id) ON DELETE CASCADE,
+     progress TEXT NOT NULL,
+     exams TEXT NOT NULL,
+     updated_at INTEGER NOT NULL
+   )`,
+  `CREATE TABLE IF NOT EXISTS assignments (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     class_id INTEGER NOT NULL REFERENCES classes(id) ON DELETE CASCADE,
+     kind TEXT NOT NULL CHECK (kind IN ('lesson', 'sat', 'test')),
+     ref TEXT NOT NULL,
+     target INTEGER NOT NULL,
+     title TEXT NOT NULL,
+     due TEXT,
+     created_at INTEGER NOT NULL
+   )`,
+  `CREATE TABLE IF NOT EXISTS announcements (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     class_id INTEGER REFERENCES classes(id) ON DELETE CASCADE,
+     text TEXT NOT NULL,
+     created_at INTEGER NOT NULL
+   )`,
+  `CREATE INDEX IF NOT EXISTS students_class ON students(class_id)`,
+  `CREATE INDEX IF NOT EXISTS assignments_class ON assignments(class_id)`,
+];
+
+let ready: Promise<void> | null = null;
+
+/** The database, with its tables in place, or null when this Worker has no D1 binding. */
+export async function db(): Promise<D1 | null> {
+  let database: D1 | undefined;
+  try {
+    database = (getCloudflareContext().env as unknown as { DB?: D1 }).DB;
+  } catch {
+    return null;
+  }
+  if (!database) return null;
+  ready ??= database
+    .batch(SCHEMA.map((sql) => database.prepare(sql)))
+    .then(() => undefined)
+    .catch((error) => {
+      ready = null;
+      throw error;
+    });
+  await ready;
+  return database;
+}
+
+export const now = () => Date.now();

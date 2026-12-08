@@ -1,0 +1,127 @@
+import type { NextRequest } from "next/server";
+import { NO_DB, classCode, cleanName, isAdmin, json, nameKey, readJson, text } from "@/lib/auth";
+import { db, now, type D1 } from "@/lib/db";
+import { exams } from "@/lib/exam";
+import { findLesson } from "@/lib/guide";
+import { satPractice } from "@/lib/sat-practice";
+
+export const dynamic = "force-dynamic";
+
+const id = (value: unknown) => (typeof value === "number" && Number.isInteger(value) && value > 0 ? value : -1);
+
+async function freshCode(database: D1): Promise<string> {
+  for (let attempt = 0; attempt < 10; attempt += 1) {
+    const code = classCode();
+    if (!(await database.prepare("SELECT 1 FROM classes WHERE code = ?").bind(code).first())) return code;
+  }
+  throw new Error("no free class code");
+}
+
+/** Describe what an assignment points at, or null when it points at nothing. */
+function assignmentTitle(kind: string, ref: string): string | null {
+  if (kind === "lesson") {
+    const found = findLesson(ref);
+    return found ? `${found.lesson.code}-dars: ${found.lesson.titleUz}` : null;
+  }
+  if (kind === "sat") {
+    const topic = satPractice.topics.find((row) => row.id === ref);
+    return topic ? `SAT savollari: ${topic.uz}` : null;
+  }
+  if (kind === "test") return exams.forms.some((row) => String(row.form) === ref) ? `To'liq test, ${ref}-variant` : null;
+  return null;
+}
+
+/** Every admin change goes through here: { type, ...fields }. */
+export async function POST(request: NextRequest) {
+  const database = await db();
+  if (!database) return json(NO_DB, 503);
+  if (!(await isAdmin(request))) return json({ error: "signed-out" }, 401);
+  const body = await readJson(request);
+  if (!body) return json({ error: "json required" }, 400);
+
+  switch (body.type) {
+    case "createClass": {
+      const name = cleanName(text(body.name, 80));
+      if (name.length < 2) return json({ error: "name" }, 400);
+      const code = await freshCode(database);
+      await database.prepare("INSERT INTO classes (name, code, created_at) VALUES (?, ?, ?)").bind(name, code, now()).run();
+      return json({ ok: true, code });
+    }
+    case "renameClass": {
+      const name = cleanName(text(body.name, 80));
+      if (name.length < 2) return json({ error: "name" }, 400);
+      await database.prepare("UPDATE classes SET name = ? WHERE id = ?").bind(name, id(body.id)).run();
+      return json({ ok: true });
+    }
+    case "newCode": {
+      const code = await freshCode(database);
+      await database.prepare("UPDATE classes SET code = ? WHERE id = ?").bind(code, id(body.id)).run();
+      return json({ ok: true, code });
+    }
+    case "deleteClass": {
+      const classId = id(body.id);
+      await database.batch([
+        database.prepare("DELETE FROM sessions WHERE student_id IN (SELECT id FROM students WHERE class_id = ?)").bind(classId),
+        database.prepare("DELETE FROM classes WHERE id = ?").bind(classId),
+      ]);
+      return json({ ok: true });
+    }
+    case "resetPin": {
+      const studentId = id(body.studentId);
+      await database.batch([
+        database.prepare("UPDATE students SET pin_hash = NULL, salt = NULL, failed = 0, locked_until = 0 WHERE id = ?").bind(studentId),
+        database.prepare("DELETE FROM sessions WHERE student_id = ?").bind(studentId),
+      ]);
+      return json({ ok: true });
+    }
+    case "renameStudent": {
+      const name = cleanName(text(body.name, 80));
+      if (name.length < 2) return json({ error: "name" }, 400);
+      try {
+        await database
+          .prepare("UPDATE students SET name = ?, name_key = ? WHERE id = ?")
+          .bind(name, nameKey(name), id(body.studentId))
+          .run();
+      } catch {
+        return json({ error: "taken" }, 409);
+      }
+      return json({ ok: true });
+    }
+    case "deleteStudent": {
+      const studentId = id(body.studentId);
+      await database.batch([
+        database.prepare("DELETE FROM sessions WHERE student_id = ?").bind(studentId),
+        database.prepare("DELETE FROM students WHERE id = ?").bind(studentId),
+      ]);
+      return json({ ok: true });
+    }
+    case "createAssignment": {
+      const kind = text(body.kind, 10);
+      const ref = text(body.ref, 40);
+      const title = assignmentTitle(kind, ref);
+      if (!title) return json({ error: "ref" }, 400);
+      const target = kind === "test" ? 1 : Math.min(100, Math.max(1, Math.round(Number(body.target) || 10)));
+      const due = text(body.due, 10);
+      await database
+        .prepare("INSERT INTO assignments (class_id, kind, ref, target, title, due, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+        .bind(id(body.classId), kind, ref, target, title, /^\d{4}-\d{2}-\d{2}$/.test(due) ? due : null, now())
+        .run();
+      return json({ ok: true });
+    }
+    case "deleteAssignment":
+      await database.prepare("DELETE FROM assignments WHERE id = ?").bind(id(body.id)).run();
+      return json({ ok: true });
+    case "createAnnouncement": {
+      const message = text(body.text, 500);
+      if (!message) return json({ error: "text" }, 400);
+      const classId = body.classId === null || body.classId === undefined ? null : id(body.classId);
+      await database.prepare("INSERT INTO announcements (class_id, text, created_at) VALUES (?, ?, ?)").bind(classId, message, now()).run();
+      return json({ ok: true });
+    }
+    case "deleteAnnouncement":
+      await database.prepare("DELETE FROM announcements WHERE id = ?").bind(id(body.id)).run();
+      return json({ ok: true });
+    default:
+      return json({ error: "unknown type" }, 400);
+  }
+}
