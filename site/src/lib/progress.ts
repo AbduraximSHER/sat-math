@@ -5,6 +5,7 @@ import { createStore, readItem, writeItem } from "@/lib/local-store";
 
 /** What one browser remembers about its own work. Nothing is sent to a server. */
 export type BankStatus = "ok" | "no" | "seen";
+export type SatStatus = "ok" | "no";
 
 /** Wrong tries before the solution may be opened. */
 export const TRIES_BEFORE_SOLUTION = 2;
@@ -19,12 +20,14 @@ export type Progress = {
   bank: Record<string, Record<string, BankStatus>>;
   /** Wrong tries per lesson and item, for "show the solution after two tries". */
   tries: Record<string, Record<string, number>>;
+  /** SAT-style practice results by question id: "ok" when the latest answer was right. */
+  sat: Record<string, SatStatus>;
   /** The lesson opened most recently, for "continue". */
   last?: string;
 };
 
 const KEY = "sat-progress-v1";
-const EMPTY: Progress = { done: {}, bank: {}, tries: {} };
+const EMPTY: Progress = { done: {}, bank: {}, tries: {}, sat: {} };
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -51,7 +54,9 @@ export function normalizeProgress(input: unknown): Progress {
         if (typeof count === "number" && Number.isFinite(count) && count > 0) clean[id] = Math.min(99, Math.floor(count));
       if (Object.keys(clean).length) tries[code] = clean;
     }
-  return { done, bank, tries, last: typeof input.last === "string" ? input.last : undefined };
+  const sat: Progress["sat"] = {};
+  if (isObject(input.sat)) for (const [id, status] of Object.entries(input.sat)) if (status === "ok" || status === "no") sat[id] = status;
+  return { done, bank, tries, sat, last: typeof input.last === "string" ? input.last : undefined };
 }
 
 function readProgress(): Progress {
@@ -102,6 +107,15 @@ export function withSolutionSeen(previous: Progress, code: string, id: string): 
 
 export function markSolutionSeen(code: string, id: string): void {
   progressStore.set((previous) => withSolutionSeen(previous, code, id));
+}
+
+/** The latest answer decides: a question answered wrong stays in "Xatolarim" until answered right. */
+export function withSatResult(previous: Progress, id: string, correct: boolean): Progress {
+  return { ...previous, sat: { ...previous.sat, [id]: correct ? "ok" : "no" } };
+}
+
+export function recordSatResult(id: string, correct: boolean): void {
+  progressStore.set((previous) => withSatResult(previous, id, correct));
 }
 
 export function triesFor(progress: Progress, code: string, id: string): number {
@@ -175,5 +189,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
       const target = (tries[code] = { ...(tries[code] ?? {}) });
       for (const [id, count] of Object.entries(rows)) target[id] = Math.max(target[id] ?? 0, count);
     }
-  return { done: { ...a.done, ...b.done }, bank, tries, last: a.last ?? b.last };
+  const sat: Progress["sat"] = { ...b.sat };
+  for (const [id, status] of Object.entries(a.sat)) if (status === "ok" || sat[id] === undefined) sat[id] = status;
+  return { done: { ...a.done, ...b.done }, bank, tries, sat, last: a.last ?? b.last };
 }

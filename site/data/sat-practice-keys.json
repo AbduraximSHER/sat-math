@@ -1,0 +1,3134 @@
+{
+ "lin_eq-11": {
+  "correct": "D",
+  "answer": "10",
+  "solutionEn": "Undo the 10 first: 4x = 40. Then divide by 4: x = 10.",
+  "solutionUz": "Avval 10 ni olib tashlang: 4x = 40. Keyin 4 ga bo'ling: x = 10."
+ },
+ "lin_eq-12": {
+  "correct": "B",
+  "answer": "10",
+  "solutionEn": "Undo the 10 first: 7x = 70. Then divide by 7: x = 10.",
+  "solutionUz": "Avval 10 ni olib tashlang: 7x = 70. Keyin 7 ga bo'ling: x = 10."
+ },
+ "lin_eq-13": {
+  "correct": "D",
+  "answer": "−1",
+  "solutionEn": "Undo the 2 first: 5x = −5. Then divide by 5: x = −1.",
+  "solutionUz": "Avval 2 ni olib tashlang: 5x = −5. Keyin 5 ga bo'ling: x = −1."
+ },
+ "lin_eq-14": {
+  "correct": "C",
+  "answer": "5",
+  "solutionEn": "Undo the 1 first: 2x = 10. Then divide by 2: x = 5.",
+  "solutionUz": "Avval 1 ni olib tashlang: 2x = 10. Keyin 2 ga bo'ling: x = 5."
+ },
+ "lin_eq-15": {
+  "correct": "B",
+  "answer": "11",
+  "solutionEn": "Undo the 9 first: 3x = 33. Then divide by 3: x = 11.",
+  "solutionUz": "Avval 9 ni olib tashlang: 3x = 33. Keyin 3 ga bo'ling: x = 11."
+ },
+ "lin_eq-16": {
+  "correct": "B",
+  "answer": "−5",
+  "solutionEn": "Undo the 13 first: 6x = −30. Then divide by 6: x = −5.",
+  "solutionUz": "Avval 13 ni olib tashlang: 6x = −30. Keyin 6 ga bo'ling: x = −5."
+ },
+ "lin_eq-21": {
+  "correct": "D",
+  "answer": "3",
+  "solutionEn": "Distribute: 6x − 36 = 5x − 33. Collect x: x = 3, so x = 3.",
+  "solutionUz": "Qavsni oching: 6x − 36 = 5x − 33. x larni bir tomonga yig'ing: x = 3, demak x = 3."
+ },
+ "lin_eq-22": {
+  "correct": "A",
+  "answer": "12",
+  "solutionEn": "Distribute: 5x + 10 = 2x + 46. Collect x: 3x = 36, so x = 12.",
+  "solutionUz": "Qavsni oching: 5x + 10 = 2x + 46. x larni bir tomonga yig'ing: 3x = 36, demak x = 12."
+ },
+ "lin_eq-23": {
+  "correct": "A",
+  "answer": "10",
+  "solutionEn": "Distribute: 6x + 6 = 7x − 4. Collect x: −x = −10, so x = 10.",
+  "solutionUz": "Qavsni oching: 6x + 6 = 7x − 4. x larni bir tomonga yig'ing: −x = −10, demak x = 10."
+ },
+ "lin_eq-24": {
+  "correct": "B",
+  "answer": "−4",
+  "solutionEn": "Distribute: 4x + 24 = 2x + 16. Collect x: 2x = −8, so x = −4.",
+  "solutionUz": "Qavsni oching: 4x + 24 = 2x + 16. x larni bir tomonga yig'ing: 2x = −8, demak x = −4."
+ },
+ "lin_eq-25": {
+  "correct": "C",
+  "answer": "4",
+  "solutionEn": "Distribute: 4x − 12 = 3x − 8. Collect x: x = 4, so x = 4.",
+  "solutionUz": "Qavsni oching: 4x − 12 = 3x − 8. x larni bir tomonga yig'ing: x = 4, demak x = 4."
+ },
+ "lin_eq-26": {
+  "correct": "B",
+  "answer": "10",
+  "solutionEn": "Distribute: 6x + 36 = 5x + 46. Collect x: x = 10, so x = 10.",
+  "solutionUz": "Qavsni oching: 6x + 36 = 5x + 46. x larni bir tomonga yig'ing: x = 10, demak x = 10."
+ },
+ "lin_eq-31": {
+  "correct": "D",
+  "answer": "46",
+  "solutionEn": "6x + 4 = 3(2x + 1) + 1 = 3 · 15 + 1 = 46. There is no need to find x.",
+  "solutionUz": "6x + 4 = 3(2x + 1) + 1 = 3 · 15 + 1 = 46. x ni topish shart emas."
+ },
+ "lin_eq-32": {
+  "correct": "B",
+  "answer": "−11",
+  "solutionEn": "4x − 3 = 2(2x − 2) + 1 = 2 · −6 + 1 = −11. There is no need to find x.",
+  "solutionUz": "4x − 3 = 2(2x − 2) + 1 = 2 · −6 + 1 = −11. x ni topish shart emas."
+ },
+ "lin_eq-33": {
+  "correct": "C",
+  "answer": "7",
+  "solutionEn": "9x + 16 = 3(3x + 5) + 1 = 3 · 2 + 1 = 7. There is no need to find x.",
+  "solutionUz": "9x + 16 = 3(3x + 5) + 1 = 3 · 2 + 1 = 7. x ni topish shart emas."
+ },
+ "lin_eq-34": {
+  "correct": "A",
+  "answer": "−74",
+  "solutionEn": "15x + 16 = 3(5x + 5) + 1 = 3 · −25 + 1 = −74. There is no need to find x.",
+  "solutionUz": "15x + 16 = 3(5x + 5) + 1 = 3 · −25 + 1 = −74. x ni topish shart emas."
+ },
+ "lin_eq-35": {
+  "correct": "C",
+  "answer": "94",
+  "solutionEn": "9x − 14 = 3(3x − 5) + 1 = 3 · 31 + 1 = 94. There is no need to find x.",
+  "solutionUz": "9x − 14 = 3(3x − 5) + 1 = 3 · 31 + 1 = 94. x ni topish shart emas."
+ },
+ "lin_eq-36": {
+  "correct": "D",
+  "answer": "13",
+  "solutionEn": "4x + 17 = 2(2x + 8) + 1 = 2 · 6 + 1 = 13. There is no need to find x.",
+  "solutionUz": "4x + 17 = 2(2x + 8) + 1 = 2 · 6 + 1 = 13. x ni topish shart emas."
+ },
+ "lin_word-11": {
+  "correct": "C",
+  "answer": "4",
+  "solutionEn": "45 + 15n = 105, so 15n = 60 and n = 4.",
+  "solutionUz": "45 + 15n = 105, demak 15n = 60 va n = 4."
+ },
+ "lin_word-12": {
+  "correct": "B",
+  "answer": "9",
+  "solutionEn": "30 + 14n = 156, so 14n = 126 and n = 9.",
+  "solutionUz": "30 + 14n = 156, demak 14n = 126 va n = 9."
+ },
+ "lin_word-13": {
+  "correct": "A",
+  "answer": "9",
+  "solutionEn": "20 + 9n = 101, so 9n = 81 and n = 9.",
+  "solutionUz": "20 + 9n = 101, demak 9n = 81 va n = 9."
+ },
+ "lin_word-14": {
+  "correct": "D",
+  "answer": "14",
+  "solutionEn": "45 + 8n = 157, so 8n = 112 and n = 14.",
+  "solutionUz": "45 + 8n = 157, demak 8n = 112 va n = 14."
+ },
+ "lin_word-15": {
+  "correct": "D",
+  "answer": "6",
+  "solutionEn": "50 + 18n = 158, so 18n = 108 and n = 6.",
+  "solutionUz": "50 + 18n = 158, demak 18n = 108 va n = 6."
+ },
+ "lin_word-16": {
+  "correct": "D",
+  "answer": "10",
+  "solutionEn": "15 + 18n = 195, so 18n = 180 and n = 10.",
+  "solutionUz": "15 + 18n = 195, demak 18n = 180 va n = 10."
+ },
+ "lin_word-21": {
+  "correct": "D",
+  "answer": "4",
+  "solutionEn": "60 + 18n = 132, so 18n = 72 and n = 4.",
+  "solutionUz": "60 + 18n = 132, demak 18n = 72 va n = 4."
+ },
+ "lin_word-22": {
+  "correct": "B",
+  "answer": "14",
+  "solutionEn": "60 + 14n = 256, so 14n = 196 and n = 14.",
+  "solutionUz": "60 + 14n = 256, demak 14n = 196 va n = 14."
+ },
+ "lin_word-23": {
+  "correct": "C",
+  "answer": "8",
+  "solutionEn": "15 + 25n = 215, so 25n = 200 and n = 8.",
+  "solutionUz": "15 + 25n = 215, demak 25n = 200 va n = 8."
+ },
+ "lin_word-24": {
+  "correct": "C",
+  "answer": "11",
+  "solutionEn": "40 + 14n = 194, so 14n = 154 and n = 11.",
+  "solutionUz": "40 + 14n = 194, demak 14n = 154 va n = 11."
+ },
+ "lin_word-25": {
+  "correct": "D",
+  "answer": "10",
+  "solutionEn": "20 + 15n = 170, so 15n = 150 and n = 10.",
+  "solutionUz": "20 + 15n = 170, demak 15n = 150 va n = 10."
+ },
+ "lin_word-26": {
+  "correct": "D",
+  "answer": "5",
+  "solutionEn": "45 + 6n = 75, so 6n = 30 and n = 5.",
+  "solutionUz": "45 + 6n = 75, demak 6n = 30 va n = 5."
+ },
+ "lin_word-31": {
+  "correct": "A",
+  "answer": "4",
+  "solutionEn": "50 + 7n = 30 + 12n, so 20 = 5n and n = 4.",
+  "solutionUz": "50 + 7n = 30 + 12n, demak 20 = 5n va n = 4."
+ },
+ "lin_word-32": {
+  "correct": "D",
+  "answer": "8",
+  "solutionEn": "80 + 6n = 40 + 11n, so 40 = 5n and n = 8.",
+  "solutionUz": "80 + 6n = 40 + 11n, demak 40 = 5n va n = 8."
+ },
+ "lin_word-33": {
+  "correct": "B",
+  "answer": "5",
+  "solutionEn": "50 + 9n = 40 + 11n, so 10 = 2n and n = 5.",
+  "solutionUz": "50 + 9n = 40 + 11n, demak 10 = 2n va n = 5."
+ },
+ "lin_word-34": {
+  "correct": "B",
+  "answer": "3",
+  "solutionEn": "80 + 8n = 50 + 18n, so 30 = 10n and n = 3.",
+  "solutionUz": "80 + 8n = 50 + 18n, demak 30 = 10n va n = 3."
+ },
+ "lin_word-35": {
+  "correct": "C",
+  "answer": "5",
+  "solutionEn": "30 + 3n = 20 + 5n, so 10 = 2n and n = 5.",
+  "solutionUz": "30 + 3n = 20 + 5n, demak 10 = 2n va n = 5."
+ },
+ "lin_word-36": {
+  "correct": "A",
+  "answer": "10",
+  "solutionEn": "80 + 3n = 30 + 8n, so 50 = 5n and n = 10.",
+  "solutionUz": "80 + 3n = 30 + 8n, demak 50 = 5n va n = 10."
+ },
+ "slope-11": {
+  "correct": "D",
+  "answer": "−2",
+  "solutionEn": "Slope = (change in y)/(change in x) = (−9 − (−3))/(6 − 3) = −6/3 = −2.",
+  "solutionUz": "Qiyalik = (y o'zgarishi)/(x o'zgarishi) = (−9 − (−3))/(6 − 3) = −6/3 = −2."
+ },
+ "slope-12": {
+  "correct": "D",
+  "answer": "−2",
+  "solutionEn": "Slope = (change in y)/(change in x) = (−5 − 3)/(0 − (−4)) = −8/4 = −2.",
+  "solutionUz": "Qiyalik = (y o'zgarishi)/(x o'zgarishi) = (−5 − 3)/(0 − (−4)) = −8/4 = −2."
+ },
+ "slope-13": {
+  "correct": "C",
+  "answer": "2",
+  "solutionEn": "Slope = (change in y)/(change in x) = (13 − 3)/(5 − 0) = 10/5 = 2.",
+  "solutionUz": "Qiyalik = (y o'zgarishi)/(x o'zgarishi) = (13 − 3)/(5 − 0) = 10/5 = 2."
+ },
+ "slope-14": {
+  "correct": "B",
+  "answer": "−4",
+  "solutionEn": "Slope = (change in y)/(change in x) = (−13 − (−1))/(4 − 1) = −12/3 = −4.",
+  "solutionUz": "Qiyalik = (y o'zgarishi)/(x o'zgarishi) = (−13 − (−1))/(4 − 1) = −12/3 = −4."
+ },
+ "slope-15": {
+  "correct": "D",
+  "answer": "2",
+  "solutionEn": "Slope = (change in y)/(change in x) = (11 − 5)/(4 − 1) = 6/3 = 2.",
+  "solutionUz": "Qiyalik = (y o'zgarishi)/(x o'zgarishi) = (11 − 5)/(4 − 1) = 6/3 = 2."
+ },
+ "slope-16": {
+  "correct": "A",
+  "answer": "−2",
+  "solutionEn": "Slope = (change in y)/(change in x) = (1 − 3)/(−2 − (−3)) = −2/1 = −2.",
+  "solutionUz": "Qiyalik = (y o'zgarishi)/(x o'zgarishi) = (1 − 3)/(−2 − (−3)) = −2/1 = −2."
+ },
+ "slope-21": {
+  "correct": "A",
+  "answer": "4/5",
+  "solutionEn": "Slope = (change in y)/(change in x) = (2 − (−2))/(4 − (−1)) = 4/5.",
+  "solutionUz": "Qiyalik = (y o'zgarishi)/(x o'zgarishi) = (2 − (−2))/(4 − (−1)) = 4/5."
+ },
+ "slope-22": {
+  "correct": "B",
+  "answer": "4/3",
+  "solutionEn": "Slope = (change in y)/(change in x) = (7 − 3)/(3 − 0) = 4/3.",
+  "solutionUz": "Qiyalik = (y o'zgarishi)/(x o'zgarishi) = (7 − 3)/(3 − 0) = 4/3."
+ },
+ "slope-23": {
+  "correct": "D",
+  "answer": "−3/2",
+  "solutionEn": "Slope = (change in y)/(change in x) = (3 − 6)/(5 − 3) = −3/2.",
+  "solutionUz": "Qiyalik = (y o'zgarishi)/(x o'zgarishi) = (3 − 6)/(5 − 3) = −3/2."
+ },
+ "slope-24": {
+  "correct": "C",
+  "answer": "3/5",
+  "solutionEn": "Slope = (change in y)/(change in x) = (2 − (−1))/(0 − (−5)) = 3/5.",
+  "solutionUz": "Qiyalik = (y o'zgarishi)/(x o'zgarishi) = (2 − (−1))/(0 − (−5)) = 3/5."
+ },
+ "slope-25": {
+  "correct": "C",
+  "answer": "9/5",
+  "solutionEn": "Slope = (change in y)/(change in x) = (13 − 4)/(8 − 3) = 9/5.",
+  "solutionUz": "Qiyalik = (y o'zgarishi)/(x o'zgarishi) = (13 − 4)/(8 − 3) = 9/5."
+ },
+ "slope-26": {
+  "correct": "D",
+  "answer": "−3/2",
+  "solutionEn": "Slope = (change in y)/(change in x) = (−1 − 5)/(3 − (−1)) = −6/4 = −3/2.",
+  "solutionUz": "Qiyalik = (y o'zgarishi)/(x o'zgarishi) = (−1 − 5)/(3 − (−1)) = −6/4 = −3/2."
+ },
+ "slope-31": {
+  "correct": "D",
+  "answer": "2",
+  "solutionEn": "A parallel line has slope 3. Then 5 = 3 · 1 + b, so b = 2.",
+  "solutionUz": "Parallel chiziqning qiyaligi 3. 5 = 3 · 1 + b, demak b = 2."
+ },
+ "slope-32": {
+  "correct": "B",
+  "answer": "−4",
+  "solutionEn": "A parallel line has slope 5. Then 1 = 5 · 1 + b, so b = −4.",
+  "solutionUz": "Parallel chiziqning qiyaligi 5. 1 = 5 · 1 + b, demak b = −4."
+ },
+ "slope-33": {
+  "correct": "D",
+  "answer": "−2",
+  "solutionEn": "A perpendicular line has slope 1/4. Then −1 = 1/4 · 4 + b, so b = −2.",
+  "solutionUz": "Perpendikulyar chiziqning qiyaligi 1/4. −1 = 1/4 · 4 + b, demak b = −2."
+ },
+ "slope-34": {
+  "correct": "C",
+  "answer": "−5",
+  "solutionEn": "A parallel line has slope 3. Then 1 = 3 · 2 + b, so b = −5.",
+  "solutionUz": "Parallel chiziqning qiyaligi 3. 1 = 3 · 2 + b, demak b = −5."
+ },
+ "slope-35": {
+  "correct": "B",
+  "answer": "5/2",
+  "solutionEn": "A perpendicular line has slope 1/2. Then 5 = 1/2 · 5 + b, so b = 5/2.",
+  "solutionUz": "Perpendikulyar chiziqning qiyaligi 1/2. 5 = 1/2 · 5 + b, demak b = 5/2."
+ },
+ "slope-36": {
+  "correct": "D",
+  "answer": "16/3",
+  "solutionEn": "A perpendicular line has slope 1/3. Then 7 = 1/3 · 5 + b, so b = 16/3.",
+  "solutionUz": "Perpendikulyar chiziqning qiyaligi 1/3. 7 = 1/3 · 5 + b, demak b = 16/3."
+ },
+ "line_choice-11": {
+  "correct": "D",
+  "answer": "f(x) = x − 1",
+  "solutionEn": "Slope = (5 − 1)/(6 − 2) = 1. Then 1 = 1 · 2 + b gives b = −1.",
+  "solutionUz": "Qiyalik = (5 − 1)/(6 − 2) = 1. 1 = 1 · 2 + b dan b = −1."
+ },
+ "line_choice-12": {
+  "correct": "B",
+  "answer": "f(x) = 4x − 3",
+  "solutionEn": "Slope = (9 − 1)/(3 − 1) = 4. Then 1 = 4 · 1 + b gives b = −3.",
+  "solutionUz": "Qiyalik = (9 − 1)/(3 − 1) = 4. 1 = 4 · 1 + b dan b = −3."
+ },
+ "line_choice-13": {
+  "correct": "C",
+  "answer": "f(x) = 2x + 1",
+  "solutionEn": "Slope = (7 − 3)/(3 − 1) = 2. Then 3 = 2 · 1 + b gives b = 1.",
+  "solutionUz": "Qiyalik = (7 − 3)/(3 − 1) = 2. 3 = 2 · 1 + b dan b = 1."
+ },
+ "line_choice-14": {
+  "correct": "C",
+  "answer": "f(x) = 3x + 3",
+  "solutionEn": "Slope = (24 − 12)/(7 − 3) = 3. Then 12 = 3 · 3 + b gives b = 3.",
+  "solutionUz": "Qiyalik = (24 − 12)/(7 − 3) = 3. 12 = 3 · 3 + b dan b = 3."
+ },
+ "line_choice-15": {
+  "correct": "B",
+  "answer": "f(x) = x − 8",
+  "solutionEn": "Slope = (−4 − (−6))/(4 − 2) = 1. Then −6 = 1 · 2 + b gives b = −8.",
+  "solutionUz": "Qiyalik = (−4 − (−6))/(4 − 2) = 1. −6 = 1 · 2 + b dan b = −8."
+ },
+ "line_choice-16": {
+  "correct": "A",
+  "answer": "f(x) = 4x − 4",
+  "solutionEn": "Slope = (20 − 8)/(6 − 3) = 4. Then 8 = 4 · 3 + b gives b = −4.",
+  "solutionUz": "Qiyalik = (20 − 8)/(6 − 3) = 4. 8 = 4 · 3 + b dan b = −4."
+ },
+ "line_choice-21": {
+  "correct": "D",
+  "answer": "f(x) = x + 4",
+  "solutionEn": "Slope = (9 − 6)/(5 − 2) = 1. Then 6 = 1 · 2 + b gives b = 4.",
+  "solutionUz": "Qiyalik = (9 − 6)/(5 − 2) = 1. 6 = 1 · 2 + b dan b = 4."
+ },
+ "line_choice-22": {
+  "correct": "B",
+  "answer": "f(x) = 6x + 9",
+  "solutionEn": "Slope = (45 − 21)/(6 − 2) = 6. Then 21 = 6 · 2 + b gives b = 9.",
+  "solutionUz": "Qiyalik = (45 − 21)/(6 − 2) = 6. 21 = 6 · 2 + b dan b = 9."
+ },
+ "line_choice-23": {
+  "correct": "C",
+  "answer": "f(x) = −4x − 9",
+  "solutionEn": "Slope = (−33 − (−21))/(6 − 3) = −4. Then −21 = −4 · 3 + b gives b = −9.",
+  "solutionUz": "Qiyalik = (−33 − (−21))/(6 − 3) = −4. −21 = −4 · 3 + b dan b = −9."
+ },
+ "line_choice-24": {
+  "correct": "B",
+  "answer": "f(x) = 5 − 4x",
+  "solutionEn": "Slope = (−15 − (−7))/(5 − 3) = −4. Then −7 = −4 · 3 + b gives b = 5.",
+  "solutionUz": "Qiyalik = (−15 − (−7))/(5 − 3) = −4. −7 = −4 · 3 + b dan b = 5."
+ },
+ "line_choice-25": {
+  "correct": "D",
+  "answer": "f(x) = 6 − 5x",
+  "solutionEn": "Slope = (−19 − (−4))/(5 − 2) = −5. Then −4 = −5 · 2 + b gives b = 6.",
+  "solutionUz": "Qiyalik = (−19 − (−4))/(5 − 2) = −5. −4 = −5 · 2 + b dan b = 6."
+ },
+ "line_choice-26": {
+  "correct": "C",
+  "answer": "f(x) = −x − 1",
+  "solutionEn": "Slope = (−5 − (−2))/(4 − 1) = −1. Then −2 = −1 · 1 + b gives b = −1.",
+  "solutionUz": "Qiyalik = (−5 − (−2))/(4 − 1) = −1. −2 = −1 · 1 + b dan b = −1."
+ },
+ "line_choice-31": {
+  "correct": "D",
+  "answer": "f(x) = −2x − 6",
+  "solutionEn": "Slope = (−16 − (−8))/(5 − 1) = −2. Then −8 = −2 · 1 + b gives b = −6.",
+  "solutionUz": "Qiyalik = (−16 − (−8))/(5 − 1) = −2. −8 = −2 · 1 + b dan b = −6."
+ },
+ "line_choice-32": {
+  "correct": "D",
+  "answer": "f(x) = 3x + 1",
+  "solutionEn": "Slope = (19 − 10)/(6 − 3) = 3. Then 10 = 3 · 3 + b gives b = 1.",
+  "solutionUz": "Qiyalik = (19 − 10)/(6 − 3) = 3. 10 = 3 · 3 + b dan b = 1."
+ },
+ "line_choice-33": {
+  "correct": "D",
+  "answer": "f(x) = 6x − 6",
+  "solutionEn": "Slope = (24 − 0)/(5 − 1) = 6. Then 0 = 6 · 1 + b gives b = −6.",
+  "solutionUz": "Qiyalik = (24 − 0)/(5 − 1) = 6. 0 = 6 · 1 + b dan b = −6."
+ },
+ "line_choice-34": {
+  "correct": "A",
+  "answer": "f(x) = 4x + 7",
+  "solutionEn": "Slope = (35 − 19)/(7 − 3) = 4. Then 19 = 4 · 3 + b gives b = 7.",
+  "solutionUz": "Qiyalik = (35 − 19)/(7 − 3) = 4. 19 = 4 · 3 + b dan b = 7."
+ },
+ "line_choice-35": {
+  "correct": "A",
+  "answer": "f(x) = 6 − 4x",
+  "solutionEn": "Slope = (−18 − (−6))/(6 − 3) = −4. Then −6 = −4 · 3 + b gives b = 6.",
+  "solutionUz": "Qiyalik = (−18 − (−6))/(6 − 3) = −4. −6 = −4 · 3 + b dan b = 6."
+ },
+ "line_choice-36": {
+  "correct": "B",
+  "answer": "f(x) = −3x − 8",
+  "solutionEn": "Slope = (−29 − (−17))/(7 − 3) = −3. Then −17 = −3 · 3 + b gives b = −8.",
+  "solutionUz": "Qiyalik = (−29 − (−17))/(7 − 3) = −3. −17 = −3 · 3 + b dan b = −8."
+ },
+ "system-11": {
+  "correct": "D",
+  "answer": "−3",
+  "solutionEn": "Add the equations: 2x = −6, so x = −3.",
+  "solutionUz": "Tenglamalarni qo'shing: 2x = −6, demak x = −3."
+ },
+ "system-12": {
+  "correct": "C",
+  "answer": "3",
+  "solutionEn": "Add the equations: 2x = 6, so x = 3.",
+  "solutionUz": "Tenglamalarni qo'shing: 2x = 6, demak x = 3."
+ },
+ "system-13": {
+  "correct": "D",
+  "answer": "−4",
+  "solutionEn": "Add the equations: 2x = −8, so x = −4.",
+  "solutionUz": "Tenglamalarni qo'shing: 2x = −8, demak x = −4."
+ },
+ "system-14": {
+  "correct": "C",
+  "answer": "−4",
+  "solutionEn": "Add the equations: 2x = −8, so x = −4.",
+  "solutionUz": "Tenglamalarni qo'shing: 2x = −8, demak x = −4."
+ },
+ "system-15": {
+  "correct": "A",
+  "answer": "−5",
+  "solutionEn": "Add the equations: 2x = −10, so x = −5.",
+  "solutionUz": "Tenglamalarni qo'shing: 2x = −10, demak x = −5."
+ },
+ "system-16": {
+  "correct": "D",
+  "answer": "6",
+  "solutionEn": "Add the equations: 2x = 12, so x = 6.",
+  "solutionUz": "Tenglamalarni qo'shing: 2x = 12, demak x = 6."
+ },
+ "system-21": {
+  "correct": "C",
+  "answer": "−10",
+  "solutionEn": "Solve by elimination or substitution: x = −5, y = −5, so x + y = −10.",
+  "solutionUz": "Qo'shish yoki o'rniga qo'yish usuli bilan: x = −5, y = −5, demak x + y = −10."
+ },
+ "system-22": {
+  "correct": "B",
+  "answer": "0",
+  "solutionEn": "Solve by elimination or substitution: x = 5, y = −5, so x + y = 0.",
+  "solutionUz": "Qo'shish yoki o'rniga qo'yish usuli bilan: x = 5, y = −5, demak x + y = 0."
+ },
+ "system-23": {
+  "correct": "D",
+  "answer": "2",
+  "solutionEn": "Solve by elimination or substitution: x = 1, y = 1, so x + y = 2.",
+  "solutionUz": "Qo'shish yoki o'rniga qo'yish usuli bilan: x = 1, y = 1, demak x + y = 2."
+ },
+ "system-24": {
+  "correct": "D",
+  "answer": "−1",
+  "solutionEn": "Solve by elimination or substitution: x = 5, y = −6, so x + y = −1.",
+  "solutionUz": "Qo'shish yoki o'rniga qo'yish usuli bilan: x = 5, y = −6, demak x + y = −1."
+ },
+ "system-25": {
+  "correct": "C",
+  "answer": "8",
+  "solutionEn": "Solve by elimination or substitution: x = −1, y = 9, so x + y = 8.",
+  "solutionUz": "Qo'shish yoki o'rniga qo'yish usuli bilan: x = −1, y = 9, demak x + y = 8."
+ },
+ "system-26": {
+  "correct": "C",
+  "answer": "3",
+  "solutionEn": "Solve by elimination or substitution: x = −1, y = 4, so x + y = 3.",
+  "solutionUz": "Qo'shish yoki o'rniga qo'yish usuli bilan: x = −1, y = 4, demak x + y = 3."
+ },
+ "system-31": {
+  "correct": "C",
+  "answer": "3",
+  "solutionEn": "The lines must have the same slope: the second equation is 3 times the first on the left, so 3k = 9 and k = 3.",
+  "solutionUz": "Chiziqlar qiyaligi bir xil bo'lishi kerak: ikkinchi tenglamaning chap tomoni birinchisidan 3 marta katta, demak 3k = 9 va k = 3."
+ },
+ "system-32": {
+  "correct": "D",
+  "answer": "2",
+  "solutionEn": "The lines must have the same slope: the second equation is 3 times the first on the left, so 3k = 6 and k = 2.",
+  "solutionUz": "Chiziqlar qiyaligi bir xil bo'lishi kerak: ikkinchi tenglamaning chap tomoni birinchisidan 3 marta katta, demak 3k = 6 va k = 2."
+ },
+ "system-33": {
+  "correct": "C",
+  "answer": "6",
+  "solutionEn": "The lines must have the same slope: the second equation is 2 times the first on the left, so 2k = 12 and k = 6.",
+  "solutionUz": "Chiziqlar qiyaligi bir xil bo'lishi kerak: ikkinchi tenglamaning chap tomoni birinchisidan 2 marta katta, demak 2k = 12 va k = 6."
+ },
+ "system-34": {
+  "correct": "C",
+  "answer": "4",
+  "solutionEn": "The lines must have the same slope: the second equation is 2 times the first on the left, so 2k = 8 and k = 4.",
+  "solutionUz": "Chiziqlar qiyaligi bir xil bo'lishi kerak: ikkinchi tenglamaning chap tomoni birinchisidan 2 marta katta, demak 2k = 8 va k = 4."
+ },
+ "system-35": {
+  "correct": "C",
+  "answer": "5",
+  "solutionEn": "The lines must have the same slope: the second equation is 3 times the first on the left, so 3k = 15 and k = 5.",
+  "solutionUz": "Chiziqlar qiyaligi bir xil bo'lishi kerak: ikkinchi tenglamaning chap tomoni birinchisidan 3 marta katta, demak 3k = 15 va k = 5."
+ },
+ "system-36": {
+  "correct": "C",
+  "answer": "5",
+  "solutionEn": "The lines must have the same slope: the second equation is 4 times the first on the left, so 4k = 20 and k = 5.",
+  "solutionUz": "Chiziqlar qiyaligi bir xil bo'lishi kerak: ikkinchi tenglamaning chap tomoni birinchisidan 4 marta katta, demak 4k = 20 va k = 5."
+ },
+ "ineq-11": {
+  "correct": "A",
+  "answer": "6",
+  "solutionEn": "5x > 5, so x > 1. Of the choices, only 6 works.",
+  "solutionUz": "5x > 5, demak x > 1. Variantlardan faqat 6 mos keladi."
+ },
+ "ineq-12": {
+  "correct": "A",
+  "answer": "1",
+  "solutionEn": "2x > −6, so x > −3. Of the choices, only 1 works.",
+  "solutionUz": "2x > −6, demak x > −3. Variantlardan faqat 1 mos keladi."
+ },
+ "ineq-13": {
+  "correct": "C",
+  "answer": "1",
+  "solutionEn": "7x > −7, so x > −1. Of the choices, only 1 works.",
+  "solutionUz": "7x > −7, demak x > −1. Variantlardan faqat 1 mos keladi."
+ },
+ "ineq-14": {
+  "correct": "B",
+  "answer": "3",
+  "solutionEn": "4x > −8, so x > −2. Of the choices, only 3 works.",
+  "solutionUz": "4x > −8, demak x > −2. Variantlardan faqat 3 mos keladi."
+ },
+ "ineq-15": {
+  "correct": "B",
+  "answer": "10",
+  "solutionEn": "4x > 32, so x > 8. Of the choices, only 10 works.",
+  "solutionUz": "4x > 32, demak x > 8. Variantlardan faqat 10 mos keladi."
+ },
+ "ineq-16": {
+  "correct": "B",
+  "answer": "3",
+  "solutionEn": "4x > 8, so x > 2. Of the choices, only 3 works.",
+  "solutionUz": "4x > 8, demak x > 2. Variantlardan faqat 3 mos keladi."
+ },
+ "ineq-21": {
+  "correct": "D",
+  "answer": "4",
+  "solutionEn": "−2x ≤ −4. Dividing by a negative number flips the sign: x ≥ 2. Of the choices, only 4 works.",
+  "solutionUz": "−2x ≤ −4. Manfiy songa bo'linganda belgi teskari bo'ladi: x ≥ 2. Variantlardan faqat 4 mos keladi."
+ },
+ "ineq-22": {
+  "correct": "A",
+  "answer": "9",
+  "solutionEn": "−3x ≤ −18. Dividing by a negative number flips the sign: x ≥ 6. Of the choices, only 9 works.",
+  "solutionUz": "−3x ≤ −18. Manfiy songa bo'linganda belgi teskari bo'ladi: x ≥ 6. Variantlardan faqat 9 mos keladi."
+ },
+ "ineq-23": {
+  "correct": "D",
+  "answer": "1",
+  "solutionEn": "−5x ≤ 5. Dividing by a negative number flips the sign: x ≥ −1. Of the choices, only 1 works.",
+  "solutionUz": "−5x ≤ 5. Manfiy songa bo'linganda belgi teskari bo'ladi: x ≥ −1. Variantlardan faqat 1 mos keladi."
+ },
+ "ineq-24": {
+  "correct": "D",
+  "answer": "6",
+  "solutionEn": "−2x ≤ −4. Dividing by a negative number flips the sign: x ≥ 2. Of the choices, only 6 works.",
+  "solutionUz": "−2x ≤ −4. Manfiy songa bo'linganda belgi teskari bo'ladi: x ≥ 2. Variantlardan faqat 6 mos keladi."
+ },
+ "ineq-25": {
+  "correct": "A",
+  "answer": "3",
+  "solutionEn": "−6x ≤ −12. Dividing by a negative number flips the sign: x ≥ 2. Of the choices, only 3 works.",
+  "solutionUz": "−6x ≤ −12. Manfiy songa bo'linganda belgi teskari bo'ladi: x ≥ 2. Variantlardan faqat 3 mos keladi."
+ },
+ "ineq-26": {
+  "correct": "C",
+  "answer": "−1",
+  "solutionEn": "−5x ≤ 10. Dividing by a negative number flips the sign: x ≥ −2. Of the choices, only −1 works.",
+  "solutionUz": "−5x ≤ 10. Manfiy songa bo'linganda belgi teskari bo'ladi: x ≥ −2. Variantlardan faqat −1 mos keladi."
+ },
+ "ineq-31": {
+  "correct": "C",
+  "answer": "0",
+  "solutionEn": "Subtract (−1) and divide by 3 in all three parts: −2 < x ≤ 3. Of the choices, only 0 works.",
+  "solutionUz": "Uchala qismdan (−1) ni ayiring va 3 ga bo'ling: −2 < x ≤ 3. Variantlardan faqat 0 mos keladi."
+ },
+ "ineq-32": {
+  "correct": "D",
+  "answer": "7",
+  "solutionEn": "Subtract 4 and divide by 2 in all three parts: 6 < x ≤ 7. Of the choices, only 7 works.",
+  "solutionUz": "Uchala qismdan 4 ni ayiring va 2 ga bo'ling: 6 < x ≤ 7. Variantlardan faqat 7 mos keladi."
+ },
+ "ineq-33": {
+  "correct": "C",
+  "answer": "−3",
+  "solutionEn": "Subtract (−2) and divide by 3 in all three parts: −4 < x ≤ −2. Of the choices, only −3 works.",
+  "solutionUz": "Uchala qismdan (−2) ni ayiring va 3 ga bo'ling: −4 < x ≤ −2. Variantlardan faqat −3 mos keladi."
+ },
+ "ineq-34": {
+  "correct": "A",
+  "answer": "−1",
+  "solutionEn": "Subtract (−2) and divide by 4 in all three parts: −2 < x ≤ 5. Of the choices, only −1 works.",
+  "solutionUz": "Uchala qismdan (−2) ni ayiring va 4 ga bo'ling: −2 < x ≤ 5. Variantlardan faqat −1 mos keladi."
+ },
+ "ineq-35": {
+  "correct": "D",
+  "answer": "8",
+  "solutionEn": "Subtract 4 and divide by 3 in all three parts: 7 < x ≤ 8. Of the choices, only 8 works.",
+  "solutionUz": "Uchala qismdan 4 ni ayiring va 3 ga bo'ling: 7 < x ≤ 8. Variantlardan faqat 8 mos keladi."
+ },
+ "ineq-36": {
+  "correct": "A",
+  "answer": "8",
+  "solutionEn": "Subtract (−1) and divide by 3 in all three parts: 6 < x ≤ 8. Of the choices, only 8 works.",
+  "solutionUz": "Uchala qismdan (−1) ni ayiring va 3 ga bo'ling: 6 < x ≤ 8. Variantlardan faqat 8 mos keladi."
+ },
+ "func-11": {
+  "correct": "A",
+  "answer": "−3",
+  "solutionEn": "f(2) = −3 · 2 + 3 = −3.",
+  "solutionUz": "f(2) = −3 · 2 + 3 = −3."
+ },
+ "func-12": {
+  "correct": "C",
+  "answer": "−4",
+  "solutionEn": "f(2) = −6 · 2 + 8 = −4.",
+  "solutionUz": "f(2) = −6 · 2 + 8 = −4."
+ },
+ "func-13": {
+  "correct": "B",
+  "answer": "−8",
+  "solutionEn": "f(−3) = 3 · (−3) + 1 = −8.",
+  "solutionUz": "f(−3) = 3 · (−3) + 1 = −8."
+ },
+ "func-14": {
+  "correct": "D",
+  "answer": "−14",
+  "solutionEn": "f(1) = −4 · 1 − 10 = −14.",
+  "solutionUz": "f(1) = −4 · 1 − 10 = −14."
+ },
+ "func-15": {
+  "correct": "D",
+  "answer": "−15",
+  "solutionEn": "f(2) = −4 · 2 − 7 = −15.",
+  "solutionUz": "f(2) = −4 · 2 − 7 = −15."
+ },
+ "func-16": {
+  "correct": "B",
+  "answer": "−15",
+  "solutionEn": "f(4) = −3 · 4 − 3 = −15.",
+  "solutionUz": "f(4) = −3 · 4 − 3 = −15."
+ },
+ "func-21": {
+  "correct": "B",
+  "answer": "2",
+  "solutionEn": "Slope = (6 − 4)/(4 − 2) = 1. Going back 2 steps from x = 2: f(0) = 4 − 1 · 2 = 2.",
+  "solutionUz": "Qiyalik = (6 − 4)/(4 − 2) = 1. x = 2 dan 2 qadam orqaga: f(0) = 4 − 1 · 2 = 2."
+ },
+ "func-22": {
+  "correct": "A",
+  "answer": "6",
+  "solutionEn": "Slope = (−4 − 4)/(5 − 1) = −2. Going back 1 steps from x = 1: f(0) = 4 − (−2) · 1 = 6.",
+  "solutionUz": "Qiyalik = (−4 − 4)/(5 − 1) = −2. x = 1 dan 1 qadam orqaga: f(0) = 4 − (−2) · 1 = 6."
+ },
+ "func-23": {
+  "correct": "A",
+  "answer": "9",
+  "solutionEn": "Slope = (16 − 10)/(7 − 1) = 1. Going back 1 steps from x = 1: f(0) = 10 − 1 · 1 = 9.",
+  "solutionUz": "Qiyalik = (16 − 10)/(7 − 1) = 1. x = 1 dan 1 qadam orqaga: f(0) = 10 − 1 · 1 = 9."
+ },
+ "func-24": {
+  "correct": "C",
+  "answer": "10",
+  "solutionEn": "Slope = (−30 − (−5))/(8 − 3) = −5. Going back 3 steps from x = 3: f(0) = −5 − (−5) · 3 = 10.",
+  "solutionUz": "Qiyalik = (−30 − (−5))/(8 − 3) = −5. x = 3 dan 3 qadam orqaga: f(0) = −5 − (−5) · 3 = 10."
+ },
+ "func-25": {
+  "correct": "A",
+  "answer": "−4",
+  "solutionEn": "Slope = (16 − 0)/(5 − 1) = 4. Going back 1 steps from x = 1: f(0) = 0 − 4 · 1 = −4.",
+  "solutionUz": "Qiyalik = (16 − 0)/(5 − 1) = 4. x = 1 dan 1 qadam orqaga: f(0) = 0 − 4 · 1 = −4."
+ },
+ "func-26": {
+  "correct": "A",
+  "answer": "6",
+  "solutionEn": "Slope = (−14 − (−2))/(5 − 2) = −4. Going back 2 steps from x = 2: f(0) = −2 − (−4) · 2 = 6.",
+  "solutionUz": "Qiyalik = (−14 − (−2))/(5 − 2) = −4. x = 2 dan 2 qadam orqaga: f(0) = −2 − (−4) · 2 = 6."
+ },
+ "func-31": {
+  "correct": "B",
+  "answer": "65",
+  "solutionEn": "g(2) = 2f(6) + 3 = 2(6² − 5) + 3 = 2 · 31 + 3 = 65.",
+  "solutionUz": "g(2) = 2f(6) + 3 = 2(6² − 5) + 3 = 2 · 31 + 3 = 65."
+ },
+ "func-32": {
+  "correct": "C",
+  "answer": "10",
+  "solutionEn": "g(−1) = 2f(3) − 6 = 2(3² − 1) − 6 = 2 · 8 − 6 = 10.",
+  "solutionUz": "g(−1) = 2f(3) − 6 = 2(3² − 1) − 6 = 2 · 8 − 6 = 10."
+ },
+ "func-33": {
+  "correct": "B",
+  "answer": "17",
+  "solutionEn": "g(2) = 2f(4) − 3 = 2(4² − 6) − 3 = 2 · 10 − 3 = 17.",
+  "solutionUz": "g(2) = 2f(4) − 3 = 2(4² − 6) − 3 = 2 · 10 − 3 = 17."
+ },
+ "func-34": {
+  "correct": "C",
+  "answer": "51",
+  "solutionEn": "g(3) = 2f(5) + 5 = 2(5² − 2) + 5 = 2 · 23 + 5 = 51.",
+  "solutionUz": "g(3) = 2f(5) + 5 = 2(5² − 2) + 5 = 2 · 23 + 5 = 51."
+ },
+ "func-35": {
+  "correct": "B",
+  "answer": "19",
+  "solutionEn": "g(0) = 2f(4) − 3 = 2(4² − 5) − 3 = 2 · 11 − 3 = 19.",
+  "solutionUz": "g(0) = 2f(4) − 3 = 2(4² − 5) − 3 = 2 · 11 − 3 = 19."
+ },
+ "func-36": {
+  "correct": "C",
+  "answer": "14",
+  "solutionEn": "g(2) = 2f(3) + 4 = 2(3² − 4) + 4 = 2 · 5 + 4 = 14.",
+  "solutionUz": "g(2) = 2f(3) + 4 = 2(3² − 4) + 4 = 2 · 5 + 4 = 14."
+ },
+ "interpret-11": {
+  "correct": "D",
+  "answer": "The fixed cost of renting the boat, before any hours",
+  "solutionEn": "12 is the value when the variable is 0: the starting or fixed amount.",
+  "solutionUz": "12 — o'zgaruvchi 0 bo'lgandagi qiymat: boshlang'ich yoki doimiy miqdor."
+ },
+ "interpret-12": {
+  "correct": "B",
+  "answer": "The height of the plant when it was first measured",
+  "solutionEn": "12 is the value when the variable is 0: the starting or fixed amount.",
+  "solutionUz": "12 — o'zgaruvchi 0 bo'lgandagi qiymat: boshlang'ich yoki doimiy miqdor."
+ },
+ "interpret-13": {
+  "correct": "A",
+  "answer": "The cost of the ride before any miles are driven",
+  "solutionEn": "20 is the value when the variable is 0: the starting or fixed amount.",
+  "solutionUz": "20 — o'zgaruvchi 0 bo'lgandagi qiymat: boshlang'ich yoki doimiy miqdor."
+ },
+ "interpret-14": {
+  "correct": "B",
+  "answer": "The height of the plant when it was first measured",
+  "solutionEn": "35 is the value when the variable is 0: the starting or fixed amount.",
+  "solutionUz": "35 — o'zgaruvchi 0 bo'lgandagi qiymat: boshlang'ich yoki doimiy miqdor."
+ },
+ "interpret-15": {
+  "correct": "A",
+  "answer": "The cost of the ride before any miles are driven",
+  "solutionEn": "3 is the value when the variable is 0: the starting or fixed amount.",
+  "solutionUz": "3 — o'zgaruvchi 0 bo'lgandagi qiymat: boshlang'ich yoki doimiy miqdor."
+ },
+ "interpret-16": {
+  "correct": "C",
+  "answer": "The cost of the ride before any miles are driven",
+  "solutionEn": "15 is the value when the variable is 0: the starting or fixed amount.",
+  "solutionUz": "15 — o'zgaruvchi 0 bo'lgandagi qiymat: boshlang'ich yoki doimiy miqdor."
+ },
+ "interpret-21": {
+  "correct": "B",
+  "answer": "The number of centimeters the plant grows each week",
+  "solutionEn": "12 multiplies the variable, so it is the change for each one unit: a rate.",
+  "solutionUz": "12 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik."
+ },
+ "interpret-22": {
+  "correct": "D",
+  "answer": "The number of centimeters the plant grows each week",
+  "solutionEn": "8 multiplies the variable, so it is the change for each one unit: a rate.",
+  "solutionUz": "8 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik."
+ },
+ "interpret-23": {
+  "correct": "C",
+  "answer": "The number of centimeters the plant grows each week",
+  "solutionEn": "3 multiplies the variable, so it is the change for each one unit: a rate.",
+  "solutionUz": "3 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik."
+ },
+ "interpret-24": {
+  "correct": "D",
+  "answer": "The number of centimeters the plant grows each week",
+  "solutionEn": "6 multiplies the variable, so it is the change for each one unit: a rate.",
+  "solutionUz": "6 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik."
+ },
+ "interpret-25": {
+  "correct": "D",
+  "answer": "The cost for each mile of the ride",
+  "solutionEn": "6 multiplies the variable, so it is the change for each one unit: a rate.",
+  "solutionUz": "6 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik."
+ },
+ "interpret-26": {
+  "correct": "B",
+  "answer": "The number of centimeters the plant grows each week",
+  "solutionEn": "2 multiplies the variable, so it is the change for each one unit: a rate.",
+  "solutionUz": "2 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik."
+ },
+ "interpret-31": {
+  "correct": "B",
+  "answer": "The cost for each mile of the ride",
+  "solutionEn": "18 multiplies the variable, so it is the change for each one unit: a rate.",
+  "solutionUz": "18 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik."
+ },
+ "interpret-32": {
+  "correct": "A",
+  "answer": "The number of centimeters the plant grows each week",
+  "solutionEn": "12 multiplies the variable, so it is the change for each one unit: a rate.",
+  "solutionUz": "12 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik."
+ },
+ "interpret-33": {
+  "correct": "C",
+  "answer": "The cost per hour of renting the boat",
+  "solutionEn": "3 multiplies the variable, so it is the change for each one unit: a rate.",
+  "solutionUz": "3 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik."
+ },
+ "interpret-34": {
+  "correct": "B",
+  "answer": "The cost per hour of renting the boat",
+  "solutionEn": "18 multiplies the variable, so it is the change for each one unit: a rate.",
+  "solutionUz": "18 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik."
+ },
+ "interpret-35": {
+  "correct": "D",
+  "answer": "The cost for each mile of the ride",
+  "solutionEn": "12 multiplies the variable, so it is the change for each one unit: a rate.",
+  "solutionUz": "12 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik."
+ },
+ "interpret-36": {
+  "correct": "B",
+  "answer": "The cost per hour of renting the boat",
+  "solutionEn": "3 multiplies the variable, so it is the change for each one unit: a rate.",
+  "solutionUz": "3 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik."
+ },
+ "quad-11": {
+  "correct": "D",
+  "answer": "6",
+  "solutionEn": "Factor: (x − 6)(x + 5) = 0, so x = 6 or x = −5. The positive one is 6.",
+  "solutionUz": "Ko'paytuvchilarga ajrating: (x − 6)(x + 5) = 0, demak x = 6 yoki x = −5. Musbati 6."
+ },
+ "quad-12": {
+  "correct": "A",
+  "answer": "5",
+  "solutionEn": "Factor: (x − 5)(x + 2) = 0, so x = 5 or x = −2. The positive one is 5.",
+  "solutionUz": "Ko'paytuvchilarga ajrating: (x − 5)(x + 2) = 0, demak x = 5 yoki x = −2. Musbati 5."
+ },
+ "quad-13": {
+  "correct": "D",
+  "answer": "8",
+  "solutionEn": "Factor: (x − 8)(x + 2) = 0, so x = 8 or x = −2. The positive one is 8.",
+  "solutionUz": "Ko'paytuvchilarga ajrating: (x − 8)(x + 2) = 0, demak x = 8 yoki x = −2. Musbati 8."
+ },
+ "quad-14": {
+  "correct": "C",
+  "answer": "7",
+  "solutionEn": "Factor: (x − 7)(x + 3) = 0, so x = 7 or x = −3. The positive one is 7.",
+  "solutionUz": "Ko'paytuvchilarga ajrating: (x − 7)(x + 3) = 0, demak x = 7 yoki x = −3. Musbati 7."
+ },
+ "quad-15": {
+  "correct": "D",
+  "answer": "4",
+  "solutionEn": "Factor: (x − 4)(x + 5) = 0, so x = 4 or x = −5. The positive one is 4.",
+  "solutionUz": "Ko'paytuvchilarga ajrating: (x − 4)(x + 5) = 0, demak x = 4 yoki x = −5. Musbati 4."
+ },
+ "quad-16": {
+  "correct": "B",
+  "answer": "2",
+  "solutionEn": "Factor: (x − 2)(x + 8) = 0, so x = 2 or x = −8. The positive one is 2.",
+  "solutionUz": "Ko'paytuvchilarga ajrating: (x − 2)(x + 8) = 0, demak x = 2 yoki x = −8. Musbati 2."
+ },
+ "quad-21": {
+  "correct": "B",
+  "answer": "5/3",
+  "solutionEn": "Factor: (3x − 5)(x + 5) = 0. So 3x − 5 = 0 gives x = 5/3; the other solution, −5, is negative.",
+  "solutionUz": "Ko'paytuvchilarga ajrating: (3x − 5)(x + 5) = 0. 3x − 5 = 0 dan x = 5/3; ikkinchi yechim −5 manfiy."
+ },
+ "quad-22": {
+  "correct": "A",
+  "answer": "7/5",
+  "solutionEn": "Factor: (5x − 7)(x + 5) = 0. So 5x − 7 = 0 gives x = 7/5; the other solution, −5, is negative.",
+  "solutionUz": "Ko'paytuvchilarga ajrating: (5x − 7)(x + 5) = 0. 5x − 7 = 0 dan x = 7/5; ikkinchi yechim −5 manfiy."
+ },
+ "quad-23": {
+  "correct": "D",
+  "answer": "2/3",
+  "solutionEn": "Factor: (3x − 2)(x + 5) = 0. So 3x − 2 = 0 gives x = 2/3; the other solution, −5, is negative.",
+  "solutionUz": "Ko'paytuvchilarga ajrating: (3x − 2)(x + 5) = 0. 3x − 2 = 0 dan x = 2/3; ikkinchi yechim −5 manfiy."
+ },
+ "quad-24": {
+  "correct": "A",
+  "answer": "4/3",
+  "solutionEn": "Factor: (3x − 4)(x + 2) = 0. So 3x − 4 = 0 gives x = 4/3; the other solution, −2, is negative.",
+  "solutionUz": "Ko'paytuvchilarga ajrating: (3x − 4)(x + 2) = 0. 3x − 4 = 0 dan x = 4/3; ikkinchi yechim −2 manfiy."
+ },
+ "quad-25": {
+  "correct": "B",
+  "answer": "3/5",
+  "solutionEn": "Factor: (5x − 3)(x + 4) = 0. So 5x − 3 = 0 gives x = 3/5; the other solution, −4, is negative.",
+  "solutionUz": "Ko'paytuvchilarga ajrating: (5x − 3)(x + 4) = 0. 5x − 3 = 0 dan x = 3/5; ikkinchi yechim −4 manfiy."
+ },
+ "quad-26": {
+  "correct": "B",
+  "answer": "6/5",
+  "solutionEn": "Factor: (5x − 6)(x + 1) = 0. So 5x − 6 = 0 gives x = 6/5; the other solution, −1, is negative.",
+  "solutionUz": "Ko'paytuvchilarga ajrating: (5x − 6)(x + 1) = 0. 5x − 6 = 0 dan x = 6/5; ikkinchi yechim −1 manfiy."
+ },
+ "quad-31": {
+  "correct": "B",
+  "answer": "36",
+  "solutionEn": "One solution means the discriminant is 0: (12)² − 4c = 0, so c = 36. Then x² − 12x + 36 = (x − 6)².",
+  "solutionUz": "Bitta yechim — diskriminant 0: (12)² − 4c = 0, demak c = 36. Shunda x² − 12x + 36 = (x − 6)²."
+ },
+ "quad-32": {
+  "correct": "D",
+  "answer": "4",
+  "solutionEn": "One solution means the discriminant is 0: (4)² − 4c = 0, so c = 4. Then x² − 4x + 4 = (x − 2)².",
+  "solutionUz": "Bitta yechim — diskriminant 0: (4)² − 4c = 0, demak c = 4. Shunda x² − 4x + 4 = (x − 2)²."
+ },
+ "quad-33": {
+  "correct": "D",
+  "answer": "16",
+  "solutionEn": "One solution means the discriminant is 0: (8)² − 4c = 0, so c = 16. Then x² − 8x + 16 = (x − 4)².",
+  "solutionUz": "Bitta yechim — diskriminant 0: (8)² − 4c = 0, demak c = 16. Shunda x² − 8x + 16 = (x − 4)²."
+ },
+ "quad-34": {
+  "correct": "A",
+  "answer": "64",
+  "solutionEn": "One solution means the discriminant is 0: (16)² − 4c = 0, so c = 64. Then x² − 16x + 64 = (x − 8)².",
+  "solutionUz": "Bitta yechim — diskriminant 0: (16)² − 4c = 0, demak c = 64. Shunda x² − 16x + 64 = (x − 8)²."
+ },
+ "quad-35": {
+  "correct": "A",
+  "answer": "7",
+  "solutionEn": "For ax² + bx + c = 0 the solutions add up to −b/a = 21/3 = 7.",
+  "solutionUz": "ax² + bx + c = 0 tenglama yechimlari yig'indisi −b/a = 21/3 = 7."
+ },
+ "quad-36": {
+  "correct": "D",
+  "answer": "9",
+  "solutionEn": "One solution means the discriminant is 0: (6)² − 4c = 0, so c = 9. Then x² − 6x + 9 = (x − 3)².",
+  "solutionUz": "Bitta yechim — diskriminant 0: (6)² − 4c = 0, demak c = 9. Shunda x² − 6x + 9 = (x − 3)²."
+ },
+ "vertex-11": {
+  "correct": "C",
+  "answer": "−9",
+  "solutionEn": "A square is never negative, so the least value happens when x = 4 and equals −9.",
+  "solutionUz": "Kvadrat hech qachon manfiy emas, shuning uchun eng kichik qiymat x = 4 da bo'ladi va −9 ga teng."
+ },
+ "vertex-12": {
+  "correct": "D",
+  "answer": "−5",
+  "solutionEn": "A square is never negative, so the least value happens when x = −5 and equals −5.",
+  "solutionUz": "Kvadrat hech qachon manfiy emas, shuning uchun eng kichik qiymat x = −5 da bo'ladi va −5 ga teng."
+ },
+ "vertex-13": {
+  "correct": "C",
+  "answer": "5",
+  "solutionEn": "A square is never negative, so the least value happens when x = −2 and equals 5.",
+  "solutionUz": "Kvadrat hech qachon manfiy emas, shuning uchun eng kichik qiymat x = −2 da bo'ladi va 5 ga teng."
+ },
+ "vertex-14": {
+  "correct": "B",
+  "answer": "3",
+  "solutionEn": "A square is never negative, so the least value happens when x = −2 and equals 3.",
+  "solutionUz": "Kvadrat hech qachon manfiy emas, shuning uchun eng kichik qiymat x = −2 da bo'ladi va 3 ga teng."
+ },
+ "vertex-15": {
+  "correct": "A",
+  "answer": "9",
+  "solutionEn": "A square is never negative, so the least value happens when x = −1 and equals 9.",
+  "solutionUz": "Kvadrat hech qachon manfiy emas, shuning uchun eng kichik qiymat x = −1 da bo'ladi va 9 ga teng."
+ },
+ "vertex-16": {
+  "correct": "B",
+  "answer": "−8",
+  "solutionEn": "A square is never negative, so the least value happens when x = −6 and equals −8.",
+  "solutionUz": "Kvadrat hech qachon manfiy emas, shuning uchun eng kichik qiymat x = −6 da bo'ladi va −8 ga teng."
+ },
+ "vertex-21": {
+  "correct": "A",
+  "answer": "1",
+  "solutionEn": "x = −b/(2a) = 2/2 = 1.",
+  "solutionUz": "x = −b/(2a) = 2/2 = 1."
+ },
+ "vertex-22": {
+  "correct": "A",
+  "answer": "−1",
+  "solutionEn": "x = −b/(2a) = −2/2 = −1.",
+  "solutionUz": "x = −b/(2a) = −2/2 = −1."
+ },
+ "vertex-23": {
+  "correct": "C",
+  "answer": "3",
+  "solutionEn": "x = −b/(2a) = 6/2 = 3.",
+  "solutionUz": "x = −b/(2a) = 6/2 = 3."
+ },
+ "vertex-24": {
+  "correct": "B",
+  "answer": "5",
+  "solutionEn": "x = −b/(2a) = 10/2 = 5.",
+  "solutionUz": "x = −b/(2a) = 10/2 = 5."
+ },
+ "vertex-25": {
+  "correct": "D",
+  "answer": "1",
+  "solutionEn": "x = −b/(2a) = 2/2 = 1.",
+  "solutionUz": "x = −b/(2a) = 2/2 = 1."
+ },
+ "vertex-26": {
+  "correct": "A",
+  "answer": "−3",
+  "solutionEn": "x = −b/(2a) = −6/2 = −3.",
+  "solutionUz": "x = −b/(2a) = −6/2 = −3."
+ },
+ "vertex-31": {
+  "correct": "D",
+  "answer": "−25",
+  "solutionEn": "The zeros are −2 and 8; the vertex is halfway, at x = 3. g(3) = −25.",
+  "solutionUz": "Nollari −2 va 8; uchi ularning o'rtasida, x = 3 da. g(3) = −25."
+ },
+ "vertex-32": {
+  "correct": "A",
+  "answer": "−49",
+  "solutionEn": "The zeros are −4 and 10; the vertex is halfway, at x = 3. g(3) = −49.",
+  "solutionUz": "Nollari −4 va 10; uchi ularning o'rtasida, x = 3 da. g(3) = −49."
+ },
+ "vertex-33": {
+  "correct": "C",
+  "answer": "36",
+  "solutionEn": "The zeros are −5 and 7; the vertex is halfway, at x = 1. g(1) = 36.",
+  "solutionUz": "Nollari −5 va 7; uchi ularning o'rtasida, x = 1 da. g(1) = 36."
+ },
+ "vertex-34": {
+  "correct": "C",
+  "answer": "−50",
+  "solutionEn": "The zeros are −2 and 8; the vertex is halfway, at x = 3. g(3) = −50.",
+  "solutionUz": "Nollari −2 va 8; uchi ularning o'rtasida, x = 3 da. g(3) = −50."
+ },
+ "vertex-35": {
+  "correct": "A",
+  "answer": "72",
+  "solutionEn": "The zeros are −5 and 7; the vertex is halfway, at x = 1. g(1) = 72.",
+  "solutionUz": "Nollari −5 va 7; uchi ularning o'rtasida, x = 1 da. g(1) = 72."
+ },
+ "vertex-36": {
+  "correct": "D",
+  "answer": "16",
+  "solutionEn": "The zeros are 0 and 8; the vertex is halfway, at x = 4. g(4) = 16.",
+  "solutionUz": "Nollari 0 va 8; uchi ularning o'rtasida, x = 4 da. g(4) = 16."
+ },
+ "factor-11": {
+  "correct": "B",
+  "answer": "(x − 8)(x + 8)",
+  "solutionEn": "x² − 64 = x² − 8² is a difference of squares.",
+  "solutionUz": "x² − 64 = x² − 8² — kvadratlar ayirmasi."
+ },
+ "factor-12": {
+  "correct": "C",
+  "answer": "(x − 2)(x + 2)",
+  "solutionEn": "x² − 4 = x² − 2² is a difference of squares.",
+  "solutionUz": "x² − 4 = x² − 2² — kvadratlar ayirmasi."
+ },
+ "factor-13": {
+  "correct": "D",
+  "answer": "(x − 9)(x + 9)",
+  "solutionEn": "x² − 81 = x² − 9² is a difference of squares.",
+  "solutionUz": "x² − 81 = x² − 9² — kvadratlar ayirmasi."
+ },
+ "factor-14": {
+  "correct": "D",
+  "answer": "(x − 7)(x + 7)",
+  "solutionEn": "x² − 49 = x² − 7² is a difference of squares.",
+  "solutionUz": "x² − 49 = x² − 7² — kvadratlar ayirmasi."
+ },
+ "factor-15": {
+  "correct": "C",
+  "answer": "(x − 5)(x + 5)",
+  "solutionEn": "x² − 25 = x² − 5² is a difference of squares.",
+  "solutionUz": "x² − 25 = x² − 5² — kvadratlar ayirmasi."
+ },
+ "factor-16": {
+  "correct": "C",
+  "answer": "(x − 3)(x + 3)",
+  "solutionEn": "x² − 9 = x² − 3² is a difference of squares.",
+  "solutionUz": "x² − 9 = x² − 3² — kvadratlar ayirmasi."
+ },
+ "factor-21": {
+  "correct": "A",
+  "answer": "(x − 7)(x + 4)",
+  "solutionEn": "Find two numbers with product −28 and sum −3: −7 and 4.",
+  "solutionUz": "Ko'paytmasi −28 va yig'indisi −3 bo'lgan ikki son: −7 va 4."
+ },
+ "factor-22": {
+  "correct": "C",
+  "answer": "(x − 1)(x + 4)",
+  "solutionEn": "Find two numbers with product −4 and sum 3: −1 and 4.",
+  "solutionUz": "Ko'paytmasi −4 va yig'indisi 3 bo'lgan ikki son: −1 va 4."
+ },
+ "factor-23": {
+  "correct": "C",
+  "answer": "(x + 7)(x + 1)",
+  "solutionEn": "Find two numbers with product 7 and sum 8: 7 and 1.",
+  "solutionUz": "Ko'paytmasi 7 va yig'indisi 8 bo'lgan ikki son: 7 va 1."
+ },
+ "factor-24": {
+  "correct": "A",
+  "answer": "(x + 4)(x + 6)",
+  "solutionEn": "Find two numbers with product 24 and sum 10: 4 and 6.",
+  "solutionUz": "Ko'paytmasi 24 va yig'indisi 10 bo'lgan ikki son: 4 va 6."
+ },
+ "factor-25": {
+  "correct": "A",
+  "answer": "(x + 6)(x − 2)",
+  "solutionEn": "Find two numbers with product −12 and sum 4: 6 and −2.",
+  "solutionUz": "Ko'paytmasi −12 va yig'indisi 4 bo'lgan ikki son: 6 va −2."
+ },
+ "factor-26": {
+  "correct": "D",
+  "answer": "(x − 5)(x + 3)",
+  "solutionEn": "Find two numbers with product −15 and sum −2: −5 and 3.",
+  "solutionUz": "Ko'paytmasi −15 va yig'indisi −2 bo'lgan ikki son: −5 va 3."
+ },
+ "factor-31": {
+  "correct": "D",
+  "answer": "16x² − 32x + 16",
+  "solutionEn": "(a + b)² = a² + 2ab + b²: (4x − 4)² = 16x² − 32x + 16. The middle term 2 · 4x · (−4) is easy to forget.",
+  "solutionUz": "(a + b)² = a² + 2ab + b²: (4x − 4)² = 16x² − 32x + 16. O'rtadagi 2 · 4x · (−4) hadni unutish oson."
+ },
+ "factor-32": {
+  "correct": "C",
+  "answer": "4x² + 20x + 25",
+  "solutionEn": "(a + b)² = a² + 2ab + b²: (2x + 5)² = 4x² + 20x + 25. The middle term 2 · 2x · 5 is easy to forget.",
+  "solutionUz": "(a + b)² = a² + 2ab + b²: (2x + 5)² = 4x² + 20x + 25. O'rtadagi 2 · 2x · 5 hadni unutish oson."
+ },
+ "factor-33": {
+  "correct": "B",
+  "answer": "16x² − 24x + 9",
+  "solutionEn": "(a + b)² = a² + 2ab + b²: (4x − 3)² = 16x² − 24x + 9. The middle term 2 · 4x · (−3) is easy to forget.",
+  "solutionUz": "(a + b)² = a² + 2ab + b²: (4x − 3)² = 16x² − 24x + 9. O'rtadagi 2 · 4x · (−3) hadni unutish oson."
+ },
+ "factor-34": {
+  "correct": "B",
+  "answer": "9x² − 24x + 16",
+  "solutionEn": "(a + b)² = a² + 2ab + b²: (3x − 4)² = 9x² − 24x + 16. The middle term 2 · 3x · (−4) is easy to forget.",
+  "solutionUz": "(a + b)² = a² + 2ab + b²: (3x − 4)² = 9x² − 24x + 16. O'rtadagi 2 · 3x · (−4) hadni unutish oson."
+ },
+ "factor-35": {
+  "correct": "A",
+  "answer": "16x² − 40x + 25",
+  "solutionEn": "(a + b)² = a² + 2ab + b²: (4x − 5)² = 16x² − 40x + 25. The middle term 2 · 4x · (−5) is easy to forget.",
+  "solutionUz": "(a + b)² = a² + 2ab + b²: (4x − 5)² = 16x² − 40x + 25. O'rtadagi 2 · 4x · (−5) hadni unutish oson."
+ },
+ "factor-36": {
+  "correct": "D",
+  "answer": "4x² − 20x + 25",
+  "solutionEn": "(a + b)² = a² + 2ab + b²: (2x − 5)² = 4x² − 20x + 25. The middle term 2 · 2x · (−5) is easy to forget.",
+  "solutionUz": "(a + b)² = a² + 2ab + b²: (2x − 5)² = 4x² − 20x + 25. O'rtadagi 2 · 2x · (−5) hadni unutish oson."
+ },
+ "exponent-11": {
+  "correct": "C",
+  "answer": "−3",
+  "solutionEn": "Multiply: add exponents, 2 + 3 = 5. Divide: subtract, 5 − 8 = −3.",
+  "solutionUz": "Ko'paytirishda darajalar qo'shiladi: 2 + 3 = 5. Bo'lishda ayriladi: 5 − 8 = −3."
+ },
+ "exponent-12": {
+  "correct": "C",
+  "answer": "6",
+  "solutionEn": "Multiply: add exponents, 9 + 4 = 13. Divide: subtract, 13 − 7 = 6.",
+  "solutionUz": "Ko'paytirishda darajalar qo'shiladi: 9 + 4 = 13. Bo'lishda ayriladi: 13 − 7 = 6."
+ },
+ "exponent-13": {
+  "correct": "A",
+  "answer": "5",
+  "solutionEn": "Multiply: add exponents, 4 + 4 = 8. Divide: subtract, 8 − 3 = 5.",
+  "solutionUz": "Ko'paytirishda darajalar qo'shiladi: 4 + 4 = 8. Bo'lishda ayriladi: 8 − 3 = 5."
+ },
+ "exponent-14": {
+  "correct": "A",
+  "answer": "4",
+  "solutionEn": "Multiply: add exponents, 3 + 2 = 5. Divide: subtract, 5 − 1 = 4.",
+  "solutionUz": "Ko'paytirishda darajalar qo'shiladi: 3 + 2 = 5. Bo'lishda ayriladi: 5 − 1 = 4."
+ },
+ "exponent-15": {
+  "correct": "C",
+  "answer": "3",
+  "solutionEn": "Multiply: add exponents, 6 + 3 = 9. Divide: subtract, 9 − 6 = 3.",
+  "solutionUz": "Ko'paytirishda darajalar qo'shiladi: 6 + 3 = 9. Bo'lishda ayriladi: 9 − 6 = 3."
+ },
+ "exponent-16": {
+  "correct": "D",
+  "answer": "2",
+  "solutionEn": "Multiply: add exponents, 5 + 3 = 8. Divide: subtract, 8 − 6 = 2.",
+  "solutionUz": "Ko'paytirishda darajalar qo'shiladi: 5 + 3 = 8. Bo'lishda ayriladi: 8 − 6 = 2."
+ },
+ "exponent-21": {
+  "correct": "A",
+  "answer": "5",
+  "solutionEn": "Power of a power: multiply, 2 · 6 = 12. Then 12 + (−7) = 5.",
+  "solutionUz": "Darajaning darajasi: ko'paytiring, 2 · 6 = 12. Keyin 12 + (−7) = 5."
+ },
+ "exponent-22": {
+  "correct": "D",
+  "answer": "11",
+  "solutionEn": "Power of a power: multiply, 6 · 2 = 12. Then 12 + (−1) = 11.",
+  "solutionUz": "Darajaning darajasi: ko'paytiring, 6 · 2 = 12. Keyin 12 + (−1) = 11."
+ },
+ "exponent-23": {
+  "correct": "C",
+  "answer": "28",
+  "solutionEn": "Power of a power: multiply, 7 · 5 = 35. Then 35 + (−7) = 28.",
+  "solutionUz": "Darajaning darajasi: ko'paytiring, 7 · 5 = 35. Keyin 35 + (−7) = 28."
+ },
+ "exponent-24": {
+  "correct": "C",
+  "answer": "5",
+  "solutionEn": "Power of a power: multiply, 3 · 3 = 9. Then 9 + (−4) = 5.",
+  "solutionUz": "Darajaning darajasi: ko'paytiring, 3 · 3 = 9. Keyin 9 + (−4) = 5."
+ },
+ "exponent-25": {
+  "correct": "A",
+  "answer": "15",
+  "solutionEn": "Power of a power: multiply, 6 · 3 = 18. Then 18 + (−3) = 15.",
+  "solutionUz": "Darajaning darajasi: ko'paytiring, 6 · 3 = 18. Keyin 18 + (−3) = 15."
+ },
+ "exponent-26": {
+  "correct": "C",
+  "answer": "2",
+  "solutionEn": "Power of a power: multiply, 3 · 3 = 9. Then 9 + (−7) = 2.",
+  "solutionUz": "Darajaning darajasi: ko'paytiring, 3 · 3 = 9. Keyin 9 + (−7) = 2."
+ },
+ "exponent-31": {
+  "correct": "A",
+  "answer": "∜(x^3)",
+  "solutionEn": "x^(m/k) is the k-th root of x^m: the denominator 4 is the root, the numerator 3 is the power.",
+  "solutionUz": "x^(m/k) — x^m ning k-darajali ildizi: maxraj 4 — ildiz, surat 3 — daraja."
+ },
+ "exponent-32": {
+  "correct": "A",
+  "answer": "∛(x^4)",
+  "solutionEn": "x^(m/k) is the k-th root of x^m: the denominator 3 is the root, the numerator 4 is the power.",
+  "solutionUz": "x^(m/k) — x^m ning k-darajali ildizi: maxraj 3 — ildiz, surat 4 — daraja."
+ },
+ "exponent-33": {
+  "correct": "C",
+  "answer": "∛(x^2)",
+  "solutionEn": "x^(m/k) is the k-th root of x^m: the denominator 3 is the root, the numerator 2 is the power.",
+  "solutionUz": "x^(m/k) — x^m ning k-darajali ildizi: maxraj 3 — ildiz, surat 2 — daraja."
+ },
+ "exponent-34": {
+  "correct": "B",
+  "answer": "∛(x^5)",
+  "solutionEn": "x^(m/k) is the k-th root of x^m: the denominator 3 is the root, the numerator 5 is the power.",
+  "solutionUz": "x^(m/k) — x^m ning k-darajali ildizi: maxraj 3 — ildiz, surat 5 — daraja."
+ },
+ "exponent-35": {
+  "correct": "C",
+  "answer": "√(x^3)",
+  "solutionEn": "x^(m/k) is the k-th root of x^m: the denominator 2 is the root, the numerator 3 is the power.",
+  "solutionUz": "x^(m/k) — x^m ning k-darajali ildizi: maxraj 2 — ildiz, surat 3 — daraja."
+ },
+ "exponent-36": {
+  "correct": "C",
+  "answer": "√(x^5)",
+  "solutionEn": "x^(m/k) is the k-th root of x^m: the denominator 2 is the root, the numerator 5 is the power.",
+  "solutionUz": "x^(m/k) — x^m ning k-darajali ildizi: maxraj 2 — ildiz, surat 5 — daraja."
+ },
+ "exp_model-11": {
+  "correct": "B",
+  "answer": "It increases by 12% each year",
+  "solutionEn": "The base 1.12 = 1 + 0.12: each year the amount is multiplied by it, a 12% increase.",
+  "solutionUz": "Asos 1.12 = 1 + 0.12: har yili miqdor shu songa ko'paytiriladi, ya'ni 12% oshish."
+ },
+ "exp_model-12": {
+  "correct": "A",
+  "answer": "It decreases by 25% each year",
+  "solutionEn": "The base 0.75 = 1 − 0.25: each year the amount is multiplied by it, a 25% decrease.",
+  "solutionUz": "Asos 0.75 = 1 − 0.25: har yili miqdor shu songa ko'paytiriladi, ya'ni 25% kamayish."
+ },
+ "exp_model-13": {
+  "correct": "A",
+  "answer": "It decreases by 8% each year",
+  "solutionEn": "The base 0.92 = 1 − 0.08: each year the amount is multiplied by it, a 8% decrease.",
+  "solutionUz": "Asos 0.92 = 1 − 0.08: har yili miqdor shu songa ko'paytiriladi, ya'ni 8% kamayish."
+ },
+ "exp_model-14": {
+  "correct": "A",
+  "answer": "It decreases by 20% each year",
+  "solutionEn": "The base 0.8 = 1 − 0.2: each year the amount is multiplied by it, a 20% decrease.",
+  "solutionUz": "Asos 0.8 = 1 − 0.2: har yili miqdor shu songa ko'paytiriladi, ya'ni 20% kamayish."
+ },
+ "exp_model-15": {
+  "correct": "B",
+  "answer": "It decreases by 12% each year",
+  "solutionEn": "The base 0.88 = 1 − 0.12: each year the amount is multiplied by it, a 12% decrease.",
+  "solutionUz": "Asos 0.88 = 1 − 0.12: har yili miqdor shu songa ko'paytiriladi, ya'ni 12% kamayish."
+ },
+ "exp_model-16": {
+  "correct": "B",
+  "answer": "It increases by 25% each year",
+  "solutionEn": "The base 1.25 = 1 + 0.25: each year the amount is multiplied by it, a 25% increase.",
+  "solutionUz": "Asos 1.25 = 1 + 0.25: har yili miqdor shu songa ko'paytiriladi, ya'ni 25% oshish."
+ },
+ "exp_model-21": {
+  "correct": "C",
+  "answer": "720",
+  "solutionEn": "500 · 1.2² = 720.",
+  "solutionUz": "500 · 1.2² = 720."
+ },
+ "exp_model-22": {
+  "correct": "A",
+  "answer": "2205",
+  "solutionEn": "2000 · 1.05² = 2205.",
+  "solutionUz": "2000 · 1.05² = 2205."
+ },
+ "exp_model-23": {
+  "correct": "D",
+  "answer": "12100",
+  "solutionEn": "10000 · 1.1² = 12100.",
+  "solutionUz": "10000 · 1.1² = 12100."
+ },
+ "exp_model-24": {
+  "correct": "B",
+  "answer": "900",
+  "solutionEn": "400 · 1.5² = 900.",
+  "solutionUz": "400 · 1.5² = 900."
+ },
+ "exp_model-25": {
+  "correct": "A",
+  "answer": "1210",
+  "solutionEn": "1000 · 1.1² = 1210.",
+  "solutionUz": "1000 · 1.1² = 1210."
+ },
+ "exp_model-26": {
+  "correct": "C",
+  "answer": "2500",
+  "solutionEn": "1600 · 1.25² = 2500.",
+  "solutionUz": "1600 · 1.25² = 2500."
+ },
+ "exp_model-31": {
+  "correct": "B",
+  "answer": "It decreases by 15% each year",
+  "solutionEn": "The base 0.85 = 1 − 0.15: each year the amount is multiplied by it, a 15% decrease.",
+  "solutionUz": "Asos 0.85 = 1 − 0.15: har yili miqdor shu songa ko'paytiriladi, ya'ni 15% kamayish."
+ },
+ "exp_model-32": {
+  "correct": "D",
+  "answer": "It increases by 20% each year",
+  "solutionEn": "The base 1.2 = 1 + 0.2: each year the amount is multiplied by it, a 20% increase.",
+  "solutionUz": "Asos 1.2 = 1 + 0.2: har yili miqdor shu songa ko'paytiriladi, ya'ni 20% oshish."
+ },
+ "exp_model-33": {
+  "correct": "B",
+  "answer": "It decreases by 4% each year",
+  "solutionEn": "The base 0.96 = 1 − 0.04: each year the amount is multiplied by it, a 4% decrease.",
+  "solutionUz": "Asos 0.96 = 1 − 0.04: har yili miqdor shu songa ko'paytiriladi, ya'ni 4% kamayish."
+ },
+ "exp_model-34": {
+  "correct": "D",
+  "answer": "It decreases by 8% each year",
+  "solutionEn": "The base 0.92 = 1 − 0.08: each year the amount is multiplied by it, a 8% decrease.",
+  "solutionUz": "Asos 0.92 = 1 − 0.08: har yili miqdor shu songa ko'paytiriladi, ya'ni 8% kamayish."
+ },
+ "exp_model-35": {
+  "correct": "D",
+  "answer": "It decreases by 15% each year",
+  "solutionEn": "The base 0.85 = 1 − 0.15: each year the amount is multiplied by it, a 15% decrease.",
+  "solutionUz": "Asos 0.85 = 1 − 0.15: har yili miqdor shu songa ko'paytiriladi, ya'ni 15% kamayish."
+ },
+ "exp_model-36": {
+  "correct": "B",
+  "answer": "It increases by 4% each year",
+  "solutionEn": "The base 1.04 = 1 + 0.04: each year the amount is multiplied by it, a 4% increase.",
+  "solutionUz": "Asos 1.04 = 1 + 0.04: har yili miqdor shu songa ko'paytiriladi, ya'ni 4% oshish."
+ },
+ "poly_ops-11": {
+  "correct": "A",
+  "answer": "5x² + 6x − 7",
+  "solutionEn": "The minus applies to every term of the second polynomial. Subtract like terms: (7 − 2)x² + (7 − 1)x + (−8 − (−1)) = 5x² + 6x − 7.",
+  "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (7 − 2)x² + (7 − 1)x + (−8 − (−1)) = 5x² + 6x − 7."
+ },
+ "poly_ops-12": {
+  "correct": "A",
+  "answer": "5x² − 3x − 15",
+  "solutionEn": "The minus applies to every term of the second polynomial. Subtract like terms: (7 − 2)x² + (−4 − (−1))x + (−6 − 9) = 5x² − 3x − 15.",
+  "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (7 − 2)x² + (−4 − (−1))x + (−6 − 9) = 5x² − 3x − 15."
+ },
+ "poly_ops-13": {
+  "correct": "A",
+  "answer": "5x² + 12x − 6",
+  "solutionEn": "The minus applies to every term of the second polynomial. Subtract like terms: (7 − 2)x² + (6 − (−6))x + (−8 − (−2)) = 5x² + 12x − 6.",
+  "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (7 − 2)x² + (6 − (−6))x + (−8 − (−2)) = 5x² + 12x − 6."
+ },
+ "poly_ops-14": {
+  "correct": "B",
+  "answer": "x² − 4x − 6",
+  "solutionEn": "The minus applies to every term of the second polynomial. Subtract like terms: (6 − 5)x² + (4 − 8)x + (−9 − (−3)) = x² − 4x − 6.",
+  "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (6 − 5)x² + (4 − 8)x + (−9 − (−3)) = x² − 4x − 6."
+ },
+ "poly_ops-15": {
+  "correct": "C",
+  "answer": "x² + 10x + 2",
+  "solutionEn": "The minus applies to every term of the second polynomial. Subtract like terms: (4 − 3)x² + (4 − (−6))x + (−6 − (−8)) = x² + 10x + 2.",
+  "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (4 − 3)x² + (4 − (−6))x + (−6 − (−8)) = x² + 10x + 2."
+ },
+ "poly_ops-16": {
+  "correct": "D",
+  "answer": "2x² − 9x − 2",
+  "solutionEn": "The minus applies to every term of the second polynomial. Subtract like terms: (7 − 5)x² + (−6 − 3)x + (7 − 9) = 2x² − 9x − 2.",
+  "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (7 − 5)x² + (−6 − 3)x + (7 − 9) = 2x² − 9x − 2."
+ },
+ "poly_ops-21": {
+  "correct": "A",
+  "answer": "x² − 8x − 5",
+  "solutionEn": "The minus applies to every term of the second polynomial. Subtract like terms: (5 − 4)x² + (−1 − 7)x + (−3 − 2) = x² − 8x − 5.",
+  "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (5 − 4)x² + (−1 − 7)x + (−3 − 2) = x² − 8x − 5."
+ },
+ "poly_ops-22": {
+  "correct": "A",
+  "answer": "x² − 7x − 1",
+  "solutionEn": "The minus applies to every term of the second polynomial. Subtract like terms: (6 − 5)x² + (−4 − 3)x + (−9 − (−8)) = x² − 7x − 1.",
+  "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (6 − 5)x² + (−4 − 3)x + (−9 − (−8)) = x² − 7x − 1."
+ },
+ "poly_ops-23": {
+  "correct": "B",
+  "answer": "x² + x − 4",
+  "solutionEn": "The minus applies to every term of the second polynomial. Subtract like terms: (3 − 2)x² + (4 − 3)x + (−1 − 3) = x² + x − 4.",
+  "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (3 − 2)x² + (4 − 3)x + (−1 − 3) = x² + x − 4."
+ },
+ "poly_ops-24": {
+  "correct": "D",
+  "answer": "x² − 12x + 2",
+  "solutionEn": "The minus applies to every term of the second polynomial. Subtract like terms: (3 − 2)x² + (−7 − 5)x + (−5 − (−7)) = x² − 12x + 2.",
+  "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (3 − 2)x² + (−7 − 5)x + (−5 − (−7)) = x² − 12x + 2."
+ },
+ "poly_ops-25": {
+  "correct": "B",
+  "answer": "−2x² − 4",
+  "solutionEn": "The minus applies to every term of the second polynomial. Subtract like terms: (3 − 5)x² + (5 − 5)x + (−1 − 3) = −2x² − 4.",
+  "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (3 − 5)x² + (5 − 5)x + (−1 − 3) = −2x² − 4."
+ },
+ "poly_ops-26": {
+  "correct": "D",
+  "answer": "3x² − 5x − 3",
+  "solutionEn": "The minus applies to every term of the second polynomial. Subtract like terms: (5 − 2)x² + (−8 − (−3))x + (6 − 9) = 3x² − 5x − 3.",
+  "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (5 − 2)x² + (−8 − (−3))x + (6 − 9) = 3x² − 5x − 3."
+ },
+ "poly_ops-31": {
+  "correct": "C",
+  "answer": "18",
+  "solutionEn": "Only two products give an x term: 4x · 2 and 2 · 5x. r = 8 + 10 = 18.",
+  "solutionUz": "x li had faqat ikki ko'paytmadan chiqadi: 4x · 2 va 2 · 5x. r = 8 + 10 = 18."
+ },
+ "poly_ops-32": {
+  "correct": "B",
+  "answer": "18",
+  "solutionEn": "Only two products give an x term: 2x · 4 and 2 · 5x. r = 8 + 10 = 18.",
+  "solutionUz": "x li had faqat ikki ko'paytmadan chiqadi: 2x · 4 va 2 · 5x. r = 8 + 10 = 18."
+ },
+ "poly_ops-33": {
+  "correct": "A",
+  "answer": "28",
+  "solutionEn": "Only two products give an x term: 4x · 3 and 4 · 4x. r = 12 + 16 = 28.",
+  "solutionUz": "x li had faqat ikki ko'paytmadan chiqadi: 4x · 3 va 4 · 4x. r = 12 + 16 = 28."
+ },
+ "poly_ops-34": {
+  "correct": "B",
+  "answer": "−1",
+  "solutionEn": "Only two products give an x term: 2x · 1 and (−3) · 1x. r = 2 + (−3) = −1.",
+  "solutionUz": "x li had faqat ikki ko'paytmadan chiqadi: 2x · 1 va (−3) · 1x. r = 2 + (−3) = −1."
+ },
+ "poly_ops-35": {
+  "correct": "A",
+  "answer": "13",
+  "solutionEn": "Only two products give an x term: 4x · 2 and 5 · 1x. r = 8 + 5 = 13.",
+  "solutionUz": "x li had faqat ikki ko'paytmadan chiqadi: 4x · 2 va 5 · 1x. r = 8 + 5 = 13."
+ },
+ "poly_ops-36": {
+  "correct": "A",
+  "answer": "−4",
+  "solutionEn": "Only two products give an x term: 2x · 4 and 3 · −4x. r = 8 + (−12) = −4.",
+  "solutionUz": "x li had faqat ikki ko'paytmadan chiqadi: 2x · 4 va 3 · −4x. r = 8 + (−12) = −4."
+ },
+ "rational_eq-11": {
+  "correct": "C",
+  "answer": "−2",
+  "solutionEn": "Multiply both sides by x + 3: 4 = 4(x + 3), so x + 3 = 1 and x = −2.",
+  "solutionUz": "Ikkala tomonni x + 3 ga ko'paytiring: 4 = 4(x + 3), demak x + 3 = 1 va x = −2."
+ },
+ "rational_eq-12": {
+  "correct": "D",
+  "answer": "3",
+  "solutionEn": "Multiply both sides by x + 6: 27 = 3(x + 6), so x + 6 = 9 and x = 3.",
+  "solutionUz": "Ikkala tomonni x + 6 ga ko'paytiring: 27 = 3(x + 6), demak x + 6 = 9 va x = 3."
+ },
+ "rational_eq-13": {
+  "correct": "A",
+  "answer": "7",
+  "solutionEn": "Multiply both sides by x + 2: 45 = 5(x + 2), so x + 2 = 9 and x = 7.",
+  "solutionUz": "Ikkala tomonni x + 2 ga ko'paytiring: 45 = 5(x + 2), demak x + 2 = 9 va x = 7."
+ },
+ "rational_eq-14": {
+  "correct": "C",
+  "answer": "9",
+  "solutionEn": "Multiply both sides by x + 1: 50 = 5(x + 1), so x + 1 = 10 and x = 9.",
+  "solutionUz": "Ikkala tomonni x + 1 ga ko'paytiring: 50 = 5(x + 1), demak x + 1 = 10 va x = 9."
+ },
+ "rational_eq-15": {
+  "correct": "B",
+  "answer": "0",
+  "solutionEn": "Multiply both sides by x + 2: 8 = 4(x + 2), so x + 2 = 2 and x = 0.",
+  "solutionUz": "Ikkala tomonni x + 2 ga ko'paytiring: 8 = 4(x + 2), demak x + 2 = 2 va x = 0."
+ },
+ "rational_eq-16": {
+  "correct": "A",
+  "answer": "7",
+  "solutionEn": "Multiply both sides by x + 6: 65 = 5(x + 6), so x + 6 = 13 and x = 7.",
+  "solutionUz": "Ikkala tomonni x + 6 ga ko'paytiring: 65 = 5(x + 6), demak x + 6 = 13 va x = 7."
+ },
+ "rational_eq-21": {
+  "correct": "A",
+  "answer": "2",
+  "solutionEn": "Same denominator: 2/x = 1, so x = 2/1 = 2.",
+  "solutionUz": "Maxraj bir xil: 2/x = 1, demak x = 2/1 = 2."
+ },
+ "rational_eq-22": {
+  "correct": "A",
+  "answer": "8",
+  "solutionEn": "Same denominator: 16/x = 2, so x = 16/2 = 8.",
+  "solutionUz": "Maxraj bir xil: 16/x = 2, demak x = 16/2 = 8."
+ },
+ "rational_eq-23": {
+  "correct": "C",
+  "answer": "2",
+  "solutionEn": "Same denominator: 8/x = 4, so x = 8/4 = 2.",
+  "solutionUz": "Maxraj bir xil: 8/x = 4, demak x = 8/4 = 2."
+ },
+ "rational_eq-24": {
+  "correct": "B",
+  "answer": "5",
+  "solutionEn": "Same denominator: 15/x = 3, so x = 15/3 = 5.",
+  "solutionUz": "Maxraj bir xil: 15/x = 3, demak x = 15/3 = 5."
+ },
+ "rational_eq-25": {
+  "correct": "A",
+  "answer": "6",
+  "solutionEn": "Same denominator: 18/x = 3, so x = 18/3 = 6.",
+  "solutionUz": "Maxraj bir xil: 18/x = 3, demak x = 18/3 = 6."
+ },
+ "rational_eq-26": {
+  "correct": "C",
+  "answer": "4",
+  "solutionEn": "Same denominator: 16/x = 4, so x = 16/4 = 4.",
+  "solutionUz": "Maxraj bir xil: 16/x = 4, demak x = 16/4 = 4."
+ },
+ "rational_eq-31": {
+  "correct": "A",
+  "answer": "−36",
+  "solutionEn": "Cross-multiply: 5(x + 4) = 4(x − 4), so x = −36 and x = −36. It does not make a denominator zero.",
+  "solutionUz": "Ko'ndalang ko'paytiring: 5(x + 4) = 4(x − 4), demak x = −36 va x = −36. U maxrajni nolga aylantirmaydi."
+ },
+ "rational_eq-32": {
+  "correct": "A",
+  "answer": "−1",
+  "solutionEn": "Cross-multiply: 2(x − 1) = 4(x), so −2x = 2 and x = −1. It does not make a denominator zero.",
+  "solutionUz": "Ko'ndalang ko'paytiring: 2(x − 1) = 4(x), demak −2x = 2 va x = −1. U maxrajni nolga aylantirmaydi."
+ },
+ "rational_eq-33": {
+  "correct": "D",
+  "answer": "2",
+  "solutionEn": "Cross-multiply: 3(x − 4) = 6(x − 3), so −3x = −6 and x = 2. It does not make a denominator zero.",
+  "solutionUz": "Ko'ndalang ko'paytiring: 3(x − 4) = 6(x − 3), demak −3x = −6 va x = 2. U maxrajni nolga aylantirmaydi."
+ },
+ "rational_eq-34": {
+  "correct": "C",
+  "answer": "−9",
+  "solutionEn": "Cross-multiply: 7(x + 4) = 5(x + 2), so 2x = −18 and x = −9. It does not make a denominator zero.",
+  "solutionUz": "Ko'ndalang ko'paytiring: 7(x + 4) = 5(x + 2), demak 2x = −18 va x = −9. U maxrajni nolga aylantirmaydi."
+ },
+ "rational_eq-35": {
+  "correct": "A",
+  "answer": "22",
+  "solutionEn": "Cross-multiply: 6(x − 2) = 5(x + 2), so x = 22 and x = 22. It does not make a denominator zero.",
+  "solutionUz": "Ko'ndalang ko'paytiring: 6(x − 2) = 5(x + 2), demak x = 22 va x = 22. U maxrajni nolga aylantirmaydi."
+ },
+ "rational_eq-36": {
+  "correct": "A",
+  "answer": "10",
+  "solutionEn": "Cross-multiply: 2(x + 4) = 4(x − 3), so −2x = −20 and x = 10. It does not make a denominator zero.",
+  "solutionUz": "Ko'ndalang ko'paytiring: 2(x + 4) = 4(x − 3), demak −2x = −20 va x = 10. U maxrajni nolga aylantirmaydi."
+ },
+ "radical_eq-11": {
+  "correct": "D",
+  "answer": "47",
+  "solutionEn": "Square both sides: x + 2 = 49, so x = 47.",
+  "solutionUz": "Ikkala tomonni kvadratga oshiring: x + 2 = 49, demak x = 47."
+ },
+ "radical_eq-12": {
+  "correct": "B",
+  "answer": "20",
+  "solutionEn": "Square both sides: x + 5 = 25, so x = 20.",
+  "solutionUz": "Ikkala tomonni kvadratga oshiring: x + 5 = 25, demak x = 20."
+ },
+ "radical_eq-13": {
+  "correct": "B",
+  "answer": "23",
+  "solutionEn": "Square both sides: x + 2 = 25, so x = 23.",
+  "solutionUz": "Ikkala tomonni kvadratga oshiring: x + 2 = 25, demak x = 23."
+ },
+ "radical_eq-14": {
+  "correct": "D",
+  "answer": "13",
+  "solutionEn": "Square both sides: x + 3 = 16, so x = 13.",
+  "solutionUz": "Ikkala tomonni kvadratga oshiring: x + 3 = 16, demak x = 13."
+ },
+ "radical_eq-15": {
+  "correct": "B",
+  "answer": "6",
+  "solutionEn": "Square both sides: x − 2 = 4, so x = 6.",
+  "solutionUz": "Ikkala tomonni kvadratga oshiring: x − 2 = 4, demak x = 6."
+ },
+ "radical_eq-16": {
+  "correct": "D",
+  "answer": "6",
+  "solutionEn": "Square both sides: x + 10 = 16, so x = 6.",
+  "solutionUz": "Ikkala tomonni kvadratga oshiring: x + 10 = 16, demak x = 6."
+ },
+ "radical_eq-21": {
+  "correct": "A",
+  "answer": "16",
+  "solutionEn": "5√x = 20, so √x = 4 and x = 16.",
+  "solutionUz": "5√x = 20, demak √x = 4 va x = 16."
+ },
+ "radical_eq-22": {
+  "correct": "C",
+  "answer": "36",
+  "solutionEn": "3√x = 18, so √x = 6 and x = 36.",
+  "solutionUz": "3√x = 18, demak √x = 6 va x = 36."
+ },
+ "radical_eq-23": {
+  "correct": "C",
+  "answer": "25",
+  "solutionEn": "4√x = 20, so √x = 5 and x = 25.",
+  "solutionUz": "4√x = 20, demak √x = 5 va x = 25."
+ },
+ "radical_eq-24": {
+  "correct": "C",
+  "answer": "25",
+  "solutionEn": "3√x = 15, so √x = 5 and x = 25.",
+  "solutionUz": "3√x = 15, demak √x = 5 va x = 25."
+ },
+ "radical_eq-25": {
+  "correct": "A",
+  "answer": "25",
+  "solutionEn": "5√x = 25, so √x = 5 and x = 25.",
+  "solutionUz": "5√x = 25, demak √x = 5 va x = 25."
+ },
+ "radical_eq-26": {
+  "correct": "B",
+  "answer": "9",
+  "solutionEn": "3√x = 9, so √x = 3 and x = 9.",
+  "solutionUz": "3√x = 9, demak √x = 3 va x = 9."
+ },
+ "radical_eq-31": {
+  "correct": "A",
+  "answer": "10",
+  "solutionEn": "Squaring gives x² − 7x − 30 = 0, so x = 10 or x = −3. Check: x = −3 makes the right side −6, negative, but a square root is never negative. Only x = 10 works.",
+  "solutionUz": "Kvadratga oshirsak x² − 7x − 30 = 0, demak x = 10 yoki x = −3. Tekshiruv: x = −3 da o'ng tomon −6, manfiy, ildiz esa manfiy bo'lmaydi. Faqat x = 10 mos."
+ },
+ "radical_eq-32": {
+  "correct": "B",
+  "answer": "5",
+  "solutionEn": "Squaring gives x² − 3x − 10 = 0, so x = 5 or x = −2. Check: x = −2 makes the right side −3, negative, but a square root is never negative. Only x = 5 works.",
+  "solutionUz": "Kvadratga oshirsak x² − 3x − 10 = 0, demak x = 5 yoki x = −2. Tekshiruv: x = −2 da o'ng tomon −3, manfiy, ildiz esa manfiy bo'lmaydi. Faqat x = 5 mos."
+ },
+ "radical_eq-33": {
+  "correct": "A",
+  "answer": "6",
+  "solutionEn": "Squaring gives x² − 3x − 18 = 0, so x = 6 or x = −3. Check: x = −3 makes the right side −4, negative, but a square root is never negative. Only x = 6 works.",
+  "solutionUz": "Kvadratga oshirsak x² − 3x − 18 = 0, demak x = 6 yoki x = −3. Tekshiruv: x = −3 da o'ng tomon −4, manfiy, ildiz esa manfiy bo'lmaydi. Faqat x = 6 mos."
+ },
+ "radical_eq-34": {
+  "correct": "B",
+  "answer": "2",
+  "solutionEn": "Squaring gives x² − x − 2 = 0, so x = 2 or x = −1. Check: x = −1 makes the right side −1, negative, but a square root is never negative. Only x = 2 works.",
+  "solutionUz": "Kvadratga oshirsak x² − x − 2 = 0, demak x = 2 yoki x = −1. Tekshiruv: x = −1 da o'ng tomon −1, manfiy, ildiz esa manfiy bo'lmaydi. Faqat x = 2 mos."
+ },
+ "radical_eq-35": {
+  "correct": "D",
+  "answer": "5",
+  "solutionEn": "Squaring gives x² − 5x = 0, so x = 5 or x = 0. Check: x = 0 makes the right side −2, negative, but a square root is never negative. Only x = 5 works.",
+  "solutionUz": "Kvadratga oshirsak x² − 5x = 0, demak x = 5 yoki x = 0. Tekshiruv: x = 0 da o'ng tomon −2, manfiy, ildiz esa manfiy bo'lmaydi. Faqat x = 5 mos."
+ },
+ "radical_eq-36": {
+  "correct": "B",
+  "answer": "5",
+  "solutionEn": "Squaring gives x² − 7x + 10 = 0, so x = 5 or x = 2. Check: x = 2 makes the right side −1, negative, but a square root is never negative. Only x = 5 works.",
+  "solutionUz": "Kvadratga oshirsak x² − 7x + 10 = 0, demak x = 5 yoki x = 2. Tekshiruv: x = 2 da o'ng tomon −1, manfiy, ildiz esa manfiy bo'lmaydi. Faqat x = 5 mos."
+ },
+ "nonlinear-11": {
+  "correct": "B",
+  "answer": "−5",
+  "solutionEn": "Set them equal: x² + 5x − 9 = 0. The solutions add up to −b/a = −5.",
+  "solutionUz": "Tenglashtiring: x² + 5x − 9 = 0. Yechimlar yig'indisi −b/a = −5."
+ },
+ "nonlinear-12": {
+  "correct": "C",
+  "answer": "−2",
+  "solutionEn": "Set them equal: x² + 2x − 3 = 0. The solutions add up to −b/a = −2.",
+  "solutionUz": "Tenglashtiring: x² + 2x − 3 = 0. Yechimlar yig'indisi −b/a = −2."
+ },
+ "nonlinear-13": {
+  "correct": "A",
+  "answer": "−2",
+  "solutionEn": "Set them equal: x² + 2x − 9 = 0. The solutions add up to −b/a = −2.",
+  "solutionUz": "Tenglashtiring: x² + 2x − 9 = 0. Yechimlar yig'indisi −b/a = −2."
+ },
+ "nonlinear-14": {
+  "correct": "B",
+  "answer": "−2",
+  "solutionEn": "Set them equal: x² + 2x − 8 = 0. The solutions add up to −b/a = −2.",
+  "solutionUz": "Tenglashtiring: x² + 2x − 8 = 0. Yechimlar yig'indisi −b/a = −2."
+ },
+ "nonlinear-15": {
+  "correct": "D",
+  "answer": "−5",
+  "solutionEn": "Set them equal: x² + 5x − 2 = 0. The solutions add up to −b/a = −5.",
+  "solutionUz": "Tenglashtiring: x² + 5x − 2 = 0. Yechimlar yig'indisi −b/a = −5."
+ },
+ "nonlinear-16": {
+  "correct": "B",
+  "answer": "−2",
+  "solutionEn": "Set them equal: x² + 2x − 5 = 0. The solutions add up to −b/a = −2.",
+  "solutionUz": "Tenglashtiring: x² + 2x − 5 = 0. Yechimlar yig'indisi −b/a = −2."
+ },
+ "nonlinear-21": {
+  "correct": "C",
+  "answer": "3",
+  "solutionEn": "Set them equal: x² − 3x − 2 = 0. The solutions add up to −b/a = 3.",
+  "solutionUz": "Tenglashtiring: x² − 3x − 2 = 0. Yechimlar yig'indisi −b/a = 3."
+ },
+ "nonlinear-22": {
+  "correct": "A",
+  "answer": "6",
+  "solutionEn": "Set them equal: x² − 6x − 3 = 0. The solutions add up to −b/a = 6.",
+  "solutionUz": "Tenglashtiring: x² − 6x − 3 = 0. Yechimlar yig'indisi −b/a = 6."
+ },
+ "nonlinear-23": {
+  "correct": "B",
+  "answer": "−5",
+  "solutionEn": "Set them equal: x² + 5x − 3 = 0. The solutions add up to −b/a = −5.",
+  "solutionUz": "Tenglashtiring: x² + 5x − 3 = 0. Yechimlar yig'indisi −b/a = −5."
+ },
+ "nonlinear-24": {
+  "correct": "D",
+  "answer": "3",
+  "solutionEn": "Set them equal: x² − 3x − 9 = 0. The solutions add up to −b/a = 3.",
+  "solutionUz": "Tenglashtiring: x² − 3x − 9 = 0. Yechimlar yig'indisi −b/a = 3."
+ },
+ "nonlinear-25": {
+  "correct": "B",
+  "answer": "−5",
+  "solutionEn": "Set them equal: x² + 5x − 4 = 0. The solutions add up to −b/a = −5.",
+  "solutionUz": "Tenglashtiring: x² + 5x − 4 = 0. Yechimlar yig'indisi −b/a = −5."
+ },
+ "nonlinear-26": {
+  "correct": "C",
+  "answer": "6",
+  "solutionEn": "Set them equal: x² − 6x − 2 = 0. The solutions add up to −b/a = 6.",
+  "solutionUz": "Tenglashtiring: x² − 6x − 2 = 0. Yechimlar yig'indisi −b/a = 6."
+ },
+ "nonlinear-31": {
+  "correct": "C",
+  "answer": "Exactly two",
+  "solutionEn": "x² + 2 = 14 − 4x gives x² + 4x − 12 = 0. Discriminant: 16 − 4 · (−12) = 64, so the system has exactly two solutions.",
+  "solutionUz": "x² + 2 = 14 − 4x dan x² + 4x − 12 = 0. Diskriminant: 16 − 4 · (−12) = 64, demak sistema aynan ikkita yechimga ega."
+ },
+ "nonlinear-32": {
+  "correct": "C",
+  "answer": "Exactly one",
+  "solutionEn": "x² + 5 = 6x − 4 gives x² − 6x + 9 = 0. Discriminant: 36 − 4 · 9 = 0, so the system has exactly one solution.",
+  "solutionUz": "x² + 5 = 6x − 4 dan x² − 6x + 9 = 0. Diskriminant: 36 − 4 · 9 = 0, demak sistema aynan bitta yechimga ega."
+ },
+ "nonlinear-33": {
+  "correct": "C",
+  "answer": "Exactly two",
+  "solutionEn": "x² + 6 = 21 − 2x gives x² + 2x − 15 = 0. Discriminant: 4 − 4 · (−15) = 64, so the system has exactly two solutions.",
+  "solutionUz": "x² + 6 = 21 − 2x dan x² + 2x − 15 = 0. Diskriminant: 4 − 4 · (−15) = 64, demak sistema aynan ikkita yechimga ega."
+ },
+ "nonlinear-34": {
+  "correct": "B",
+  "answer": "Exactly two",
+  "solutionEn": "x² − 3 = −4x − 3 gives x² + 4x = 0. Discriminant: 16 − 4 · 0 = 16, so the system has exactly two solutions.",
+  "solutionUz": "x² − 3 = −4x − 3 dan x² + 4x = 0. Diskriminant: 16 − 4 · 0 = 16, demak sistema aynan ikkita yechimga ega."
+ },
+ "nonlinear-35": {
+  "correct": "A",
+  "answer": "Exactly two",
+  "solutionEn": "x² + 4 = 4x + 4 gives x² − 4x = 0. Discriminant: 16 − 4 · 0 = 16, so the system has exactly two solutions.",
+  "solutionUz": "x² + 4 = 4x + 4 dan x² − 4x = 0. Diskriminant: 16 − 4 · 0 = 16, demak sistema aynan ikkita yechimga ega."
+ },
+ "nonlinear-36": {
+  "correct": "C",
+  "answer": "Exactly one",
+  "solutionEn": "x² − 4 = 4x − 8 gives x² − 4x + 4 = 0. Discriminant: 16 − 4 · 4 = 0, so the system has exactly one solution.",
+  "solutionUz": "x² − 4 = 4x − 8 dan x² − 4x + 4 = 0. Diskriminant: 16 − 4 · 4 = 0, demak sistema aynan bitta yechimga ega."
+ },
+ "percent-11": {
+  "correct": "A",
+  "answer": "180",
+  "solutionEn": "75% = 75/100, and 75/100 · 240 = 180.",
+  "solutionUz": "75% = 75/100, va 75/100 · 240 = 180."
+ },
+ "percent-12": {
+  "correct": "C",
+  "answer": "60",
+  "solutionEn": "30% = 30/100, and 30/100 · 200 = 60.",
+  "solutionUz": "30% = 30/100, va 30/100 · 200 = 60."
+ },
+ "percent-13": {
+  "correct": "C",
+  "answer": "50",
+  "solutionEn": "25% = 25/100, and 25/100 · 200 = 50.",
+  "solutionUz": "25% = 25/100, va 25/100 · 200 = 50."
+ },
+ "percent-14": {
+  "correct": "A",
+  "answer": "32",
+  "solutionEn": "40% = 40/100, and 40/100 · 80 = 32.",
+  "solutionUz": "40% = 40/100, va 40/100 · 80 = 32."
+ },
+ "percent-15": {
+  "correct": "A",
+  "answer": "24",
+  "solutionEn": "12% = 12/100, and 12/100 · 200 = 24.",
+  "solutionUz": "12% = 12/100, va 12/100 · 200 = 24."
+ },
+ "percent-16": {
+  "correct": "C",
+  "answer": "19.2",
+  "solutionEn": "12% = 12/100, and 12/100 · 160 = 19.2.",
+  "solutionUz": "12% = 12/100, va 12/100 · 160 = 19.2."
+ },
+ "percent-21": {
+  "correct": "D",
+  "answer": "118.8",
+  "solutionEn": "120 · 1.1 · 0.9 = 118.8. Percents of different prices do not simply cancel.",
+  "solutionUz": "120 · 1.1 · 0.9 = 118.8. Turli narxlardan olingan foizlar shunchaki qisqarmaydi."
+ },
+ "percent-22": {
+  "correct": "D",
+  "answer": "360",
+  "solutionEn": "400 · 1.2 · 0.75 = 360. Percents of different prices do not simply cancel.",
+  "solutionUz": "400 · 1.2 · 0.75 = 360. Turli narxlardan olingan foizlar shunchaki qisqarmaydi."
+ },
+ "percent-23": {
+  "correct": "C",
+  "answer": "36",
+  "solutionEn": "40 · 1.2 · 0.75 = 36. Percents of different prices do not simply cancel.",
+  "solutionUz": "40 · 1.2 · 0.75 = 36. Turli narxlardan olingan foizlar shunchaki qisqarmaydi."
+ },
+ "percent-24": {
+  "correct": "D",
+  "answer": "79.2",
+  "solutionEn": "80 · 1.1 · 0.9 = 79.2. Percents of different prices do not simply cancel.",
+  "solutionUz": "80 · 1.1 · 0.9 = 79.2. Turli narxlardan olingan foizlar shunchaki qisqarmaydi."
+ },
+ "percent-25": {
+  "correct": "A",
+  "answer": "292.5",
+  "solutionEn": "250 · 1.3 · 0.9 = 292.5. Percents of different prices do not simply cancel.",
+  "solutionUz": "250 · 1.3 · 0.9 = 292.5. Turli narxlardan olingan foizlar shunchaki qisqarmaydi."
+ },
+ "percent-26": {
+  "correct": "A",
+  "answer": "46.8",
+  "solutionEn": "40 · 1.3 · 0.9 = 46.8. Percents of different prices do not simply cancel.",
+  "solutionUz": "40 · 1.3 · 0.9 = 46.8. Turli narxlardan olingan foizlar shunchaki qisqarmaydi."
+ },
+ "percent-31": {
+  "correct": "D",
+  "answer": "120",
+  "solutionEn": "The sale price is 75% of the original: 0.75p = 90, so p = 120.",
+  "solutionUz": "Chegirmali narx asl narxning 75% i: 0.75p = 90, demak p = 120."
+ },
+ "percent-32": {
+  "correct": "D",
+  "answer": "200",
+  "solutionEn": "The sale price is 90% of the original: 0.9p = 180, so p = 200.",
+  "solutionUz": "Chegirmali narx asl narxning 90% i: 0.9p = 180, demak p = 200."
+ },
+ "percent-33": {
+  "correct": "C",
+  "answer": "60",
+  "solutionEn": "The sale price is 90% of the original: 0.9p = 54, so p = 60.",
+  "solutionUz": "Chegirmali narx asl narxning 90% i: 0.9p = 54, demak p = 60."
+ },
+ "percent-34": {
+  "correct": "A",
+  "answer": "80",
+  "solutionEn": "The sale price is 90% of the original: 0.9p = 72, so p = 80.",
+  "solutionUz": "Chegirmali narx asl narxning 90% i: 0.9p = 72, demak p = 80."
+ },
+ "percent-35": {
+  "correct": "B",
+  "answer": "60",
+  "solutionEn": "The sale price is 80% of the original: 0.8p = 48, so p = 60.",
+  "solutionUz": "Chegirmali narx asl narxning 80% i: 0.8p = 48, demak p = 60."
+ },
+ "percent-36": {
+  "correct": "C",
+  "answer": "200",
+  "solutionEn": "The sale price is 75% of the original: 0.75p = 150, so p = 200.",
+  "solutionUz": "Chegirmali narx asl narxning 75% i: 0.75p = 150, demak p = 200."
+ },
+ "rate-11": {
+  "correct": "D",
+  "answer": "1500",
+  "solutionEn": "75/3 = 25 pages per minute; 1 hour = 60 minutes; 25 · 60 = 1500.",
+  "solutionUz": "Daqiqasiga 75/3 = 25 bet; 1 soat = 60 daqiqa; 25 · 60 = 1500."
+ },
+ "rate-12": {
+  "correct": "D",
+  "answer": "3000",
+  "solutionEn": "75/3 = 25 pages per minute; 2 hour = 120 minutes; 25 · 120 = 3000.",
+  "solutionUz": "Daqiqasiga 75/3 = 25 bet; 2 soat = 120 daqiqa; 25 · 120 = 3000."
+ },
+ "rate-13": {
+  "correct": "D",
+  "answer": "1800",
+  "solutionEn": "45/3 = 15 pages per minute; 2 hour = 120 minutes; 15 · 120 = 1800.",
+  "solutionUz": "Daqiqasiga 45/3 = 15 bet; 2 soat = 120 daqiqa; 15 · 120 = 1800."
+ },
+ "rate-14": {
+  "correct": "A",
+  "answer": "900",
+  "solutionEn": "45/3 = 15 pages per minute; 1 hour = 60 minutes; 15 · 60 = 900.",
+  "solutionUz": "Daqiqasiga 45/3 = 15 bet; 1 soat = 60 daqiqa; 15 · 60 = 900."
+ },
+ "rate-15": {
+  "correct": "C",
+  "answer": "4500",
+  "solutionEn": "75/3 = 25 pages per minute; 3 hour = 180 minutes; 25 · 180 = 4500.",
+  "solutionUz": "Daqiqasiga 75/3 = 25 bet; 3 soat = 180 daqiqa; 25 · 180 = 4500."
+ },
+ "rate-16": {
+  "correct": "B",
+  "answer": "840",
+  "solutionEn": "28/2 = 14 pages per minute; 1 hour = 60 minutes; 14 · 60 = 840.",
+  "solutionUz": "Daqiqasiga 28/2 = 14 bet; 1 soat = 60 daqiqa; 14 · 60 = 840."
+ },
+ "rate-21": {
+  "correct": "A",
+  "answer": "1080",
+  "solutionEn": "36/4 = 9 pages per minute; 2 hour = 120 minutes; 9 · 120 = 1080.",
+  "solutionUz": "Daqiqasiga 36/4 = 9 bet; 2 soat = 120 daqiqa; 9 · 120 = 1080."
+ },
+ "rate-22": {
+  "correct": "D",
+  "answer": "1620",
+  "solutionEn": "36/4 = 9 pages per minute; 3 hour = 180 minutes; 9 · 180 = 1620.",
+  "solutionUz": "Daqiqasiga 36/4 = 9 bet; 3 soat = 180 daqiqa; 9 · 180 = 1620."
+ },
+ "rate-23": {
+  "correct": "D",
+  "answer": "2700",
+  "solutionEn": "45/3 = 15 pages per minute; 3 hour = 180 minutes; 15 · 180 = 2700.",
+  "solutionUz": "Daqiqasiga 45/3 = 15 bet; 3 soat = 180 daqiqa; 15 · 180 = 2700."
+ },
+ "rate-24": {
+  "correct": "B",
+  "answer": "720",
+  "solutionEn": "60/5 = 12 pages per minute; 1 hour = 60 minutes; 12 · 60 = 720.",
+  "solutionUz": "Daqiqasiga 60/5 = 12 bet; 1 soat = 60 daqiqa; 12 · 60 = 720."
+ },
+ "rate-25": {
+  "correct": "A",
+  "answer": "1440",
+  "solutionEn": "60/5 = 12 pages per minute; 2 hour = 120 minutes; 12 · 120 = 1440.",
+  "solutionUz": "Daqiqasiga 60/5 = 12 bet; 2 soat = 120 daqiqa; 12 · 120 = 1440."
+ },
+ "rate-26": {
+  "correct": "A",
+  "answer": "2520",
+  "solutionEn": "28/2 = 14 pages per minute; 3 hour = 180 minutes; 14 · 180 = 2520.",
+  "solutionUz": "Daqiqasiga 28/2 = 14 bet; 3 soat = 180 daqiqa; 14 · 180 = 2520."
+ },
+ "rate-31": {
+  "correct": "B",
+  "answer": "3",
+  "solutionEn": "4,500 ÷ 25 = 180 minutes; 180 ÷ 60 = 3 hours.",
+  "solutionUz": "4500 ÷ 25 = 180 daqiqa; 180 ÷ 60 = 3 soat."
+ },
+ "rate-32": {
+  "correct": "A",
+  "answer": "3.5",
+  "solutionEn": "6,300 ÷ 30 = 210 minutes; 210 ÷ 60 = 3.5 hours.",
+  "solutionUz": "6300 ÷ 30 = 210 daqiqa; 210 ÷ 60 = 3.5 soat."
+ },
+ "rate-33": {
+  "correct": "B",
+  "answer": "2",
+  "solutionEn": "1,440 ÷ 12 = 120 minutes; 120 ÷ 60 = 2 hours.",
+  "solutionUz": "1440 ÷ 12 = 120 daqiqa; 120 ÷ 60 = 2 soat."
+ },
+ "rate-34": {
+  "correct": "C",
+  "answer": "5",
+  "solutionEn": "18 km/h · 1000 m/km ÷ 3600 s/h = 5 m/s.",
+  "solutionUz": "18 km/soat · 1000 m/km ÷ 3600 s/soat = 5 m/s."
+ },
+ "rate-35": {
+  "correct": "D",
+  "answer": "3",
+  "solutionEn": "3,240 ÷ 18 = 180 minutes; 180 ÷ 60 = 3 hours.",
+  "solutionUz": "3240 ÷ 18 = 180 daqiqa; 180 ÷ 60 = 3 soat."
+ },
+ "rate-36": {
+  "correct": "B",
+  "answer": "25",
+  "solutionEn": "90 km/h · 1000 m/km ÷ 3600 s/h = 25 m/s.",
+  "solutionUz": "90 km/soat · 1000 m/km ÷ 3600 s/soat = 25 m/s."
+ },
+ "stats-11": {
+  "correct": "D",
+  "answer": "13",
+  "solutionEn": "Sum 65 divided by 5 values = 13.",
+  "solutionUz": "Yig'indi 65 ni 5 ta qiymatga bo'ling: 13."
+ },
+ "stats-12": {
+  "correct": "D",
+  "answer": "15",
+  "solutionEn": "Sum 75 divided by 5 values = 15.",
+  "solutionUz": "Yig'indi 75 ni 5 ta qiymatga bo'ling: 15."
+ },
+ "stats-13": {
+  "correct": "C",
+  "answer": "10",
+  "solutionEn": "Sum 50 divided by 5 values = 10.",
+  "solutionUz": "Yig'indi 50 ni 5 ta qiymatga bo'ling: 10."
+ },
+ "stats-14": {
+  "correct": "A",
+  "answer": "16",
+  "solutionEn": "Sum 80 divided by 5 values = 16.",
+  "solutionUz": "Yig'indi 80 ni 5 ta qiymatga bo'ling: 16."
+ },
+ "stats-15": {
+  "correct": "C",
+  "answer": "15",
+  "solutionEn": "Sum 75 divided by 5 values = 15.",
+  "solutionUz": "Yig'indi 75 ni 5 ta qiymatga bo'ling: 15."
+ },
+ "stats-16": {
+  "correct": "B",
+  "answer": "20",
+  "solutionEn": "Sum 100 divided by 5 values = 20.",
+  "solutionUz": "Yig'indi 100 ni 5 ta qiymatga bo'ling: 20."
+ },
+ "stats-21": {
+  "correct": "C",
+  "answer": "49",
+  "solutionEn": "Old sum = 4 · 29 = 116. New sum = 5 · 33 = 165. Added number = 49.",
+  "solutionUz": "Eski yig'indi = 4 · 29 = 116. Yangi yig'indi = 5 · 33 = 165. Qo'shilgan son = 49."
+ },
+ "stats-22": {
+  "correct": "D",
+  "answer": "49",
+  "solutionEn": "Old sum = 7 · 25 = 175. New sum = 8 · 28 = 224. Added number = 49.",
+  "solutionUz": "Eski yig'indi = 7 · 25 = 175. Yangi yig'indi = 8 · 28 = 224. Qo'shilgan son = 49."
+ },
+ "stats-23": {
+  "correct": "B",
+  "answer": "44",
+  "solutionEn": "Old sum = 5 · 20 = 100. New sum = 6 · 24 = 144. Added number = 44.",
+  "solutionUz": "Eski yig'indi = 5 · 20 = 100. Yangi yig'indi = 6 · 24 = 144. Qo'shilgan son = 44."
+ },
+ "stats-24": {
+  "correct": "D",
+  "answer": "−6",
+  "solutionEn": "Old sum = 7 · 18 = 126. New sum = 8 · 15 = 120. Added number = −6.",
+  "solutionUz": "Eski yig'indi = 7 · 18 = 126. Yangi yig'indi = 8 · 15 = 120. Qo'shilgan son = −6."
+ },
+ "stats-25": {
+  "correct": "B",
+  "answer": "7",
+  "solutionEn": "Old sum = 4 · 17 = 68. New sum = 5 · 15 = 75. Added number = 7.",
+  "solutionUz": "Eski yig'indi = 4 · 17 = 68. Yangi yig'indi = 5 · 15 = 75. Qo'shilgan son = 7."
+ },
+ "stats-26": {
+  "correct": "C",
+  "answer": "34",
+  "solutionEn": "Old sum = 4 · 19 = 76. New sum = 5 · 22 = 110. Added number = 34.",
+  "solutionUz": "Eski yig'indi = 4 · 19 = 76. Yangi yig'indi = 5 · 22 = 110. Qo'shilgan son = 34."
+ },
+ "stats-31": {
+  "correct": "C",
+  "answer": "The mean decreases and the median decreases.",
+  "solutionEn": "Before: mean 220/7, median 20. After: mean 58/3, median 19. An outlier moves the mean much more than the median.",
+  "solutionUz": "Oldin: o'rta arifmetik 220/7, mediana 20. Keyin: o'rta arifmetik 58/3, mediana 19. Chetdagi qiymat o'rta arifmetikni medianadan ko'ra ko'proq siljitadi."
+ },
+ "stats-32": {
+  "correct": "A",
+  "answer": "The mean decreases and the median decreases.",
+  "solutionEn": "Before: mean 219/7, median 22. After: mean 119/6, median 21. An outlier moves the mean much more than the median.",
+  "solutionUz": "Oldin: o'rta arifmetik 219/7, mediana 22. Keyin: o'rta arifmetik 119/6, mediana 21. Chetdagi qiymat o'rta arifmetikni medianadan ko'ra ko'proq siljitadi."
+ },
+ "stats-33": {
+  "correct": "C",
+  "answer": "The mean decreases and the median decreases.",
+  "solutionEn": "Before: mean 208/7, median 25. After: mean 62/3, median 43/2. An outlier moves the mean much more than the median.",
+  "solutionUz": "Oldin: o'rta arifmetik 208/7, mediana 25. Keyin: o'rta arifmetik 62/3, mediana 43/2. Chetdagi qiymat o'rta arifmetikni medianadan ko'ra ko'proq siljitadi."
+ },
+ "stats-34": {
+  "correct": "C",
+  "answer": "The mean decreases and the median decreases.",
+  "solutionEn": "Before: mean 199/7, median 15. After: mean 107/6, median 14. An outlier moves the mean much more than the median.",
+  "solutionUz": "Oldin: o'rta arifmetik 199/7, mediana 15. Keyin: o'rta arifmetik 107/6, mediana 14. Chetdagi qiymat o'rta arifmetikni medianadan ko'ra ko'proq siljitadi."
+ },
+ "stats-35": {
+  "correct": "B",
+  "answer": "The mean decreases and the median decreases.",
+  "solutionEn": "Before: mean 26, median 16. After: mean 17, median 15. An outlier moves the mean much more than the median.",
+  "solutionUz": "Oldin: o'rta arifmetik 26, mediana 16. Keyin: o'rta arifmetik 17, mediana 15. Chetdagi qiymat o'rta arifmetikni medianadan ko'ra ko'proq siljitadi."
+ },
+ "stats-36": {
+  "correct": "B",
+  "answer": "The mean decreases and the median decreases.",
+  "solutionEn": "Before: mean 211/7, median 19. After: mean 107/6, median 18. An outlier moves the mean much more than the median.",
+  "solutionUz": "Oldin: o'rta arifmetik 211/7, mediana 19. Keyin: o'rta arifmetik 107/6, mediana 18. Chetdagi qiymat o'rta arifmetikni medianadan ko'ra ko'proq siljitadi."
+ },
+ "probability-11": {
+  "correct": "C",
+  "answer": "7/13",
+  "solutionEn": "Only the art column counts: 12 + 14 = 26 students, of whom 14 are in grade 11. Probability = 14/26 = 7/13.",
+  "solutionUz": "Faqat san'at ustuni hisobga olinadi: 12 + 14 = 26 o'quvchi, ulardan 14 tasi 11-sinfda. Ehtimol = 14/26 = 7/13."
+ },
+ "probability-12": {
+  "correct": "A",
+  "answer": "11/18",
+  "solutionEn": "Only the art column counts: 14 + 22 = 36 students, of whom 22 are in grade 11. Probability = 22/36 = 11/18.",
+  "solutionUz": "Faqat san'at ustuni hisobga olinadi: 14 + 22 = 36 o'quvchi, ulardan 22 tasi 11-sinfda. Ehtimol = 22/36 = 11/18."
+ },
+ "probability-13": {
+  "correct": "B",
+  "answer": "4/7",
+  "solutionEn": "Only the art column counts: 18 + 24 = 42 students, of whom 24 are in grade 11. Probability = 24/42 = 4/7.",
+  "solutionUz": "Faqat san'at ustuni hisobga olinadi: 18 + 24 = 42 o'quvchi, ulardan 24 tasi 11-sinfda. Ehtimol = 24/42 = 4/7."
+ },
+ "probability-14": {
+  "correct": "D",
+  "answer": "8/21",
+  "solutionEn": "Only the art column counts: 13 + 8 = 21 students, of whom 8 are in grade 11. Probability = 8/21 = 8/21.",
+  "solutionUz": "Faqat san'at ustuni hisobga olinadi: 13 + 8 = 21 o'quvchi, ulardan 8 tasi 11-sinfda. Ehtimol = 8/21 = 8/21."
+ },
+ "probability-15": {
+  "correct": "C",
+  "answer": "8/15",
+  "solutionEn": "Only the art column counts: 14 + 16 = 30 students, of whom 16 are in grade 11. Probability = 16/30 = 8/15.",
+  "solutionUz": "Faqat san'at ustuni hisobga olinadi: 14 + 16 = 30 o'quvchi, ulardan 16 tasi 11-sinfda. Ehtimol = 16/30 = 8/15."
+ },
+ "probability-16": {
+  "correct": "C",
+  "answer": "7/12",
+  "solutionEn": "Only the art column counts: 15 + 21 = 36 students, of whom 21 are in grade 11. Probability = 21/36 = 7/12.",
+  "solutionUz": "Faqat san'at ustuni hisobga olinadi: 15 + 21 = 36 o'quvchi, ulardan 21 tasi 11-sinfda. Ehtimol = 21/36 = 7/12."
+ },
+ "probability-21": {
+  "correct": "D",
+  "answer": "6/11",
+  "solutionEn": "Only the art column counts: 10 + 12 = 22 students, of whom 12 are in grade 11. Probability = 12/22 = 6/11.",
+  "solutionUz": "Faqat san'at ustuni hisobga olinadi: 10 + 12 = 22 o'quvchi, ulardan 12 tasi 11-sinfda. Ehtimol = 12/22 = 6/11."
+ },
+ "probability-22": {
+  "correct": "D",
+  "answer": "1/2",
+  "solutionEn": "Only the art column counts: 14 + 14 = 28 students, of whom 14 are in grade 11. Probability = 14/28 = 1/2.",
+  "solutionUz": "Faqat san'at ustuni hisobga olinadi: 14 + 14 = 28 o'quvchi, ulardan 14 tasi 11-sinfda. Ehtimol = 14/28 = 1/2."
+ },
+ "probability-23": {
+  "correct": "B",
+  "answer": "19/31",
+  "solutionEn": "Only the art column counts: 12 + 19 = 31 students, of whom 19 are in grade 11. Probability = 19/31 = 19/31.",
+  "solutionUz": "Faqat san'at ustuni hisobga olinadi: 12 + 19 = 31 o'quvchi, ulardan 19 tasi 11-sinfda. Ehtimol = 19/31 = 19/31."
+ },
+ "probability-24": {
+  "correct": "D",
+  "answer": "10/31",
+  "solutionEn": "Only the art column counts: 21 + 10 = 31 students, of whom 10 are in grade 11. Probability = 10/31 = 10/31.",
+  "solutionUz": "Faqat san'at ustuni hisobga olinadi: 21 + 10 = 31 o'quvchi, ulardan 10 tasi 11-sinfda. Ehtimol = 10/31 = 10/31."
+ },
+ "probability-25": {
+  "correct": "A",
+  "answer": "8/19",
+  "solutionEn": "Only the art column counts: 22 + 16 = 38 students, of whom 16 are in grade 11. Probability = 16/38 = 8/19.",
+  "solutionUz": "Faqat san'at ustuni hisobga olinadi: 22 + 16 = 38 o'quvchi, ulardan 16 tasi 11-sinfda. Ehtimol = 16/38 = 8/19."
+ },
+ "probability-26": {
+  "correct": "D",
+  "answer": "1/2",
+  "solutionEn": "Only the art column counts: 8 + 8 = 16 students, of whom 8 are in grade 11. Probability = 8/16 = 1/2.",
+  "solutionUz": "Faqat san'at ustuni hisobga olinadi: 8 + 8 = 16 o'quvchi, ulardan 8 tasi 11-sinfda. Ehtimol = 8/16 = 1/2."
+ },
+ "probability-31": {
+  "correct": "B",
+  "answer": "39/71",
+  "solutionEn": "Favorable: 19 + 20 = 39. Total: 71. Probability = 39/71.",
+  "solutionUz": "Qulay holatlar: 19 + 20 = 39. Jami: 71. Ehtimol = 39/71."
+ },
+ "probability-32": {
+  "correct": "A",
+  "answer": "29/55",
+  "solutionEn": "Favorable: 19 + 10 = 29. Total: 55. Probability = 29/55.",
+  "solutionUz": "Qulay holatlar: 19 + 10 = 29. Jami: 55. Ehtimol = 29/55."
+ },
+ "probability-33": {
+  "correct": "D",
+  "answer": "6/13",
+  "solutionEn": "Favorable: 10 + 14 = 24. Total: 52. Probability = 6/13.",
+  "solutionUz": "Qulay holatlar: 10 + 14 = 24. Jami: 52. Ehtimol = 6/13."
+ },
+ "probability-34": {
+  "correct": "A",
+  "answer": "27/61",
+  "solutionEn": "Favorable: 12 + 15 = 27. Total: 61. Probability = 27/61.",
+  "solutionUz": "Qulay holatlar: 12 + 15 = 27. Jami: 61. Ehtimol = 27/61."
+ },
+ "probability-35": {
+  "correct": "A",
+  "answer": "32/77",
+  "solutionEn": "Favorable: 24 + 8 = 32. Total: 77. Probability = 32/77.",
+  "solutionUz": "Qulay holatlar: 24 + 8 = 32. Jami: 77. Ehtimol = 32/77."
+ },
+ "probability-36": {
+  "correct": "A",
+  "answer": "33/70",
+  "solutionEn": "Favorable: 25 + 8 = 33. Total: 70. Probability = 33/70.",
+  "solutionUz": "Qulay holatlar: 25 + 8 = 33. Jami: 70. Ehtimol = 33/70."
+ },
+ "fit-11": {
+  "correct": "A",
+  "answer": "106.5",
+  "solutionEn": "Substitute x = 19: 3.5 · 19 + 40 = 106.5.",
+  "solutionUz": "x = 19 ni qo'ying: 3.5 · 19 + 40 = 106.5."
+ },
+ "fit-12": {
+  "correct": "A",
+  "answer": "60",
+  "solutionEn": "Substitute x = 10: 3.5 · 10 + 25 = 60.",
+  "solutionUz": "x = 10 ni qo'ying: 3.5 · 10 + 25 = 60."
+ },
+ "fit-13": {
+  "correct": "C",
+  "answer": "77",
+  "solutionEn": "Substitute x = 8: 2.5 · 8 + 57 = 77.",
+  "solutionUz": "x = 8 ni qo'ying: 2.5 · 8 + 57 = 77."
+ },
+ "fit-14": {
+  "correct": "D",
+  "answer": "59.8",
+  "solutionEn": "Substitute x = 24: 1.2 · 24 + 31 = 59.8.",
+  "solutionUz": "x = 24 ni qo'ying: 1.2 · 24 + 31 = 59.8."
+ },
+ "fit-15": {
+  "correct": "C",
+  "answer": "85",
+  "solutionEn": "Substitute x = 26: 1.5 · 26 + 46 = 85.",
+  "solutionUz": "x = 26 ni qo'ying: 1.5 · 26 + 46 = 85."
+ },
+ "fit-16": {
+  "correct": "B",
+  "answer": "84.5",
+  "solutionEn": "Substitute x = 25: 2.5 · 25 + 22 = 84.5.",
+  "solutionUz": "x = 25 ni qo'ying: 2.5 · 25 + 22 = 84.5."
+ },
+ "fit-21": {
+  "correct": "C",
+  "answer": "45.5",
+  "solutionEn": "Substitute x = 17: 1.5 · 17 + 20 = 45.5.",
+  "solutionUz": "x = 17 ni qo'ying: 1.5 · 17 + 20 = 45.5."
+ },
+ "fit-22": {
+  "correct": "C",
+  "answer": "78.5",
+  "solutionEn": "Substitute x = 9: 2.5 · 9 + 56 = 78.5.",
+  "solutionUz": "x = 9 ni qo'ying: 2.5 · 9 + 56 = 78.5."
+ },
+ "fit-23": {
+  "correct": "A",
+  "answer": "84",
+  "solutionEn": "Substitute x = 28: 1.5 · 28 + 42 = 84.",
+  "solutionUz": "x = 28 ni qo'ying: 1.5 · 28 + 42 = 84."
+ },
+ "fit-24": {
+  "correct": "B",
+  "answer": "122",
+  "solutionEn": "Substitute x = 18: 3.5 · 18 + 59 = 122.",
+  "solutionUz": "x = 18 ni qo'ying: 3.5 · 18 + 59 = 122."
+ },
+ "fit-25": {
+  "correct": "B",
+  "answer": "162",
+  "solutionEn": "Substitute x = 24: 4.5 · 24 + 54 = 162.",
+  "solutionUz": "x = 24 ni qo'ying: 4.5 · 24 + 54 = 162."
+ },
+ "fit-26": {
+  "correct": "B",
+  "answer": "168.5",
+  "solutionEn": "Substitute x = 27: 3.5 · 27 + 74 = 168.5.",
+  "solutionUz": "x = 27 ni qo'ying: 3.5 · 27 + 74 = 168.5."
+ },
+ "fit-31": {
+  "correct": "B",
+  "answer": "Each additional hour of study is associated with a score about 2.5 points higher.",
+  "solutionEn": "The slope 2.5 is the predicted change in y for each 1-unit increase in x. A line of fit describes a trend, not every student.",
+  "solutionUz": "Qiyalik 2.5 — x 1 birlikka oshganda y ning bashorat qilingan o'zgarishi. Moslik chizig'i umumiy tendensiyani ko'rsatadi, har bir o'quvchini emas."
+ },
+ "fit-32": {
+  "correct": "D",
+  "answer": "Each additional hour of study is associated with a score about 2.5 points higher.",
+  "solutionEn": "The slope 2.5 is the predicted change in y for each 1-unit increase in x. A line of fit describes a trend, not every student.",
+  "solutionUz": "Qiyalik 2.5 — x 1 birlikka oshganda y ning bashorat qilingan o'zgarishi. Moslik chizig'i umumiy tendensiyani ko'rsatadi, har bir o'quvchini emas."
+ },
+ "fit-33": {
+  "correct": "B",
+  "answer": "Each additional hour of study is associated with a score about 1.5 points higher.",
+  "solutionEn": "The slope 1.5 is the predicted change in y for each 1-unit increase in x. A line of fit describes a trend, not every student.",
+  "solutionUz": "Qiyalik 1.5 — x 1 birlikka oshganda y ning bashorat qilingan o'zgarishi. Moslik chizig'i umumiy tendensiyani ko'rsatadi, har bir o'quvchini emas."
+ },
+ "fit-34": {
+  "correct": "C",
+  "answer": "Each additional hour of study is associated with a score about 4.5 points higher.",
+  "solutionEn": "The slope 4.5 is the predicted change in y for each 1-unit increase in x. A line of fit describes a trend, not every student.",
+  "solutionUz": "Qiyalik 4.5 — x 1 birlikka oshganda y ning bashorat qilingan o'zgarishi. Moslik chizig'i umumiy tendensiyani ko'rsatadi, har bir o'quvchini emas."
+ },
+ "fit-35": {
+  "correct": "B",
+  "answer": "Each additional hour of study is associated with a score about 1.2 points higher.",
+  "solutionEn": "The slope 1.2 is the predicted change in y for each 1-unit increase in x. A line of fit describes a trend, not every student.",
+  "solutionUz": "Qiyalik 1.2 — x 1 birlikka oshganda y ning bashorat qilingan o'zgarishi. Moslik chizig'i umumiy tendensiyani ko'rsatadi, har bir o'quvchini emas."
+ },
+ "fit-36": {
+  "correct": "D",
+  "answer": "Each additional hour of study is associated with a score about 3.5 points higher.",
+  "solutionEn": "The slope 3.5 is the predicted change in y for each 1-unit increase in x. A line of fit describes a trend, not every student.",
+  "solutionUz": "Qiyalik 3.5 — x 1 birlikka oshganda y ning bashorat qilingan o'zgarishi. Moslik chizig'i umumiy tendensiyani ko'rsatadi, har bir o'quvchini emas."
+ },
+ "margin-11": {
+  "correct": "B",
+  "answer": "Between 35% and 45% of all voters in the city support the proposal.",
+  "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 40 ± 5, that is 35% to 45%. In the sample itself the share is exactly 40%.",
+  "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 40 ± 5, ya'ni 35% dan 45% gacha. Tanlanmaning o'zida ulush aynan 40%."
+ },
+ "margin-12": {
+  "correct": "C",
+  "answer": "Between 56% and 62% of all voters in the city support the proposal.",
+  "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 59 ± 3, that is 56% to 62%. In the sample itself the share is exactly 59%.",
+  "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 59 ± 3, ya'ni 56% dan 62% gacha. Tanlanmaning o'zida ulush aynan 59%."
+ },
+ "margin-13": {
+  "correct": "A",
+  "answer": "Between 34% and 44% of all voters in the city support the proposal.",
+  "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 39 ± 5, that is 34% to 44%. In the sample itself the share is exactly 39%.",
+  "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 39 ± 5, ya'ni 34% dan 44% gacha. Tanlanmaning o'zida ulush aynan 39%."
+ },
+ "margin-14": {
+  "correct": "A",
+  "answer": "Between 57% and 67% of all voters in the city support the proposal.",
+  "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 62 ± 5, that is 57% to 67%. In the sample itself the share is exactly 62%.",
+  "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 62 ± 5, ya'ni 57% dan 67% gacha. Tanlanmaning o'zida ulush aynan 62%."
+ },
+ "margin-15": {
+  "correct": "D",
+  "answer": "Between 52% and 62% of all voters in the city support the proposal.",
+  "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 57 ± 5, that is 52% to 62%. In the sample itself the share is exactly 57%.",
+  "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 57 ± 5, ya'ni 52% dan 62% gacha. Tanlanmaning o'zida ulush aynan 57%."
+ },
+ "margin-16": {
+  "correct": "A",
+  "answer": "Between 52% and 56% of all voters in the city support the proposal.",
+  "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 54 ± 2, that is 52% to 56%. In the sample itself the share is exactly 54%.",
+  "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 54 ± 2, ya'ni 52% dan 56% gacha. Tanlanmaning o'zida ulush aynan 54%."
+ },
+ "margin-21": {
+  "correct": "D",
+  "answer": "Between 35% and 43% of all voters in the city support the proposal.",
+  "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 39 ± 4, that is 35% to 43%. In the sample itself the share is exactly 39%.",
+  "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 39 ± 4, ya'ni 35% dan 43% gacha. Tanlanmaning o'zida ulush aynan 39%."
+ },
+ "margin-22": {
+  "correct": "A",
+  "answer": "Between 49% and 57% of all voters in the city support the proposal.",
+  "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 53 ± 4, that is 49% to 57%. In the sample itself the share is exactly 53%.",
+  "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 53 ± 4, ya'ni 49% dan 57% gacha. Tanlanmaning o'zida ulush aynan 53%."
+ },
+ "margin-23": {
+  "correct": "C",
+  "answer": "Between 38% and 46% of all voters in the city support the proposal.",
+  "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 42 ± 4, that is 38% to 46%. In the sample itself the share is exactly 42%.",
+  "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 42 ± 4, ya'ni 38% dan 46% gacha. Tanlanmaning o'zida ulush aynan 42%."
+ },
+ "margin-24": {
+  "correct": "C",
+  "answer": "Between 53% and 61% of all voters in the city support the proposal.",
+  "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 57 ± 4, that is 53% to 61%. In the sample itself the share is exactly 57%.",
+  "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 57 ± 4, ya'ni 53% dan 61% gacha. Tanlanmaning o'zida ulush aynan 57%."
+ },
+ "margin-25": {
+  "correct": "C",
+  "answer": "Between 55% and 65% of all voters in the city support the proposal.",
+  "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 60 ± 5, that is 55% to 65%. In the sample itself the share is exactly 60%.",
+  "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 60 ± 5, ya'ni 55% dan 65% gacha. Tanlanmaning o'zida ulush aynan 60%."
+ },
+ "margin-26": {
+  "correct": "D",
+  "answer": "Between 35% and 43% of all voters in the city support the proposal.",
+  "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 39 ± 4, that is 35% to 43%. In the sample itself the share is exactly 39%.",
+  "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 39 ± 4, ya'ni 35% dan 43% gacha. Tanlanmaning o'zida ulush aynan 39%."
+ },
+ "margin-31": {
+  "correct": "B",
+  "answer": "Between 50% and 56% of all voters in the city support the proposal.",
+  "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 53 ± 3, that is 50% to 56%. In the sample itself the share is exactly 53%.",
+  "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 53 ± 3, ya'ni 50% dan 56% gacha. Tanlanmaning o'zida ulush aynan 53%."
+ },
+ "margin-32": {
+  "correct": "A",
+  "answer": "Between 57% and 63% of all voters in the city support the proposal.",
+  "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 60 ± 3, that is 57% to 63%. In the sample itself the share is exactly 60%.",
+  "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 60 ± 3, ya'ni 57% dan 63% gacha. Tanlanmaning o'zida ulush aynan 60%."
+ },
+ "margin-33": {
+  "correct": "B",
+  "answer": "Between 46% and 52% of all voters in the city support the proposal.",
+  "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 49 ± 3, that is 46% to 52%. In the sample itself the share is exactly 49%.",
+  "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 49 ± 3, ya'ni 46% dan 52% gacha. Tanlanmaning o'zida ulush aynan 49%."
+ },
+ "margin-34": {
+  "correct": "A",
+  "answer": "Between 39% and 47% of all voters in the city support the proposal.",
+  "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 43 ± 4, that is 39% to 47%. In the sample itself the share is exactly 43%.",
+  "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 43 ± 4, ya'ni 39% dan 47% gacha. Tanlanmaning o'zida ulush aynan 43%."
+ },
+ "margin-35": {
+  "correct": "A",
+  "answer": "Between 40% and 46% of all voters in the city support the proposal.",
+  "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 43 ± 3, that is 40% to 46%. In the sample itself the share is exactly 43%.",
+  "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 43 ± 3, ya'ni 40% dan 46% gacha. Tanlanmaning o'zida ulush aynan 43%."
+ },
+ "margin-36": {
+  "correct": "D",
+  "answer": "Between 52% and 60% of all voters in the city support the proposal.",
+  "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 56 ± 4, that is 52% to 60%. In the sample itself the share is exactly 56%.",
+  "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 56 ± 4, ya'ni 52% dan 60% gacha. Tanlanmaning o'zida ulush aynan 56%."
+ },
+ "pythag-11": {
+  "correct": "C",
+  "answer": "5",
+  "solutionEn": "c² = 3² + 4² = 25, so c = 5.",
+  "solutionUz": "c² = 3² + 4² = 25, demak c = 5."
+ },
+ "pythag-12": {
+  "correct": "A",
+  "answer": "25",
+  "solutionEn": "c² = 7² + 24² = 625, so c = 25.",
+  "solutionUz": "c² = 7² + 24² = 625, demak c = 25."
+ },
+ "pythag-13": {
+  "correct": "C",
+  "answer": "26",
+  "solutionEn": "c² = 10² + 24² = 676, so c = 26.",
+  "solutionUz": "c² = 10² + 24² = 676, demak c = 26."
+ },
+ "pythag-14": {
+  "correct": "C",
+  "answer": "13",
+  "solutionEn": "c² = 5² + 12² = 169, so c = 13.",
+  "solutionUz": "c² = 5² + 12² = 169, demak c = 13."
+ },
+ "pythag-15": {
+  "correct": "A",
+  "answer": "17",
+  "solutionEn": "c² = 8² + 15² = 289, so c = 17.",
+  "solutionUz": "c² = 8² + 15² = 289, demak c = 17."
+ },
+ "pythag-16": {
+  "correct": "B",
+  "answer": "10",
+  "solutionEn": "c² = 6² + 8² = 100, so c = 10.",
+  "solutionUz": "c² = 6² + 8² = 100, demak c = 10."
+ },
+ "pythag-21": {
+  "correct": "D",
+  "answer": "21",
+  "solutionEn": "b² = 29² − 20² = 441, so b = 21.",
+  "solutionUz": "b² = 29² − 20² = 441, demak b = 21."
+ },
+ "pythag-22": {
+  "correct": "B",
+  "answer": "24",
+  "solutionEn": "b² = 26² − 10² = 576, so b = 24.",
+  "solutionUz": "b² = 26² − 10² = 576, demak b = 24."
+ },
+ "pythag-23": {
+  "correct": "D",
+  "answer": "24",
+  "solutionEn": "b² = 25² − 7² = 576, so b = 24.",
+  "solutionUz": "b² = 25² − 7² = 576, demak b = 24."
+ },
+ "pythag-24": {
+  "correct": "D",
+  "answer": "36",
+  "solutionEn": "b² = 39² − 15² = 1296, so b = 36.",
+  "solutionUz": "b² = 39² − 15² = 1296, demak b = 36."
+ },
+ "pythag-25": {
+  "correct": "D",
+  "answer": "8",
+  "solutionEn": "b² = 10² − 6² = 64, so b = 8.",
+  "solutionUz": "b² = 10² − 6² = 64, demak b = 8."
+ },
+ "pythag-26": {
+  "correct": "A",
+  "answer": "12",
+  "solutionEn": "b² = 13² − 5² = 144, so b = 12.",
+  "solutionUz": "b² = 13² − 5² = 144, demak b = 12."
+ },
+ "pythag-31": {
+  "correct": "D",
+  "answer": "8√3",
+  "solutionEn": "The short leg is half the hypotenuse, 8; the long leg is short leg · √3 = 8√3.",
+  "solutionUz": "Qisqa katet gipotenuzaning yarmi, 8; uzun katet = qisqa katet · √3 = 8√3."
+ },
+ "pythag-32": {
+  "correct": "D",
+  "answer": "9√2",
+  "solutionEn": "In a 45°-45°-90° triangle the hypotenuse is leg · √2 = 9√2.",
+  "solutionUz": "45°-45°-90° uchburchakda gipotenuza = katet · √2 = 9√2."
+ },
+ "pythag-33": {
+  "correct": "D",
+  "answer": "3√2",
+  "solutionEn": "In a 45°-45°-90° triangle the hypotenuse is leg · √2 = 3√2.",
+  "solutionUz": "45°-45°-90° uchburchakda gipotenuza = katet · √2 = 3√2."
+ },
+ "pythag-34": {
+  "correct": "D",
+  "answer": "7√3",
+  "solutionEn": "The short leg is half the hypotenuse, 7; the long leg is short leg · √3 = 7√3.",
+  "solutionUz": "Qisqa katet gipotenuzaning yarmi, 7; uzun katet = qisqa katet · √3 = 7√3."
+ },
+ "pythag-35": {
+  "correct": "B",
+  "answer": "4√3",
+  "solutionEn": "The short leg is half the hypotenuse, 4; the long leg is short leg · √3 = 4√3.",
+  "solutionUz": "Qisqa katet gipotenuzaning yarmi, 4; uzun katet = qisqa katet · √3 = 4√3."
+ },
+ "pythag-36": {
+  "correct": "D",
+  "answer": "7√2",
+  "solutionEn": "In a 45°-45°-90° triangle the hypotenuse is leg · √2 = 7√2.",
+  "solutionUz": "45°-45°-90° uchburchakda gipotenuza = katet · √2 = 7√2."
+ },
+ "similar-11": {
+  "correct": "C",
+  "answer": "15",
+  "solutionEn": "Scale factor = DE/AB = 24/8 = 3. EF = 5 · 3 = 15.",
+  "solutionUz": "O'xshashlik koeffitsienti = DE/AB = 24/8 = 3. EF = 5 · 3 = 15."
+ },
+ "similar-12": {
+  "correct": "A",
+  "answer": "55",
+  "solutionEn": "Scale factor = DE/AB = 40/8 = 5. EF = 11 · 5 = 55.",
+  "solutionUz": "O'xshashlik koeffitsienti = DE/AB = 40/8 = 5. EF = 11 · 5 = 55."
+ },
+ "similar-13": {
+  "correct": "B",
+  "answer": "14",
+  "solutionEn": "Scale factor = DE/AB = 12/6 = 2. EF = 7 · 2 = 14.",
+  "solutionUz": "O'xshashlik koeffitsienti = DE/AB = 12/6 = 2. EF = 7 · 2 = 14."
+ },
+ "similar-14": {
+  "correct": "D",
+  "answer": "45",
+  "solutionEn": "Scale factor = DE/AB = 20/4 = 5. EF = 9 · 5 = 45.",
+  "solutionUz": "O'xshashlik koeffitsienti = DE/AB = 20/4 = 5. EF = 9 · 5 = 45."
+ },
+ "similar-15": {
+  "correct": "A",
+  "answer": "36",
+  "solutionEn": "Scale factor = DE/AB = 12/3 = 4. EF = 9 · 4 = 36.",
+  "solutionUz": "O'xshashlik koeffitsienti = DE/AB = 12/3 = 4. EF = 9 · 4 = 36."
+ },
+ "similar-16": {
+  "correct": "C",
+  "answer": "24",
+  "solutionEn": "Scale factor = DE/AB = 12/4 = 3. EF = 8 · 3 = 24.",
+  "solutionUz": "O'xshashlik koeffitsienti = DE/AB = 12/4 = 3. EF = 8 · 3 = 24."
+ },
+ "similar-21": {
+  "correct": "D",
+  "answer": "36",
+  "solutionEn": "Scale factor = DE/AB = 15/5 = 3. EF = 12 · 3 = 36.",
+  "solutionUz": "O'xshashlik koeffitsienti = DE/AB = 15/5 = 3. EF = 12 · 3 = 36."
+ },
+ "similar-22": {
+  "correct": "D",
+  "answer": "24",
+  "solutionEn": "Scale factor = DE/AB = 10/5 = 2. EF = 12 · 2 = 24.",
+  "solutionUz": "O'xshashlik koeffitsienti = DE/AB = 10/5 = 2. EF = 12 · 2 = 24."
+ },
+ "similar-23": {
+  "correct": "D",
+  "answer": "45",
+  "solutionEn": "Scale factor = DE/AB = 15/3 = 5. EF = 9 · 5 = 45.",
+  "solutionUz": "O'xshashlik koeffitsienti = DE/AB = 15/3 = 5. EF = 9 · 5 = 45."
+ },
+ "similar-24": {
+  "correct": "B",
+  "answer": "15",
+  "solutionEn": "Scale factor = DE/AB = 12/4 = 3. EF = 5 · 3 = 15.",
+  "solutionUz": "O'xshashlik koeffitsienti = DE/AB = 12/4 = 3. EF = 5 · 3 = 15."
+ },
+ "similar-25": {
+  "correct": "A",
+  "answer": "10",
+  "solutionEn": "Scale factor = DE/AB = 15/6 = 5/2. EF = 4 · 5/2 = 10.",
+  "solutionUz": "O'xshashlik koeffitsienti = DE/AB = 15/6 = 5/2. EF = 4 · 5/2 = 10."
+ },
+ "similar-26": {
+  "correct": "D",
+  "answer": "33",
+  "solutionEn": "Scale factor = DE/AB = 27/9 = 3. EF = 11 · 3 = 33.",
+  "solutionUz": "O'xshashlik koeffitsienti = DE/AB = 27/9 = 3. EF = 11 · 3 = 33."
+ },
+ "similar-31": {
+  "correct": "B",
+  "answer": "70",
+  "solutionEn": "Areas scale by the square of the factor: 35/2 · 2² = 70.",
+  "solutionUz": "Yuzlar koeffitsientning kvadratiga ko'payadi: 35/2 · 2² = 70."
+ },
+ "similar-32": {
+  "correct": "A",
+  "answer": "90",
+  "solutionEn": "Areas scale by the square of the factor: 40 · 3/2² = 90.",
+  "solutionUz": "Yuzlar koeffitsientning kvadratiga ko'payadi: 40 · 3/2² = 90."
+ },
+ "similar-33": {
+  "correct": "C",
+  "answer": "48",
+  "solutionEn": "Areas scale by the square of the factor: 12 · 2² = 48.",
+  "solutionUz": "Yuzlar koeffitsientning kvadratiga ko'payadi: 12 · 2² = 48."
+ },
+ "similar-34": {
+  "correct": "C",
+  "answer": "84",
+  "solutionEn": "Areas scale by the square of the factor: 21 · 2² = 84.",
+  "solutionUz": "Yuzlar koeffitsientning kvadratiga ko'payadi: 21 · 2² = 84."
+ },
+ "similar-35": {
+  "correct": "C",
+  "answer": "225",
+  "solutionEn": "Areas scale by the square of the factor: 25 · 3² = 225.",
+  "solutionUz": "Yuzlar koeffitsientning kvadratiga ko'payadi: 25 · 3² = 225."
+ },
+ "similar-36": {
+  "correct": "B",
+  "answer": "300",
+  "solutionEn": "Areas scale by the square of the factor: 12 · 5² = 300.",
+  "solutionUz": "Yuzlar koeffitsientning kvadratiga ko'payadi: 12 · 5² = 300."
+ },
+ "trig-11": {
+  "correct": "A",
+  "answer": "7/24",
+  "solutionEn": "For angle A: opposite side BC = 7, adjacent side AC = 24, hypotenuse AB = 25. tan A = 7/24.",
+  "solutionUz": "A burchak uchun: qarama-qarshi tomon BC = 7, yopishgan tomon AC = 24, gipotenuza AB = 25. tan A = 7/24."
+ },
+ "trig-12": {
+  "correct": "B",
+  "answer": "15/17",
+  "solutionEn": "For angle A: opposite side BC = 8, adjacent side AC = 15, hypotenuse AB = 17. cos A = 15/17.",
+  "solutionUz": "A burchak uchun: qarama-qarshi tomon BC = 8, yopishgan tomon AC = 15, gipotenuza AB = 17. cos A = 15/17."
+ },
+ "trig-13": {
+  "correct": "A",
+  "answer": "24/25",
+  "solutionEn": "For angle A: opposite side BC = 7, adjacent side AC = 24, hypotenuse AB = 25. cos A = 24/25.",
+  "solutionUz": "A burchak uchun: qarama-qarshi tomon BC = 7, yopishgan tomon AC = 24, gipotenuza AB = 25. cos A = 24/25."
+ },
+ "trig-14": {
+  "correct": "C",
+  "answer": "8/15",
+  "solutionEn": "For angle A: opposite side BC = 8, adjacent side AC = 15, hypotenuse AB = 17. tan A = 8/15.",
+  "solutionUz": "A burchak uchun: qarama-qarshi tomon BC = 8, yopishgan tomon AC = 15, gipotenuza AB = 17. tan A = 8/15."
+ },
+ "trig-15": {
+  "correct": "B",
+  "answer": "3/5",
+  "solutionEn": "For angle A: opposite side BC = 3, adjacent side AC = 4, hypotenuse AB = 5. sin A = 3/5.",
+  "solutionUz": "A burchak uchun: qarama-qarshi tomon BC = 3, yopishgan tomon AC = 4, gipotenuza AB = 5. sin A = 3/5."
+ },
+ "trig-16": {
+  "correct": "C",
+  "answer": "5/12",
+  "solutionEn": "For angle A: opposite side BC = 5, adjacent side AC = 12, hypotenuse AB = 13. tan A = 5/12.",
+  "solutionUz": "A burchak uchun: qarama-qarshi tomon BC = 5, yopishgan tomon AC = 12, gipotenuza AB = 13. tan A = 5/12."
+ },
+ "trig-21": {
+  "correct": "B",
+  "answer": "8/17",
+  "solutionEn": "For angle A: opposite side BC = 8, adjacent side AC = 15, hypotenuse AB = 17. sin A = 8/17.",
+  "solutionUz": "A burchak uchun: qarama-qarshi tomon BC = 8, yopishgan tomon AC = 15, gipotenuza AB = 17. sin A = 8/17."
+ },
+ "trig-22": {
+  "correct": "D",
+  "answer": "12/13",
+  "solutionEn": "For angle A: opposite side BC = 5, adjacent side AC = 12, hypotenuse AB = 13. cos A = 12/13.",
+  "solutionUz": "A burchak uchun: qarama-qarshi tomon BC = 5, yopishgan tomon AC = 12, gipotenuza AB = 13. cos A = 12/13."
+ },
+ "trig-23": {
+  "correct": "B",
+  "answer": "5/13",
+  "solutionEn": "For angle A: opposite side BC = 5, adjacent side AC = 12, hypotenuse AB = 13. sin A = 5/13.",
+  "solutionUz": "A burchak uchun: qarama-qarshi tomon BC = 5, yopishgan tomon AC = 12, gipotenuza AB = 13. sin A = 5/13."
+ },
+ "trig-24": {
+  "correct": "B",
+  "answer": "7/25",
+  "solutionEn": "For angle A: opposite side BC = 7, adjacent side AC = 24, hypotenuse AB = 25. sin A = 7/25.",
+  "solutionUz": "A burchak uchun: qarama-qarshi tomon BC = 7, yopishgan tomon AC = 24, gipotenuza AB = 25. sin A = 7/25."
+ },
+ "trig-25": {
+  "correct": "A",
+  "answer": "3/4",
+  "solutionEn": "For angle A: opposite side BC = 3, adjacent side AC = 4, hypotenuse AB = 5. tan A = 3/4.",
+  "solutionUz": "A burchak uchun: qarama-qarshi tomon BC = 3, yopishgan tomon AC = 4, gipotenuza AB = 5. tan A = 3/4."
+ },
+ "trig-26": {
+  "correct": "D",
+  "answer": "4/5",
+  "solutionEn": "For angle A: opposite side BC = 3, adjacent side AC = 4, hypotenuse AB = 5. cos A = 4/5.",
+  "solutionUz": "A burchak uchun: qarama-qarshi tomon BC = 3, yopishgan tomon AC = 4, gipotenuza AB = 5. cos A = 4/5."
+ },
+ "trig-31": {
+  "correct": "D",
+  "answer": "8",
+  "solutionEn": "The acute angles of a right triangle add up to 90°: 9k + 18 = 90, so k = 8.",
+  "solutionUz": "To'g'ri burchakli uchburchakning o'tkir burchaklari yig'indisi 90°: 9k + 18 = 90, demak k = 8."
+ },
+ "trig-32": {
+  "correct": "A",
+  "answer": "18",
+  "solutionEn": "The acute angles of a right triangle add up to 90°: 4k + 18 = 90, so k = 18.",
+  "solutionUz": "To'g'ri burchakli uchburchakning o'tkir burchaklari yig'indisi 90°: 4k + 18 = 90, demak k = 18."
+ },
+ "trig-33": {
+  "correct": "C",
+  "answer": "13",
+  "solutionEn": "The acute angles of a right triangle add up to 90°: 7k − 1 = 90, so k = 13.",
+  "solutionUz": "To'g'ri burchakli uchburchakning o'tkir burchaklari yig'indisi 90°: 7k − 1 = 90, demak k = 13."
+ },
+ "trig-34": {
+  "correct": "C",
+  "answer": "14",
+  "solutionEn": "The acute angles of a right triangle add up to 90°: 6k + 6 = 90, so k = 14.",
+  "solutionUz": "To'g'ri burchakli uchburchakning o'tkir burchaklari yig'indisi 90°: 6k + 6 = 90, demak k = 14."
+ },
+ "trig-35": {
+  "correct": "C",
+  "answer": "8",
+  "solutionEn": "The acute angles of a right triangle add up to 90°: 9k + 18 = 90, so k = 8.",
+  "solutionUz": "To'g'ri burchakli uchburchakning o'tkir burchaklari yig'indisi 90°: 9k + 18 = 90, demak k = 8."
+ },
+ "trig-36": {
+  "correct": "B",
+  "answer": "9",
+  "solutionEn": "The acute angles of a right triangle add up to 90°: 7k + 27 = 90, so k = 9.",
+  "solutionUz": "To'g'ri burchakli uchburchakning o'tkir burchaklari yig'indisi 90°: 7k + 27 = 90, demak k = 9."
+ },
+ "circle-11": {
+  "correct": "C",
+  "answer": "81π",
+  "solutionEn": "Area = πr² = π · 9² = 81π.",
+  "solutionUz": "Yuz = πr² = π · 9² = 81π."
+ },
+ "circle-12": {
+  "correct": "C",
+  "answer": "16π",
+  "solutionEn": "Area = πr² = π · 4² = 16π.",
+  "solutionUz": "Yuz = πr² = π · 4² = 16π."
+ },
+ "circle-13": {
+  "correct": "A",
+  "answer": "49π",
+  "solutionEn": "Area = πr² = π · 7² = 49π.",
+  "solutionUz": "Yuz = πr² = π · 7² = 49π."
+ },
+ "circle-14": {
+  "correct": "C",
+  "answer": "9π",
+  "solutionEn": "Area = πr² = π · 3² = 9π.",
+  "solutionUz": "Yuz = πr² = π · 3² = 9π."
+ },
+ "circle-15": {
+  "correct": "B",
+  "answer": "64π",
+  "solutionEn": "Area = πr² = π · 8² = 64π.",
+  "solutionUz": "Yuz = πr² = π · 8² = 64π."
+ },
+ "circle-16": {
+  "correct": "B",
+  "answer": "36π",
+  "solutionEn": "Area = πr² = π · 6² = 36π.",
+  "solutionUz": "Yuz = πr² = π · 6² = 36π."
+ },
+ "circle-21": {
+  "correct": "C",
+  "answer": "3",
+  "solutionEn": "Complete the squares: (x − 1)² + (y + 5)² = 1 + 25 − 17 = 9. Radius = 3.",
+  "solutionUz": "To'liq kvadratga keltiring: (x − 1)² + (y + 5)² = 1 + 25 − 17 = 9. Radius = 3."
+ },
+ "circle-22": {
+  "correct": "A",
+  "answer": "3",
+  "solutionEn": "Complete the squares: (x − 4)² + (y + 5)² = 16 + 25 − 32 = 9. Radius = 3.",
+  "solutionUz": "To'liq kvadratga keltiring: (x − 4)² + (y + 5)² = 16 + 25 − 32 = 9. Radius = 3."
+ },
+ "circle-23": {
+  "correct": "B",
+  "answer": "2",
+  "solutionEn": "Complete the squares: (x + 2)² + (y + 4)² = 4 + 16 − 16 = 4. Radius = 2.",
+  "solutionUz": "To'liq kvadratga keltiring: (x + 2)² + (y + 4)² = 4 + 16 − 16 = 4. Radius = 2."
+ },
+ "circle-24": {
+  "correct": "C",
+  "answer": "3",
+  "solutionEn": "Complete the squares: (x + 5)² + (y + 1)² = 25 + 1 − 17 = 9. Radius = 3.",
+  "solutionUz": "To'liq kvadratga keltiring: (x + 5)² + (y + 1)² = 25 + 1 − 17 = 9. Radius = 3."
+ },
+ "circle-25": {
+  "correct": "D",
+  "answer": "2",
+  "solutionEn": "Complete the squares: (x + 3)² + (y − 1)² = 9 + 1 − 6 = 4. Radius = 2.",
+  "solutionUz": "To'liq kvadratga keltiring: (x + 3)² + (y − 1)² = 9 + 1 − 6 = 4. Radius = 2."
+ },
+ "circle-26": {
+  "correct": "D",
+  "answer": "2",
+  "solutionEn": "Complete the squares: (x + 1)² + (y + 6)² = 1 + 36 − 33 = 4. Radius = 2.",
+  "solutionUz": "To'liq kvadratga keltiring: (x + 1)² + (y + 6)² = 1 + 36 − 33 = 4. Radius = 2."
+ },
+ "circle-31": {
+  "correct": "C",
+  "answer": "5π",
+  "solutionEn": "The arc is 150/360 of the circumference: 150/360 · 2π · 6 = 5π.",
+  "solutionUz": "Yoy aylana uzunligining 150/360 qismi: 150/360 · 2π · 6 = 5π."
+ },
+ "circle-32": {
+  "correct": "C",
+  "answer": "π",
+  "solutionEn": "The arc is 45/360 of the circumference: 45/360 · 2π · 4 = π.",
+  "solutionUz": "Yoy aylana uzunligining 45/360 qismi: 45/360 · 2π · 4 = π."
+ },
+ "circle-33": {
+  "correct": "B",
+  "answer": "7π/2",
+  "solutionEn": "The arc is 90/360 of the circumference: 90/360 · 2π · 7 = 7π/2.",
+  "solutionUz": "Yoy aylana uzunligining 90/360 qismi: 90/360 · 2π · 7 = 7π/2."
+ },
+ "circle-34": {
+  "correct": "D",
+  "answer": "35π/6",
+  "solutionEn": "The arc is 150/360 of the circumference: 150/360 · 2π · 7 = 35π/6.",
+  "solutionUz": "Yoy aylana uzunligining 150/360 qismi: 150/360 · 2π · 7 = 35π/6."
+ },
+ "circle-35": {
+  "correct": "C",
+  "answer": "8π/3",
+  "solutionEn": "The arc is 60/360 of the circumference: 60/360 · 2π · 8 = 8π/3.",
+  "solutionUz": "Yoy aylana uzunligining 60/360 qismi: 60/360 · 2π · 8 = 8π/3."
+ },
+ "circle-36": {
+  "correct": "C",
+  "answer": "2π",
+  "solutionEn": "The arc is 72/360 of the circumference: 72/360 · 2π · 5 = 2π.",
+  "solutionUz": "Yoy aylana uzunligining 72/360 qismi: 72/360 · 2π · 5 = 2π."
+ },
+ "angles-11": {
+  "correct": "D",
+  "answer": "38",
+  "solutionEn": "Angles on a line add up to 180°: 4x + 28 = 180, so x = 38.",
+  "solutionUz": "To'g'ri chiziqdagi burchaklar yig'indisi 180°: 4x + 28 = 180, demak x = 38."
+ },
+ "angles-12": {
+  "correct": "C",
+  "answer": "43",
+  "solutionEn": "Angles on a line add up to 180°: 4x + 8 = 180, so x = 43.",
+  "solutionUz": "To'g'ri chiziqdagi burchaklar yig'indisi 180°: 4x + 8 = 180, demak x = 43."
+ },
+ "angles-13": {
+  "correct": "B",
+  "answer": "35",
+  "solutionEn": "Angles on a line add up to 180°: 5x + 5 = 180, so x = 35.",
+  "solutionUz": "To'g'ri chiziqdagi burchaklar yig'indisi 180°: 5x + 5 = 180, demak x = 35."
+ },
+ "angles-14": {
+  "correct": "A",
+  "answer": "19",
+  "solutionEn": "Angles on a line add up to 180°: 9x + 9 = 180, so x = 19.",
+  "solutionUz": "To'g'ri chiziqdagi burchaklar yig'indisi 180°: 9x + 9 = 180, demak x = 19."
+ },
+ "angles-15": {
+  "correct": "B",
+  "answer": "24",
+  "solutionEn": "Angles on a line add up to 180°: 7x + 12 = 180, so x = 24.",
+  "solutionUz": "To'g'ri chiziqdagi burchaklar yig'indisi 180°: 7x + 12 = 180, demak x = 24."
+ },
+ "angles-16": {
+  "correct": "D",
+  "answer": "21",
+  "solutionEn": "Angles on a line add up to 180°: 7x + 33 = 180, so x = 21.",
+  "solutionUz": "To'g'ri chiziqdagi burchaklar yig'indisi 180°: 7x + 33 = 180, demak x = 21."
+ },
+ "angles-21": {
+  "correct": "D",
+  "answer": "79",
+  "solutionEn": "Alternate interior angles are equal: 6x + 1 = 4x + 27, so x = 13 and each angle is 79°.",
+  "solutionUz": "Ichki almashinuvchi burchaklar teng: 6x + 1 = 4x + 27, demak x = 13 va har bir burchak 79°."
+ },
+ "angles-22": {
+  "correct": "B",
+  "answer": "38",
+  "solutionEn": "Alternate interior angles are equal: 4x − 6 = 2x + 16, so x = 11 and each angle is 38°.",
+  "solutionUz": "Ichki almashinuvchi burchaklar teng: 4x − 6 = 2x + 16, demak x = 11 va har bir burchak 38°."
+ },
+ "angles-23": {
+  "correct": "C",
+  "answer": "22",
+  "solutionEn": "Alternate interior angles are equal: 6x + 10 = 5x + 12, so x = 2 and each angle is 22°.",
+  "solutionUz": "Ichki almashinuvchi burchaklar teng: 6x + 10 = 5x + 12, demak x = 2 va har bir burchak 22°."
+ },
+ "angles-24": {
+  "correct": "C",
+  "answer": "100",
+  "solutionEn": "Alternate interior angles are equal: 3x + 37 = 5x − 5, so x = 21 and each angle is 100°.",
+  "solutionUz": "Ichki almashinuvchi burchaklar teng: 3x + 37 = 5x − 5, demak x = 21 va har bir burchak 100°."
+ },
+ "angles-25": {
+  "correct": "B",
+  "answer": "20",
+  "solutionEn": "Alternate interior angles are equal: 2x + 8 = 3x + 2, so x = 6 and each angle is 20°.",
+  "solutionUz": "Ichki almashinuvchi burchaklar teng: 2x + 8 = 3x + 2, demak x = 6 va har bir burchak 20°."
+ },
+ "angles-26": {
+  "correct": "D",
+  "answer": "40",
+  "solutionEn": "Alternate interior angles are equal: 4x + 8 = 2x + 24, so x = 8 and each angle is 40°.",
+  "solutionUz": "Ichki almashinuvchi burchaklar teng: 4x + 8 = 2x + 24, demak x = 8 va har bir burchak 40°."
+ },
+ "angles-31": {
+  "correct": "C",
+  "answer": "48",
+  "solutionEn": "Alternate interior angles are equal: 3x + 39 = 5x + 33, so x = 3 and each angle is 48°.",
+  "solutionUz": "Ichki almashinuvchi burchaklar teng: 3x + 39 = 5x + 33, demak x = 3 va har bir burchak 48°."
+ },
+ "angles-32": {
+  "correct": "A",
+  "answer": "66",
+  "solutionEn": "Alternate interior angles are equal: 2x + 40 = 4x + 14, so x = 13 and each angle is 66°.",
+  "solutionUz": "Ichki almashinuvchi burchaklar teng: 2x + 40 = 4x + 14, demak x = 13 va har bir burchak 66°."
+ },
+ "angles-33": {
+  "correct": "A",
+  "answer": "93",
+  "solutionEn": "Alternate interior angles are equal: 5x + 18 = 6x + 3, so x = 15 and each angle is 93°.",
+  "solutionUz": "Ichki almashinuvchi burchaklar teng: 5x + 18 = 6x + 3, demak x = 15 va har bir burchak 93°."
+ },
+ "angles-34": {
+  "correct": "C",
+  "answer": "39",
+  "solutionEn": "Alternate interior angles are equal: 3x + 27 = 6x + 15, so x = 4 and each angle is 39°.",
+  "solutionUz": "Ichki almashinuvchi burchaklar teng: 3x + 27 = 6x + 15, demak x = 4 va har bir burchak 39°."
+ },
+ "angles-35": {
+  "correct": "D",
+  "answer": "41",
+  "solutionEn": "Alternate interior angles are equal: 5x − 4 = 2x + 23, so x = 9 and each angle is 41°.",
+  "solutionUz": "Ichki almashinuvchi burchaklar teng: 5x − 4 = 2x + 23, demak x = 9 va har bir burchak 41°."
+ },
+ "angles-36": {
+  "correct": "C",
+  "answer": "36",
+  "solutionEn": "Alternate interior angles are equal: 6x + 24 = 3x + 30, so x = 2 and each angle is 36°.",
+  "solutionUz": "Ichki almashinuvchi burchaklar teng: 6x + 24 = 3x + 30, demak x = 2 va har bir burchak 36°."
+ },
+ "volume-11": {
+  "correct": "B",
+  "answer": "7",
+  "solutionEn": "V = lwh, so h = 280/(5 · 8) = 7.",
+  "solutionUz": "V = lwh, demak h = 280/(5 · 8) = 7."
+ },
+ "volume-12": {
+  "correct": "D",
+  "answer": "3",
+  "solutionEn": "V = lwh, so h = 72/(4 · 6) = 3.",
+  "solutionUz": "V = lwh, demak h = 72/(4 · 6) = 3."
+ },
+ "volume-13": {
+  "correct": "C",
+  "answer": "7",
+  "solutionEn": "V = lwh, so h = 63/(3 · 3) = 7.",
+  "solutionUz": "V = lwh, demak h = 63/(3 · 3) = 7."
+ },
+ "volume-14": {
+  "correct": "B",
+  "answer": "3",
+  "solutionEn": "V = lwh, so h = 36/(6 · 2) = 3.",
+  "solutionUz": "V = lwh, demak h = 36/(6 · 2) = 3."
+ },
+ "volume-15": {
+  "correct": "B",
+  "answer": "3",
+  "solutionEn": "V = lwh, so h = 192/(8 · 8) = 3.",
+  "solutionUz": "V = lwh, demak h = 192/(8 · 8) = 3."
+ },
+ "volume-16": {
+  "correct": "A",
+  "answer": "3",
+  "solutionEn": "V = lwh, so h = 135/(5 · 9) = 3.",
+  "solutionUz": "V = lwh, demak h = 135/(5 · 9) = 3."
+ },
+ "volume-21": {
+  "correct": "B",
+  "answer": "144π",
+  "solutionEn": "V = πr²h = π · 4² · 9 = 144π.",
+  "solutionUz": "V = πr²h = π · 4² · 9 = 144π."
+ },
+ "volume-22": {
+  "correct": "C",
+  "answer": "175π",
+  "solutionEn": "V = πr²h = π · 5² · 7 = 175π.",
+  "solutionUz": "V = πr²h = π · 5² · 7 = 175π."
+ },
+ "volume-23": {
+  "correct": "C",
+  "answer": "250π",
+  "solutionEn": "V = πr²h = π · 5² · 10 = 250π.",
+  "solutionUz": "V = πr²h = π · 5² · 10 = 250π."
+ },
+ "volume-24": {
+  "correct": "B",
+  "answer": "36π",
+  "solutionEn": "V = πr²h = π · 3² · 4 = 36π.",
+  "solutionUz": "V = πr²h = π · 3² · 4 = 36π."
+ },
+ "volume-25": {
+  "correct": "B",
+  "answer": "150π",
+  "solutionEn": "V = πr²h = π · 5² · 6 = 150π.",
+  "solutionUz": "V = πr²h = π · 5² · 6 = 150π."
+ },
+ "volume-26": {
+  "correct": "C",
+  "answer": "32π",
+  "solutionEn": "V = πr²h = π · 2² · 8 = 32π.",
+  "solutionUz": "V = πr²h = π · 2² · 8 = 32π."
+ },
+ "volume-31": {
+  "correct": "C",
+  "answer": "32π",
+  "solutionEn": "Cylinder: π · 2² · 12 = 48π. Cone: one third of that, 16π. Difference: 32π.",
+  "solutionUz": "Silindr: π · 2² · 12 = 48π. Konus: uning uchdan biri, 16π. Farq: 32π."
+ },
+ "volume-32": {
+  "correct": "D",
+  "answer": "128π",
+  "solutionEn": "Cylinder: π · 4² · 12 = 192π. Cone: one third of that, 64π. Difference: 128π.",
+  "solutionUz": "Silindr: π · 4² · 12 = 192π. Konus: uning uchdan biri, 64π. Farq: 128π."
+ },
+ "volume-33": {
+  "correct": "A",
+  "answer": "72π",
+  "solutionEn": "Cylinder: π · 6² · 3 = 108π. Cone: one third of that, 36π. Difference: 72π.",
+  "solutionUz": "Silindr: π · 6² · 3 = 108π. Konus: uning uchdan biri, 36π. Farq: 72π."
+ },
+ "volume-34": {
+  "correct": "D",
+  "answer": "18π",
+  "solutionEn": "Cylinder: π · 3² · 3 = 27π. Cone: one third of that, 9π. Difference: 18π.",
+  "solutionUz": "Silindr: π · 3² · 3 = 27π. Konus: uning uchdan biri, 9π. Farq: 18π."
+ },
+ "volume-35": {
+  "correct": "A",
+  "answer": "72π",
+  "solutionEn": "Cylinder: π · 3² · 12 = 108π. Cone: one third of that, 36π. Difference: 72π.",
+  "solutionUz": "Silindr: π · 3² · 12 = 108π. Konus: uning uchdan biri, 36π. Farq: 72π."
+ },
+ "volume-36": {
+  "correct": "D",
+  "answer": "8π",
+  "solutionEn": "Cylinder: π · 2² · 3 = 12π. Cone: one third of that, 4π. Difference: 8π.",
+  "solutionUz": "Silindr: π · 2² · 3 = 12π. Konus: uning uchdan biri, 4π. Farq: 8π."
+ }
+}

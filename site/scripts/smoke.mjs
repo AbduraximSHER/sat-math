@@ -50,6 +50,7 @@ await expectPage("/dars/9.9", 404);
 await expectPage("/mini", 200, "Mini-test");
 await expectPage("/mashq?dars=1.9", 200, "Mashq rejimi");
 await expectPage("/natijam", 200, "Natijalarim");
+await expectPage("/mashq/sat", 200, "SAT uslubida");
 await expectPage("/test", 200, "To'liq amaliy test");
 await expectPage("/test/1", 200, "1-variant");
 await expectPage("/test/9", 404);
@@ -107,6 +108,15 @@ await expectJson("exam: route step sends no answers", { path: "/api/exam", metho
 );
 await expectJson("exam: finish grades both modules", { path: "/api/exam", method: "POST", body: { form: 1, step: "finish", m1: {}, m2: {} } }, (r, d) =>
   r.ok && Object.keys(d?.results ?? {}).length === 44 && d?.score?.point === 200 ? null : `got ${r.status} ${JSON.stringify(d).slice(0, 200)}`,
+);
+await expectJson("sat: topic without answers", { path: "/api/sat?topic=slope" }, (r, d) =>
+  r.ok && d?.items?.length === 18 && !JSON.stringify(d).includes("solutionEn") && !JSON.stringify(d).includes('"correct"') ? null : `got ${r.status}`,
+);
+await expectJson("sat: check a choice", { path: "/api/sat", method: "POST", body: { id: "slope-11", choice: "A" } }, (r, d) =>
+  r.ok && ["correct", "incorrect"].includes(d?.result) && /^[A-D]$/.test(d?.correct) && typeof d?.solutionUz === "string" ? null : `got ${r.status} ${JSON.stringify(d)}`,
+);
+await expectJson("sat: rejects a bad choice", { path: "/api/sat", method: "POST", body: { id: "slope-11", choice: "E" } }, (r) =>
+  r.status === 400 ? null : `got ${r.status}`,
 );
 await expectJson("teacher: status", { path: "/api/teacher" }, (r, d) =>
   r.ok && typeof d?.required === "boolean" ? null : `got ${r.status}`,

@@ -683,9 +683,9 @@ def main() -> int:
     from guide.export_site import export_site
 
     export_site(render_figures=False, bank=bank)
-    from guide.exam import write_exams
+    from guide.exam import write_exams, write_practice
 
-    for path in write_exams():
+    for path in (*write_exams(), *write_practice()):
         print(f"Wrote {path}")
     print(f"Wrote {DIST / 'SAT-Math-Teacher-Guide.docx'}")
     for name in dict.fromkeys(UNIT_FILES.values()):

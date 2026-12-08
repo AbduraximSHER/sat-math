@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { PracticeTabs } from "@/components/practice-tabs";
 import { PracticeView } from "@/components/practice-view";
 import { guide } from "@/lib/guide";
 
@@ -19,7 +20,8 @@ export default function PracticePage() {
     <div className="reading mx-auto max-w-3xl">
       <p className="text-sm font-bold tracking-wide text-brand">O&apos;QUVCHI UCHUN</p>
       <h1 className="mt-1 font-serif text-[2.1rem] leading-tight text-heading sm:text-[2.5rem]">Mashq rejimi</h1>
-      <p className="prose-text mt-2 text-ink-muted">
+      <PracticeTabs active="bank" />
+      <p className="prose-text mt-3 text-ink-muted">
         Savollar bittadan chiqadi. Javob yozing, <kbd className="rounded border border-line px-1">Enter</kbd> bosing. Ikki marta
         xato bo&apos;lsa, yechimni ochish mumkin. Xato qilingan savollar «Xatolarim» ro&apos;yxatiga tushadi.
       </p>
