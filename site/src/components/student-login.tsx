@@ -3,7 +3,7 @@
 import { CloudCheck, LogOut, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { AssignmentsPanel } from "@/components/account";
+import { AssignmentsPanel, MessagesPanel } from "@/components/account";
 import { signIn, signOut, syncNow, useAccount } from "@/lib/account";
 
 const ERRORS: Record<string, string> = {
@@ -70,6 +70,7 @@ export function StudentLogin() {
           Chiqqaningizda natijalar shu qurilmadan o&apos;chiriladi, lekin akkauntda qoladi: istalgan qurilmada sinf kodi, ism va PIN bilan
           kirsangiz, hammasi qaytadi.
         </p>
+        <MessagesPanel />
         <AssignmentsPanel />
       </div>
     );

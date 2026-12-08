@@ -118,6 +118,24 @@ export async function POST(request: NextRequest) {
       await database.prepare("INSERT INTO announcements (class_id, text, created_at) VALUES (?, ?, ?)").bind(classId, message, now()).run();
       return json({ ok: true });
     }
+    case "sendMessage": {
+      // One student ({ studentId }) or several at once ({ studentIds: [...] }).
+      const message = text(body.text, 1000);
+      if (!message) return json({ error: "text" }, 400);
+      const wanted = (Array.isArray(body.studentIds) ? body.studentIds : [body.studentId]).map(id).filter((value) => value > 0).slice(0, 200);
+      if (!wanted.length) return json({ error: "students" }, 400);
+      const found = await database
+        .prepare(`SELECT id FROM students WHERE id IN (${wanted.map(() => "?").join(", ")})`)
+        .bind(...wanted)
+        .all<{ id: number }>();
+      if (!found.results.length) return json({ error: "not-found" }, 404);
+      const at = now();
+      await database.batch(found.results.map((row) => database.prepare("INSERT INTO messages (student_id, text, created_at) VALUES (?, ?, ?)").bind(row.id, message, at)));
+      return json({ ok: true, sent: found.results.length });
+    }
+    case "deleteMessage":
+      await database.prepare("DELETE FROM messages WHERE id = ?").bind(id(body.id)).run();
+      return json({ ok: true });
     case "deleteAnnouncement":
       await database.prepare("DELETE FROM announcements WHERE id = ?").bind(id(body.id)).run();
       return json({ ok: true });

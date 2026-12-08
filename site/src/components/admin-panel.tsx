@@ -15,12 +15,17 @@ import {
   UserRound,
   X,
   ClipboardList,
+  Download,
+  FileText,
+  Mail,
+  Send,
 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { assignmentHref, shortDay } from "@/components/account";
 import type { Assignment, AssignmentStatus, StudentSummary } from "@/lib/classroom";
 import type { SkillRow } from "@/lib/insights";
+import { classCsv, classReport, csvName, longDay, reportText } from "@/lib/report";
 import { dayKey } from "@/lib/study";
 
 type Option = { value: string; label: string };
@@ -49,11 +54,12 @@ type Data = {
   classes: ClassView[];
   announcements: Note[];
 };
-type Tab = "stats" | "classes" | "tasks" | "notes" | "settings";
+type Tab = "stats" | "classes" | "report" | "tasks" | "notes" | "settings";
 
 const TABS: { id: Tab; label: string; icon: typeof School }[] = [
   { id: "stats", label: "Statistika", icon: ChartColumn },
   { id: "classes", label: "Sinflar", icon: School },
+  { id: "report", label: "Hisobot", icon: FileText },
   { id: "tasks", label: "Topshiriqlar", icon: ClipboardList },
   { id: "notes", label: "E'lonlar", icon: Megaphone },
   { id: "settings", label: "Sozlamalar", icon: Settings },
@@ -82,6 +88,21 @@ function ago(time: number | null): string {
 }
 
 const percent = (share: number) => `${Math.round(share * 100)}%`;
+
+type Act = (body: Record<string, unknown>, confirmText?: string) => Promise<boolean>;
+
+/** Save a class table as a CSV file that opens in Excel or Google Sheets. */
+function downloadCsv(klass: ClassView, titles: Record<string, string>) {
+  const blob = new Blob([classCsv(klass, titles)], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = csvName(klass.name, dayKey(Date.now()));
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 // ---------------------------------------------------------------------------
 // Sign-in screens
@@ -235,13 +256,16 @@ type Detail = {
   summary: StudentSummary;
   lessons: SkillRow[];
   exams: { form: number; finishedAt: number; score: { point: number; low: number; high: number; raw: number }; route: string }[];
+  messages: { id: number; text: string; created_at: number; read_at: number | null }[];
 };
 
-function StudentDrawer({ id, titles, onClose }: { id: number; titles: Record<string, string>; onClose: () => void }) {
+function StudentDrawer({ id, titles, act, onClose }: { id: number; titles: Record<string, string>; act: Act; onClose: () => void }) {
   const [detail, setDetail] = useState<Detail | null>(null);
-  useEffect(() => {
+  const [message, setMessage] = useState("");
+  const load = useCallback(() => {
     void call<Detail>(`/api/admin/student?id=${id}&today=${dayKey(Date.now())}`).then((result) => result.ok && setDetail(result.data));
   }, [id]);
+  useEffect(load, [load]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
@@ -315,6 +339,58 @@ function StudentDrawer({ id, titles, onClose }: { id: number; titles: Record<str
               )}
             </div>
             <div>
+              <p className="text-sm font-semibold text-heading">Shaxsiy xabarlar</p>
+              <p className="text-xs text-ink-muted">Faqat shu o&apos;quvchi ko&apos;radi: saytga kirganida sahifa tepasida chiqadi.</p>
+              <form
+                className="mt-2 flex flex-col gap-2"
+                onSubmit={async (event) => {
+                  event.preventDefault();
+                  if (await act({ type: "sendMessage", studentId: id, text: message })) {
+                    setMessage("");
+                    load();
+                  }
+                }}
+              >
+                <textarea
+                  value={message}
+                  onChange={(event) => setMessage(event.target.value)}
+                  maxLength={1000}
+                  rows={2}
+                  className="field py-2 text-sm"
+                  placeholder="masalan: 2.6-darsdagi xatolaringizni ko'rib chiqing"
+                  aria-label="Xabar matni"
+                  required
+                />
+                <button type="submit" className="btn-primary self-start">
+                  <Send className="size-4" aria-hidden /> Yuborish
+                </button>
+              </form>
+              {detail.messages.length > 0 && (
+                <ul className="mt-3 space-y-2 text-sm">
+                  {detail.messages.map((row) => (
+                    <li key={row.id} className="flex items-start gap-2 rounded-lg border border-line p-2">
+                      <div className="min-w-0 flex-1">
+                        <p className="whitespace-pre-line text-ink">{row.text}</p>
+                        <p className="mt-0.5 text-xs text-ink-muted">
+                          {ago(row.created_at)} · {row.read_at ? <span className="text-good">o&apos;qildi {ago(row.read_at)}</span> : "hali o'qilmagan"}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        className="btn h-7 px-1.5 text-bad"
+                        aria-label="Xabarni o'chirish"
+                        onClick={async () => {
+                          if (await act({ type: "deleteMessage", id: row.id }, "Xabar o'chirilsinmi?")) load();
+                        }}
+                      >
+                        <Trash2 className="size-3.5" aria-hidden />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div>
               <p className="text-sm font-semibold text-heading">Darslar bo&apos;yicha</p>
               {detail.lessons.length ? (
                 <ul className="mt-2 space-y-1 text-sm">
@@ -344,7 +420,7 @@ function StudentDrawer({ id, titles, onClose }: { id: number; titles: Record<str
 // ---------------------------------------------------------------------------
 // Classes
 
-function Classes({ data, titles, act }: { data: Data; titles: Record<string, string>; act: (body: Record<string, unknown>, confirmText?: string) => Promise<boolean> }) {
+function Classes({ data, titles, act }: { data: Data; titles: Record<string, string>; act: Act }) {
   const [name, setName] = useState("");
   const [open, setOpen] = useState<number | null>(null);
   const [copied, setCopied] = useState("");
@@ -388,6 +464,11 @@ function Classes({ data, titles, act }: { data: Data; titles: Record<string, str
               >
                 <Copy className="size-3.5" aria-hidden /> {copied === klass.code ? "Nusxalandi" : "Nusxa"}
               </button>
+              {klass.students.length > 0 && (
+                <button type="button" className="btn h-8 px-2 text-xs" title="Jadvalni Excel uchun yuklab olish" onClick={() => downloadCsv(klass, titles)}>
+                  <Download className="size-3.5" aria-hidden /> CSV
+                </button>
+              )}
               <button type="button" className="btn h-8 px-2 text-xs" title="Yangi kod" onClick={() => act({ type: "newCode", id: klass.id }, "Eski kod ishlamay qoladi. Yangi kod yaratilsinmi?")}>
                 <RefreshCw className="size-3.5" aria-hidden />
               </button>
@@ -494,7 +575,143 @@ function Classes({ data, titles, act }: { data: Data; titles: Record<string, str
           )}
         </section>
       ))}
-      {open !== null && <StudentDrawer id={open} titles={titles} onClose={() => setOpen(null)} />}
+      {open !== null && <StudentDrawer id={open} titles={titles} act={act} onClose={() => setOpen(null)} />}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Weekly report
+
+const NUDGE = "Assalomu alaykum! Bu hafta mashq qilmadingiz. Bugun kamida 10 ta savol yechib ko'ring, imtihongacha har kun muhim.";
+
+function ClassReportCard({ klass, titles, act }: { klass: ClassView; titles: Record<string, string>; act: Act }) {
+  const today = dayKey(Date.now());
+  const report = useMemo(() => classReport(klass, today), [klass, today]);
+  const [copied, setCopied] = useState(false);
+  const testsThisWeek = report.rows.reduce((total, row) => total + row.tests.length, 0);
+  const change = report.thisWeek - report.lastWeek;
+  const inactiveIds = report.rows.filter((row) => row.thisWeek === 0).map((row) => row.id);
+  return (
+    <section className="card p-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <h3 className="font-serif text-xl text-heading">{klass.name}</h3>
+        <span className="text-sm text-ink-muted">
+          {longDay(report.from)} – {longDay(report.to)}
+        </span>
+        <div className="ml-auto flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            className="btn h-8 px-2 text-xs"
+            title="Ota-onalar guruhiga yuborish uchun"
+            onClick={async () => {
+              await navigator.clipboard.writeText(reportText(klass, report)).catch(() => undefined);
+              setCopied(true);
+              window.setTimeout(() => setCopied(false), 1500);
+            }}
+          >
+            <Copy className="size-3.5" aria-hidden /> {copied ? "Nusxalandi" : "Matnni nusxalash"}
+          </button>
+          <button type="button" className="btn h-8 px-2 text-xs" onClick={() => downloadCsv(klass, titles)}>
+            <Download className="size-3.5" aria-hidden /> CSV
+          </button>
+        </div>
+      </div>
+
+      <div className="mt-3 grid grid-cols-2 gap-2 text-center text-sm sm:grid-cols-4">
+        {[
+          ["Faol o'quvchilar", `${report.active}/${report.rows.length}`],
+          ["Yechilgan savollar", report.thisWeek],
+          ["O'tgan haftaga nisbatan", change === 0 ? "0" : `${change > 0 ? "+" : "−"}${Math.abs(change)}`],
+          ["Topshirilgan testlar", testsThisWeek],
+        ].map(([label, value]) => (
+          <div key={label} className="rounded-lg bg-surface-2 p-2">
+            <p className="font-serif text-2xl tabular-nums text-heading">{value}</p>
+            <p className="text-xs text-ink-muted">{label}</p>
+          </div>
+        ))}
+      </div>
+
+      {report.rows.length > 0 && (
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[34rem] text-sm">
+            <thead>
+              <tr className="border-b border-line text-left text-xs text-ink-muted">
+                <th className="py-2 pr-2 font-semibold">O&apos;quvchi</th>
+                <th className="px-2 font-semibold">Bu hafta</th>
+                <th className="px-2 font-semibold">O&apos;tgan hafta</th>
+                <th className="px-2 font-semibold">Faol kunlar</th>
+                <th className="px-2 font-semibold">Testlar</th>
+              </tr>
+            </thead>
+            <tbody>
+              {report.rows.map((row) => (
+                <tr key={row.id} className="border-b border-line/60">
+                  <td className="py-2 pr-2 font-semibold text-heading">{row.name}</td>
+                  <td className={`px-2 tabular-nums ${row.thisWeek === 0 ? "text-bad" : row.thisWeek >= row.lastWeek ? "text-good" : "text-warn"}`}>{row.thisWeek}</td>
+                  <td className="px-2 tabular-nums text-ink-muted">{row.lastWeek}</td>
+                  <td className="px-2">
+                    <span className="sr-only">{row.activeDays} kun</span>
+                    <span className="flex gap-0.5" aria-hidden>
+                      {Array.from({ length: 7 }, (_, index) => (
+                        <span key={index} className={`size-2.5 rounded-sm ${index < row.activeDays ? "bg-good" : "bg-hover"}`} />
+                      ))}
+                    </span>
+                  </td>
+                  <td className="px-2 tabular-nums">{row.tests.length ? row.tests.map((test) => test.point).join(", ") : "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {report.overdue.length > 0 && (
+        <div className="mt-4">
+          <p className="text-sm font-semibold text-heading">Muddati o&apos;tgan topshiriqlar</p>
+          <ul className="mt-1 space-y-1 text-sm">
+            {report.overdue.map((row) => (
+              <li key={row.id}>
+                <span className="font-semibold">{row.title}</span> <span className="text-ink-muted">(muddat {longDay(row.due)})</span>:{" "}
+                <span className="text-bad">{row.missing.join(", ")}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {report.inactive.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-2 rounded-lg bg-bad-bg px-3 py-2 text-sm">
+          <span className="flex-1 text-bad">
+            Bu hafta mashq qilmagan: <span className="font-semibold">{report.inactive.join(", ")}</span>
+          </span>
+          <button
+            type="button"
+            className="btn h-8 px-2 text-xs"
+            onClick={() => {
+              const text = window.prompt(`${report.inactive.length} o'quvchiga shaxsiy eslatma`, NUDGE);
+              if (text?.trim()) void act({ type: "sendMessage", studentIds: inactiveIds, text: text.trim() });
+            }}
+          >
+            <Mail className="size-3.5" aria-hidden /> Eslatma yuborish
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function Report({ data, titles, act }: { data: Data; titles: Record<string, string>; act: Act }) {
+  if (data.classes.length === 0) return <p className="text-ink-muted">Hali sinf yo&apos;q.</p>;
+  return (
+    <div className="space-y-5">
+      <p className="text-sm text-ink-muted">
+        Oxirgi 7 kun bo&apos;yicha. &quot;Matnni nusxalash&quot; hisobotni Telegram yoki ota-onalar guruhiga qo&apos;yish uchun nusxalaydi; CSV fayl Excel va Google
+        Sheets&apos;da ochiladi.
+      </p>
+      {data.classes.map((klass) => (
+        <ClassReportCard key={klass.id} klass={klass} titles={titles} act={act} />
+      ))}
     </div>
   );
 }
@@ -502,7 +719,7 @@ function Classes({ data, titles, act }: { data: Data; titles: Record<string, str
 // ---------------------------------------------------------------------------
 // Assignments
 
-function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act: (body: Record<string, unknown>, confirmText?: string) => Promise<boolean> }) {
+function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act: Act }) {
   const [classId, setClassId] = useState<number>(data.classes[0]?.id ?? 0);
   const [kind, setKind] = useState<"lesson" | "sat" | "test">("lesson");
   const choices = kind === "lesson" ? options.lessons : kind === "sat" ? options.topics : options.forms;
@@ -629,7 +846,7 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
 // ---------------------------------------------------------------------------
 // Announcements
 
-function Notes({ data, act }: { data: Data; act: (body: Record<string, unknown>, confirmText?: string) => Promise<boolean> }) {
+function Notes({ data, act }: { data: Data; act: Act }) {
   const [message, setMessage] = useState("");
   const [target, setTarget] = useState("all");
   const className = useMemo(() => Object.fromEntries(data.classes.map((row) => [row.id, row.name])), [data.classes]);
@@ -821,6 +1038,8 @@ export function AdminPanel({ options }: { options: AdminOptions }) {
           <Stats data={data} titles={options.titles} />
         ) : tab === "classes" ? (
           <Classes data={data} titles={options.titles} act={act} />
+        ) : tab === "report" ? (
+          <Report data={data} titles={options.titles} act={act} />
         ) : tab === "tasks" ? (
           <Tasks data={data} options={options} act={act} />
         ) : tab === "notes" ? (

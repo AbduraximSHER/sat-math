@@ -1,9 +1,9 @@
 "use client";
 
-import { CheckCircle2, ClipboardList, Megaphone, UserRound, X } from "lucide-react";
+import { CheckCircle2, ClipboardList, Mail, Megaphone, UserRound, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { loadAccount, useAccount, type AssignmentView } from "@/lib/account";
+import { loadAccount, markRead, useAccount, type AssignmentView } from "@/lib/account";
 import { readItem, writeItem } from "@/lib/local-store";
 
 /** Loads the account once; signed-in students then sync on every change. */
@@ -45,9 +45,22 @@ export function AnnouncementBar() {
     }
   }, []);
   const notes = (me?.announcements ?? []).filter((note) => !hidden.includes(note.id)).slice(0, 2);
-  if (!notes.length) return null;
+  const unread = me?.student ? (me.messages ?? []).filter((row) => row.read_at === null).slice(0, 3) : [];
+  if (!notes.length && !unread.length) return null;
   return (
     <div className="no-print mb-6 space-y-2">
+      {unread.map((message) => (
+        <div key={`m${message.id}`} role="status" className="flex items-start gap-3 rounded-lg border border-brand/40 bg-surface-2 px-4 py-3 text-sm">
+          <Mail className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden />
+          <p className="flex-1 leading-relaxed whitespace-pre-line text-ink">
+            <span className="mr-1 font-semibold text-heading">Ustozingizdan shaxsiy xabar:</span>
+            {message.text}
+          </p>
+          <button type="button" className="btn h-7 shrink-0 px-2 text-xs" onClick={() => void markRead(message.id)}>
+            O&apos;qidim
+          </button>
+        </div>
+      ))}
       {notes.map((note) => (
         <div key={note.id} role="status" className="flex items-start gap-3 rounded-lg border border-gold/40 bg-key-bg px-4 py-3 text-sm">
           <Megaphone className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
@@ -132,6 +145,35 @@ export function AssignmentsPanel() {
       ) : (
         <p className="mt-2 text-sm text-ink-muted">Hozircha topshiriq yo&apos;q.</p>
       )}
+    </section>
+  );
+}
+
+/** The teacher's private messages to this student, newest first. Shown on the sign-in page. */
+export function MessagesPanel() {
+  const { me } = useAccount();
+  const rows = me?.student ? [...(me.messages ?? [])].sort((a, b) => b.created_at - a.created_at) : [];
+  if (!rows.length) return null;
+  return (
+    <section className="mt-6" aria-labelledby="xabarlar">
+      <h3 id="xabarlar" className="font-serif text-xl text-heading">
+        Ustozdan xabarlar
+      </h3>
+      <ul className="mt-3 space-y-2">
+        {rows.map((row) => (
+          <li key={row.id} className={`card p-3 text-sm ${row.read_at === null ? "border-brand" : ""}`}>
+            <p className="leading-relaxed whitespace-pre-line text-ink">{row.text}</p>
+            <p className="mt-1 flex items-center gap-2 text-xs text-ink-muted">
+              {new Date(row.created_at).toLocaleDateString("en-GB")}
+              {row.read_at === null && (
+                <button type="button" className="text-brand hover:underline" onClick={() => void markRead(row.id)}>
+                  O&apos;qilgan deb belgilash
+                </button>
+              )}
+            </p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
