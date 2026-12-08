@@ -1,0 +1,68 @@
+"use client";
+
+import { ArrowRight, BookOpen, ClipboardCheck, RotateCcw, Target } from "lucide-react";
+import Link from "next/link";
+import { useMemo } from "react";
+import { useToday } from "@/components/study-today";
+import { useExamHistory } from "@/lib/exam-history";
+import { skillTotals, weakSkills } from "@/lib/insights";
+import { dailyPlan, type PlanTask } from "@/lib/plan";
+import { useProgress } from "@/lib/progress";
+import { dayKey } from "@/lib/study";
+
+const ICON: Record<PlanTask["kind"], typeof Target> = { review: RotateCcw, weak: Target, next: BookOpen, test: ClipboardCheck };
+
+/** "Bugungi reja": a short list built from reviews due, the weakest lesson, the next lesson and the exam date. */
+export function TodayPlan({ satSkill, titles, order }: { satSkill: Record<string, string>; titles: Record<string, string>; order: string[] }) {
+  const progress = useProgress();
+  const history = useExamHistory();
+  const today = useToday();
+  const tasks = useMemo(() => {
+    if (!today) return [];
+    const rows = skillTotals(progress, satSkill, history.slice(0, 3).map((attempt) => attempt.skills));
+    return dailyPlan({
+      progress,
+      today,
+      weak: weakSkills(rows),
+      order,
+      titles,
+      lastTestDay: history[0] ? dayKey(history[0].finishedAt) : null,
+    });
+  }, [progress, history, today, satSkill, titles, order]);
+
+  if (!today) return <div className="mt-4 h-24" aria-hidden />;
+  const minutes = tasks.filter((task) => task.kind !== "test").reduce((sum, task) => sum + task.minutes, 0);
+  return (
+    <section className="card mt-4 p-4" aria-labelledby="bugungi-reja">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 id="bugungi-reja" className="font-serif text-xl text-heading">
+          Bugungi reja
+        </h3>
+        {minutes > 0 && <span className="text-sm text-ink-muted">taxminan {minutes} daqiqa</span>}
+      </div>
+      {tasks.length === 0 ? (
+        <p className="mt-2 text-sm text-ink-muted">Bugun uchun vazifa yo&apos;q: takrorlash navbati bo&apos;sh va hamma darslar belgilangan. Yangi test ishlab ko&apos;ring.</p>
+      ) : (
+        <ol className="mt-3 space-y-2">
+          {tasks.map((task, index) => {
+            const Icon = ICON[task.kind];
+            return (
+              <li key={task.id}>
+                <Link href={task.href} className="flex items-center gap-3 rounded-lg border border-line px-3 py-2.5 hover:border-brand hover:bg-hover">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-surface-2 text-sm font-bold text-brand">{index + 1}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold text-heading">{task.title}</span>
+                    <span className="block text-xs text-ink-muted">{task.detail}</span>
+                  </span>
+                  <Icon className="hidden size-4 shrink-0 text-ink-muted sm:block" aria-hidden />
+                  <span className="shrink-0 text-xs tabular-nums text-ink-muted">{task.minutes >= 60 ? "~70 daq" : `~${task.minutes} daq`}</span>
+                  <ArrowRight className="size-4 shrink-0 text-brand" aria-hidden />
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </section>
+  );
+}

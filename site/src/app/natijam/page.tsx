@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { MasteryList } from "@/components/mastery-view";
 import { ResultsView } from "@/components/results-view";
+import { TodayPlan } from "@/components/today-plan";
 import { StudyPlan, StudyToday } from "@/components/study-today";
 import { WeakSkills } from "@/components/weak-skills";
 import { allLessons, guide } from "@/lib/guide";
@@ -19,6 +21,7 @@ export default function ResultsPage() {
   }));
   const satSkill = Object.fromEntries(satPractice.items.map((item) => [item.id, item.skill]));
   const titles = Object.fromEntries(allLessons().map(({ lesson }) => [lesson.code, lesson.titleUz]));
+  const order = allLessons().map(({ lesson }) => lesson.code);
   return (
     <div className="reading mx-auto max-w-3xl">
       <p className="text-sm font-bold tracking-wide text-brand">O&apos;QUVCHI UCHUN</p>
@@ -28,6 +31,14 @@ export default function ResultsPage() {
         «Ko&apos;chirish» kodidan foydalaning.
       </p>
       <StudyToday planHref="#reja" />
+      <TodayPlan satSkill={satSkill} titles={titles} order={order} />
+
+      <section className="mt-10" aria-labelledby="ozlashtirish">
+        <h2 id="ozlashtirish" className="font-serif text-2xl text-heading">
+          Darslar bo&apos;yicha o&apos;zlashtirish
+        </h2>
+        <MasteryList titles={titles} />
+      </section>
 
       <section className="mt-10" aria-labelledby="zaif">
         <h2 id="zaif" className="font-serif text-2xl text-heading">

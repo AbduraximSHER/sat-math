@@ -265,7 +265,7 @@ L33 = Lesson(
     teacher_uz=(
         "x² − 5x + 6 = 0 yozing va formulaning nomini aytishdan oldin ajrating. Ko'paytma faqat ko'paytuvchi nol bo'lganda nol bo'ladi. O'sha bitta gap har bir ajratilgan kvadratni yechadi.",
         "SAY: Ko'paytma nol bo'lsa, ko'paytuvchilardan biri nol. Ikkala nol ham yoziladi, savol bittasini so'ramasa. Formula — ajratish qiyin bo'lganda, sehrli birinchi urinish emas.",
-        "Diskriminanti to'la kvadrat bo'lmagan bitta formula misolini yeching, javob radikal ko'rinishda qolsin.",
+        "Diskriminanti to'la kvadrat bo'lmagan bitta formula misolini yeching, javob ildizli ko'rinishda qolsin.",
     ),
     explain_en=(
         "A quadratic equation has the shape ax² + bx + c = 0, with a not zero. If it factors, set each factor equal to zero. x² − 5x + 6 = (x − 2)(x − 3) = 0, so x = 2 or x = 3. Both are solutions. Check both, because a sign error in the factors still produces two tidy numbers, just the wrong ones.",
@@ -276,7 +276,7 @@ L33 = Lesson(
     ),
     explain_uz=(
         "Kvadrat tenglama ax² + bx + c = 0 ko'rinishida, a nol emas. U ajralsa, har bir ko'paytuvchini nolga tenglang. x² − 5x + 6 = (x − 2)(x − 3) = 0, demak x = 2 yoki x = 3. Ikkalasi ham yechim. Ikkalasini tekshiring, chunki ko'paytuvchidagi ishora xatosi baribir ikkita tartibli, lekin noto'g'ri son chiqaradi.",
-        "Tenglama sonning kvadratiga teng bo'lsa, kvadrat ildiz oling va ikkala ishorani saqlang. 2x² − 8 = 0 tenglamasi x² = 4 ga aylanadi, demak x = 2 yoki x = −2. √4 belgisi faqat 2. x² = 4 tenglamaning ikki yechimi bor. Radikal darsidagi farq shu yerda muhim.",
+        "Tenglama sonning kvadratiga teng bo'lsa, kvadrat ildiz oling va ikkala ishorani saqlang. 2x² − 8 = 0 tenglamasi x² = 4 ga aylanadi, demak x = 2 yoki x = −2. √4 belgisi faqat 2. x² = 4 tenglamaning ikki yechimi bor. Ildizlar darsidagi farq shu yerda muhim.",
         "F: x = (−b ± √(b² − 4ac)) / (2a)",
         "Ajratish xunuk bo'lsa, formulani ishlating. x² + 6x + 4 = 0 uchun a = 1, b = 6, c = 4. Diskriminant 36 − 16 = 20. x = (−6 ± √20) / 2 = (−6 ± 2√5) / 2 = −3 ± √5. Ikki aniq javob. Musbat diskriminant ikki ildiz beradi, nol bitta takroriy ildiz beradi, manfiy diskriminant haqiqiy ildiz bermaydi. SAT bu darajada haqiqiy sonlarda qoladi.",
         "Odatiy tuzoqlar — manfiy ildizni yo'qotish, faqat bitta hadni 2 ga bo'lish va yechmasdan ko'paytuvchida to'xtash. (x − 2)(x − 3) = 0 hali yechim emas. Yechimlar — ko'paytuvchini nol qiladigan qiymatlar.",

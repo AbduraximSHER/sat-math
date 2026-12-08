@@ -2,8 +2,10 @@ import { ClipboardCheck, KeyRound, PenLine, Printer, Target } from "lucide-react
 import Link from "next/link";
 import { ContinueButton, StudentPanel, UnitLink, UnitProgress } from "@/components/home-progress";
 import { StudyToday } from "@/components/study-today";
+import { TodayPlan } from "@/components/today-plan";
 import { AssignmentsPanel } from "@/components/account";
 import { guide } from "@/lib/guide";
+import { satPractice } from "@/lib/sat-practice";
 
 const FACTS = [
   { value: "2", label: "modul" },
@@ -38,6 +40,8 @@ const STEPS = [
 
 export default function HomePage() {
   const titles = Object.fromEntries(guide.units.flatMap((unit) => unit.lessons.map((lesson) => [lesson.code, lesson.titleUz])));
+  const order = guide.units.flatMap((unit) => unit.lessons.map((lesson) => lesson.code));
+  const satSkill = Object.fromEntries(satPractice.items.map((item) => [item.id, item.skill]));
   const totalLessons = guide.units.reduce((sum, unit) => sum + unit.lessons.length, 0);
 
   return (
@@ -72,6 +76,7 @@ export default function HomePage() {
           O&apos;quvchi uchun
         </h2>
         <StudyToday />
+        <TodayPlan satSkill={satSkill} titles={titles} order={order} />
         <AssignmentsPanel />
         <StudentPanel titles={titles} />
       </section>

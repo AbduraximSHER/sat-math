@@ -6,16 +6,20 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnswerBox } from "@/components/answer-box";
 import { Prompt } from "@/components/text";
+import { adaptiveStep, promote, startLevel, type AdaptiveState } from "@/lib/adaptive";
+import { lessonMastery } from "@/lib/mastery";
 import type { Verdict } from "@/lib/answer-check";
 import type { BankItem } from "@/lib/guide";
 import { mistakesOf, progressStore, useProgress, type Progress } from "@/lib/progress";
+import { dayKey } from "@/lib/study";
 
 type IndexUnit = { code: string; titleUz: string; lessons: { code: string; titleUz: string }[] };
-type Level = "all" | "oson" | "orta" | "sat";
+type Level = "all" | "oson" | "orta" | "sat" | "adaptive";
 type QueueItem = { code: string; item: BankItem };
 
 const MISTAKES = "xato";
-const LEVELS: { id: Level; label: string }[] = [
+const LEVEL_OPTIONS: { id: Level; label: string }[] = [
+  { id: "adaptive", label: "Moslashuvchan" },
   { id: "all", label: "Hammasi" },
   { id: "oson", label: "Oson" },
   { id: "orta", label: "O'rta" },
@@ -60,7 +64,7 @@ function buildQueue(source: string, level: Level, openOnly: boolean, banks: Reco
       const bank = banks[row.code];
       if (!bank) return null;
       const item = bank.find((entry) => entry.id === row.id);
-      if (item && (level === "all" || item.level === level)) out.push({ code: row.code, item });
+      if (item && (level === "all" || level === "adaptive" || item.level === level)) out.push({ code: row.code, item });
     }
     return out.sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true }) || a.item.id.localeCompare(b.item.id));
   }
@@ -68,7 +72,7 @@ function buildQueue(source: string, level: Level, openOnly: boolean, banks: Reco
   if (!bank) return null;
   const results = progress.bank[source] ?? {};
   return bank
-    .filter((item) => (level === "all" || item.level === level) && (!openOnly || results[item.id] !== "ok"))
+    .filter((item) => (level === "all" || level === "adaptive" || item.level === level) && (!openOnly || results[item.id] !== "ok"))
     .map((item) => ({ code: source, item }));
 }
 
@@ -85,7 +89,9 @@ export function PracticeView({ units }: { units: IndexUnit[] }) {
   const requested = params.get("dars") ?? (params.get("rejim") === MISTAKES ? MISTAKES : null);
   const fallback = progress.last && titles[progress.last] ? progress.last : allCodes[0];
   const source = requested === MISTAKES || (requested && titles[requested]) ? requested : fallback;
-  const [level, setLevel] = useState<Level>("all");
+  const [level, setLevel] = useState<Level>(() => (params.get("daraja") === "moslashuvchan" ? "adaptive" : "all"));
+  const [adaptive, setAdaptive] = useState<AdaptiveState>({ level: "oson", run: 0 });
+  const countedFirstTry = useRef<string | null>(null);
   const [openOnly, setOpenOnly] = useState(true);
 
   const mistakeCount = useMemo(() => mistakesOf(progress).length, [progress]);
@@ -105,7 +111,14 @@ export function PracticeView({ units }: { units: IndexUnit[] }) {
   const banksReady = neededCodes.every((code) => code in banks);
   useEffect(() => {
     if (!banksReady) return;
-    setQueue(buildQueue(source, level, openOnly, banks, progressStore.get()));
+    const built = buildQueue(source, level, openOnly, banks, progressStore.get());
+    if (built && level === "adaptive" && source !== MISTAKES) {
+      // Start where this student is not yet comfortable, then follow their answers.
+      const start = startLevel(lessonMastery(progressStore.get(), source, dayKey(Date.now())));
+      setAdaptive({ level: start, run: 0 });
+      setQueue(promote(built.map((row) => ({ ...row, id: row.item.id })), start));
+    } else setQueue(built);
+    countedFirstTry.current = null;
     setPosition(0);
     setAnswered(false);
   }, [source, level, openOnly, banksReady, banks]);
@@ -116,6 +129,11 @@ export function PracticeView({ units }: { units: IndexUnit[] }) {
   }
 
   function onResult(verdict: Verdict) {
+    // Only the first try of each question moves the adaptive level.
+    if (level === "adaptive" && queue?.[position] && countedFirstTry.current !== queue[position].item.id && verdict.result !== "format") {
+      countedFirstTry.current = queue[position].item.id;
+      setAdaptive((previous) => adaptiveStep(previous, verdict.result === "correct"));
+    }
     if (verdict.result === "correct") {
       setSession((previous) => ({ ...previous, correct: previous.correct + 1 }));
       setAnswered(true);
@@ -126,6 +144,10 @@ export function PracticeView({ units }: { units: IndexUnit[] }) {
   }
 
   function advance() {
+    if (level === "adaptive" && queue) {
+      const rest = promote(queue.slice(position + 1).map((row) => ({ ...row, id: row.item.id })), adaptive.level);
+      setQueue([...queue.slice(0, position + 1), ...rest]);
+    }
     setPosition((previous) => previous + 1);
     setAnswered(false);
   }
@@ -158,7 +180,7 @@ export function PracticeView({ units }: { units: IndexUnit[] }) {
         </label>
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex flex-wrap gap-1" role="group" aria-label="Daraja">
-            {LEVELS.map((option) => (
+            {LEVEL_OPTIONS.filter((option) => option.id !== "adaptive" || source !== MISTAKES).map((option) => (
               <button
                 key={option.id}
                 type="button"
@@ -172,6 +194,11 @@ export function PracticeView({ units }: { units: IndexUnit[] }) {
               </button>
             ))}
           </div>
+          {level === "adaptive" && source !== MISTAKES && (
+            <span className="text-sm text-ink-muted" aria-live="polite">
+              Hozirgi daraja: <span className="font-semibold text-heading">{LEVEL_LABEL[adaptive.level]}</span>
+            </span>
+          )}
           {source !== MISTAKES && (
             <label className="ml-auto inline-flex items-center gap-2 text-sm text-ink">
               <input type="checkbox" checked={openOnly} onChange={(event) => setOpenOnly(event.target.checked)} className="size-4 accent-brand" />
