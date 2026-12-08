@@ -3,7 +3,7 @@ import { allLessons } from "@/lib/guide";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/formulalar", "/lugat", "/mini", "/varaq"].map((path) => ({
+  const pages = ["", "/mashq", "/formulalar", "/lugat", "/mini", "/varaq"].map((path) => ({
     url: `${SITE_URL}${path}`,
     changeFrequency: "monthly" as const,
     priority: path === "" ? 1 : 0.6,

@@ -48,6 +48,8 @@ await expectPage("/dars/1.10", 200, "DARS 1.10");
 await expectPage("/dars/6.4", 200, "DARS 6.4");
 await expectPage("/dars/9.9", 404);
 await expectPage("/mini", 200, "Mini-test");
+await expectPage("/mashq?dars=1.9", 200, "Mashq rejimi");
+await expectPage("/natijam", 200, "Natijalarim");
 await expectPage("/lugat", 200, "Atamalar");
 await expectPage("/formulalar", 200, "Formula varaqasi");
 await expectPage("/varaq?dars=3.2&soni=5&variant=7", 200, "Dars 3.2");
@@ -75,6 +77,18 @@ await expectJson("check: correct answer", { path: "/api/check", method: "POST", 
 );
 await expectJson("check: wrong answer", { path: "/api/check", method: "POST", body: { code: "1.1", id: "001", answer: "2" } }, (r, d) =>
   r.ok && d?.result === "incorrect" ? null : `got ${r.status} ${JSON.stringify(d)}`,
+);
+await expectJson("check: wrong answer stays closed", { path: "/api/check", method: "POST", body: { code: "1.1", id: "001", answer: "2" } }, (r, d) =>
+  d && !("solution" in d) ? null : "solution sent without reveal",
+);
+await expectJson("check: reveal after a wrong answer", { path: "/api/check", method: "POST", body: { code: "1.1", id: "001", answer: "2", reveal: true } }, (r, d) =>
+  r.ok && d?.result === "incorrect" && typeof d?.solution?.solutionUz === "string" && !("check" in d.solution) ? null : `got ${r.status} ${JSON.stringify(d)}`,
+);
+await expectJson("check: no reveal with a correct answer", { path: "/api/check", method: "POST", body: { code: "1.1", id: "001", answer: "1", reveal: true } }, (r, d) =>
+  r.ok && d?.result === "correct" && !("solution" in d) ? null : `got ${r.status} ${JSON.stringify(d)}`,
+);
+await expectJson("bank: prompts without answers", { path: "/api/bank?code=1.9" }, (r, d) =>
+  r.ok && d?.bank?.length === 100 && !JSON.stringify(d).includes("solution") ? null : `got ${r.status}`,
 );
 await expectJson("check: mini-test", { path: "/api/check", method: "POST", body: { mini: true, answers: { 1: "11/10", 19: "48π" } } }, (r, d) =>
   r.ok && d?.results?.["1"]?.result === "correct" && d?.results?.["19"]?.result === "correct" ? null : `got ${r.status}`,

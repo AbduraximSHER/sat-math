@@ -48,6 +48,9 @@ Sayt `site/` papkasida (Next.js, Cloudflare Workers).
 **O'quvchi uchun**
 
 - Har bir bank savolining ostida javob qatori. Sayt javobni serverda tekshiradi va to'g'ri yoki noto'g'ri ekanini aytadi, kalitni ochmaydi. Shakl xato bo'lsa, SAT qoidasini eslatadi: aralash son emas (7/2), vergul emas nuqta (3.5), qisqartirilgan kasr va ildiz.
+- Ikki marta noto'g'ri javobdan keyin shu bitta savolning yechimini ochish mumkin. Server yechimni faqat to'g'ri bo'lmagan javob bilan birga beradi. Yechimi ochilgan savol «yechilgan» hisoblanmaydi va «Xatolarim»da qoladi.
+- Mashq rejimi (`/mashq`): savollar bittadan, darhol tekshiruv, `Enter` bilan keyingisi. Dars, daraja yoki «Xatolarim» tanlanadi.
+- Natijalarim (`/natijam`): darslar bo'yicha yechilgan savollar, xatolar ro'yxati va natijani boshqa qurilmaga ko'chirish kodi.
 - Mini-test (`/mini`): 35 daqiqalik taymer, topshirgandan keyin natija va har bir xato uchun takrorlash kerak bo'lgan dars.
 - Natijalar shu brauzerda saqlanadi. Hech qanday ro'yxatdan o'tish yo'q.
 - Telefonda «Bosh ekranga qo'shish» mumkin. Ochilgan darslar internet uzilganda ham ochiladi.
