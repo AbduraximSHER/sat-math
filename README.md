@@ -51,6 +51,7 @@ Sayt `site/` papkasida (Next.js, Cloudflare Workers).
 - Ikki marta noto'g'ri javobdan keyin shu bitta savolning yechimini ochish mumkin. Server yechimni faqat to'g'ri bo'lmagan javob bilan birga beradi. Yechimi ochilgan savol «yechilgan» hisoblanmaydi va «Xatolarim»da qoladi.
 - To'liq amaliy test (`/test`): Digital SAT Math formatida 3 variant — 2 modul × 22 savol, har modul 35 daqiqa, 2-modul 1-modul natijasiga qarab qiyinroq yoki osonroq. Desmos kalkulyatori, formulalar varag'i, savollarni belgilash, taxminiy ball (200–800), bo'limlar tahlili va har savol yechimi. Savollar `guide/exam.py` da yaratiladi (`python3 -m guide.build_guide`); kalitlar faqat serverda (`site/data/exams-keys.json`).
 - Mashq rejimi (`/mashq`): savollar bittadan, darhol tekshiruv, `Enter` bilan keyingisi. Dars, daraja yoki «Xatolarim» tanlanadi.
+- SAT uslubidagi savollar (`/mashq/sat`): 29 mavzu × 3 daraja × 6 = 522 ta A–D variantli savol, 4 ta SAT bo'limi bo'yicha guruhlangan. Variant tanlanadi, server tekshiradi, keyin to'liq yechim chiqadi. Mavzu yoki bo'lim bo'yicha aralash, «SAT xatolarim». Klaviatura: A–D va Enter. Savollar `guide/exam.py` dagi `write_practice()` da yaratiladi; kalitlar faqat serverda (`site/data/sat-practice-keys.json`).
 - Natijalarim (`/natijam`): darslar bo'yicha yechilgan savollar, xatolar ro'yxati va natijani boshqa qurilmaga ko'chirish kodi.
 - Mini-test (`/mini`): 35 daqiqalik taymer, topshirgandan keyin natija va har bir xato uchun takrorlash kerak bo'lgan dars.
 - Natijalar shu brauzerda saqlanadi. Hech qanday ro'yxatdan o'tish yo'q.

@@ -24,6 +24,8 @@ from guide.bank import MINUS, X, c_num, c_pi, num, par, pi_text, poly
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_PATH = ROOT / "site" / "data" / "exams.json"
 KEYS_PATH = ROOT / "site" / "data" / "exams-keys.json"
+PRACTICE_PATH = ROOT / "site" / "data" / "sat-practice.json"
+PRACTICE_KEYS_PATH = ROOT / "site" / "data" / "sat-practice-keys.json"
 
 FORMS = 3
 MODULE_SIZE = 22
@@ -993,6 +995,24 @@ def g_rate(rng: random.Random, level: int) -> Q:
     )
 
 
+def g_rate_practice(rng: random.Random, level: int) -> Q:
+    """g_rate plus a fill-time question, for the practice set only, so the test forms stay as published."""
+    if level < 3 or rng.random() < 0.5:
+        return g_rate(rng, level)
+    rate, volume = rng.choice([(12, 1440), (15, 2700), (20, 3000), (25, 4500), (8, 1200), (30, 6300), (40, 7200), (18, 3240)])
+    hours = sp.Rational(volume, rate * 60)
+    return q(
+        skill="1.6",
+        en=f"Water flows into an empty tank at a constant rate of {rate} liters per minute. The tank holds {volume:,} liters. How many hours does it take to fill the tank?",
+        uz=f"Bo'sh idishga suv daqiqasiga {rate} litr o'zgarmas tezlikda quyiladi. Idishga {volume} litr sig'adi. Idish necha soatda to'ladi?",
+        answer=dnum(hours),
+        sen=f"{volume:,} ÷ {rate} = {volume // rate} minutes; {volume // rate} ÷ 60 = {dnum(hours)} hours.",
+        suz=f"{volume} ÷ {rate} = {volume // rate} daqiqa; {volume // rate} ÷ 60 = {dnum(hours)} soat.",
+        wrong=[str(volume // rate), dnum(sp.Rational(volume * 60, rate)), dnum(sp.Rational(rate * 60, volume))],
+        check=c_num(hours),
+    )
+
+
 def g_stats(rng: random.Random, level: int) -> Q:
     if level == 1:
         data = sorted(rng.sample(range(2, 30), 5))
@@ -1576,6 +1596,130 @@ def write_exams() -> tuple[Path, Path]:
     return PUBLIC_PATH, KEYS_PATH
 
 
+# --------------------------------------------------------------------------
+# SAT-style practice set: every question type, multiple choice, three levels
+# --------------------------------------------------------------------------
+
+PRACTICE_PER_LEVEL = 6
+
+TOPICS = {
+    "g_lin_eq": ("Linear equations", "Chiziqli tenglamalar"),
+    "g_lin_word": ("Linear word problems", "Chiziqli matnli masalalar"),
+    "g_slope": ("Slope", "Qiyalik"),
+    "g_line_choice": ("Equation of a line", "To'g'ri chiziq tenglamasi"),
+    "g_system": ("Systems of equations", "Tenglamalar sistemasi"),
+    "g_ineq": ("Inequalities", "Tengsizliklar"),
+    "g_func": ("Function notation", "Funksiya qiymati"),
+    "g_interpret": ("Interpreting linear models", "Chiziqli modelni talqin qilish"),
+    "g_quad": ("Quadratic equations", "Kvadrat tenglamalar"),
+    "g_vertex": ("Parabolas and vertex form", "Parabola va uning uchi"),
+    "g_factor": ("Factoring", "Ko'paytuvchilarga ajratish"),
+    "g_exponent": ("Exponents and radicals", "Daraja va ildizlar"),
+    "g_exp_model": ("Exponential models", "Eksponensial modellar"),
+    "g_poly_ops": ("Polynomial operations", "Ko'phadlar ustida amallar"),
+    "g_rational_eq": ("Rational equations", "Kasr-ratsional tenglamalar"),
+    "g_radical_eq": ("Radical equations", "Ildizli tenglamalar"),
+    "g_nonlinear": ("Nonlinear systems", "Chiziqli bo'lmagan sistemalar"),
+    "g_percent": ("Percentages", "Foizlar"),
+    "g_rate": ("Rates and units", "Tezlik va birliklar"),
+    "g_stats": ("Mean, median and spread", "O'rta qiymat, mediana, tarqoqlik"),
+    "g_probability": ("Probability", "Ehtimollik"),
+    "g_fit": ("Scatterplots and best fit", "Nuqtali diagramma va eng mos chiziq"),
+    "g_margin": ("Samples and margin of error", "Tanlanma va xatolik chegarasi"),
+    "g_pythag": ("Right triangles", "To'g'ri burchakli uchburchak"),
+    "g_similar": ("Similar triangles", "O'xshash uchburchaklar"),
+    "g_trig": ("Trigonometry", "Trigonometriya"),
+    "g_circle": ("Circles", "Aylana va doira"),
+    "g_angles": ("Lines and angles", "To'g'ri chiziqlar va burchaklar"),
+    "g_volume": ("Area and volume", "Yuza va hajm"),
+}
+
+
+SHORT: list[tuple[str, int, int]] = []
+PRACTICE_ONLY = {g_rate: g_rate_practice}
+
+
+def build_practice() -> list[dict]:
+    """PRACTICE_PER_LEVEL multiple-choice questions per question type and level, with stable ids."""
+    items: list[dict] = []
+    for domain, gens in POOLS.items():
+        for gen in gens:
+            topic = gen.__name__[2:]
+            seen: set[str] = set()
+            for level in (1, 2, 3):
+                rng = random.Random(f"practice-{topic}-{level}")
+                made = 0
+                attempts = 0
+                while made < PRACTICE_PER_LEVEL:
+                    attempts += 1
+                    if attempts > 400:
+                        SHORT.append((topic, level, made))
+                        break
+                    raw = PRACTICE_ONLY.get(gen, gen)(rng, level)
+                    if raw["promptEn"] in seen:
+                        continue
+                    try:
+                        choices = as_choices(raw, rng)
+                    except AssertionError:
+                        continue
+                    seen.add(raw["promptEn"])
+                    made += 1
+                    items.append(
+                        {
+                            "id": f"{topic}-{level}{made}",
+                            "topic": topic,
+                            "domain": domain,
+                            "skill": raw["skill"],
+                            "level": level,
+                            "promptEn": raw["promptEn"],
+                            "promptUz": raw["promptUz"],
+                            "choices": choices,
+                            "correct": next(c["letter"] for c in choices if c["en"] == raw["answer"]),
+                            "answer": raw["answer"],
+                            "solutionEn": raw["solutionEn"],
+                            "solutionUz": raw["solutionUz"],
+                        }
+                    )
+    return items
+
+
+def verify_practice(items: list[dict]) -> None:
+    assert not SHORT, f"too few distinct questions: {SHORT}"
+    assert set(TOPICS) == {gen.__name__ for gens in POOLS.values() for gen in gens}
+    ids = [row["id"] for row in items]
+    assert len(set(ids)) == len(ids)
+    for row in items:
+        texts = [c["en"] for c in row["choices"]]
+        assert [c["letter"] for c in row["choices"]] == list("ABCD"), row["id"]
+        assert len(set(texts)) == 4 and texts.count(row["answer"]) == 1, row["id"]
+        for field in ("promptEn", "promptUz", "solutionEn", "solutionUz", "answer"):
+            assert row[field] and "nan" not in row[field].lower().split(), (row["id"], field)
+            assert "zoo" not in row[field], (row["id"], field)
+
+
+def write_practice() -> tuple[Path, Path]:
+    items = build_practice()
+    verify_practice(items)
+    public = {
+        "levels": PRACTICE_PER_LEVEL,
+        "topics": [
+            {"id": gen.__name__[2:], "domain": domain, "en": TOPICS[gen.__name__][0], "uz": TOPICS[gen.__name__][1]}
+            for domain, gens in POOLS.items()
+            for gen in gens
+        ],
+        "items": [
+            {field: row[field] for field in ("id", "topic", "domain", "skill", "level", "promptEn", "promptUz", "choices")}
+            for row in items
+        ],
+    }
+    keys = {
+        row["id"]: {field: row[field] for field in ("correct", "answer", "solutionEn", "solutionUz")} for row in items
+    }
+    PRACTICE_PATH.write_text(json.dumps(public, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    PRACTICE_KEYS_PATH.write_text(json.dumps(keys, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return PRACTICE_PATH, PRACTICE_KEYS_PATH
+
+
 if __name__ == "__main__":
-    for path in write_exams():
+    for path in (*write_exams(), *write_practice()):
         print(f"Wrote {path}")

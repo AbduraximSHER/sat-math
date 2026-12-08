@@ -6,11 +6,12 @@ import {
   mistakesOf,
   normalizeProgress,
   withBankResult,
+  withSatResult,
   withSolutionSeen,
   type Progress,
 } from "@/lib/progress";
 
-const empty: Progress = { done: {}, bank: {}, tries: {} };
+const empty: Progress = { done: {}, bank: {}, tries: {}, sat: {} };
 
 describe("bank results", () => {
   it("counts wrong tries and marks the item wrong", () => {
@@ -53,10 +54,24 @@ describe("bank results", () => {
   });
 });
 
+describe("SAT practice results", () => {
+  it("the latest answer decides", () => {
+    let p = withSatResult(empty, "slope-21", false);
+    expect(p.sat["slope-21"]).toBe("no");
+    p = withSatResult(p, "slope-21", true);
+    expect(p.sat["slope-21"]).toBe("ok");
+    expect(withSatResult(p, "slope-21", false).sat["slope-21"]).toBe("no");
+  });
+
+  it("drops unknown statuses", () => {
+    expect(normalizeProgress({ sat: { a: "ok", b: "seen", c: 1 } }).sat).toEqual({ a: "ok" });
+  });
+});
+
 describe("stored progress", () => {
   it("reads the old format without tries", () => {
     const p = normalizeProgress({ done: { "1.1": true }, bank: { "1.1": { "001": "ok", "002": "bad" } }, last: "1.1" });
-    expect(p).toEqual({ done: { "1.1": true }, bank: { "1.1": { "001": "ok" } }, tries: {}, last: "1.1" });
+    expect(p).toEqual({ done: { "1.1": true }, bank: { "1.1": { "001": "ok" } }, tries: {}, sat: {}, last: "1.1" });
   });
 
   it("drops malformed input", () => {
@@ -67,7 +82,7 @@ describe("stored progress", () => {
 
 describe("transfer code", () => {
   it("round-trips", () => {
-    const p: Progress = { done: { "1.9": true }, bank: { "1.9": { "001": "ok", "002": "seen" } }, tries: { "1.9": { "002": 2 } }, last: "1.9" };
+    const p: Progress = { done: { "1.9": true }, bank: { "1.9": { "001": "ok", "002": "seen" } }, tries: { "1.9": { "002": 2 } }, sat: { "slope-21": "no" }, last: "1.9" };
     expect(importProgress(exportProgress(p))).toEqual(p);
   });
 
@@ -77,11 +92,12 @@ describe("transfer code", () => {
   });
 
   it("merge keeps the better result per item", () => {
-    const a: Progress = { done: { "1.1": true }, bank: { "1.9": { "001": "no", "002": "ok" } }, tries: { "1.9": { "001": 1 } } };
-    const b: Progress = { done: { "1.2": true }, bank: { "1.9": { "001": "ok", "002": "no", "003": "seen" } }, tries: { "1.9": { "001": 3 } } };
+    const a: Progress = { done: { "1.1": true }, bank: { "1.9": { "001": "no", "002": "ok" } }, tries: { "1.9": { "001": 1 } }, sat: { "slope-11": "ok", "slope-12": "no" } };
+    const b: Progress = { done: { "1.2": true }, bank: { "1.9": { "001": "ok", "002": "no", "003": "seen" } }, tries: { "1.9": { "001": 3 } }, sat: { "slope-11": "no", "slope-12": "ok", "trig-31": "no" } };
     const m = mergeProgress(a, b);
     expect(m.bank["1.9"]).toEqual({ "001": "ok", "002": "ok", "003": "seen" });
     expect(m.tries["1.9"]["001"]).toBe(3);
     expect(m.done).toEqual({ "1.1": true, "1.2": true });
+    expect(m.sat).toEqual({ "slope-11": "ok", "slope-12": "ok", "trig-31": "no" });
   });
 });
