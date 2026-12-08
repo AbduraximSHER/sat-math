@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { M, Prompt } from "@/components/text";
 import type { Choice } from "@/lib/guide";
+import { ReportButton } from "@/components/report-button";
 import { recordSatResult } from "@/lib/progress";
 
 export type SatItem = {
@@ -189,6 +190,9 @@ export function SatQuestion({
             <p lang="en" className="lang-en mt-1 text-[0.95rem] leading-relaxed">
               <M>{checked.solutionEn}</M>
             </p>
+          </div>
+          <div className="mt-2">
+            <ReportButton key={item.id} kind="sat" refId={item.id} />
           </div>
           {checked.result !== "correct" && (
             <Link href={`/dars/${item.skill}`} className="mt-2 inline-block text-sm font-semibold text-brand hover:underline">

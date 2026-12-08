@@ -36,7 +36,7 @@ UNIT2 = Unit(
         "Eight lessons for the largest domain: expressions, equations, fraction equations, inequalities, sentences, slope, systems, and f(x). The equations are short. The translation and the last noun are where points are lost.",
     ),
     intro_uz=(
-        "Eng katta domen uchun sakkiz dars: ifoda, tenglama, kasrli tenglama, tengsizlik, gap, qiyalik, sistema va f(x). Tenglamalar qisqa. Ochko tarjima va oxirgi otda yo'qoladi.",
+        "Eng katta domen uchun sakkiz dars: ifoda, tenglama, kasrli tenglama, tengsizlik, gap, burchak koeffitsienti, sistema va f(x). Tenglamalar qisqa. Ochko tarjima va oxirgi otda yo'qoladi.",
     ),
     lessons=ALGEBRA,
 )
@@ -49,7 +49,7 @@ UNIT3 = Unit(
         "Eight lessons on polynomials, factoring, quadratics, parabolas, equivalent expressions, rational expressions, radicals, and exponential change. Equivalent expressions are the heart of this domain. A rewrite that keeps the exceptions is the skill.",
     ),
     intro_uz=(
-        "Sakkiz dars: ko'phad, ajratish, kvadrat, parabola, teng kuchli ifoda, ratsional ifoda, radikal va eksponensial o'zgarish. Teng kuchli ifodalar shu domenning yuragi. Istisnolarni saqlagan qayta yozish — mahorat.",
+        "Sakkiz dars: ko'phad, ajratish, kvadrat, parabola, teng kuchli ifoda, ratsional ifoda, ildizli ifoda va eksponensial o'zgarish. Teng kuchli ifodalar shu domenning yuragi. Istisnolarni saqlagan qayta yozish — mahorat.",
     ),
     lessons=ADVANCED_A + ADVANCED_B,
 )

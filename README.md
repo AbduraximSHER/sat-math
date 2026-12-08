@@ -80,6 +80,7 @@ Kamida 6 belgili PIN tanlang. PIN o'zgarsa, barcha qurilmalardan kalit qayta so'
 - **Sinflar** jadvalida **CSV** tugmasi: butun sinf jadvalini (haftalik faollik, bank, SAT, testlar, zaif darslar, har topshiriq holati) Excel yoki Google Sheets uchun yuklab oladi.
 - **Hisobot**: har sinf bo'yicha oxirgi 7 kun — faol o'quvchilar, yechilgan savollar va o'tgan haftaga nisbatan farq, topshirilgan testlar, muddati o'tgan topshiriqlar va kim bajarmagani. **Matnni nusxalash** hisobotni Telegram yoki ota-onalar guruhiga qo'yish uchun tayyor matn qilib beradi; bu hafta mashq qilmaganlarga bir tugma bilan eslatma yuborish mumkin.
 - **E'lonlar**: hammaga yoki bitta sinfga; saytning yuqorisida chiqadi.
+- **Xatolar**: o'quvchilar har bir bank va SAT savoli ostidagi "Xato bormi?" tugmasi bilan yuborgan xabarlar, savol matni va havolasi bilan. Tekshirib, "Hal qilindi" deb belgilanadi. Ochiq xabarlar soni bo'lim nomi yonida ko'rinadi.
 - **Shaxsiy xabar**: o'quvchi tafsilotlarida (ismini bosing) faqat shu o'quvchiga xabar yozing. U saytga kirganida sahifa tepasida chiqadi; o'quvchi "O'qidim" bosgach, panelda "o'qildi" deb ko'rinadi.
 
 O'quvchi `/kirish` sahifasida sinf kodi, ism va 4–8 raqamli PIN bilan kiradi (birinchi kirishda shu bilan sinfga qo'shiladi). Shundan keyin natijalari avtomatik saqlanadi va boshqa qurilmada ham ochiladi. Chiqishda shu qurilmadagi natijalar tozalanadi.

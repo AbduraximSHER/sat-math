@@ -17,6 +17,8 @@ import {
   ClipboardList,
   Download,
   FileText,
+  Flag,
+  CheckCircle2,
   Mail,
   Send,
 } from "lucide-react";
@@ -42,6 +44,17 @@ type ClassView = {
   assignments: (Assignment & { statuses: Record<string, AssignmentStatus> })[];
 };
 type Note = { id: number; class_id: number | null; text: string; created_at: number };
+type ReportView = {
+  id: number;
+  kind: "bank" | "sat";
+  ref: string;
+  text: string;
+  created_at: number;
+  resolved_at: number | null;
+  student: string | null;
+  class_name: string | null;
+  target: { title: string; promptUz: string; promptEn: string; href: string } | null;
+};
 type Data = {
   stats: {
     classes: number;
@@ -53,8 +66,9 @@ type Data = {
   };
   classes: ClassView[];
   announcements: Note[];
+  reports: ReportView[];
 };
-type Tab = "stats" | "classes" | "report" | "tasks" | "notes" | "settings";
+type Tab = "stats" | "classes" | "report" | "tasks" | "notes" | "errors" | "settings";
 
 const TABS: { id: Tab; label: string; icon: typeof School }[] = [
   { id: "stats", label: "Statistika", icon: ChartColumn },
@@ -62,6 +76,7 @@ const TABS: { id: Tab; label: string; icon: typeof School }[] = [
   { id: "report", label: "Hisobot", icon: FileText },
   { id: "tasks", label: "Topshiriqlar", icon: ClipboardList },
   { id: "notes", label: "E'lonlar", icon: Megaphone },
+  { id: "errors", label: "Xatolar", icon: Flag },
   { id: "settings", label: "Sozlamalar", icon: Settings },
 ];
 
@@ -904,6 +919,65 @@ function Notes({ data, act }: { data: Data; act: Act }) {
 }
 
 // ---------------------------------------------------------------------------
+// Question reports ("Xato bormi?")
+
+function Errors({ data, act }: { data: Data; act: Act }) {
+  const [showResolved, setShowResolved] = useState(false);
+  const open = data.reports.filter((row) => row.resolved_at === null);
+  const rows = showResolved ? data.reports : open;
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-ink-muted">
+        O&apos;quvchilar savol ostidagi &quot;Xato bormi?&quot; tugmasi bilan yuborgan xabarlar. Savolni tekshiring; xato bo&apos;lsa, uni kontentda tuzatish
+        kerak (dasturchiga yoki men orqali), so&apos;ng &quot;Hal qilindi&quot; ni bosing.
+      </p>
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" checked={showResolved} onChange={(event) => setShowResolved(event.target.checked)} /> Hal qilinganlarni ham ko&apos;rsatish
+      </label>
+      {rows.length === 0 ? (
+        <p className="text-ink-muted">{open.length === 0 ? "Ochiq xabar yo'q." : "Xabar yo'q."}</p>
+      ) : (
+        <ul className="space-y-2">
+          {rows.map((row) => (
+            <li key={row.id} className={`card p-3 ${row.resolved_at ? "opacity-60" : ""}`}>
+              <div className="flex flex-wrap items-start gap-2">
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold text-heading">
+                    {row.target ? (
+                      <Link href={row.target.href} target="_blank" className="hover:underline">
+                        {row.target.title}
+                      </Link>
+                    ) : (
+                      `${row.kind}: ${row.ref} (savol topilmadi)`
+                    )}
+                  </p>
+                  {row.target && <p className="mt-1 text-sm text-ink-muted">{row.target.promptUz}</p>}
+                  <p className="mt-2 whitespace-pre-line rounded-lg bg-surface-2 px-3 py-2 text-sm text-ink">{row.text}</p>
+                  <p className="mt-1 text-xs text-ink-muted">
+                    {row.student ? `${row.student}${row.class_name ? ` (${row.class_name})` : ""}` : "Kirmagan foydalanuvchi"} · {ago(row.created_at)}
+                    {row.resolved_at && ` · hal qilindi ${ago(row.resolved_at)}`}
+                  </p>
+                </div>
+                <div className="flex gap-1.5">
+                  {!row.resolved_at && (
+                    <button type="button" className="btn h-8 px-2 text-xs" onClick={() => act({ type: "resolveReport", id: row.id })}>
+                      <CheckCircle2 className="size-3.5" aria-hidden /> Hal qilindi
+                    </button>
+                  )}
+                  <button type="button" className="btn h-8 px-2 text-bad" aria-label="O'chirish" onClick={() => act({ type: "deleteReport", id: row.id }, "Xabar o'chirilsinmi?")}>
+                    <Trash2 className="size-3.5" aria-hidden />
+                  </button>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Settings
 
 function SettingsTab({ onSignedOut }: { onSignedOut: () => void }) {
@@ -1020,6 +1094,9 @@ export function AdminPanel({ options }: { options: AdminOptions }) {
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm ${tab === id ? "bg-selected font-semibold text-on-selected" : "text-ink hover:bg-hover"}`}
           >
             <Icon className="size-4" aria-hidden /> {label}
+            {id === "errors" && data && data.reports.some((row) => row.resolved_at === null) && (
+              <span className="rounded-full bg-bad px-1.5 text-xs font-bold text-white">{data.reports.filter((row) => row.resolved_at === null).length}</span>
+            )}
           </button>
         ))}
         <button type="button" className="ml-auto inline-flex items-center gap-1 rounded-md px-2 text-sm text-ink-muted hover:bg-hover" onClick={() => void loadData()} title="Yangilash">
@@ -1044,6 +1121,8 @@ export function AdminPanel({ options }: { options: AdminOptions }) {
           <Tasks data={data} options={options} act={act} />
         ) : tab === "notes" ? (
           <Notes data={data} act={act} />
+        ) : tab === "errors" ? (
+          <Errors data={data} act={act} />
         ) : (
           <SettingsTab onSignedOut={() => void loadSession()} />
         )}

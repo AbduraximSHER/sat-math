@@ -43,7 +43,7 @@ await waitForServer();
 
 await expectPage("/", 200, "SAT Math");
 await expectPage("/dars/0.1", 200, "DARS 0.1");
-await expectPage("/dars/2.6", 200, "Qiyalik");
+await expectPage("/dars/2.6", 200, "Burchak koeffitsienti");
 await expectPage("/dars/1.10", 200, "DARS 1.10");
 await expectPage("/dars/6.4", 200, "DARS 6.4");
 await expectPage("/dars/9.9", 404);
@@ -136,6 +136,12 @@ await expectJson("admin: messages need sign-in", { path: "/api/admin/action", me
 );
 await expectJson("student: marking a message read needs sign-in", { path: "/api/me", method: "POST", body: { action: "read", id: 1 } }, (r) =>
   [401, 503].includes(r.status) ? null : `got ${r.status}`,
+);
+await expectJson("report: unknown question", { path: "/api/report", method: "POST", body: { kind: "bank", ref: "9.9:001", text: "xato" } }, (r) =>
+  r.status === 400 ? null : `got ${r.status}`,
+);
+await expectJson("report: needs a message", { path: "/api/report", method: "POST", body: { kind: "bank", ref: "2.6:001", text: "x" } }, (r) =>
+  r.status === 400 ? null : `got ${r.status}`,
 );
 await expectJson("teacher: status", { path: "/api/teacher" }, (r, d) =>
   r.ok && typeof d?.required === "boolean" ? null : `got ${r.status}`,

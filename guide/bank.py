@@ -848,10 +848,10 @@ def g_slope(k: int) -> dict:
     reduced = "" if slope.q == run and abs(slope.p) == abs(rise) else f" = {num(slope)}"
     return item(
         f"What is the slope of the line through {p1} and {p2}?",
-        f"{p1} va {p2} nuqtalardan o'tgan to'g'ri chiziqning qiyaligi necha?",
+        f"{p1} va {p2} nuqtalardan o'tgan to'g'ri chiziqning burchak koeffitsienti necha?",
         num(slope),
         f"Rise = {num(y2)} {MINUS} {par(y1)} = {num(rise)}. Run = {num(x2)} {MINUS} {par(x1)} = {run}. Slope = {num(rise)}/{run}{reduced}.",
-        f"Ko'tarilish = {num(y2)} {MINUS} {par(y1)} = {num(rise)}. Yugurish = {num(x2)} {MINUS} {par(x1)} = {run}. Qiyalik = {num(rise)}/{run}{reduced}.",
+        f"Δy = {num(y2)} {MINUS} {par(y1)} = {num(rise)}. Δx = {num(x2)} {MINUS} {par(x1)} = {run}. Burchak koeffitsienti = {num(rise)}/{run}{reduced}.",
         c_num(slope),
     )
 
@@ -1641,10 +1641,10 @@ def s_read(j: int) -> dict:
     if j % 2 == 0:
         return item(
             f"What is the slope of the line y = {line}?",
-            f"y = {line} to'g'ri chizig'ining qiyaligi necha?",
+            f"y = {line} to'g'ri chizig'ining burchak koeffitsienti necha?",
             num(m),
             f"In y = mx + b the slope is the number in front of x: m = {num(m)}.",
-            f"y = mx + b ko'rinishida qiyalik x oldidagi son: m = {num(m)}.",
+            f"y = mx + b ko'rinishida burchak koeffitsienti x oldidagi son: m = {num(m)}.",
             c_num(m),
         )
     return item(
@@ -1665,10 +1665,10 @@ def s_standard(j: int) -> dict:
     eq = f"{combo((a, 'x'), (b, 'y'))} = {num(c)}"
     return item(
         f"What is the slope of the line {eq}?",
-        f"{eq} to'g'ri chizig'ining qiyaligi necha?",
+        f"{eq} to'g'ri chizig'ining burchak koeffitsienti necha?",
         num(m),
         f"Solve for y: {combo((b, 'y'))} = {combo((-a, 'x'), (c, ''))}, so y = {poly(m * X + sp.Rational(c, b))}. The slope is {num(m)}.",
-        f"y ni ajrating: {combo((b, 'y'))} = {combo((-a, 'x'), (c, ''))}, demak y = {poly(m * X + sp.Rational(c, b))}. Qiyalik {num(m)}.",
+        f"y ni ajrating: {combo((b, 'y'))} = {combo((-a, 'x'), (c, ''))}, demak y = {poly(m * X + sp.Rational(c, b))}. Burchak koeffitsienti {num(m)}.",
         c_num(m),
     )
 
@@ -1682,7 +1682,7 @@ def s_point_slope(j: int) -> dict:
     b = y1 - m * x1
     return item(
         f"A line has slope {num(m)} and passes through the point ({num(x1)}, {num(y1)}). What is its y-intercept?",
-        f"To'g'ri chiziqning qiyaligi {num(m)} va u ({num(x1)}, {num(y1)}) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?",
+        f"To'g'ri chiziqning burchak koeffitsienti {num(m)} va u ({num(x1)}, {num(y1)}) nuqtadan o'tadi. U y o'qini qaysi y qiymatida kesadi?",
         num(b),
         f"Put the point into y = {num(m)}x + b: {num(y1)} = {num(m)} × {par(x1)} + b, so b = {num(b)}.",
         f"Nuqtani y = {num(m)}x + b ga qo'ying: {num(y1)} = {num(m)} × {par(x1)} + b, demak b = {num(b)}.",
@@ -1716,7 +1716,7 @@ def s_parallel(j: int) -> dict:
         f"ℓ to'g'ri chiziq y = {poly(m * X + b0)} ga parallel va ({num(x1)}, {num(y1)}) nuqtadan o'tadi. ℓ y o'qini qaysi y qiymatida kesadi?",
         num(b),
         f"Parallel lines have the same slope, {num(m)}. Then {num(y1)} = {num(m)} × {par(x1)} + b, so b = {num(b)}.",
-        f"Parallel chiziqlarning qiyaligi bir xil: {num(m)}. Unda {num(y1)} = {num(m)} × {par(x1)} + b, demak b = {num(b)}.",
+        f"Parallel chiziqlarning burchak koeffitsienti bir xil: {num(m)}. Unda {num(y1)} = {num(m)} × {par(x1)} + b, demak b = {num(b)}.",
         c_num(b),
     )
 
@@ -1727,10 +1727,10 @@ def s_perp(j: int) -> dict:
     perp = -1 / m
     return item(
         f"What is the slope of a line perpendicular to y = {poly(m * X + b)}?",
-        f"y = {poly(m * X + b)} ga perpendikulyar to'g'ri chiziqning qiyaligi necha?",
+        f"y = {poly(m * X + b)} ga perpendikulyar to'g'ri chiziqning burchak koeffitsienti necha?",
         num(perp),
         f"Perpendicular slopes multiply to −1: the slope is the negative reciprocal of {num(m)}, which is {num(perp)}.",
-        f"Perpendikulyar chiziqlar qiyaliklarining ko'paytmasi −1: {num(m)} ning teskari ishorali teskarisi {num(perp)}.",
+        f"Perpendikulyar chiziqlar burchak koeffitsientlarining ko'paytmasi −1: {num(m)} ning teskari ishorali teskarisi {num(perp)}.",
         c_num(perp),
     )
 
@@ -1746,7 +1746,7 @@ def s_context(j: int) -> dict:
         f"Santexnik qat'iy haq va soatbay haq oladi. {h1} soatlik ish {c1} dollar, {h2} soatlik ish {c2} dollar turadi. Soatbay haq necha dollar?",
         str(rate),
         f"The rate is the slope: ({c2} {MINUS} {c1})/({h2} {MINUS} {h1}) = {c2 - c1}/{h2 - h1} = {rate}.",
-        f"Soatbay haq — qiyalik: ({c2} {MINUS} {c1})/({h2} {MINUS} {h1}) = {c2 - c1}/{h2 - h1} = {rate}.",
+        f"Soatbay haq — burchak koeffitsienti: ({c2} {MINUS} {c1})/({h2} {MINUS} {h1}) = {c2 - c1}/{h2 - h1} = {rate}.",
         c_num(rate),
     )
 
@@ -2090,7 +2090,7 @@ def t_area(j: int) -> dict:
         f"Ikki uchburchak o'xshash. Katta uchburchakning har bir tomoni kichigining mos tomonidan {num(k)} marta katta. Kichik uchburchak yuzi {small}. Katta uchburchak yuzi necha?",
         num(big),
         f"Areas scale by the square of the scale factor: {small} × ({num(k)})² = {small} × {num(sp.Rational(k) ** 2)} = {num(big)}.",
-        f"Yuzlar masshtabning kvadratiga ko'payadi: {small} × ({num(k)})² = {small} × {num(sp.Rational(k) ** 2)} = {num(big)}.",
+        f"Yuzlar masshtabning kvadratiga ko'paytiriladi: {small} × ({num(k)})² = {small} × {num(sp.Rational(k) ** 2)} = {num(big)}.",
         c_num(big),
     )
 
@@ -2985,7 +2985,7 @@ def pc_compound(j: int) -> dict:
         f"{start} kishilik aholi har yili {rate}% ga o'sadi. {years} yildan keyin aholi necha kishi?",
         num(value),
         f"Each year multiplies by {dec(sp.Rational(100 + rate, 100))}: {start} × {dec(sp.Rational(100 + rate, 100))}^{years} = {num(value)}.",
-        f"Har yili {dec(sp.Rational(100 + rate, 100))} ga ko'payadi: {start} × {dec(sp.Rational(100 + rate, 100))}^{years} = {num(value)}.",
+        f"Har yili {dec(sp.Rational(100 + rate, 100))} ga ko'paytiriladi: {start} × {dec(sp.Rational(100 + rate, 100))}^{years} = {num(value)}.",
         c_num(value),
     )
 
@@ -4153,7 +4153,7 @@ def fn_linear(j: int) -> dict:
         f"f chiziqli funksiya, f({x1}) = {num(y1)} va f({x2}) = {num(y2)}. f({x3}) necha?",
         num(y3),
         f"Slope = ({num(y2)} {MINUS} {par(y1)})/({x2} {MINUS} {x1}) = {num(m)}. From x = {x2} to {x3} is {x3 - x2} steps: {num(y2)} + {num(m)} × {x3 - x2} = {num(y3)}.",
-        f"Qiyalik = ({num(y2)} {MINUS} {par(y1)})/({x2} {MINUS} {x1}) = {num(m)}. x = {x2} dan {x3} gacha {x3 - x2} qadam: {num(y2)} + {num(m)} × {x3 - x2} = {num(y3)}.",
+        f"Burchak koeffitsienti = ({num(y2)} {MINUS} {par(y1)})/({x2} {MINUS} {x1}) = {num(m)}. x = {x2} dan {x3} gacha {x3 - x2} qadam: {num(y2)} + {num(m)} × {x3 - x2} = {num(y3)}.",
         c_num(y3),
     )
 
@@ -4242,7 +4242,7 @@ def ft_meaning(j: int) -> dict:
             f"Eng mos chiziq y = {dec(slope)}x + {start} kolleksiya buyumining chiqqanidan x oy keyingi narxini (y, dollar) beradi. Bashorat qilingan narx har oy necha dollarga oshadi?",
             dec(slope),
             f"The slope is the change in y per unit of x: {dec(slope)} dollars per month.",
-            f"Qiyalik — x bir birlikka oshganda y ning o'zgarishi: oyiga {dec(slope)} dollar.",
+            f"Burchak koeffitsienti — x bir birlikka oshganda y ning o'zgarishi: oyiga {dec(slope)} dollar.",
             c_num(slope),
         )
     return item(
@@ -4283,7 +4283,7 @@ def ft_points(j: int) -> dict:
         f"Eng mos chiziq ({x1}, {num(y1)}) va ({x2}, {num(y2)}) nuqtalardan o'tadi. x = {x3} da u nimani bashorat qiladi?",
         num(m * x3 + b),
         f"Slope = ({num(y2)} {MINUS} {par(y1)})/({x2} {MINUS} {x1}) = {num(m)}. y = {num(y2)} + {num(m)} × ({x3} {MINUS} {x2}) = {num(m * x3 + b)}.",
-        f"Qiyalik = ({num(y2)} {MINUS} {par(y1)})/({x2} {MINUS} {x1}) = {num(m)}. y = {num(y2)} + {num(m)} × ({x3} {MINUS} {x2}) = {num(m * x3 + b)}.",
+        f"Burchak koeffitsienti = ({num(y2)} {MINUS} {par(y1)})/({x2} {MINUS} {x1}) = {num(m)}. y = {num(y2)} + {num(m)} × ({x3} {MINUS} {x2}) = {num(m * x3 + b)}.",
         c_num(m * x3 + b),
     )
 

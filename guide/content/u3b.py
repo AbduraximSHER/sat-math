@@ -29,7 +29,7 @@ L35 = Lesson(
     ),
     explain_uz=(
         "Ikki ifoda har bir ruxsat etilgan kirishda bir xil son bersa, teng kuchli. 4(x + 2) − x va 3x + 8 har bir x da teng kuchli. Buni qayta yozish bilan isbotlaysiz, uchta sevimli sonni sinash bilan emas. Bitta son noto'g'ri variantni ushlashi mumkin. U dalilni tugata olmaydi.",
-        "Qayta yozish sinf allaqachon bilgan yurishlarni ishlatadi: qavsni ochish, o'xshash hadlarni birlashtirish, ajratish va kasrdagi umumiy ko'paytuvchini qisqartirish. 4(x + 2) − x = 4x + 8 − x = 3x + 8. (x + 2)² − 4 = x² + 4x + 4 − 4 = x² + 4x = x(x + 4). Ajratilgan ko'rinish va yoyilgan ko'rinish — turli kiyimdagi bitta ifoda.",
+        "Qayta yozish sinf allaqachon bilgan amallarni ishlatadi: qavsni ochish, o'xshash hadlarni birlashtirish, ajratish va kasrdagi umumiy ko'paytuvchini qisqartirish. 4(x + 2) − x = 4x + 8 − x = 3x + 8. (x + 2)² − 4 = x² + 4x + 4 − 4 = x² + 4x = x(x + 4). Ajratilgan ko'rinish va yoyilgan ko'rinish — turli kiyimdagi bitta ifoda.",
         "F: (x² − 9)/(x − 3) = x + 3, x ≠ 3 bo'lganda",
         "Qisqartirishning atrofida panjara bor. (x² − 9)/(x − 3) = (x − 3)(x + 3)/(x − 3). x − 3 ko'paytuvchisi faqat nol bo'lmaganda qisqaradi. Demak sodda ifoda x + 3 asl ifo bilan 3 dan boshqa har bir x da mos. x = 3 da asl ifoda aniqsiz, chunki maxraj nol. SAT buni yaxshi ko'radi. Variant x + 3 desa va istisno yozmasa, savol 'ifoda aniqlangan hamma x uchun' desa, istisno javobning qismi.",
         "Boshqa tuzoqlar: minusni faqat bitta hadga tarqatish, ko'paytuvchi emas, qo'shilgan hadni qisqartirish va x/2 + x/3 ni x/5 qilib qo'shish. x/2 + x/3 = 3x/6 + 2x/6 = 5x/6. Harflar kelganda kasr qoidalari nafaqaga chiqmadi.",
@@ -141,7 +141,7 @@ L36 = Lesson(
     teacher_uz=(
         "1/x + 1/2 = 5/6 yozing va yo'qotishdan oldin umumiy maxrajni so'rang. Sinf buni sonlar bilan qilgan. Maxrajdagi x — yangi panjara: x nol bo'la olmaydi.",
         "SAY: Maxrajda x turgan kasr — ratsional ifoda. Tenglamani maxrajga ko'paytirishdan oldin, maxrajni nol qiladigan sonlarni yozib qo'ying. Yechim shu ro'yxatda bo'lsa, u yechim emas.",
-        "Istisno qiymat chiqaradigan bitta tenglama yeching, bugungi mashqlar xavfsiz bo'lsa ham. Odat radikal uni shoshilinch qilishidan oldin bo'lishi kerak.",
+        "Istisno qiymat chiqaradigan bitta tenglama yeching, bugungi mashqlar xavfsiz bo'lsa ham. Bu odat ildizli tenglamalar boshlanishidan oldin shakllanib qolishi kerak.",
     ),
     explain_en=(
         "A rational expression is a fraction whose numerator and denominator are polynomials. 6x/(9x) simplifies to 2/3 for every x except 0. (x + 1)/(x² − 1) = (x + 1)/((x − 1)(x + 1)) = 1/(x − 1), for every x except 1 and −1. You cancel factors, not terms. And you write down the excluded values before you cancel, because cancelling hides them.",

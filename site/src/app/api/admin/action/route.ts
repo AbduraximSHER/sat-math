@@ -136,6 +136,12 @@ export async function POST(request: NextRequest) {
     case "deleteMessage":
       await database.prepare("DELETE FROM messages WHERE id = ?").bind(id(body.id)).run();
       return json({ ok: true });
+    case "resolveReport":
+      await database.prepare("UPDATE reports SET resolved_at = ? WHERE id = ? AND resolved_at IS NULL").bind(now(), id(body.id)).run();
+      return json({ ok: true });
+    case "deleteReport":
+      await database.prepare("DELETE FROM reports WHERE id = ?").bind(id(body.id)).run();
+      return json({ ok: true });
     case "deleteAnnouncement":
       await database.prepare("DELETE FROM announcements WHERE id = ?").bind(id(body.id)).run();
       return json({ ok: true });

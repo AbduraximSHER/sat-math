@@ -63,7 +63,15 @@ def practice_public(item: Practice) -> dict:
     }
 
 
+def split_say(explain: list[dict], teacher: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Teacher scripts ("SAY:") belong in the teacher's section, not in the text students read."""
+    say = [block for block in explain if block["type"] == "say"]
+    return [block for block in explain if block["type"] != "say"], teacher + say
+
+
 def lesson_json(lesson: Lesson, bank_rows: list[dict]) -> dict:
+    explain_en, teacher_en = split_say(blocks(lesson.explain_en), blocks(lesson.teacher_en))
+    explain_uz, teacher_uz = split_say(blocks(lesson.explain_uz), blocks(lesson.teacher_uz))
     return {
         "code": lesson.code,
         "titleEn": lesson.title_en,
@@ -72,10 +80,10 @@ def lesson_json(lesson: Lesson, bank_rows: list[dict]) -> dict:
         "goalUz": lesson.goal_uz,
         "prereqEn": lesson.prereq_en,
         "prereqUz": lesson.prereq_uz,
-        "teacherEn": blocks(lesson.teacher_en),
-        "teacherUz": blocks(lesson.teacher_uz),
-        "explainEn": blocks(lesson.explain_en),
-        "explainUz": blocks(lesson.explain_uz),
+        "teacherEn": teacher_en,
+        "teacherUz": teacher_uz,
+        "explainEn": explain_en,
+        "explainUz": explain_uz,
         "examples": [example_json(example) for example in lesson.examples],
         "mistakes": [{"en": mistake.en, "uz": mistake.uz} for mistake in lesson.mistakes],
         "practice": [practice_public(item) for item in lesson.practice],

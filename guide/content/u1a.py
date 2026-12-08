@@ -261,7 +261,7 @@ L13 = Lesson(
     title_en="Decimals and fraction conversions",
     title_uz="O'nli kasr va kasrga aylantirish",
     goal_en="Move between a fraction and a decimal, and compare them, using a point as the decimal mark the way the test does.",
-    goal_uz="Kasr va o'nli kasr o'rtasida yurish va ularni solishtirish. O'nli belgi imtihondagi kabi nuqta.",
+    goal_uz="Oddiy kasrni o'nli kasrga va aksincha aylantirish hamda ularni solishtirish. O'nli belgi imtihondagi kabi nuqta.",
     prereq_en="Students can simplify fractions and already know that 1/2 is a half of one whole.",
     prereq_uz="O'quvchilar kasrni qisqartira oladi va 1/2 bitta butunning yarmi ekanini biladi.",
     teacher_en=(
@@ -394,7 +394,7 @@ L14 = Lesson(
         "The sale-price example is the one to act out: the 10 dollars off is not the price you pay. Circle the question's last noun before they pick a choice.",
     ),
     teacher_uz=(
-        "Ular ishonadigan kasrdan boshlang. 1/4 yozing va o'nli kasr 0.25 ni, so'ng foizni so'rang. Foiz 'yuzdan' degani, shuning uchun yurish doim '100 ga bo'ling' yoki '1/100 ga ko'paytiring.' 80 ning 15 foizini (15/100) × 80 va 0.15 × 80 qilib ko'rsating, ikkalasi ham 12.",
+        "Ular ishonadigan kasrdan boshlang. 1/4 yozing va o'nli kasr 0.25 ni, so'ng foizni so'rang. Foiz 'yuzdan' degani, shuning uchun amal doim '100 ga bo'ling' yoki '1/100 ga ko'paytiring.' 80 ning 15 foizini (15/100) × 80 va 0.15 × 80 qilib ko'rsating, ikkalasi ham 12.",
         "SAY: Foiz — 100 dan bir kasr. 15% degani 15/100. '80 ning 15 foizi' degani 80 ni 15/100 ga ko'paytirish. Of so'zi shu yerda ko'paytirish.",
         "Chegirma misolini o'ynating: 10 dollar ayirilgan summa — siz to'laydigan narx emas. Variant tanlashdan oldin savolning oxirgi otini aylana qilib belgilang.",
     ),

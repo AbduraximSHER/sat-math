@@ -4,7 +4,7 @@ import { guide } from "@/lib/guide";
 
 export const metadata: Metadata = {
   title: "Formulalar",
-  description: "Imtihon beradigan formulalar va yodda turishi kerak bo'lganlari: yuza, hajm, aylana, qiyalik, foiz o'zgarishi.",
+  description: "Imtihon beradigan formulalar va yodda turishi kerak bo'lganlari: yuza, hajm, aylana, burchak koeffitsienti, foiz o'zgarishi.",
   alternates: { canonical: "/formulalar" },
 };
 
@@ -15,7 +15,7 @@ export default function FormulasPage() {
       <p className="text-sm font-bold tracking-wide text-brand">MA&apos;LUMOTNOMA</p>
       <h1 className="mt-1 font-serif text-[2.3rem] leading-tight text-heading">Formula varaqasi</h1>
       <p className="prose-text mt-3">
-        Imtihon yuza, hajm, aylana va maxsus uchburchaklar faktlarini beradi. Qiyalik, foiz o&apos;zgarishi va funksiya
+        Imtihon yuza, hajm, aylana va maxsus uchburchaklar faktlarini beradi. Burchak koeffitsienti, foiz o&apos;zgarishi va funksiya
         yozuvi varaqada yo&apos;q. Ular yodda turadi.
       </p>
       <FormulaTable title="Varaqada bor" note="Imtihonda ekranda ochiladi." table={onSheet} />

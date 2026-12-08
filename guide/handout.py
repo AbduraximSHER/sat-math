@@ -65,7 +65,7 @@ SUMMARIES: dict[str, dict] = {
     "1.9": {
         "ideas": [
             ("Ta'rif", "√a — kvadrati a ga teng manfiy bo'lmagan son: √49 = 7, chunki 7² = 49."),
-            ("Mukammal kvadratlar", "1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144 — ildizi butun son."),
+            ("To'la kvadratlar", "1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144 — ildizi butun son."),
             ("Ko'paytma", "√(ab) = √a · √b. Shundan soddalashtirish: √18 = √(9 · 2) = 3√2."),
             ("Kasr", "√(a/b) = √a / √b: √(9/16) = 3/4."),
             ("Qo'shish", "Faqat ildiz osti bir xil bo'lsa: 5√2 + 2√2 = 7√2. √2 + √3 qo'shilmaydi."),
