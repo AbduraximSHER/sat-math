@@ -46,7 +46,7 @@ export function withBankResult(previous: Progress, code: string, id: string, cor
     ...previous,
     bank: { ...previous.bank, [code]: lesson },
     tries: { ...previous.tries, [code]: tries },
-    review: scheduleReview(previous.review, `b:${code}:${id}`, correct, today),
+    review: scheduleReview(previous.review, `b:${code}:${id}`, correct, today, previous.examDate),
     days: addActivity(previous.days, today),
   };
 }
@@ -61,7 +61,7 @@ export function withSolutionSeen(previous: Progress, code: string, id: string, n
   if (lesson[id] === "ok") return previous;
   lesson[id] = "seen";
   // Reading the solution is not remembering it: see the question again tomorrow.
-  const review = scheduleReview(previous.review, `b:${code}:${id}`, false, dayKey(now));
+  const review = scheduleReview(previous.review, `b:${code}:${id}`, false, dayKey(now), previous.examDate);
   return { ...previous, bank: { ...previous.bank, [code]: lesson }, review };
 }
 
@@ -75,7 +75,7 @@ export function withSatResult(previous: Progress, id: string, correct: boolean, 
   return {
     ...previous,
     sat: { ...previous.sat, [id]: correct ? "ok" : "no" },
-    review: scheduleReview(previous.review, `s:${id}`, correct, today),
+    review: scheduleReview(previous.review, `s:${id}`, correct, today, previous.examDate),
     days: addActivity(previous.days, today),
   };
 }

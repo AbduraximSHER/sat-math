@@ -523,7 +523,7 @@ L18 = Lesson(
 L19 = Lesson(
     code="1.9",
     title_en="Square roots and simple radicals",
-    title_uz="Kvadrat ildiz va oddiy radikallar",
+    title_uz="Kvadrat ildiz va oddiy ildizli ifodalar",
     goal_en="Evaluate a perfect-square root, simplify a radical by pulling out squares, and add radicals only when the radicand matches.",
     goal_uz="To'la kvadratning ildizini hisoblash, to'la kvadratlarni tashqariga chiqarib ildizni soddalashtirish va ildizlarni faqat ildiz osti bir xil bo'lganda qo'shish.",
     prereq_en="Students can list the squares 1, 4, 9, 16, 25, 36, 49, 64, 81, 100 and can multiply fractions.",
@@ -549,7 +549,7 @@ L19 = Lesson(
         "√a belgisi — kvadrati a ga teng bo'lgan manfiy bo'lmagan son. √49 = 7, chunki 7² = 49. √(4/9) = 2/3, chunki (2/3)² = 4/9. Ildiz ostidagi kasrning surati va maxraji to'la kvadrat bo'lsa, ildizni yuqorida ham, pastda ham olish mumkin. Kub ildiz faqat 'qaysi sonni uch marta ko'paytirsam shu chiqadi' bo'lib keladi: ∛27 = 3.",
         "Ildiz ostidagi sonda kvadrat ko'paytuvchi bo'lsa, o'sha kvadratni tashqariga chiqaring. √18 = √(9 × 2) = 3√2. √12 = √(4 × 3) = 2√3. √32 = √(16 × 2) = 4√2. Ildiz ostida 1 dan boshqa to'la kvadrat qolmasin. SAT o'sha sodda ko'rinishni 'simplest radical form' deb ataydi.",
         "F: √(ab) = √a × √b,    a va b manfiy bo'lmaganda",
-        "Radikallarni faqat ildiz osti bir xil bo'lgandan keyin qo'shasiz. √50 + √8 = √(25 × 2) + √(4 × 2) = 5√2 + 2√2 = 7√2. Bu 5x + 2x = 7x bilan bir xil amal. √2 — umumiy o'xshash had. √50 + √8 bu √58 emas, xuddi 5x + 2y hech narsaning 7 tasi bo'lmaganidek.",
+        "Ildizlarni faqat ildiz osti bir xil bo'lgandan keyin qo'shasiz. √50 + √8 = √(25 × 2) + √(4 × 2) = 5√2 + 2√2 = 7√2. Bu 5x + 2x = 7x bilan bir xil amal. √2 — umumiy o'xshash had. √50 + √8 bu √58 emas, xuddi 5x + 2y hech narsaning 7 tasi bo'lmaganidek.",
         "Belgining o'zi bitta qiymat qaytaradi, manfiy bo'lmaganini. Keyinroq x² = 49 tenglamaning ikki yechimi bor, 7 va −7, chunki ikkalasining kvadrati ham 49. O'sha ikki javobni oddiy √49 ga olib kirmang. Ko'p tanlovda chalg'ituvchi variant ko'pincha soddalashtirilmagan ildiz, ildiz ostidagi sonlarning yig'indisi yoki manfiy son bo'ladi.",
     ),
     examples=(

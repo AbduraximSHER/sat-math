@@ -4,6 +4,7 @@ import { Check, ChevronLeft, ChevronRight, Eye, Printer, RotateCcw, Target } fro
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { KeyPanel, KeyStatus, type LessonKeyData } from "@/components/lesson/practice-section";
+import { MasteryLine } from "@/components/mastery-view";
 import { usePrefs } from "@/components/prefs";
 import { Prompt } from "@/components/text";
 import { useTeacherData } from "@/components/teacher-key";
@@ -99,6 +100,10 @@ export function BankSection({ code, items }: { code: string; items: BankItem[] }
             <Target className="size-3.5" aria-hidden />
             Bittadan yechish
           </Link>
+          <Link href={`/mashq?dars=${encodeURIComponent(code)}&daraja=moslashuvchan`} className="btn h-8 text-xs" title="Savol darajasi javoblaringizga qarab o'zgaradi">
+            <Target className="size-3.5" aria-hidden />
+            Moslashuvchan mashq
+          </Link>
           <Link href={`/varaq?dars=${encodeURIComponent(code)}${level === "all" ? "" : `&daraja=${level}`}`} className="btn h-8 text-xs">
             <Printer className="size-3.5" aria-hidden />
             Varaq qilish
@@ -123,6 +128,7 @@ export function BankSection({ code, items }: { code: string; items: BankItem[] }
             </button>
           )}
         </div>
+        <MasteryLine code={code} />
       </div>
 
       {filtered.length === 0 ? (

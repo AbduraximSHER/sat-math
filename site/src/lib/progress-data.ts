@@ -1,5 +1,5 @@
 /** Progress as plain data: types, cleaning and merging. Safe on the server. */
-import { DEFAULT_GOAL, isDayKey, type Days, type Review } from "@/lib/study";
+import { DEFAULT_GOAL, REVIEW_DAYS, isDayKey, type Days, type Review } from "@/lib/study";
 
 /** What one browser remembers about its own work. Nothing is sent to a server. */
 export type BankStatus = "ok" | "no" | "seen";
@@ -64,7 +64,7 @@ export function normalizeProgress(input: unknown): Progress {
   const review: Review = {};
   if (isObject(input.review))
     for (const [key, entry] of Object.entries(input.review))
-      if (isObject(entry) && isDayKey(entry.due) && typeof entry.step === "number" && entry.step >= 0 && entry.step < 3)
+      if (isObject(entry) && isDayKey(entry.due) && typeof entry.step === "number" && entry.step >= 0 && entry.step < REVIEW_DAYS.length)
         review[key] = { step: Math.floor(entry.step), due: entry.due };
   const days: Days = {};
   if (isObject(input.days))

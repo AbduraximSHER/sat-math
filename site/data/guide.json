@@ -7836,7 +7836,7 @@
         {
           "code": "1.9",
           "titleEn": "Square roots and simple radicals",
-          "titleUz": "Kvadrat ildiz va oddiy radikallar",
+          "titleUz": "Kvadrat ildiz va oddiy ildizli ifodalar",
           "goalEn": "Evaluate a perfect-square root, simplify a radical by pulling out squares, and add radicals only when the radicand matches.",
           "goalUz": "To'la kvadratning ildizini hisoblash, to'la kvadratlarni tashqariga chiqarib ildizni soddalashtirish va ildizlarni faqat ildiz osti bir xil bo'lganda qo'shish.",
           "prereqEn": "Students can list the squares 1, 4, 9, 16, 25, 36, 49, 64, 81, 100 and can multiply fractions.",
@@ -7922,7 +7922,7 @@
             },
             {
               "type": "p",
-              "text": "Radikallarni faqat ildiz osti bir xil bo'lgandan keyin qo'shasiz. √50 + √8 = √(25 × 2) + √(4 × 2) = 5√2 + 2√2 = 7√2. Bu 5x + 2x = 7x bilan bir xil amal. √2 — umumiy o'xshash had. √50 + √8 bu √58 emas, xuddi 5x + 2y hech narsaning 7 tasi bo'lmaganidek."
+              "text": "Ildizlarni faqat ildiz osti bir xil bo'lgandan keyin qo'shasiz. √50 + √8 = √(25 × 2) + √(4 × 2) = 5√2 + 2√2 = 7√2. Bu 5x + 2x = 7x bilan bir xil amal. √2 — umumiy o'xshash had. √50 + √8 bu √58 emas, xuddi 5x + 2y hech narsaning 7 tasi bo'lmaganidek."
             },
             {
               "type": "p",
@@ -17724,7 +17724,7 @@
             },
             {
               "type": "p",
-              "text": "Diskriminanti to'la kvadrat bo'lmagan bitta formula misolini yeching, javob radikal ko'rinishda qolsin."
+              "text": "Diskriminanti to'la kvadrat bo'lmagan bitta formula misolini yeching, javob ildizli ko'rinishda qolsin."
             }
           ],
           "explainEn": [
@@ -17768,7 +17768,7 @@
             },
             {
               "type": "p",
-              "text": "Tenglama sonning kvadratiga teng bo'lsa, kvadrat ildiz oling va ikkala ishorani saqlang. 2x² − 8 = 0 tenglamasi x² = 4 ga aylanadi, demak x = 2 yoki x = −2. √4 belgisi faqat 2. x² = 4 tenglamaning ikki yechimi bor. Radikal darsidagi farq shu yerda muhim."
+              "text": "Tenglama sonning kvadratiga teng bo'lsa, kvadrat ildiz oling va ikkala ishorani saqlang. 2x² − 8 = 0 tenglamasi x² = 4 ga aylanadi, demak x = 2 yoki x = −2. √4 belgisi faqat 2. x² = 4 tenglamaning ikki yechimi bor. Ildizlar darsidagi farq shu yerda muhim."
             },
             {
               "type": "formula",
@@ -29178,7 +29178,7 @@
           "goalEn": "Find a missing side of a right triangle, and use the side ratios of 45-45-90 and 30-60-90 triangles.",
           "goalUz": "To'g'ri burchakli uchburchakning yetishmayotgan tomonini topish va 45-45-90 hamda 30-60-90 uchburchaklarining tomon nisbatlaridan foydalanish.",
           "prereqEn": "Students can square a whole number, take a square root, and simplify a radical such as √2.",
-          "prereqUz": "O'quvchilar butun sonni kvadratga oshira oladi, kvadrat ildiz ola oladi va √2 kabi radikalni soddalashtira oladi.",
+          "prereqUz": "O'quvchilar butun sonni kvadratga oshira oladi, kvadrat ildiz ola oladi va √2 kabi ildizli ifodani soddalashtira oladi.",
           "teacherEn": [
             {
               "type": "p",

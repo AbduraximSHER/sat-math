@@ -93,6 +93,15 @@ DELETE FROM admin;
 
 So'ng `/admin` da yangi parol o'rnating. Baza (`sat-math-classroom`) birinchi deployda avtomatik yaratiladi, jadvallar birinchi so'rovda paydo bo'ladi.
 
+### O'quvchi uchun o'rganish algoritmlari
+
+Hammasi shu qurilmadagi natijalardan hisoblanadi (`site/src/lib/`):
+
+- **Takrorlash jadvali** (`study.ts`): xato yoki yechimi ochilgan savol ertaga qaytadi, har to'g'ri javobdan keyin 3, 7, 14 va 30 kunlik oraliqda, so'ng ro'yxatdan chiqadi. SAT sanasi kiritilgan bo'lsa, oraliqlar qisqartiriladi: oxirgi takrorlash imtihondan bir kun oldin bo'ladi.
+- **O'zlashtirish balli** (`mastery.ts`): faqat to'g'ri javoblar ulushi emas. Birinchi urinishdagi javob to'liq ball, ko'proq urinish 0.6 / 0.45, faqat o'qilgan yechim 0.1; SAT darajasi 2, o'rta 1.5, oson 1 og'irlikda; bugun takrorlashga qolgan savol ballining yarmini beradi; dalil kam bo'lsa ball past turadi. "O'zlashtirildi" uchun SAT darajasidagi kamida 4 savolning 70% i to'g'ri bo'lishi kerak.
+- **Moslashuvchan mashq** (`adaptive.ts`, `/mashq?dars=...&daraja=moslashuvchan`): boshlang'ich daraja o'zlashtirishdan olinadi; ketma-ket 3 ta to'g'ri javobdan keyin daraja ko'tariladi, ikki xil savolda xatodan keyin tushadi. Faqat har savolning birinchi urinishi hisoblanadi.
+- **Bugungi reja** (`plan.ts`): takrorlash (imtihon yaqin bo'lsa ko'proq), eng zaif dars bo'yicha moslashuvchan mashq (hajmi kunlik maqsad bilan bog'liq), keyingi dars, imtihon yaqinlashganda to'liq test. Bosh sahifada va "Natijalarim" da ko'rinadi.
+
 ### Kompyuterda ishga tushirish
 
 ```bash

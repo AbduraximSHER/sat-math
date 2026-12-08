@@ -4,8 +4,8 @@
  * ("2026-12-08"), so "tomorrow" means the student's tomorrow.
  */
 
-/** Days until the next review after each correct answer: 1, then 3, then 7, then done. */
-export const REVIEW_DAYS = [1, 3, 7] as const;
+/** Days until the next review after each correct answer: 1, 3, 7, 14, then 30, then done. */
+export const REVIEW_DAYS = [1, 3, 7, 14, 30] as const;
 
 export type ReviewEntry = { step: number; due: string };
 export type Review = Record<string, ReviewEntry>;
@@ -43,19 +43,30 @@ export function daysUntil(day: string, today: string): number {
  * Keys: "b:<lesson>:<id>" for a lesson bank item, "s:<id>" for an SAT-style one.
  *
  * A wrong answer (or an opened solution) puts the item on the list for tomorrow.
- * A correct answer on or after the due day moves it on: 3 days, then 7, then off
- * the list. A correct answer before it is due changes nothing, so retrying right
- * after a mistake does not count as remembering.
+ * A correct answer on or after the due day moves it on: 3, 7, 14 and 30 days, then
+ * off the list. A correct answer before it is due changes nothing, so retrying
+ * right after a mistake does not count as remembering.
+ *
+ * With an exam date the gaps are squeezed so the last look comes the day before
+ * the exam instead of after it.
  */
-export function scheduleReview(review: Review, key: string, correct: boolean, today: string): Review {
+export function scheduleReview(review: Review, key: string, correct: boolean, today: string, examDate?: string): Review {
   const entry = review[key];
-  if (!correct) return { ...review, [key]: { step: 0, due: addDays(today, REVIEW_DAYS[0]) } };
+  if (!correct) return { ...review, [key]: { step: 0, due: capForExam(addDays(today, REVIEW_DAYS[0]), today, examDate) } };
   if (!entry || entry.due > today) return review;
   const step = entry.step + 1;
   const next = { ...review };
   if (step >= REVIEW_DAYS.length) delete next[key];
-  else next[key] = { step, due: addDays(today, REVIEW_DAYS[step]) };
+  else next[key] = { step, due: capForExam(addDays(today, REVIEW_DAYS[step]), today, examDate) };
   return next;
+}
+
+/** A review due after the exam is pulled to the day before it (but never before tomorrow). */
+export function capForExam(due: string, today: string, examDate?: string): string {
+  if (!examDate || examDate <= today) return due;
+  const last = addDays(examDate, -1);
+  const latest = last > today ? last : addDays(today, 1);
+  return due > latest ? latest : due;
 }
 
 export function dueReviews(review: Review, today: string): string[] {

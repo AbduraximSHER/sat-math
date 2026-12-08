@@ -15,7 +15,7 @@ export function formatDay(day: string): string {
 }
 
 /** Today's key, set after mount so the server render and the first client render agree. */
-function useToday(): string | null {
+export function useToday(): string | null {
   const [today, setToday] = useState<string | null>(null);
   useEffect(() => setToday(dayKey(Date.now())), []);
   return today;

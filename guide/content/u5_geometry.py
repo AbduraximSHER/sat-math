@@ -256,7 +256,7 @@ L53 = Lesson(
     goal_en="Find a missing side of a right triangle, and use the side ratios of 45-45-90 and 30-60-90 triangles.",
     goal_uz="To'g'ri burchakli uchburchakning yetishmayotgan tomonini topish va 45-45-90 hamda 30-60-90 uchburchaklarining tomon nisbatlaridan foydalanish.",
     prereq_en="Students can square a whole number, take a square root, and simplify a radical such as √2.",
-    prereq_uz="O'quvchilar butun sonni kvadratga oshira oladi, kvadrat ildiz ola oladi va √2 kabi radikalni soddalashtira oladi.",
+    prereq_uz="O'quvchilar butun sonni kvadratga oshira oladi, kvadrat ildiz ola oladi va √2 kabi ildizli ifodani soddalashtira oladi.",
     teacher_en=(
         "Put the 3-4-5 triangle from the figure on the board and check 3² + 4² = 5² before you write the theorem. The picture has to earn the formula.",
         "SAY: To'g'ri burchakning ikki kateti kvadratlari qo'shilsa, gipotenuza kvadrati chiqadi. Gipotenuza — eng uzun tomon, to'g'ri burchakning qarshisida. 45-45-90 da tomonlar x, x, x√2. 30-60-90 da x, x√3, 2x.",
