@@ -1,0 +1,174 @@
+"use client";
+
+import { CalendarClock, Flame, RotateCcw, Target } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { setExamDate, setGoal, useProgress } from "@/lib/progress";
+import { addDays, dayKey, daysUntil, dueReviews, streak } from "@/lib/study";
+
+const MONTHS = ["yan", "fev", "mar", "apr", "may", "iyun", "iyul", "avg", "sen", "okt", "noy", "dek"];
+const WEEKDAYS = ["Ya", "Du", "Se", "Ch", "Pa", "Ju", "Sh"];
+
+export function formatDay(day: string): string {
+  const [year, month, date] = day.split("-").map(Number);
+  return `${date}-${MONTHS[month - 1]} ${year}`;
+}
+
+/** Today's key, set after mount so the server render and the first client render agree. */
+function useToday(): string | null {
+  const [today, setToday] = useState<string | null>(null);
+  useEffect(() => setToday(dayKey(Date.now())), []);
+  return today;
+}
+
+/** Today's goal, streak, reviews due and the exam countdown, in one row of cards. */
+export function StudyToday({ planHref = "/natijam#reja" }: { planHref?: string }) {
+  const progress = useProgress();
+  const today = useToday();
+  if (!today) return <div className="mt-4 h-[7.5rem]" aria-hidden />;
+  const done = progress.days[today] ?? 0;
+  const share = Math.min(1, done / progress.goal);
+  const days = streak(progress.days, progress.goal, today);
+  const due = dueReviews(progress.review, today).length;
+  const left = progress.examDate ? daysUntil(progress.examDate, today) : null;
+
+  return (
+    <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="card flex flex-col gap-1 p-4">
+        <span className="flex items-center gap-1.5 text-sm font-semibold text-heading">
+          <Target className="size-4 text-brand" aria-hidden /> Bugungi maqsad
+        </span>
+        <span className="font-serif text-3xl tabular-nums text-heading">
+          {done}
+          <span className="text-lg text-ink-muted">/{progress.goal}</span>
+        </span>
+        <div
+          className="h-2 overflow-hidden rounded-full bg-hover"
+          role="progressbar"
+          aria-valuenow={done}
+          aria-valuemax={progress.goal}
+          aria-label="Bugun yechilgan savollar"
+        >
+          <div className={`h-full rounded-full ${share >= 1 ? "bg-good" : "bg-brand"}`} style={{ width: `${share * 100}%` }} />
+        </div>
+        <span className="text-xs text-ink-muted">{share >= 1 ? "Bajarildi, barakalla!" : `Yana ${progress.goal - done} ta savol`}</span>
+      </div>
+
+      <div className="card flex flex-col gap-1 p-4">
+        <span className="flex items-center gap-1.5 text-sm font-semibold text-heading">
+          <Flame className={`size-4 ${days ? "text-warn" : "text-ink-muted"}`} aria-hidden /> Ketma-ket
+        </span>
+        <span className="font-serif text-3xl tabular-nums text-heading">
+          {days} <span className="text-lg text-ink-muted">kun</span>
+        </span>
+        <span className="text-xs text-ink-muted">{days ? "Maqsad bajarilgan kunlar ketma-ket." : "Bugun maqsadni bajarib, seriyani boshlang."}</span>
+      </div>
+
+      <Link href="/takrorlash" className="card group flex flex-col gap-1 p-4 hover:border-brand">
+        <span className="flex items-center gap-1.5 text-sm font-semibold text-heading">
+          <RotateCcw className="size-4 text-brand" aria-hidden /> Takrorlash
+        </span>
+        <span className={`font-serif text-3xl tabular-nums ${due ? "text-bad" : "text-heading"}`}>{due}</span>
+        <span className="text-xs text-ink-muted">{due ? "savol bugun takrorlanadi →" : "Bugun takrorlash yo'q."}</span>
+      </Link>
+
+      <Link href={planHref} className="card group flex flex-col gap-1 p-4 hover:border-brand">
+        <span className="flex items-center gap-1.5 text-sm font-semibold text-heading">
+          <CalendarClock className="size-4 text-brand" aria-hidden /> SAT kuni
+        </span>
+        {left === null ? (
+          <>
+            <span className="font-serif text-xl text-ink-muted">belgilanmagan</span>
+            <span className="text-xs text-ink-muted">Imtihon sanasini kiriting →</span>
+          </>
+        ) : left >= 0 ? (
+          <>
+            <span className="font-serif text-3xl tabular-nums text-heading">
+              {left} <span className="text-lg text-ink-muted">kun</span>
+            </span>
+            <span className="text-xs text-ink-muted">{formatDay(progress.examDate!)} gacha</span>
+          </>
+        ) : (
+          <>
+            <span className="font-serif text-xl text-heading">o&apos;tdi</span>
+            <span className="text-xs text-ink-muted">Yangi sanani kiriting →</span>
+          </>
+        )}
+      </Link>
+    </div>
+  );
+}
+
+/** Goal and exam date settings, and the last two weeks of work. */
+export function StudyPlan() {
+  const progress = useProgress();
+  const today = useToday();
+  const [goalText, setGoalText] = useState<string | null>(null);
+  const week = today ? Array.from({ length: 14 }, (_, index) => addDays(today, index - 13)) : [];
+  const top = Math.max(progress.goal, ...week.map((day) => progress.days[day] ?? 0));
+
+  return (
+    <div className="card mt-4 space-y-5 p-5">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-semibold text-heading">Kunlik maqsad (savol)</span>
+          <input
+            type="number"
+            min={1}
+            max={200}
+            inputMode="numeric"
+            value={goalText ?? String(progress.goal)}
+            onChange={(event) => setGoalText(event.target.value)}
+            onBlur={() => {
+              if (goalText !== null && Number(goalText) > 0) setGoal(Number(goalText));
+              setGoalText(null);
+            }}
+            className="field h-10"
+          />
+          <span className="text-xs text-ink-muted">Dars savollari, SAT savollari va test javoblari hisoblanadi. 10–20 ta yaxshi boshlanish.</span>
+        </label>
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-semibold text-heading">SAT imtihon sanasi</span>
+          <span className="flex gap-2">
+            <input
+              type="date"
+              value={progress.examDate ?? ""}
+              min={today ?? undefined}
+              onChange={(event) => setExamDate(event.target.value || null)}
+              className="field h-10"
+            />
+            {progress.examDate && (
+              <button type="button" className="btn h-10 shrink-0" onClick={() => setExamDate(null)}>
+                Tozalash
+              </button>
+            )}
+          </span>
+          <span className="text-xs text-ink-muted">Ro&apos;yxatdan o&apos;tgan sanangizni kiriting: bosh sahifada kunlar sanog&apos;i chiqadi.</span>
+        </label>
+      </div>
+
+      {today && (
+        <div>
+          <p className="text-sm font-semibold text-heading">Oxirgi 14 kun</p>
+          <div className="mt-2 flex h-28 items-end gap-1" aria-label="Oxirgi 14 kunda yechilgan savollar">
+            {week.map((day) => {
+              const count = progress.days[day] ?? 0;
+              const [year, month, date] = day.split("-").map(Number);
+              const weekday = WEEKDAYS[new Date(year, month - 1, date).getDay()];
+              return (
+                <div key={day} className="flex h-full flex-1 flex-col items-center justify-end gap-1" title={`${formatDay(day)}: ${count} ta`}>
+                  <span className="text-[0.65rem] tabular-nums text-ink-muted">{count || ""}</span>
+                  <div
+                    className={`w-full rounded-t ${count >= progress.goal ? "bg-good" : count ? "bg-brand/60" : "bg-hover"}`}
+                    style={{ height: `${Math.max(4, (count / top) * 70)}%` }}
+                  />
+                  <span className={`text-[0.65rem] ${day === today ? "font-bold text-heading" : "text-ink-muted"}`}>{weekday}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

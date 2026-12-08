@@ -52,7 +52,9 @@ Sayt `site/` papkasida (Next.js, Cloudflare Workers).
 - To'liq amaliy test (`/test`): Digital SAT Math formatida 3 variant — 2 modul × 22 savol, har modul 35 daqiqa, 2-modul 1-modul natijasiga qarab qiyinroq yoki osonroq. Desmos kalkulyatori, formulalar varag'i, savollarni belgilash, taxminiy ball (200–800), bo'limlar tahlili va har savol yechimi. Savollar `guide/exam.py` da yaratiladi (`python3 -m guide.build_guide`); kalitlar faqat serverda (`site/data/exams-keys.json`).
 - Mashq rejimi (`/mashq`): savollar bittadan, darhol tekshiruv, `Enter` bilan keyingisi. Dars, daraja yoki «Xatolarim» tanlanadi.
 - SAT uslubidagi savollar (`/mashq/sat`): 29 mavzu × 3 daraja × 6 = 522 ta A–D variantli savol, 4 ta SAT bo'limi bo'yicha guruhlangan. Variant tanlanadi, server tekshiradi, keyin to'liq yechim chiqadi. Mavzu yoki bo'lim bo'yicha aralash, «SAT xatolarim». Klaviatura: A–D va Enter. Savollar `guide/exam.py` dagi `write_practice()` da yaratiladi; kalitlar faqat serverda (`site/data/sat-practice-keys.json`).
-- Natijalarim (`/natijam`): darslar bo'yicha yechilgan savollar, xatolar ro'yxati va natijani boshqa qurilmaga ko'chirish kodi.
+- Takrorlash (`/takrorlash`): xato qilingan yoki yechimi ochilgan savol (dars banki ham, SAT uslubidagisi ham) ertasi kuni qaytadi; to'g'ri yechilsa 3 kundan, keyin 7 kundan keyin yana chiqadi, uchinchi marta to'g'ri bo'lsa ro'yxatdan chiqadi.
+- Bugun (bosh sahifa va `/natijam`): kunlik maqsad (savollar soni), maqsad bajarilgan kunlar seriyasi, bugun takrorlanadigan savollar va SAT kunigacha qolgan kunlar.
+- Natijalarim (`/natijam`): zaif mavzular (dars savollari, SAT savollari va oxirgi 3 test bo'yicha 75% dan past darslar), kunlik maqsad va imtihon sanasi sozlamasi, oxirgi 14 kun faolligi,: darslar bo'yicha yechilgan savollar, xatolar ro'yxati va natijani boshqa qurilmaga ko'chirish kodi.
 - Mini-test (`/mini`): 35 daqiqalik taymer, topshirgandan keyin natija va har bir xato uchun takrorlash kerak bo'lgan dars.
 - Natijalar shu brauzerda saqlanadi. Hech qanday ro'yxatdan o'tish yo'q.
 - Telefonda «Bosh ekranga qo'shish» mumkin. Ochilgan darslar internet uzilganda ham ochiladi.
