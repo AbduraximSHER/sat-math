@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Clock, Printer } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, Printer, Target } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -88,6 +88,9 @@ export default async function LessonPage({ params }: { params: Promise<{ code: s
               {lesson.examples.length} misol · {lesson.practice.length} mashq · {lesson.bank.length} bank
             </span>
             <DoneToggle code={lesson.code} />
+            <Link href={`/mashq?dars=${encodeURIComponent(lesson.code)}`} className="no-print chip h-8 px-3 hover:text-ink">
+              <Target className="size-3.5" aria-hidden /> Mashq qilish
+            </Link>
             <Link href={`/varaq?dars=${encodeURIComponent(lesson.code)}`} className="no-print chip h-8 px-3 hover:text-ink">
               <Printer className="size-3.5" aria-hidden /> Varaq
             </Link>

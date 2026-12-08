@@ -9,6 +9,8 @@ export const dynamic = "force-dynamic";
  * Grade typed answers without revealing them.
  *
  * Bank item:  { "code": "2.6", "id": "014", "answer": "3/4" }  → Verdict
+ *             add "reveal": true to also get the worked solution, but never with a
+ *             correct one. The page offers it after two wrong tries.
  * Mini-test:  { "mini": true, "answers": { "1": "11/10", ... } } → { results: { "1": Verdict | {result: "blank"} } }
  */
 export async function POST(request: NextRequest) {
@@ -41,7 +43,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ results }, { headers: NO_STORE });
   }
 
-  const { code, id, answer } = input;
+  const { code, id, answer, reveal } = input;
   if (typeof code !== "string" || typeof id !== "string" || typeof answer !== "string") {
     return NextResponse.json({ error: "code, id and answer are required" }, { status: 400, headers: NO_STORE });
   }
@@ -49,5 +51,10 @@ export async function POST(request: NextRequest) {
   if (!row) {
     return NextResponse.json({ error: "unknown item" }, { status: 404, headers: NO_STORE });
   }
-  return NextResponse.json(checkAnswer(row.check, answer.slice(0, MAX_ANSWER_LENGTH + 1)), { headers: NO_STORE });
+  const verdict = checkAnswer(row.check, answer.slice(0, MAX_ANSWER_LENGTH + 1));
+  if (reveal === true && verdict.result !== "correct") {
+    const solution = { answer: row.answer, solutionEn: row.solutionEn, solutionUz: row.solutionUz };
+    return NextResponse.json({ ...verdict, solution }, { headers: NO_STORE });
+  }
+  return NextResponse.json(verdict, { headers: NO_STORE });
 }

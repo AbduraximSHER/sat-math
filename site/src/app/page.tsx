@@ -1,6 +1,6 @@
 import { ClipboardCheck, KeyRound, PenLine, Printer, Target } from "lucide-react";
 import Link from "next/link";
-import { ContinueButton, UnitLink, UnitProgress } from "@/components/home-progress";
+import { ContinueButton, StudentPanel, UnitLink, UnitProgress } from "@/components/home-progress";
 import { guide } from "@/lib/guide";
 
 const FACTS = [
@@ -48,7 +48,7 @@ export default function HomePage() {
         </svg>
         <p className="text-sm font-bold tracking-widest text-brand">DIGITAL SAT · SINF UCHUN</p>
         <h1 className="mt-3 font-serif text-5xl leading-[1.05] text-heading sm:text-6xl">SAT Math</h1>
-        <p className="mt-2 font-serif text-2xl text-ink-muted">O&apos;qituvchi qo&apos;llanmasi</p>
+        <p className="mt-2 font-serif text-2xl text-ink-muted">O&apos;qituvchi va o&apos;quvchi uchun</p>
         <p className="prose-text mt-6 max-w-2xl">
           Kasrlarni qo&apos;shish, ayirish, ko&apos;paytirish va bo&apos;lishni biladigan sinf uchun. {totalLessons} dars raqamli
           SAT Math bo&apos;limining qolganini tartib bilan o&apos;tadi. Har bir dars ikki tilda: chuqur tushuntirish, ikki yechilgan
@@ -63,6 +63,13 @@ export default function HomePage() {
             <Printer className="size-5" aria-hidden /> Mashq varag&apos;i
           </Link>
         </div>
+      </section>
+
+      <section className="mt-10" aria-labelledby="student">
+        <h2 id="student" className="font-serif text-2xl text-heading">
+          O&apos;quvchi uchun
+        </h2>
+        <StudentPanel titles={titles} />
       </section>
 
       <section className="mt-10" aria-labelledby="exam">

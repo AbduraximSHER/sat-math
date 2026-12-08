@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowRight, PlayCircle } from "lucide-react";
+import { ArrowRight, ChartColumn, PlayCircle, Target } from "lucide-react";
 import Link from "next/link";
-import { solvedCount, useProgress } from "@/lib/progress";
+import { mistakesOf, solvedCount, useProgress } from "@/lib/progress";
 
 export function ContinueButton({ titles }: { titles: Record<string, string> }) {
   const { last } = useProgress();
@@ -42,5 +42,38 @@ export function UnitLink({ href, children }: { href: string; children: React.Rea
         Ochish <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
       </span>
     </Link>
+  );
+}
+
+/** The student's own corner on the home page: what to practise next. */
+export function StudentPanel({ titles }: { titles: Record<string, string> }) {
+  const progress = useProgress();
+  const mistakes = mistakesOf(progress).filter((row) => titles[row.code]).length;
+  const solved = Object.keys(titles).reduce((sum, code) => sum + solvedCount(progress, code), 0);
+  const last = progress.last && titles[progress.last] ? progress.last : null;
+  return (
+    <div className="mt-4 grid gap-3 sm:grid-cols-3">
+      <Link href={last ? `/mashq?dars=${last}` : "/mashq"} className="card group flex flex-col gap-1 p-4 hover:border-brand">
+        <Target className="size-6 text-brand" aria-hidden />
+        <span className="mt-1 font-semibold text-heading">Mashq rejimi</span>
+        <span className="text-sm leading-relaxed text-ink-muted">
+          {last ? `${last}-dars savollari bittadan, darhol tekshiruv bilan.` : "Savollar bittadan, darhol tekshiruv bilan."}
+        </span>
+      </Link>
+      <Link href="/mashq?rejim=xato" className="card group flex flex-col gap-1 p-4 hover:border-brand">
+        <span className={`font-serif text-3xl tabular-nums ${mistakes ? "text-bad" : "text-heading"}`}>{mistakes}</span>
+        <span className="font-semibold text-heading">Xatolarim</span>
+        <span className="text-sm leading-relaxed text-ink-muted">
+          {mistakes ? "Xato qilingan savollarni qayta yeching." : "Xato qilingan savollar shu yerga yig'iladi."}
+        </span>
+      </Link>
+      <Link href="/natijam" className="card group flex flex-col gap-1 p-4 hover:border-brand">
+        <ChartColumn className="size-6 text-brand" aria-hidden />
+        <span className="mt-1 font-semibold text-heading">Natijalarim</span>
+        <span className="text-sm leading-relaxed text-ink-muted">
+          {solved ? `${solved} ta bank savoli yechildi.` : "Darslar bo'yicha natija va boshqa qurilmaga ko'chirish."}
+        </span>
+      </Link>
+    </div>
   );
 }

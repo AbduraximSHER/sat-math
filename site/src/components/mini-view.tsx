@@ -3,7 +3,7 @@
 import { Check, CircleAlert, Minus, RotateCcw, Send, Timer, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { HINTS } from "@/components/lesson/bank-section";
+import { HINTS } from "@/components/answer-box";
 import { KeyPanel, KeyStatus } from "@/components/lesson/practice-section";
 import { M, Pair, Prompt } from "@/components/text";
 import { useTeacherData } from "@/components/teacher-key";

@@ -1,0 +1,267 @@
+"use client";
+
+import { ArrowRight, Check, Eye, PartyPopper, SkipForward } from "lucide-react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AnswerBox } from "@/components/answer-box";
+import { Prompt } from "@/components/text";
+import type { Verdict } from "@/lib/answer-check";
+import type { BankItem } from "@/lib/guide";
+import { mistakesOf, progressStore, useProgress, type Progress } from "@/lib/progress";
+
+type IndexUnit = { code: string; titleUz: string; lessons: { code: string; titleUz: string }[] };
+type Level = "all" | "oson" | "orta" | "sat";
+type QueueItem = { code: string; item: BankItem };
+
+const MISTAKES = "xato";
+const LEVELS: { id: Level; label: string }[] = [
+  { id: "all", label: "Hammasi" },
+  { id: "oson", label: "Oson" },
+  { id: "orta", label: "O'rta" },
+  { id: "sat", label: "SAT" },
+];
+const LEVEL_LABEL: Record<string, string> = { oson: "Oson", orta: "O'rta", sat: "SAT" };
+
+/** Fetch each lesson's bank prompts once per page view. */
+function useBanks(codes: string[]) {
+  const [banks, setBanks] = useState<Record<string, BankItem[]>>({});
+  const [failed, setFailed] = useState(false);
+  const key = codes.join(",");
+  useEffect(() => {
+    let alive = true;
+    const missing = key ? key.split(",").filter((code) => !(code in banks)) : [];
+    if (!missing.length) return;
+    Promise.all(
+      missing.map(async (code) => {
+        const response = await fetch(`/api/bank?code=${encodeURIComponent(code)}`);
+        if (!response.ok) throw new Error(String(response.status));
+        const data = (await response.json()) as { bank: BankItem[] };
+        return [code, data.bank] as const;
+      }),
+    )
+      .then((rows) => alive && setBanks((previous) => ({ ...previous, ...Object.fromEntries(rows) })))
+      .catch(() => alive && setFailed(true));
+    return () => {
+      alive = false;
+    };
+    // banks is read only to skip lessons already loaded
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  return { banks, failed };
+}
+
+/** Build the queue once per choice of source and level, so solved items do not vanish mid-session. */
+function buildQueue(source: string, level: Level, openOnly: boolean, banks: Record<string, BankItem[]>, progress: Progress): QueueItem[] | null {
+  if (source === MISTAKES) {
+    const rows = mistakesOf(progress);
+    const out: QueueItem[] = [];
+    for (const row of rows) {
+      const bank = banks[row.code];
+      if (!bank) return null;
+      const item = bank.find((entry) => entry.id === row.id);
+      if (item && (level === "all" || item.level === level)) out.push({ code: row.code, item });
+    }
+    return out.sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true }) || a.item.id.localeCompare(b.item.id));
+  }
+  const bank = banks[source];
+  if (!bank) return null;
+  const results = progress.bank[source] ?? {};
+  return bank
+    .filter((item) => (level === "all" || item.level === level) && (!openOnly || results[item.id] !== "ok"))
+    .map((item) => ({ code: source, item }));
+}
+
+export function PracticeView({ units }: { units: IndexUnit[] }) {
+  const router = useRouter();
+  const params = useSearchParams();
+  const progress = useProgress();
+  const allCodes = useMemo(() => units.flatMap((unit) => unit.lessons.map((lesson) => lesson.code)), [units]);
+  const titles = useMemo(
+    () => Object.fromEntries(units.flatMap((unit) => unit.lessons.map((lesson) => [lesson.code, lesson.titleUz]))),
+    [units],
+  );
+
+  const requested = params.get("dars") ?? (params.get("rejim") === MISTAKES ? MISTAKES : null);
+  const fallback = progress.last && titles[progress.last] ? progress.last : allCodes[0];
+  const source = requested === MISTAKES || (requested && titles[requested]) ? requested : fallback;
+  const [level, setLevel] = useState<Level>("all");
+  const [openOnly, setOpenOnly] = useState(true);
+
+  const mistakeCount = useMemo(() => mistakesOf(progress).length, [progress]);
+  const neededCodes = useMemo(
+    () => (source === MISTAKES ? [...new Set(mistakesOf(progressStore.get()).map((row) => row.code))] : [source]),
+    [source],
+  );
+  const { banks, failed } = useBanks(neededCodes);
+
+  const [queue, setQueue] = useState<QueueItem[] | null>(null);
+  const [position, setPosition] = useState(0);
+  const [session, setSession] = useState({ correct: 0, wrong: 0 });
+  const [answered, setAnswered] = useState(false);
+  const nextButton = useRef<HTMLButtonElement>(null);
+
+  // Rebuild the queue when the choice changes or the banks arrive. Progress is read once, not tracked.
+  const banksReady = neededCodes.every((code) => code in banks);
+  useEffect(() => {
+    if (!banksReady) return;
+    setQueue(buildQueue(source, level, openOnly, banks, progressStore.get()));
+    setPosition(0);
+    setAnswered(false);
+  }, [source, level, openOnly, banksReady, banks]);
+
+  function choose(next: string) {
+    const query = next === MISTAKES ? `rejim=${MISTAKES}` : `dars=${encodeURIComponent(next)}`;
+    router.replace(`/mashq?${query}`, { scroll: false });
+  }
+
+  function onResult(verdict: Verdict) {
+    if (verdict.result === "correct") {
+      setSession((previous) => ({ ...previous, correct: previous.correct + 1 }));
+      setAnswered(true);
+      requestAnimationFrame(() => nextButton.current?.focus());
+    } else if (verdict.result === "incorrect") {
+      setSession((previous) => ({ ...previous, wrong: previous.wrong + 1 }));
+    }
+  }
+
+  function advance() {
+    setPosition((previous) => previous + 1);
+    setAnswered(false);
+  }
+
+  const current = queue?.[position];
+  const status = current ? progress.bank[current.code]?.[current.item.id] : undefined;
+  const total = queue?.length ?? 0;
+
+  return (
+    <div className="mt-6">
+      <div className="no-print card space-y-3 p-3">
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-semibold text-heading">Qaysi savollar</span>
+          <select
+            value={source}
+            onChange={(event) => choose(event.target.value)}
+            className="h-10 rounded-md border border-line bg-surface px-2 text-ink"
+          >
+            <option value={MISTAKES}>Xatolarim ({mistakeCount})</option>
+            {units.map((unit) => (
+              <optgroup key={unit.code} label={`${unit.code}-bo'lim · ${unit.titleUz}`}>
+                {unit.lessons.map((lesson) => (
+                  <option key={lesson.code} value={lesson.code}>
+                    {lesson.code}. {lesson.titleUz}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap gap-1" role="group" aria-label="Daraja">
+            {LEVELS.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => setLevel(option.id)}
+                aria-pressed={level === option.id}
+                className={`rounded-md border px-2.5 py-1 text-sm ${
+                  level === option.id ? "border-selected bg-selected text-on-selected" : "border-line bg-surface text-ink hover:bg-hover"
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+          {source !== MISTAKES && (
+            <label className="ml-auto inline-flex items-center gap-2 text-sm text-ink">
+              <input type="checkbox" checked={openOnly} onChange={(event) => setOpenOnly(event.target.checked)} className="size-4 accent-brand" />
+              Faqat yechilmaganlar
+            </label>
+          )}
+        </div>
+      </div>
+
+      {failed ? (
+        <p className="card mt-6 p-6 text-center text-bad">Savollarni yuklab bo&apos;lmadi. Internetni tekshirib, sahifani yangilang.</p>
+      ) : queue === null ? (
+        <p className="mt-8 text-center text-ink-muted">Yuklanmoqda…</p>
+      ) : !current ? (
+        <div className="card mt-6 p-8 text-center">
+          <PartyPopper className="mx-auto size-10 text-brand" aria-hidden />
+          <p className="mt-3 font-serif text-2xl text-heading">
+            {total === 0 ? (source === MISTAKES ? "Xatolar ro'yxati bo'sh" : "Bu tanlovda savol qolmadi") : "Barakalla, hammasi tugadi!"}
+          </p>
+          {session.correct + session.wrong > 0 && (
+            <p className="mt-2 text-ink-muted">
+              Shu safar: {session.correct} ta to&apos;g&apos;ri, {session.wrong} ta xato urinish.
+            </p>
+          )}
+          <div className="mt-5 flex flex-wrap justify-center gap-2">
+            {source !== MISTAKES && mistakeCount > 0 && (
+              <button type="button" className="btn-primary" onClick={() => choose(MISTAKES)}>
+                Xatolarimni ishlash ({mistakeCount})
+              </button>
+            )}
+            <Link href="/natijam" className="btn">
+              Natijalarim
+            </Link>
+            {source !== MISTAKES && (
+              <Link href={`/dars/${source}`} className="btn">
+                {source}-darsga qaytish
+              </Link>
+            )}
+          </div>
+        </div>
+      ) : (
+        <>
+          <div className="mt-6 flex items-center gap-3 text-sm">
+            <div className="h-2 flex-1 overflow-hidden rounded-full bg-hover" aria-hidden>
+              <div className="h-full rounded-full bg-brand transition-[width]" style={{ width: `${(position / total) * 100}%` }} />
+            </div>
+            <span className="font-semibold tabular-nums text-ink">
+              {position + 1}/{total}
+            </span>
+            <span className="inline-flex items-center gap-1 text-good tabular-nums" title="Shu safar to'g'ri">
+              <Check className="size-4" aria-hidden /> {session.correct}
+            </span>
+          </div>
+
+          <article className="card mt-3 p-5">
+            <div className="mb-2 flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wide">
+              <Link href={`/dars/${current.code}#bank`} className="text-brand hover:underline">
+                Dars {current.code} · #{current.item.id}
+              </Link>
+              <span className="chip py-0">{LEVEL_LABEL[current.item.level] ?? current.item.level}</span>
+              {status === "ok" && (
+                <span className="ml-auto inline-flex items-center gap-1 text-good">
+                  <Check className="size-3.5" aria-hidden /> yechilgan
+                </span>
+              )}
+              {status === "seen" && (
+                <span className="ml-auto inline-flex items-center gap-1 text-warn">
+                  <Eye className="size-3.5" aria-hidden /> yechim ko&apos;rilgan
+                </span>
+              )}
+            </div>
+            <p className="mb-1 text-xs text-ink-muted">{titles[current.code]}</p>
+            <div className="text-lg">
+              <Prompt en={current.item.promptEn} uz={current.item.promptUz} />
+            </div>
+            <AnswerBox code={current.code} id={current.item.id} autoFocus onResult={onResult} />
+            <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
+              {answered ? (
+                <button ref={nextButton} type="button" className="btn-primary" onClick={advance}>
+                  Keyingi savol <ArrowRight className="size-4" aria-hidden />
+                </button>
+              ) : (
+                <button type="button" className="btn" onClick={advance}>
+                  <SkipForward className="size-4" aria-hidden /> O&apos;tkazib yuborish
+                </button>
+              )}
+            </div>
+          </article>
+        </>
+      )}
+    </div>
+  );
+}
