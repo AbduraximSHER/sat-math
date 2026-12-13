@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ChartColumn, PlayCircle, Target, Timer } from "lucide-react";
+import { ArrowRight, ChartColumn, ListChecks, PlayCircle, Sigma, Target, Timer } from "lucide-react";
 import Link from "next/link";
 import { mistakesOf, solvedCount, useProgress } from "@/lib/progress";
 
@@ -51,12 +51,25 @@ export function StudentPanel({ titles }: { titles: Record<string, string> }) {
   const mistakes = mistakesOf(progress).filter((row) => titles[row.code]).length;
   const solved = Object.keys(titles).reduce((sum, code) => sum + solvedCount(progress, code), 0);
   const last = progress.last && titles[progress.last] ? progress.last : null;
+  const satDone = Object.keys(progress.sat).length;
+  const satWrong = Object.values(progress.sat).filter((status) => status === "no").length;
   return (
-    <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <Link href="/test" className="card group flex flex-col gap-1 p-4 hover:border-brand">
         <Timer className="size-6 text-brand" aria-hidden />
         <span className="mt-1 font-semibold text-heading">To&apos;liq amaliy test</span>
         <span className="text-sm leading-relaxed text-ink-muted">44 savol, 70 daqiqa, Desmos va taxminiy SAT ball.</span>
+      </Link>
+      <Link href={satWrong ? "/mashq/sat?rejim=xato" : "/mashq/sat"} className="card group flex flex-col gap-1 p-4 hover:border-brand">
+        <ListChecks className="size-6 text-brand" aria-hidden />
+        <span className="mt-1 font-semibold text-heading">SAT uslubidagi savollar</span>
+        <span className="text-sm leading-relaxed text-ink-muted">
+          {satWrong
+            ? `${satDone} ta yechildi, ${satWrong} ta xato. Xatolarni qayta ishlash.`
+            : satDone
+              ? `${satDone} ta yechildi. A–D variantli, mavzu va daraja bo'yicha.`
+              : "Haqiqiy SAT kabi A–D variantli savollar: har mavzu, uch daraja, to'liq yechim."}
+        </span>
       </Link>
       <Link href={last ? `/mashq?dars=${last}` : "/mashq"} className="card group flex flex-col gap-1 p-4 hover:border-brand">
         <Target className="size-6 text-brand" aria-hidden />
@@ -71,6 +84,11 @@ export function StudentPanel({ titles }: { titles: Record<string, string> }) {
         <span className="text-sm leading-relaxed text-ink-muted">
           {mistakes ? "Xato qilingan savollarni qayta yeching." : "Xato qilingan savollar shu yerga yig'iladi."}
         </span>
+      </Link>
+      <Link href="/formulalar" className="card group flex flex-col gap-1 p-4 hover:border-brand">
+        <Sigma className="size-6 text-brand" aria-hidden />
+        <span className="mt-1 font-semibold text-heading">Formulalar</span>
+        <span className="text-sm leading-relaxed text-ink-muted">SAT beradigan formulalar va yodda tutish kerak bo&apos;lganlari bir sahifada.</span>
       </Link>
       <Link href="/natijam" className="card group flex flex-col gap-1 p-4 hover:border-brand">
         <ChartColumn className="size-6 text-brand" aria-hidden />

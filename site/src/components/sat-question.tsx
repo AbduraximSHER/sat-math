@@ -129,7 +129,9 @@ export function SatQuestion({
       if (key.length === 1 && index >= 0 && !checked) {
         setPicked(item.choices[index]?.letter ?? "");
         event.preventDefault();
-      } else if (event.key === "Enter" && target.tagName !== "BUTTON") {
+      } else if (event.key === "Enter" && (target.tagName !== "BUTTON" || target.getAttribute("role") === "radio")) {
+        // On a focused choice, Enter checks the answer instead of un-picking that choice.
+        event.preventDefault();
         if (checked) onNext();
         else void check();
       }
