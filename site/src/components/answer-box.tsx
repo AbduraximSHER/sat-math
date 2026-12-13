@@ -1,6 +1,8 @@
 "use client";
 
-import { Check, CircleAlert, Lightbulb, X } from "lucide-react";
+import { BookOpen, Check, CircleAlert, Lightbulb, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { M } from "@/components/text";
 import type { Hint, Verdict } from "@/lib/answer-check";
@@ -103,6 +105,7 @@ export function AnswerBox({
   onResult?: (verdict: Verdict) => void;
 }) {
   const progress = useProgress();
+  const pathname = usePathname();
   const status = progress.bank[code]?.[id];
   const tries = triesFor(progress, code, id);
   const [value, setValue] = useState("");
@@ -163,6 +166,8 @@ export function AnswerBox({
     }
   }
 
+  // On the lesson page itself the help is an in-page jump; elsewhere it opens beside the practice.
+  const onLesson = pathname === `/dars/${code}`;
   const canReveal = tries >= TRIES_BEFORE_SOLUTION && !solution && status !== "ok";
   const left = TRIES_BEFORE_SOLUTION - tries;
 
@@ -195,6 +200,17 @@ export function AnswerBox({
       {feedback?.result === "incorrect" && left > 0 && status !== "ok" && (
         <p className="text-xs text-ink-muted">
           Yana {left} ta urinishdan keyin yechimni ko&apos;rish mumkin bo&apos;ladi.
+        </p>
+      )}
+      {feedback?.result === "incorrect" && status !== "ok" && !solution && (
+        <p>
+          <Link
+            href={`/dars/${code}#xatolar`}
+            target={onLesson ? undefined : "_blank"}
+            className="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline"
+          >
+            <BookOpen className="size-3.5" aria-hidden /> {code}-darsdagi tez-tez uchraydigan xatolarni ko&apos;ring
+          </Link>
         </p>
       )}
       {canReveal && (
