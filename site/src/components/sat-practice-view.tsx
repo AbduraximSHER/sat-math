@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check, PartyPopper, Shuffle } from "lucide-react
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { ExamTools } from "@/components/exam-tools";
 import { SatQuestion, type SatItem } from "@/components/sat-question";
 import { progressStore, useProgress, type Progress } from "@/lib/progress";
 
@@ -153,6 +154,9 @@ function Drill({ source, title, topics }: { source: string; title: string; topic
             <ArrowLeft className="size-4" aria-hidden /> Mavzular
           </Link>
           <span className="font-semibold text-heading">{title}</span>
+          <span className="ml-auto">
+            <ExamTools />
+          </span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex flex-wrap gap-1" role="group" aria-label="Daraja">
