@@ -14,6 +14,7 @@ const summary = (activity: number[], extra: Partial<StudentSummary> = {}): Stude
   streak: 1,
   reviewsDue: 0,
   examDate: null,
+  scoreTarget: null,
   lessonsDone: 0,
   activity,
   weak: [],

@@ -325,7 +325,18 @@ function StudentDrawer({ id, titles, act, onClose }: { id: number; titles: Recor
                 </div>
               ))}
             </div>
-            {s.examDate && <p className="text-sm text-ink-muted">SAT sanasi: {s.examDate}</p>}
+            {(s.examDate || s.scoreTarget) && (
+              <p className="text-sm text-ink-muted">
+                {s.examDate && <>SAT sanasi: {s.examDate}</>}
+                {s.examDate && s.scoreTarget && " · "}
+                {s.scoreTarget && (
+                  <>
+                    Maqsad bali: {s.scoreTarget}
+                    {s.bestScore !== null && (s.bestScore >= s.scoreTarget ? " (erishgan)" : ` (yana ${s.scoreTarget - s.bestScore} ball)`)}
+                  </>
+                )}
+              </p>
+            )}
             <div>
               <p className="text-sm font-semibold text-heading">Oxirgi 14 kun</p>
               <div className="mt-2 flex h-20 items-end gap-1">
