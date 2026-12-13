@@ -5,9 +5,9 @@ import type { NextRequest, NextResponse } from "next/server";
 /**
  * Optional teacher PIN for the answer key.
  *
- * Set a TEACHER_PIN secret on the Worker (`npx wrangler secret put TEACHER_PIN`)
- * and the key opens only after the PIN is entered. Without the secret the key
- * works exactly as before: one click, no PIN.
+ * The key opens for a signed-in admin (see lib/key-access.ts). Set a
+ * TEACHER_PIN secret on the Worker (`npx wrangler secret put TEACHER_PIN`) and
+ * the PIN opens it too, on a device where the admin is not signed in.
  *
  * The cookie holds an HMAC of a fixed label keyed by the PIN, never the PIN.
  * Changing the PIN signs everyone out.
@@ -42,17 +42,18 @@ function sameText(a: string, b: string): boolean {
   return diff === 0;
 }
 
-/** True when no PIN is configured, or the request carries a valid teacher cookie. */
+/** True when a PIN is configured and the request carries a valid teacher cookie. */
 export async function teacherUnlocked(request: NextRequest): Promise<boolean> {
   const pin = teacherPin();
-  if (!pin) return true;
+  if (!pin) return false;
   const cookie = request.cookies.get(TEACHER_COOKIE)?.value;
   return Boolean(cookie) && sameText(cookie!, await sign(pin));
 }
 
+/** True when a PIN is configured and the attempt is that PIN. */
 export async function pinMatches(attempt: string): Promise<boolean> {
   const pin = teacherPin();
-  if (!pin) return true;
+  if (!pin) return false;
   return sameText(await sign(attempt.trim()), await sign(pin));
 }
 

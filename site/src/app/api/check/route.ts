@@ -11,7 +11,9 @@ export const dynamic = "force-dynamic";
  * Bank item:  { "code": "2.6", "id": "014", "answer": "3/4" }  → Verdict
  *             add "reveal": true to also get the worked solution, but never with a
  *             correct one. The page offers it after two wrong tries.
- * Mini-test:  { "mini": true, "answers": { "1": "11/10", ... } } → { results: { "1": Verdict | {result: "blank"} } }
+ * Mini-test:  { "mini": true, "answers": { "1": "11/10", ... } } → { results: { "1": Verdict | {result: "blank"} }, solutions }
+ *             The test is over once it is submitted, so every question that was not
+ *             right comes back with its answer and worked solution, as on the full test.
  */
 export async function POST(request: NextRequest) {
   let body: unknown;
@@ -33,14 +35,18 @@ export async function POST(request: NextRequest) {
     }
     const given = answers as Record<string, unknown>;
     const results: Record<string, Verdict | { result: "blank" }> = {};
+    const solutions: Record<string, { answer: string; analysisEn: string; analysisUz: string }> = {};
     for (const row of keys.mini) {
       const raw = given[String(row.number)];
       results[row.number] =
         typeof raw === "string" && raw.trim()
           ? checkAnswer(row.check, raw.slice(0, MAX_ANSWER_LENGTH + 1))
           : { result: "blank" };
+      if (results[row.number].result !== "correct") {
+        solutions[row.number] = { answer: row.answer, analysisEn: row.analysisEn, analysisUz: row.analysisUz };
+      }
     }
-    return NextResponse.json({ results }, { headers: NO_STORE });
+    return NextResponse.json({ results, solutions }, { headers: NO_STORE });
   }
 
   const { code, id, answer, reveal } = input;

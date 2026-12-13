@@ -25,7 +25,7 @@ export async function toggleKeys(): Promise<void> {
   try {
     const response = await fetch("/api/teacher", { cache: "no-store" });
     const status = (await response.json()) as { required: boolean; unlocked: boolean };
-    if (status.required && !status.unlocked) {
+    if (!status.unlocked) {
       openPin();
       return;
     }
@@ -56,7 +56,8 @@ export function KeyToggle({ compact = false }: { compact?: boolean }) {
 export function PinDialog() {
   const open = useSyncExternalStore(pinStore.subscribe, pinStore.get, pinStore.getServer);
   const [pin, setPin] = useState("");
-  const [state, setState] = useState<"idle" | "busy" | "wrong" | "error">("idle");
+  const [state, setState] = useState<"idle" | "busy" | "wrong" | "locked" | "error">("idle");
+  const [minutes, setMinutes] = useState(0);
   const input = useRef<HTMLInputElement>(null);
 
   async function submit(event: React.FormEvent) {
@@ -75,7 +76,11 @@ export function PinDialog() {
         setShowKeys(true);
         return;
       }
-      setState(response.status === 401 ? "wrong" : "error");
+      if (response.status === 429) {
+        const data = (await response.json().catch(() => ({}))) as { minutes?: number };
+        setMinutes(data.minutes ?? 15);
+        setState("locked");
+      } else setState(response.status === 401 ? "wrong" : "error");
     } catch {
       setState("error");
     }
@@ -102,26 +107,28 @@ export function PinDialog() {
           <form onSubmit={submit}>
             <div className="flex items-center gap-2 text-heading">
               <KeyRound className="size-5" aria-hidden />
-              <Dialog.Title className="font-serif text-xl">O&apos;qituvchi PIN-kodi</Dialog.Title>
+              <Dialog.Title className="font-serif text-xl">Javob kaliti o&apos;qituvchi uchun</Dialog.Title>
             </div>
             <Dialog.Description className="mt-2 text-sm leading-relaxed text-ink-muted">
-              Javob kaliti himoyalangan. PIN-kodni kiriting. Bu qurilma 30 kun eslab qoladi.
+              Javoblar va yechimlar faqat o&apos;qituvchiga ochiladi. Admin parolini (yoki o&apos;qituvchi PIN-kodini) kiriting.
+              O&apos;quvchilar javoblarini kalitsiz ham tekshira oladi: har savol ostidagi «Tekshirish» tugmasi bor.
             </Dialog.Description>
             <input
               ref={input}
               type="password"
-              autoComplete="off"
+              autoComplete="current-password"
               value={pin}
               onChange={(event) => {
                 setPin(event.target.value);
                 if (state !== "busy") setState("idle");
               }}
               className="field mt-4 text-lg tracking-widest"
-              aria-label="PIN"
+              aria-label="Admin paroli yoki PIN"
               aria-invalid={state === "wrong"}
             />
             <p role="status" className="mt-2 min-h-5 text-sm text-bad">
-              {state === "wrong" && "PIN noto'g'ri. Qayta urinib ko'ring."}
+              {state === "wrong" && "Parol yoki PIN noto'g'ri. Qayta urinib ko'ring."}
+              {state === "locked" && `Juda ko'p noto'g'ri urinish. ${minutes} daqiqadan keyin qayta urinib ko'ring.`}
               {state === "error" && "Server bilan bog'lanib bo'lmadi."}
             </p>
             <div className="mt-3 flex justify-end gap-2">

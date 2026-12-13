@@ -53,7 +53,7 @@ DEPTH: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
         (
             "Tugaydigan o'nli kasrni aylantirish — xona qiymati: 0.375 bu 375/1000, so'ng qisqartirish. Takrorlanuvchi o'nli kasr uchun 9 / 99 / 999 qoidasi yetadi — SAT da uzun qatorlar chiqmaydi.",
             "Savolda o'nli kasr va oddiy kasr aralashsa, qo'shishdan oldin ikkalasini bir xil shaklga keltiring. O'rtada aralashtirish ishora va xona qiymatini yo'qotadi.",
-            "SAY: O'quvchi xona nomini baland aytisin: o'nlik, yuzlik, minglik. Nomlash 0.4 → 4/100 xatosini to'sadi.",
+            "SAY: O'quvchi xona nomini baland aytsin: o'nlik, yuzlik, minglik. Nomlash 0.4 → 4/100 xatosini to'sadi.",
         ),
     ),
     "1.4": (
@@ -173,9 +173,9 @@ DEPTH: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
             "SAY: Write the LCD above the equation before you multiply. Students who skip that line drop a factor.",
         ),
         (
-            "Kasrli tenglamalar har bir maxrajning, jumladan o'zgaruvchili maxrajlarning, UM Mini bilan ko'paytirib tozalanadi. Maxrajda o'zgaruvchi bo'lsa, ko'paytirishdan oldin emas, keyin qisqartiring.",
+            "Kasrli tenglamalar har bir maxrajning, jumladan o'zgaruvchili maxrajlarning, eng kichik umumiy maxrajiga ko'paytirib tozalanadi. Maxrajda o'zgaruvchi bo'lsa, ko'paytirishdan oldin emas, keyin qisqartiring.",
             "Maxraj nol bo'ladigan qiymatni doim yozing. Shu qiymatga tushgan algebra yechimi — yechim emas.",
-            "SAY: Ko'paytirishdan oldin UM ni tenglama ustiga yozing. Shu qatorni tashlagan o'quvchi omilni yo'qotadi.",
+            "SAY: Ko'paytirishdan oldin umumiy maxrajni tenglama ustiga yozing. Shu qatorni tashlagan o'quvchi omilni yo'qotadi.",
         ),
     ),
     "2.4": (
@@ -494,13 +494,13 @@ DEPTH: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     ),
     "6.1": (
         (
-            "The Digital SAT Math section is two equal modules with a short break structure built into the adaptive design. Timing is a resource: easy points first, marked skips second, stubborn algebra last inside a module.",
+            "The Digital SAT Math section is two modules of 22 questions and 35 minutes each, with no break between them; the second module adapts to how the first one went. Timing is a resource: easy points first, marked skips second, stubborn algebra last inside a module.",
             "Desmos is available; it does not replace reading. A perfect graph of the wrong equation scores zero. Use the grid to check, not to avoid thinking.",
             "SAY: After a practice module, ask only one timing question: where did the clock actually hurt? Fix that slice next, not 'everything.'",
         ),
         (
-            "Raqamli SAT Math bo'limi — adaptive tuzilmadagi ikki teng modul. Vaqt — resurs: avval oson ochkolar, keyin belgilangan o'tkazishlar, modul ichida qaysar algebra oxirida.",
-            "Desmos bor; u o'qishning o'rnini bosmaydi. Noto'g'ri tenglamarning mukammal grafigi nol beradi. To'rni tekshirish uchun ishlating, o'ylashdan qochish uchun emas.",
+            "Raqamli SAT Math bo'limi — har biri 22 savol va 35 daqiqalik ikki modul, oralarida tanaffus yo'q; ikkinchi modul birinchisining natijasiga moslashadi. Vaqt — resurs: avval oson ballar, keyin belgilangan o'tkazishlar, modul ichida qaysar algebra oxirida.",
+            "Desmos bor; u o'qishning o'rnini bosmaydi. Noto'g'ri tenglamaning mukammal grafigi nol beradi. To'rni tekshirish uchun ishlating, o'ylashdan qochish uchun emas.",
             "SAY: Mashq modulidan keyin faqat bitta vaqt savolini bering: soat qayerda haqiqatan og'ritdi? Keyin 'hammasini' emas, o'sha bo'lakni tuzating.",
         ),
     ),

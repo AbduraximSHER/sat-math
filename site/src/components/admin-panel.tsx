@@ -139,9 +139,11 @@ function Gate({ session, onDone }: { session: Session; onDone: () => void }) {
     const result = await call("/api/admin/session", { action: setup ? "setup" : "login", password, teacherPin });
     setBusy(false);
     if (result.ok) return onDone();
-    const code = (result.data as { error?: string }).error;
+    const { error: code, minutes } = result.data as { error?: string; minutes?: number };
     setError(
-      code === "wrong"
+      code === "locked"
+        ? `Juda ko'p noto'g'ri urinish. ${minutes ?? 15} daqiqadan keyin qayta urinib ko'ring.`
+        : code === "wrong"
         ? "Parol noto'g'ri."
         : code === "teacher-pin"
           ? "O'qituvchi PIN'i noto'g'ri."
