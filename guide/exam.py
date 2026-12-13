@@ -1161,6 +1161,152 @@ def g_margin(rng: random.Random, level: int) -> Q:
     )
 
 
+# Who took part and who chose the treatment decide what a study can claim.
+CLAIM_CONTEXTS = [
+    dict(
+        do_en="use a vocabulary app every day", doing_en="Using a vocabulary app every day",
+        who_en="Students who used the app every day", out_en="vocabulary test scores",
+        place_en="a large high school", all_en="all students at the school", unit_en="students",
+        do_uz="har kuni lug'at ilovasidan foydalanish", who_uz="Har kuni ilovadan foydalangan o'quvchilarning",
+        out_uz="lug'at testi ballari", out_acc_uz="lug'at testi ballarini",
+        place_uz="katta bir maktab o'quvchilari", all_uz="maktabdagi barcha o'quvchilar", unit_uz="o'quvchi", units_uz="o'quvchilar",
+    ),
+    dict(
+        do_en="solve a 15-minute practice quiz each evening", doing_en="Solving a 15-minute practice quiz each evening",
+        who_en="Students who solved the evening quiz", out_en="math exam scores",
+        place_en="a city's high schools", all_en="all high school students in the city", unit_en="students",
+        do_uz="har kecha 15 daqiqalik mashq testini yechish", who_uz="Har kecha test yechgan o'quvchilarning",
+        out_uz="matematika imtihon ballari", out_acc_uz="matematika imtihon ballarini",
+        place_uz="shahar maktablari o'quvchilari", all_uz="shahardagi barcha maktab o'quvchilari", unit_uz="o'quvchi", units_uz="o'quvchilar",
+    ),
+    dict(
+        do_en="listen to calm music while studying", doing_en="Listening to calm music while studying",
+        who_en="Students who listened to calm music", out_en="reading comprehension scores",
+        place_en="a large university", all_en="all students at the university", unit_en="students",
+        do_uz="o'qiyotganda sokin musiqa tinglash", who_uz="Sokin musiqa tinglagan talabalarning",
+        out_uz="matnni tushunish ballari", out_acc_uz="matnni tushunish ballarini",
+        place_uz="katta bir universitet talabalari", all_uz="universitetdagi barcha talabalar", unit_uz="talaba", units_uz="talabalar",
+    ),
+    dict(
+        do_en="walk 30 minutes a day", doing_en="Walking 30 minutes a day",
+        who_en="Adults who walked 30 minutes a day", out_en="sleep quality ratings",
+        place_en="a large city", all_en="all adults in the city", unit_en="adults",
+        do_uz="kuniga 30 daqiqa piyoda yurish", who_uz="Kuniga 30 daqiqa yurgan kattalarning",
+        out_uz="uyqu sifati baholari", out_acc_uz="uyqu sifati baholarini",
+        place_uz="katta bir shahar aholisi", all_uz="shahardagi barcha kattalar", unit_uz="kishi", units_uz="kishilar",
+    ),
+    dict(
+        do_en="use a standing desk", doing_en="Using a standing desk",
+        who_en="Employees who used a standing desk", out_en="energy ratings",
+        place_en="a large company", all_en="all employees of the company", unit_en="employees",
+        do_uz="tik turib ishlanadigan stoldan foydalanish", who_uz="Tik turib ishlagan xodimlarning",
+        out_uz="tetiklik baholari", out_acc_uz="tetiklik baholarini",
+        place_uz="katta bir kompaniya xodimlari", all_uz="kompaniyadagi barcha xodimlar", unit_uz="xodim", units_uz="xodimlar",
+    ),
+    dict(
+        do_en="drink a glass of water before class", doing_en="Drinking a glass of water before class",
+        who_en="Students who drank water before class", out_en="attention test scores",
+        place_en="a large middle school", all_en="all students at the school", unit_en="students",
+        do_uz="darsdan oldin bir stakan suv ichish", who_uz="Darsdan oldin suv ichgan o'quvchilarning",
+        out_uz="diqqat testi ballari", out_acc_uz="diqqat testi ballarini",
+        place_uz="katta bir maktab o'quvchilari", all_uz="maktabdagi barcha o'quvchilar", unit_uz="o'quvchi", units_uz="o'quvchilar",
+    ),
+]
+
+
+def g_claims(rng: random.Random, level: int) -> Q:
+    """Evaluating statistical claims: random sampling decides who a result is about, random assignment decides cause."""
+    c = rng.choice(CLAIM_CONTEXTS)
+    n = rng.choice([60, 80, 100, 120, 150, 200, 240, 300])
+    cap = lambda text: text[0].upper() + text[1:]
+    statements = {
+        "all": (
+            f"{c['doing_en']} causes higher {c['out_en']} for {c['all_en']}.",
+            f"{cap(c['do_uz'])} {c['all_uz']} uchun {c['out_acc_uz']} oshiradi.",
+        ),
+        "like": (
+            f"{c['doing_en']} causes higher {c['out_en']}, but only for {c['unit_en']} like those in the study.",
+            f"{cap(c['do_uz'])} {c['out_acc_uz']} oshiradi, lekin faqat tadqiqotda qatnashganlarga o'xshash {c['units_uz']} uchun.",
+        ),
+        "link": (
+            f"Among {c['all_en']}, {c['doing_en'].lower()} is linked to higher {c['out_en']}, but it cannot be concluded that it causes them.",
+            f"{cap(c['all_uz'])} orasida {c['do_uz']} yuqoriroq {c['out_uz']} bilan bog'liq, ammo uni sabab deb xulosa qilib bo'lmaydi.",
+        ),
+        "none": (
+            f"The study shows no relationship at all between {c['doing_en'].lower()} and {c['out_en']}.",
+            f"Tadqiqot {c['do_uz']} va {c['out_uz']} o'rtasida hech qanday bog'liqlik ko'rsatmaydi.",
+        ),
+    }
+    if level == 1:
+        right = "link"
+        en = (
+            f"A researcher selected {n} {c['unit_en']} at random from {c['place_en']} and asked whether they {c['do_en']}. "
+            f"{c['who_en']} had higher {c['out_en']} on average than the others. No one was told what to do."
+        )
+        uz = (
+            f"Tadqiqotchi {c['place_uz']} orasidan tasodifan {n} {c['unit_uz']} tanladi va {c['do_uz']} odati haqida so'radi. "
+            f"{c['who_uz']} {c['out_uz']} qolganlarnikidan o'rtacha yuqoriroq chiqdi. Hech kimga nima qilish aytilmagan."
+        )
+        sen = (
+            f"No one was randomly assigned, so this is an observational study. It can show a link, not a cause: "
+            f"{c['unit_en']} who chose this habit may differ in other ways. Because the sample was random, the link can be "
+            f"stated for {c['all_en']}."
+        )
+        suz = (
+            f"Hech kim tasodifiy tarzda guruhga ajratilmagan, demak bu kuzatuv tadqiqoti. U sababni emas, bog'liqlikni ko'rsatadi: "
+            f"bu odatni o'zi tanlagan {c['units_uz']} boshqa jihatlardan ham farq qilishi mumkin. Tanlanma tasodifiy bo'lgani uchun "
+            f"bog'liqlikni {c['all_uz']} haqida aytish mumkin."
+        )
+    elif level == 2:
+        right = "like"
+        en = (
+            f"{n} {c['unit_en']} from {c['place_en']} volunteered for a study. The researcher randomly assigned half of them "
+            f"to {c['do_en']} for 8 weeks and the other half not to. The first group had higher {c['out_en']} on average."
+        )
+        uz = (
+            f"{cap(c['place_uz'])} orasidan {n} {c['unit_uz']} tadqiqotga o'z xohishi bilan yozildi. Tadqiqotchi ularning yarmini "
+            f"tasodifiy tarzda 8 hafta davomida {c['do_uz']} guruhiga, qolgan yarmini esa bunday qilmaydigan guruhga ajratdi. "
+            f"Birinchi guruhning {c['out_uz']} o'rtacha yuqoriroq chiqdi."
+        )
+        sen = (
+            f"Random assignment lets the study conclude cause and effect. But the {c['unit_en']} were volunteers, "
+            f"not a random sample of {c['all_en']}, so the result applies only to {c['unit_en']} like them."
+        )
+        suz = (
+            f"Tasodifiy ajratish sabab-oqibat xulosasiga imkon beradi. Lekin qatnashchilar ko'ngillilar edi, "
+            f"{c['all_uz']} orasidan tasodifiy tanlanmagan, shuning uchun natija faqat ularga o'xshash {c['units_uz']}ga tegishli."
+        )
+    else:
+        right = "all"
+        en = (
+            f"A researcher selected {n} {c['unit_en']} at random from {c['place_en']}, then randomly assigned half of them "
+            f"to {c['do_en']} for 8 weeks and the other half not to. The first group had higher {c['out_en']} on average."
+        )
+        uz = (
+            f"Tadqiqotchi {c['place_uz']} orasidan tasodifan {n} {c['unit_uz']} tanladi, so'ng ularning yarmini tasodifiy tarzda "
+            f"8 hafta davomida {c['do_uz']} guruhiga, qolgan yarmini esa bunday qilmaydigan guruhga ajratdi. "
+            f"Birinchi guruhning {c['out_uz']} o'rtacha yuqoriroq chiqdi."
+        )
+        sen = (
+            f"Random selection lets the result speak for {c['all_en']}. Random assignment lets it show cause and effect. "
+            f"With both, the cause claim holds for {c['all_en']}."
+        )
+        suz = (
+            f"Tasodifiy tanlash natijani {c['all_uz']} haqida aytishga imkon beradi. Tasodifiy ajratish sabab-oqibatni ko'rsatadi. "
+            f"Ikkalasi bo'lgani uchun sabab haqidagi xulosa {c['all_uz']} uchun to'g'ri."
+        )
+    wrong = [key for key in statements if key != right]
+    return q(
+        skill="4.6",
+        en=en + " Which conclusion is best supported?",
+        uz=uz + " Qaysi xulosa eng to'g'ri asoslangan?",
+        answer=statements[right][0],
+        sen=sen,
+        suz=suz,
+        wrong=[statements[key][0] for key in wrong],
+        choices_uz={en_text: uz_text for en_text, uz_text in statements.values()},
+    )
+
 # --------------------------------------------------------------------------
 # Geometry and trigonometry
 # --------------------------------------------------------------------------
@@ -1420,6 +1566,13 @@ POOLS = {
     "geometry": [g_pythag, g_similar, g_trig, g_circle, g_angles, g_volume],
 }
 
+# Question types for the SAT-style practice set only. Kept out of POOLS so the full practice tests stay as they are.
+PRACTICE_EXTRA = {"data": [g_claims]}
+
+
+def practice_pools() -> dict[str, list]:
+    return {domain: gens + PRACTICE_EXTRA.get(domain, []) for domain, gens in POOLS.items()}
+
 
 # --------------------------------------------------------------------------
 # Assembling forms
@@ -1626,6 +1779,7 @@ TOPICS = {
     "g_probability": ("Probability", "Ehtimollik"),
     "g_fit": ("Scatterplots and best fit", "Nuqtali diagramma va eng mos chiziq"),
     "g_margin": ("Samples and margin of error", "Tanlanma va xatolik chegarasi"),
+    "g_claims": ("Experiments and cause", "Tajriba va sabab-oqibat"),
     "g_pythag": ("Right triangles", "To'g'ri burchakli uchburchak"),
     "g_similar": ("Similar triangles", "O'xshash uchburchaklar"),
     "g_trig": ("Trigonometry", "Trigonometriya"),
@@ -1642,7 +1796,7 @@ PRACTICE_ONLY = {g_rate: g_rate_practice}
 def build_practice() -> list[dict]:
     """PRACTICE_PER_LEVEL multiple-choice questions per question type and level, with stable ids."""
     items: list[dict] = []
-    for domain, gens in POOLS.items():
+    for domain, gens in practice_pools().items():
         for gen in gens:
             topic = gen.__name__[2:]
             seen: set[str] = set()
@@ -1685,7 +1839,7 @@ def build_practice() -> list[dict]:
 
 def verify_practice(items: list[dict]) -> None:
     assert not SHORT, f"too few distinct questions: {SHORT}"
-    assert set(TOPICS) == {gen.__name__ for gens in POOLS.values() for gen in gens}
+    assert set(TOPICS) == {gen.__name__ for gens in practice_pools().values() for gen in gens}
     ids = [row["id"] for row in items]
     assert len(set(ids)) == len(ids)
     for row in items:
@@ -1704,7 +1858,7 @@ def write_practice() -> tuple[Path, Path]:
         "levels": PRACTICE_PER_LEVEL,
         "topics": [
             {"id": gen.__name__[2:], "domain": domain, "en": TOPICS[gen.__name__][0], "uz": TOPICS[gen.__name__][1]}
-            for domain, gens in POOLS.items()
+            for domain, gens in practice_pools().items()
             for gen in gens
         ],
         "items": [

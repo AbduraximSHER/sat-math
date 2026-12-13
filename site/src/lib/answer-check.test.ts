@@ -50,7 +50,8 @@ describe("number answers", () => {
   it("flags SAT entry mistakes", () => {
     const spec: CheckSpec = { kind: "number", value: "7/2" };
     expectAll(spec, { "7/2": ok, "3.5": ok, "3 1/2": hint("mixed-number"), "3,5": hint("decimal-comma"), "3 1/3": no });
-    expectAll({ kind: "number", value: "1250" }, { "1,250": ok, "1250": ok, "$1,250": ok, "1.250": no });
+    expectAll({ kind: "number", value: "1250" }, { "1,250": ok, "1250": ok, "$1,250": ok, "1.250": no, "1 250": hint("digit-spaces"), "1 350": no });
+    expectAll({ kind: "number", value: "-1500000" }, { "-1 500 000": hint("digit-spaces") });
   });
 
   it("applies the SAT rule for decimals that do not end", () => {

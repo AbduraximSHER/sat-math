@@ -127,9 +127,10 @@ export default async function LessonPage({ params }: { params: Promise<{ code: s
         {/* The teacher's notes stay folded so a student reading the lesson goes straight to the explanation. */}
         <details id="yol" className="card group mt-10 scroll-mt-20 p-5">
           <summary className="cursor-pointer list-none">
-            <span className="font-serif text-xl text-heading">O&apos;qituvchi yo&apos;li</span>
-            <span className="ml-2 text-sm text-ink-muted">o&apos;qituvchi uchun eslatma</span>
+            <span className="font-serif text-xl text-heading">O&apos;qituvchi yo&apos;li</span>{" "}
+            <span className="ml-2 text-sm text-ink-muted">· o&apos;qituvchi uchun eslatma</span>{" "}
             <span className="no-print float-right text-xs text-ink-muted group-open:hidden">ochish</span>
+            <span className="no-print float-right hidden text-xs text-ink-muted group-open:inline">yopish</span>
           </summary>
           <div className="mt-4">
             <Pair enBlocks={lesson.teacherEn} uzBlocks={lesson.teacherUz} />
