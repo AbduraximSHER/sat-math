@@ -1,11 +1,12 @@
 "use client";
 
-import { Check, ChevronDown, Minus, RotateCcw, X } from "lucide-react";
+import { Check, ChevronDown, Eye, Minus, RotateCcw, X } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { M, Prompt } from "@/components/text";
 import { exams, findForm, secondModule, type Domain, type ExamItem } from "@/lib/exam";
 import type { ExamAttempt, ExamItemResult } from "@/lib/exam-history";
+import { sameAnswer } from "@/lib/exam-retry";
 
 type Filter = "all" | "wrong";
 
@@ -22,8 +23,58 @@ function givenText(item: ExamItem, given: string): string {
   return choice ? `${choice.letter}) ${choice.en}` : given;
 }
 
+/** Before the answer shows, a missed question can be tried once more. */
+function Retry({ item, answer, onDone }: { item: ExamItem; answer: string; onDone: (verdict: boolean | null) => void }) {
+  const [given, setGiven] = useState("");
+  return (
+    <div className="mt-3 rounded-lg border border-line-brand bg-say-bg p-3">
+      <p className="text-sm font-semibold text-heading">Javobni ko&apos;rishdan oldin yana bir bor yechib ko&apos;ring</p>
+      {item.type === "mc" && item.choices ? (
+        <div className="mt-2 grid gap-1.5 sm:grid-cols-2" role="radiogroup" aria-label="Javob variantlari">
+          {item.choices.map((choice) => (
+            <button
+              key={choice.letter}
+              type="button"
+              role="radio"
+              aria-checked={given === choice.letter}
+              onClick={() => setGiven(choice.letter)}
+              className={`flex items-start gap-2 rounded-md border px-2.5 py-1.5 text-left text-sm ${
+                given === choice.letter ? "border-selected bg-hover" : "border-line bg-surface hover:bg-hover"
+              }`}
+            >
+              <span className="font-bold">{choice.letter})</span> <M>{choice.en}</M>
+            </button>
+          ))}
+        </div>
+      ) : (
+        <input
+          value={given}
+          onChange={(event) => setGiven(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && given.trim()) onDone(sameAnswer(item, given, answer));
+          }}
+          inputMode="text"
+          aria-label="Javobingiz"
+          placeholder="Javobingiz"
+          className="mt-2 h-10 w-48 rounded-md border border-line bg-surface px-3 text-base"
+        />
+      )}
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" className="btn-primary h-9 px-3 text-sm" disabled={!given.trim()} onClick={() => onDone(sameAnswer(item, given, answer))}>
+          Tekshirish
+        </button>
+        <button type="button" className="btn h-9 px-3 text-sm" onClick={() => onDone(null)}>
+          <Eye className="size-4" aria-hidden /> Javobni ko&apos;rsatish
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function Review({ item, result, number }: { item: ExamItem; result: ExamItemResult; number: string }) {
   const [open, setOpen] = useState(false);
+  // null: not tried again yet; "shown": answer revealed without a second try; true/false: the second try.
+  const [retry, setRetry] = useState<boolean | "shown" | null>(result.result === "correct" ? "shown" : null);
   return (
     <li className="rounded-lg border border-line bg-surface">
       <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} className="flex w-full items-center gap-3 px-3 py-2.5 text-left">
@@ -44,27 +95,38 @@ function Review({ item, result, number }: { item: ExamItem; result: ExamItemResu
               ))}
             </ul>
           )}
-          <p className="mt-3 text-sm">
-            <span className="text-ink-muted">Sizning javobingiz: </span>
-            <span className={result.result === "correct" ? "font-semibold text-good" : "font-semibold text-bad"}>
-              <M>{givenText(item, result.given)}</M>
-            </span>
-          </p>
-          <div className="mt-2 rounded-lg border border-gold/30 bg-key-bg p-3">
-            <p className="font-semibold text-heading">
-              <span className="mr-1.5 text-xs font-bold tracking-widest text-gold">JAVOB</span>
-              <M>{result.answer}</M>
-            </p>
-            <p lang="uz" className="lang-uz mt-1 text-[0.95rem] leading-relaxed text-uz">
-              <M>{result.solutionUz}</M>
-            </p>
-            <p lang="en" className="lang-en mt-1 text-[0.95rem] leading-relaxed">
-              <M>{result.solutionEn}</M>
-            </p>
-          </div>
-          <Link href={`/dars/${item.skill}`} className="mt-2 inline-block text-sm font-semibold text-brand hover:underline">
-            {item.skill}-darsni takrorlash →
-          </Link>
+          {retry === null ? (
+            <Retry item={item} answer={result.answer} onDone={(verdict) => setRetry(verdict === null ? "shown" : verdict)} />
+          ) : (
+            <>
+              {retry !== "shown" && (
+                <p className={`mt-3 text-sm font-semibold ${retry ? "text-good" : "text-bad"}`}>
+                  {retry ? "Ikkinchi urinishda to'g'ri! Yechimni baribir o'qib chiqing." : "Bu safar ham xato. Yechimni diqqat bilan o'qing."}
+                </p>
+              )}
+              <p className="mt-3 text-sm">
+                <span className="text-ink-muted">Testdagi javobingiz: </span>
+                <span className={result.result === "correct" ? "font-semibold text-good" : "font-semibold text-bad"}>
+                  <M>{givenText(item, result.given)}</M>
+                </span>
+              </p>
+              <div className="mt-2 rounded-lg border border-gold/30 bg-key-bg p-3">
+                <p className="font-semibold text-heading">
+                  <span className="mr-1.5 text-xs font-bold tracking-widest text-gold">JAVOB</span>
+                  <M>{result.answer}</M>
+                </p>
+                <p lang="uz" className="lang-uz mt-1 text-[0.95rem] leading-relaxed text-uz">
+                  <M>{result.solutionUz}</M>
+                </p>
+                <p lang="en" className="lang-en mt-1 text-[0.95rem] leading-relaxed">
+                  <M>{result.solutionEn}</M>
+                </p>
+              </div>
+              <Link href={`/dars/${item.skill}`} className="mt-2 inline-block text-sm font-semibold text-brand hover:underline">
+                {item.skill}-darsni takrorlash →
+              </Link>
+            </>
+          )}
         </div>
       )}
     </li>
