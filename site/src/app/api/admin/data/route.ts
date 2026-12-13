@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { NO_DB, isAdmin, json } from "@/lib/auth";
 import { assignmentStatus, summarize, type Assignment } from "@/lib/classroom";
 import { parseState, satSkill, type Announcement } from "@/lib/class-data";
+import type { AppPush } from "@/lib/app-push";
 import { db } from "@/lib/db";
 import { listReports } from "@/lib/reports";
 import { skillTotals } from "@/lib/insights";
@@ -19,7 +20,7 @@ export async function GET(request: NextRequest) {
   if (!(await isAdmin(request))) return json({ error: "signed-out" }, 401);
   const today = request.nextUrl.searchParams.get("today") ?? dayKey(Date.now());
 
-  const [classes, students, assignments, announcements, reports] = await Promise.all([
+  const [classes, students, assignments, announcements, reports, pushes] = await Promise.all([
     database.prepare("SELECT id, name, code, created_at FROM classes ORDER BY created_at DESC").all<ClassRow>(),
     database
       .prepare(
@@ -29,6 +30,7 @@ export async function GET(request: NextRequest) {
     database.prepare("SELECT * FROM assignments ORDER BY created_at DESC").all<Assignment>(),
     database.prepare("SELECT id, class_id, text, created_at FROM announcements ORDER BY created_at DESC").all<Announcement>(),
     listReports(database),
+    database.prepare("SELECT id, title, body, link, created_at FROM app_push ORDER BY id DESC LIMIT 20").all<AppPush>(),
   ]);
 
   const states = new Map(
@@ -94,6 +96,7 @@ export async function GET(request: NextRequest) {
       };
     }),
     announcements: announcements.results,
+    pushes: pushes.results,
     reports,
   });
 }

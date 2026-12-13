@@ -21,6 +21,7 @@ import {
   CheckCircle2,
   Mail,
   Send,
+  Smartphone,
 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -66,8 +67,10 @@ type Data = {
   };
   classes: ClassView[];
   announcements: Note[];
+  pushes?: PushView[];
   reports: ReportView[];
 };
+type PushView = { id: number; title: string; body: string; link: string; created_at: number };
 type Tab = "stats" | "classes" | "report" | "tasks" | "notes" | "errors" | "settings";
 
 const TABS: { id: Tab; label: string; icon: typeof School }[] = [
@@ -880,6 +883,7 @@ function Notes({ data, act }: { data: Data; act: Act }) {
   const className = useMemo(() => Object.fromEntries(data.classes.map((row) => [row.id, row.name])), [data.classes]);
   return (
     <div className="space-y-5">
+      <AppPushForm data={data} act={act} />
       <form
         className="card space-y-3 p-4"
         onSubmit={async (event) => {
@@ -928,6 +932,73 @@ function Notes({ data, act }: { data: Data; act: Act }) {
         </ul>
       )}
     </div>
+  );
+}
+
+/** A phone notification for every student with the Android app (it checks about every 15 minutes). */
+function AppPushForm({ data, act }: { data: Data; act: Act }) {
+  const [title, setTitle] = useState("");
+  const [body, setBody] = useState("");
+  const [link, setLink] = useState("");
+  const pushes = data.pushes ?? [];
+  return (
+    <section className="card space-y-3 p-4">
+      <div>
+        <h3 className="flex items-center gap-2 font-semibold text-heading">
+          <Smartphone className="size-4" aria-hidden /> Ilovaga bildirishnoma
+        </h3>
+        <p className="mt-1 text-sm text-ink-muted">
+          Android ilovasi (1.1 va undan yangi) o&apos;rnatilgan hamma o&apos;quvchilarning telefoniga chiqadi, odatda 15 daqiqa ichida. Bosilsa, ilova ochiladi.
+        </p>
+      </div>
+      <form
+        className="space-y-3"
+        onSubmit={async (event) => {
+          event.preventDefault();
+          if (await act({ type: "sendPush", title, body, link }, "Bildirishnoma ilovasi bor hamma o'quvchilarning telefoniga yuborilsinmi?")) {
+            setBody("");
+            setLink("");
+          }
+        }}
+      >
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-semibold text-heading">Sarlavha</span>
+          <input value={title} onChange={(event) => setTitle(event.target.value)} maxLength={60} placeholder="SAT Math" className="field h-10" />
+        </label>
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-semibold text-heading">Matn</span>
+          <textarea value={body} onChange={(event) => setBody(event.target.value)} maxLength={300} rows={2} className="field py-2" required />
+        </label>
+        <div className="flex flex-wrap items-end gap-2">
+          <label className="flex flex-col gap-1 text-sm">
+            <span className="font-semibold text-heading">Havola (ixtiyoriy)</span>
+            <input value={link} onChange={(event) => setLink(event.target.value)} maxLength={200} placeholder="/mashq" className="field h-10" />
+          </label>
+          <button type="submit" className="btn-primary h-10">
+            <Send className="size-4" aria-hidden /> Yuborish
+          </button>
+        </div>
+      </form>
+      {pushes.length > 0 && (
+        <ul className="space-y-2">
+          {pushes.map((row) => (
+            <li key={row.id} className="flex items-start gap-3 rounded-lg border border-line p-3">
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold text-heading">{row.title}</p>
+                <p className="whitespace-pre-line text-ink">{row.body}</p>
+                <p className="mt-1 text-xs text-ink-muted">
+                  {ago(row.created_at)}
+                  {row.link ? ` · ${row.link}` : ""}
+                </p>
+              </div>
+              <button type="button" className="btn h-8 px-2 text-bad" aria-label="O'chirish" onClick={() => act({ type: "deletePush", id: row.id }, "Bu bildirishnoma ro'yxatdan o'chirilsinmi? Telefonga chiqib bo'lganlari qoladi.")}>
+                <Trash2 className="size-3.5" aria-hidden />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }
 
