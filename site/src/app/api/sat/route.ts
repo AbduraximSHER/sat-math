@@ -11,6 +11,7 @@ const MAX_IDS = 400;
  * SAT-style practice questions, without answers.
  *   ?topic=slope        one question type
  *   ?domain=algebra     every type in one domain
+ *   ?skill=2.6          every question for one lesson, for a test's weak skills
  *   ?ids=a,b,c          chosen questions, for "Xatolarim"
  */
 export async function GET(request: NextRequest) {
@@ -18,14 +19,16 @@ export async function GET(request: NextRequest) {
   const topic = params.get("topic");
   const domain = params.get("domain");
   const ids = params.get("ids");
+  const skill = params.get("skill");
   let items = satPractice.items;
   if (topic) items = items.filter((item) => item.topic === topic);
   else if (domain) items = items.filter((item) => item.domain === domain);
+  else if (skill) items = items.filter((item) => item.skill === skill);
   else if (ids !== null) {
     const wanted = new Set(ids.split(",").slice(0, MAX_IDS));
     items = items.filter((item) => wanted.has(item.id));
-  } else return NextResponse.json({ error: "topic, domain or ids required" }, { status: 400 });
-  if ((topic || domain) && !items.length) return NextResponse.json({ error: "unknown topic" }, { status: 404 });
+  } else return NextResponse.json({ error: "topic, domain, skill or ids required" }, { status: 400 });
+  if ((topic || domain || skill) && !items.length) return NextResponse.json({ error: "unknown topic" }, { status: 404 });
   return NextResponse.json({ items }, { headers: { "Cache-Control": ids !== null ? "no-store" : "public, max-age=3600" } });
 }
 
