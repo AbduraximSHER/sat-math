@@ -23,6 +23,7 @@ export type Hint =
   | "unreadable"
   | "mixed-number"
   | "decimal-comma"
+  | "digit-spaces"
   | "simplify"
   | "more-digits"
   | "use-decimal"
@@ -392,7 +393,7 @@ function factorCount(node: Node): number {
 
 type NumberReading =
   | { ok: true; value: Rat; shape: "integer" | "decimal" | "fraction"; text: string }
-  | { ok: false; verdict?: Verdict; mixed?: Rat; comma?: Rat };
+  | { ok: false; verdict?: Verdict; mixed?: Rat; comma?: Rat; spaced?: Rat };
 
 /** Read one plain number: thousands commas allowed, mixed numbers and decimal commas flagged. */
 function readNumber(text: string): NumberReading {
@@ -405,6 +406,8 @@ function readNumber(text: string): NumberReading {
     const value = rat(whole * part.d + part.n, part.d);
     return { ok: false, mixed: mixed[1] === "-" ? rat(-value.n, value.d) : value };
   }
+  // "5 000" is how numbers are grouped in Uzbek and Russian; the SAT answer box takes digits only.
+  if (/^[+-]?\d{1,3}( \d{3})+(\.\d+)?$/.test(t)) return { ok: false, spaced: parseRat(t.replace(/ /g, "")) ?? undefined };
   const comma = /^([+-]?\d+),(\d+)$/.exec(t);
   if (comma) return { ok: false, comma: parseRat(`${comma[1]}.${comma[2]}`) ?? undefined };
   const value = parseRat(t);
@@ -435,6 +438,7 @@ function checkNumber(spec: Extract<CheckSpec, { kind: "number" }>, input: string
   if (!reading.ok) {
     if (reading.mixed) return sameRat(reading.mixed, expected) ? format("mixed-number") : INCORRECT;
     if (reading.comma) return sameRat(reading.comma, expected) ? format("decimal-comma") : INCORRECT;
+    if (reading.spaced) return sameRat(reading.spaced, expected) ? format("digit-spaces") : INCORRECT;
     const node = parseExpression(text);
     if (node && !hasVar(node)) {
       const value = evaluate(node, {});

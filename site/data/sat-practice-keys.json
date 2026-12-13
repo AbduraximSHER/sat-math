@@ -2483,6 +2483,114 @@
   "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 56 ± 4, that is 52% to 60%. In the sample itself the share is exactly 56%.",
   "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 56 ± 4, ya'ni 52% dan 60% gacha. Tanlanmaning o'zida ulush aynan 56%."
  },
+ "claims-11": {
+  "correct": "C",
+  "answer": "Among all students at the school, using a vocabulary app every day is linked to higher vocabulary test scores, but it cannot be concluded that it causes them.",
+  "solutionEn": "No one was randomly assigned, so this is an observational study. It can show a link, not a cause: students who chose this habit may differ in other ways. Because the sample was random, the link can be stated for all students at the school.",
+  "solutionUz": "Hech kim tasodifiy tarzda guruhga ajratilmagan, demak bu kuzatuv tadqiqoti. U sababni emas, bog'liqlikni ko'rsatadi: bu odatni o'zi tanlagan o'quvchilar boshqa jihatlardan ham farq qilishi mumkin. Tanlanma tasodifiy bo'lgani uchun bog'liqlikni maktabdagi barcha o'quvchilar haqida aytish mumkin."
+ },
+ "claims-12": {
+  "correct": "C",
+  "answer": "Among all students at the university, listening to calm music while studying is linked to higher reading comprehension scores, but it cannot be concluded that it causes them.",
+  "solutionEn": "No one was randomly assigned, so this is an observational study. It can show a link, not a cause: students who chose this habit may differ in other ways. Because the sample was random, the link can be stated for all students at the university.",
+  "solutionUz": "Hech kim tasodifiy tarzda guruhga ajratilmagan, demak bu kuzatuv tadqiqoti. U sababni emas, bog'liqlikni ko'rsatadi: bu odatni o'zi tanlagan talabalar boshqa jihatlardan ham farq qilishi mumkin. Tanlanma tasodifiy bo'lgani uchun bog'liqlikni universitetdagi barcha talabalar haqida aytish mumkin."
+ },
+ "claims-13": {
+  "correct": "B",
+  "answer": "Among all high school students in the city, solving a 15-minute practice quiz each evening is linked to higher math exam scores, but it cannot be concluded that it causes them.",
+  "solutionEn": "No one was randomly assigned, so this is an observational study. It can show a link, not a cause: students who chose this habit may differ in other ways. Because the sample was random, the link can be stated for all high school students in the city.",
+  "solutionUz": "Hech kim tasodifiy tarzda guruhga ajratilmagan, demak bu kuzatuv tadqiqoti. U sababni emas, bog'liqlikni ko'rsatadi: bu odatni o'zi tanlagan o'quvchilar boshqa jihatlardan ham farq qilishi mumkin. Tanlanma tasodifiy bo'lgani uchun bog'liqlikni shahardagi barcha maktab o'quvchilari haqida aytish mumkin."
+ },
+ "claims-14": {
+  "correct": "C",
+  "answer": "Among all students at the university, listening to calm music while studying is linked to higher reading comprehension scores, but it cannot be concluded that it causes them.",
+  "solutionEn": "No one was randomly assigned, so this is an observational study. It can show a link, not a cause: students who chose this habit may differ in other ways. Because the sample was random, the link can be stated for all students at the university.",
+  "solutionUz": "Hech kim tasodifiy tarzda guruhga ajratilmagan, demak bu kuzatuv tadqiqoti. U sababni emas, bog'liqlikni ko'rsatadi: bu odatni o'zi tanlagan talabalar boshqa jihatlardan ham farq qilishi mumkin. Tanlanma tasodifiy bo'lgani uchun bog'liqlikni universitetdagi barcha talabalar haqida aytish mumkin."
+ },
+ "claims-15": {
+  "correct": "D",
+  "answer": "Among all adults in the city, walking 30 minutes a day is linked to higher sleep quality ratings, but it cannot be concluded that it causes them.",
+  "solutionEn": "No one was randomly assigned, so this is an observational study. It can show a link, not a cause: adults who chose this habit may differ in other ways. Because the sample was random, the link can be stated for all adults in the city.",
+  "solutionUz": "Hech kim tasodifiy tarzda guruhga ajratilmagan, demak bu kuzatuv tadqiqoti. U sababni emas, bog'liqlikni ko'rsatadi: bu odatni o'zi tanlagan kishilar boshqa jihatlardan ham farq qilishi mumkin. Tanlanma tasodifiy bo'lgani uchun bog'liqlikni shahardagi barcha kattalar haqida aytish mumkin."
+ },
+ "claims-16": {
+  "correct": "A",
+  "answer": "Among all high school students in the city, solving a 15-minute practice quiz each evening is linked to higher math exam scores, but it cannot be concluded that it causes them.",
+  "solutionEn": "No one was randomly assigned, so this is an observational study. It can show a link, not a cause: students who chose this habit may differ in other ways. Because the sample was random, the link can be stated for all high school students in the city.",
+  "solutionUz": "Hech kim tasodifiy tarzda guruhga ajratilmagan, demak bu kuzatuv tadqiqoti. U sababni emas, bog'liqlikni ko'rsatadi: bu odatni o'zi tanlagan o'quvchilar boshqa jihatlardan ham farq qilishi mumkin. Tanlanma tasodifiy bo'lgani uchun bog'liqlikni shahardagi barcha maktab o'quvchilari haqida aytish mumkin."
+ },
+ "claims-21": {
+  "correct": "A",
+  "answer": "Using a standing desk causes higher energy ratings, but only for employees like those in the study.",
+  "solutionEn": "Random assignment lets the study conclude cause and effect. But the employees were volunteers, not a random sample of all employees of the company, so the result applies only to employees like them.",
+  "solutionUz": "Tasodifiy ajratish sabab-oqibat xulosasiga imkon beradi. Lekin qatnashchilar ko'ngillilar edi, kompaniyadagi barcha xodimlar orasidan tasodifiy tanlanmagan, shuning uchun natija faqat ularga o'xshash xodimlarga tegishli."
+ },
+ "claims-22": {
+  "correct": "B",
+  "answer": "Using a vocabulary app every day causes higher vocabulary test scores, but only for students like those in the study.",
+  "solutionEn": "Random assignment lets the study conclude cause and effect. But the students were volunteers, not a random sample of all students at the school, so the result applies only to students like them.",
+  "solutionUz": "Tasodifiy ajratish sabab-oqibat xulosasiga imkon beradi. Lekin qatnashchilar ko'ngillilar edi, maktabdagi barcha o'quvchilar orasidan tasodifiy tanlanmagan, shuning uchun natija faqat ularga o'xshash o'quvchilarga tegishli."
+ },
+ "claims-23": {
+  "correct": "B",
+  "answer": "Solving a 15-minute practice quiz each evening causes higher math exam scores, but only for students like those in the study.",
+  "solutionEn": "Random assignment lets the study conclude cause and effect. But the students were volunteers, not a random sample of all high school students in the city, so the result applies only to students like them.",
+  "solutionUz": "Tasodifiy ajratish sabab-oqibat xulosasiga imkon beradi. Lekin qatnashchilar ko'ngillilar edi, shahardagi barcha maktab o'quvchilari orasidan tasodifiy tanlanmagan, shuning uchun natija faqat ularga o'xshash o'quvchilarga tegishli."
+ },
+ "claims-24": {
+  "correct": "D",
+  "answer": "Using a vocabulary app every day causes higher vocabulary test scores, but only for students like those in the study.",
+  "solutionEn": "Random assignment lets the study conclude cause and effect. But the students were volunteers, not a random sample of all students at the school, so the result applies only to students like them.",
+  "solutionUz": "Tasodifiy ajratish sabab-oqibat xulosasiga imkon beradi. Lekin qatnashchilar ko'ngillilar edi, maktabdagi barcha o'quvchilar orasidan tasodifiy tanlanmagan, shuning uchun natija faqat ularga o'xshash o'quvchilarga tegishli."
+ },
+ "claims-25": {
+  "correct": "C",
+  "answer": "Using a standing desk causes higher energy ratings, but only for employees like those in the study.",
+  "solutionEn": "Random assignment lets the study conclude cause and effect. But the employees were volunteers, not a random sample of all employees of the company, so the result applies only to employees like them.",
+  "solutionUz": "Tasodifiy ajratish sabab-oqibat xulosasiga imkon beradi. Lekin qatnashchilar ko'ngillilar edi, kompaniyadagi barcha xodimlar orasidan tasodifiy tanlanmagan, shuning uchun natija faqat ularga o'xshash xodimlarga tegishli."
+ },
+ "claims-26": {
+  "correct": "C",
+  "answer": "Solving a 15-minute practice quiz each evening causes higher math exam scores, but only for students like those in the study.",
+  "solutionEn": "Random assignment lets the study conclude cause and effect. But the students were volunteers, not a random sample of all high school students in the city, so the result applies only to students like them.",
+  "solutionUz": "Tasodifiy ajratish sabab-oqibat xulosasiga imkon beradi. Lekin qatnashchilar ko'ngillilar edi, shahardagi barcha maktab o'quvchilari orasidan tasodifiy tanlanmagan, shuning uchun natija faqat ularga o'xshash o'quvchilarga tegishli."
+ },
+ "claims-31": {
+  "correct": "D",
+  "answer": "Using a standing desk causes higher energy ratings for all employees of the company.",
+  "solutionEn": "Random selection lets the result speak for all employees of the company. Random assignment lets it show cause and effect. With both, the cause claim holds for all employees of the company.",
+  "solutionUz": "Tasodifiy tanlash natijani kompaniyadagi barcha xodimlar haqida aytishga imkon beradi. Tasodifiy ajratish sabab-oqibatni ko'rsatadi. Ikkalasi bo'lgani uchun sabab haqidagi xulosa kompaniyadagi barcha xodimlar uchun to'g'ri."
+ },
+ "claims-32": {
+  "correct": "B",
+  "answer": "Using a vocabulary app every day causes higher vocabulary test scores for all students at the school.",
+  "solutionEn": "Random selection lets the result speak for all students at the school. Random assignment lets it show cause and effect. With both, the cause claim holds for all students at the school.",
+  "solutionUz": "Tasodifiy tanlash natijani maktabdagi barcha o'quvchilar haqida aytishga imkon beradi. Tasodifiy ajratish sabab-oqibatni ko'rsatadi. Ikkalasi bo'lgani uchun sabab haqidagi xulosa maktabdagi barcha o'quvchilar uchun to'g'ri."
+ },
+ "claims-33": {
+  "correct": "A",
+  "answer": "Walking 30 minutes a day causes higher sleep quality ratings for all adults in the city.",
+  "solutionEn": "Random selection lets the result speak for all adults in the city. Random assignment lets it show cause and effect. With both, the cause claim holds for all adults in the city.",
+  "solutionUz": "Tasodifiy tanlash natijani shahardagi barcha kattalar haqida aytishga imkon beradi. Tasodifiy ajratish sabab-oqibatni ko'rsatadi. Ikkalasi bo'lgani uchun sabab haqidagi xulosa shahardagi barcha kattalar uchun to'g'ri."
+ },
+ "claims-34": {
+  "correct": "D",
+  "answer": "Solving a 15-minute practice quiz each evening causes higher math exam scores for all high school students in the city.",
+  "solutionEn": "Random selection lets the result speak for all high school students in the city. Random assignment lets it show cause and effect. With both, the cause claim holds for all high school students in the city.",
+  "solutionUz": "Tasodifiy tanlash natijani shahardagi barcha maktab o'quvchilari haqida aytishga imkon beradi. Tasodifiy ajratish sabab-oqibatni ko'rsatadi. Ikkalasi bo'lgani uchun sabab haqidagi xulosa shahardagi barcha maktab o'quvchilari uchun to'g'ri."
+ },
+ "claims-35": {
+  "correct": "C",
+  "answer": "Drinking a glass of water before class causes higher attention test scores for all students at the school.",
+  "solutionEn": "Random selection lets the result speak for all students at the school. Random assignment lets it show cause and effect. With both, the cause claim holds for all students at the school.",
+  "solutionUz": "Tasodifiy tanlash natijani maktabdagi barcha o'quvchilar haqida aytishga imkon beradi. Tasodifiy ajratish sabab-oqibatni ko'rsatadi. Ikkalasi bo'lgani uchun sabab haqidagi xulosa maktabdagi barcha o'quvchilar uchun to'g'ri."
+ },
+ "claims-36": {
+  "correct": "C",
+  "answer": "Walking 30 minutes a day causes higher sleep quality ratings for all adults in the city.",
+  "solutionEn": "Random selection lets the result speak for all adults in the city. Random assignment lets it show cause and effect. With both, the cause claim holds for all adults in the city.",
+  "solutionUz": "Tasodifiy tanlash natijani shahardagi barcha kattalar haqida aytishga imkon beradi. Tasodifiy ajratish sabab-oqibatni ko'rsatadi. Ikkalasi bo'lgani uchun sabab haqidagi xulosa shahardagi barcha kattalar uchun to'g'ri."
+ },
  "pythag-11": {
   "correct": "C",
   "answer": "5",

@@ -13,6 +13,7 @@ export const HINTS: Record<Hint, [string, string]> = {
   unreadable: ["Javobni o'qib bo'lmadi. Son yoki ifoda yozing: 3/4, −2, 2x + 1.", "Could not read that. Type a number or expression: 3/4, −2, 2x + 1."],
   "mixed-number": ["SAT aralash sonni qabul qilmaydi: 3 1/2 emas, 7/2 yoki 3.5 yozing.", "The SAT does not take mixed numbers: write 7/2 or 3.5, not 3 1/2."],
   "decimal-comma": ["SAT'da o'nli kasr nuqta bilan yoziladi: 3,5 emas, 3.5.", "The SAT uses a decimal point: 3.5, not 3,5."],
+  "digit-spaces": ["Qiymat to'g'ri. SAT'da son bo'shliqsiz yoziladi: 5 000 emas, 5000.", "Right value. On the SAT, type the number without spaces: 5000, not 5 000."],
   simplify: ["Qiymat to'g'ri. Endi kasrni qisqartiring.", "Right value. Now simplify the fraction."],
   "more-digits": ["Juda qisqa yaxlitlangan. Kasr yozing yoki joyni to'ldiring: .6667.", "Rounded too short. Give the fraction or fill the space: .6667."],
   "use-decimal": ["Savol o'nli kasr so'rayapti.", "The question asks for a decimal."],

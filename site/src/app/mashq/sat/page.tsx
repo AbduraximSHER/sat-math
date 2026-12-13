@@ -7,7 +7,7 @@ import { satPractice, satTopics } from "@/lib/sat-practice";
 
 export const metadata: Metadata = {
   title: "SAT uslubidagi savollar",
-  description: "29 mavzu bo'yicha SAT Math uslubidagi A–D variantli savollar: uch daraja, darhol tekshiruv va to'liq yechim.",
+  description: "30 mavzu bo'yicha SAT Math uslubidagi A–D variantli savollar: uch daraja, darhol tekshiruv va to'liq yechim.",
   alternates: { canonical: "/mashq/sat" },
 };
 

@@ -646,6 +646,7 @@ L46 = Lesson(
         "F: interval = estimate − margin to estimate + margin",
         "Percentage points are the unit of the margin. A margin of 4 percentage points is not a 4% change of the 62. You add and subtract 4 from 62. You do not multiply 62 by 0.04 for the margin itself. The percent-change lesson and this lesson use the word percent differently. Read whether the stem says 'percentage points' or 'percent of.'",
         "The SAT asks for an endpoint, whether a number is plausible, or whether a claim reaches beyond the sampled group. Compute the interval first. Then hold the claim up to the whole interval, not to the center alone. A claim that fits the center and misses the low end is not supported.",
+        "A second kind of claim question asks what a study may conclude. Two questions decide it. Were the people chosen at random from a group? Then the result can speak for that whole group. Were they assigned to the treatment at random? Then the study can claim cause and effect. If people chose the habit themselves, the study shows only a link: those people may differ in other ways too. Volunteers who were randomly assigned support a cause, but only for people like the volunteers.",
     ),
     explain_uz=(
         "Tanlanma — guruhning bir qismi, guruh o'rnini bosa oladigan qilib tanlangan. Bitta maktabdan olingan tasodifiy tanlanma o'sha maktab haqidagi ehtiyot da'voni ko'tara oladi. U mamlakatdagi har bir maktab haqidagi da'voni ko'tara olmaydi. Tanlanma qayerdan olingan bo'lsa, da'vo o'sha yer haqida gapirishi mumkin. Ixtiyoriy onlayn forma tasodifiy tanlanmadan zaifroq, chunki javob berishni o'zi xohlagan odamlar butun guruh emas.",
@@ -653,6 +654,7 @@ L46 = Lesson(
         "F: oraliq = taxmin − chegara dan taxmin + chegara gacha",
         "Foiz punkti — chegaraning o'lchovi. 4 foiz punkti chegara — 62 ning 4 foiz o'zgarishi emas. 62 ga 4 ni qo'shasiz va ayirasiz. Chegaraning o'zi uchun 62 ni 0.04 ga ko'paytirmaysiz. Foiz o'zgarishi darsi va bu dars 'foiz' so'zini turlicha ishlatadi. Matn 'foiz punkti' deyaptimi yoki 'foizi' deyaptimi, o'qing.",
         "SAT chekkani, son ishonarli yoki yo'qligini yoki da'vo tanlangan guruhdan tashqariga chiqishini so'raydi. Avval oraliqni hisoblang. So'ng da'voni faqat markazga emas, butun oraliqqa tuting. Markazga sig'ib, past chekkaga sig'maydigan da'vo ko'tarilmaydi.",
+        "Da'vo savollarining ikkinchi turi tadqiqot nimani xulosa qila olishini so'raydi. Buni ikki savol hal qiladi. Odamlar guruhdan tasodifan tanlanganmi? Unda natija o'sha butun guruh haqida gapira oladi. Ular ta'sirga tasodifiy ajratilganmi? Unda tadqiqot sabab-oqibat haqida da'vo qila oladi. Agar odatni odamlarning o'zi tanlagan bo'lsa, tadqiqot faqat bog'liqlikni ko'rsatadi: bu odamlar boshqa jihatlardan ham farq qilishi mumkin. Tasodifiy ajratilgan ko'ngillilar sababni ko'rsatadi, lekin faqat ularga o'xshash odamlar uchun.",
     ),
     examples=(
         Example(

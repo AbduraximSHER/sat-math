@@ -28,8 +28,8 @@ const STEPS = [
   },
   {
     icon: KeyRound,
-    title: "Kalitni yopiq tuting",
-    body: "Ekranni sinfga ko'rsatishdan oldin kalit yopiq bo'lsin: javoblar sahifaga umuman yuklanmaydi.",
+    title: "Kalit faqat sizga",
+    body: "Javob kaliti admin parolingiz bilan ochiladi. Ekranni sinfga ko'rsatishdan oldin uni qulf tugmasi bilan yoping: yopiq kalitda javoblar sahifaga yuklanmaydi.",
   },
   {
     icon: ClipboardCheck,

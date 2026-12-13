@@ -140,6 +140,12 @@
    "uz": "Tanlanma va xatolik chegarasi"
   },
   {
+   "id": "claims",
+   "domain": "data",
+   "en": "Experiments and cause",
+   "uz": "Tajriba va sabab-oqibat"
+  },
+  {
    "id": "pythag",
    "domain": "geometry",
    "en": "Right triangles",
@@ -13008,6 +13014,564 @@
      "letter": "D",
      "en": "Between 52% and 60% of all voters in the city support the proposal.",
      "uz": "Shahardagi barcha saylovchilarning 52% dan 60% gacha qismi taklifni qo'llaydi."
+    }
+   ]
+  },
+  {
+   "id": "claims-11",
+   "topic": "claims",
+   "domain": "data",
+   "skill": "4.6",
+   "level": 1,
+   "promptEn": "A researcher selected 120 students at random from a large high school and asked whether they use a vocabulary app every day. Students who used the app every day had higher vocabulary test scores on average than the others. No one was told what to do. Which conclusion is best supported?",
+   "promptUz": "Tadqiqotchi katta bir maktab o'quvchilari orasidan tasodifan 120 o'quvchi tanladi va har kuni lug'at ilovasidan foydalanish odati haqida so'radi. Har kuni ilovadan foydalangan o'quvchilarning lug'at testi ballari qolganlarnikidan o'rtacha yuqoriroq chiqdi. Hech kimga nima qilish aytilmagan. Qaysi xulosa eng to'g'ri asoslangan?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "Using a vocabulary app every day causes higher vocabulary test scores for all students at the school.",
+     "uz": "Har kuni lug'at ilovasidan foydalanish maktabdagi barcha o'quvchilar uchun lug'at testi ballarini oshiradi."
+    },
+    {
+     "letter": "B",
+     "en": "The study shows no relationship at all between using a vocabulary app every day and vocabulary test scores.",
+     "uz": "Tadqiqot har kuni lug'at ilovasidan foydalanish va lug'at testi ballari o'rtasida hech qanday bog'liqlik ko'rsatmaydi."
+    },
+    {
+     "letter": "C",
+     "en": "Among all students at the school, using a vocabulary app every day is linked to higher vocabulary test scores, but it cannot be concluded that it causes them.",
+     "uz": "Maktabdagi barcha o'quvchilar orasida har kuni lug'at ilovasidan foydalanish yuqoriroq lug'at testi ballari bilan bog'liq, ammo uni sabab deb xulosa qilib bo'lmaydi."
+    },
+    {
+     "letter": "D",
+     "en": "Using a vocabulary app every day causes higher vocabulary test scores, but only for students like those in the study.",
+     "uz": "Har kuni lug'at ilovasidan foydalanish lug'at testi ballarini oshiradi, lekin faqat tadqiqotda qatnashganlarga o'xshash o'quvchilar uchun."
+    }
+   ]
+  },
+  {
+   "id": "claims-12",
+   "topic": "claims",
+   "domain": "data",
+   "skill": "4.6",
+   "level": 1,
+   "promptEn": "A researcher selected 150 students at random from a large university and asked whether they listen to calm music while studying. Students who listened to calm music had higher reading comprehension scores on average than the others. No one was told what to do. Which conclusion is best supported?",
+   "promptUz": "Tadqiqotchi katta bir universitet talabalari orasidan tasodifan 150 talaba tanladi va o'qiyotganda sokin musiqa tinglash odati haqida so'radi. Sokin musiqa tinglagan talabalarning matnni tushunish ballari qolganlarnikidan o'rtacha yuqoriroq chiqdi. Hech kimga nima qilish aytilmagan. Qaysi xulosa eng to'g'ri asoslangan?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "Listening to calm music while studying causes higher reading comprehension scores, but only for students like those in the study.",
+     "uz": "O'qiyotganda sokin musiqa tinglash matnni tushunish ballarini oshiradi, lekin faqat tadqiqotda qatnashganlarga o'xshash talabalar uchun."
+    },
+    {
+     "letter": "B",
+     "en": "The study shows no relationship at all between listening to calm music while studying and reading comprehension scores.",
+     "uz": "Tadqiqot o'qiyotganda sokin musiqa tinglash va matnni tushunish ballari o'rtasida hech qanday bog'liqlik ko'rsatmaydi."
+    },
+    {
+     "letter": "C",
+     "en": "Among all students at the university, listening to calm music while studying is linked to higher reading comprehension scores, but it cannot be concluded that it causes them.",
+     "uz": "Universitetdagi barcha talabalar orasida o'qiyotganda sokin musiqa tinglash yuqoriroq matnni tushunish ballari bilan bog'liq, ammo uni sabab deb xulosa qilib bo'lmaydi."
+    },
+    {
+     "letter": "D",
+     "en": "Listening to calm music while studying causes higher reading comprehension scores for all students at the university.",
+     "uz": "O'qiyotganda sokin musiqa tinglash universitetdagi barcha talabalar uchun matnni tushunish ballarini oshiradi."
+    }
+   ]
+  },
+  {
+   "id": "claims-13",
+   "topic": "claims",
+   "domain": "data",
+   "skill": "4.6",
+   "level": 1,
+   "promptEn": "A researcher selected 100 students at random from a city's high schools and asked whether they solve a 15-minute practice quiz each evening. Students who solved the evening quiz had higher math exam scores on average than the others. No one was told what to do. Which conclusion is best supported?",
+   "promptUz": "Tadqiqotchi shahar maktablari o'quvchilari orasidan tasodifan 100 o'quvchi tanladi va har kecha 15 daqiqalik mashq testini yechish odati haqida so'radi. Har kecha test yechgan o'quvchilarning matematika imtihon ballari qolganlarnikidan o'rtacha yuqoriroq chiqdi. Hech kimga nima qilish aytilmagan. Qaysi xulosa eng to'g'ri asoslangan?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "Solving a 15-minute practice quiz each evening causes higher math exam scores, but only for students like those in the study.",
+     "uz": "Har kecha 15 daqiqalik mashq testini yechish matematika imtihon ballarini oshiradi, lekin faqat tadqiqotda qatnashganlarga o'xshash o'quvchilar uchun."
+    },
+    {
+     "letter": "B",
+     "en": "Among all high school students in the city, solving a 15-minute practice quiz each evening is linked to higher math exam scores, but it cannot be concluded that it causes them.",
+     "uz": "Shahardagi barcha maktab o'quvchilari orasida har kecha 15 daqiqalik mashq testini yechish yuqoriroq matematika imtihon ballari bilan bog'liq, ammo uni sabab deb xulosa qilib bo'lmaydi."
+    },
+    {
+     "letter": "C",
+     "en": "Solving a 15-minute practice quiz each evening causes higher math exam scores for all high school students in the city.",
+     "uz": "Har kecha 15 daqiqalik mashq testini yechish shahardagi barcha maktab o'quvchilari uchun matematika imtihon ballarini oshiradi."
+    },
+    {
+     "letter": "D",
+     "en": "The study shows no relationship at all between solving a 15-minute practice quiz each evening and math exam scores.",
+     "uz": "Tadqiqot har kecha 15 daqiqalik mashq testini yechish va matematika imtihon ballari o'rtasida hech qanday bog'liqlik ko'rsatmaydi."
+    }
+   ]
+  },
+  {
+   "id": "claims-14",
+   "topic": "claims",
+   "domain": "data",
+   "skill": "4.6",
+   "level": 1,
+   "promptEn": "A researcher selected 300 students at random from a large university and asked whether they listen to calm music while studying. Students who listened to calm music had higher reading comprehension scores on average than the others. No one was told what to do. Which conclusion is best supported?",
+   "promptUz": "Tadqiqotchi katta bir universitet talabalari orasidan tasodifan 300 talaba tanladi va o'qiyotganda sokin musiqa tinglash odati haqida so'radi. Sokin musiqa tinglagan talabalarning matnni tushunish ballari qolganlarnikidan o'rtacha yuqoriroq chiqdi. Hech kimga nima qilish aytilmagan. Qaysi xulosa eng to'g'ri asoslangan?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "Listening to calm music while studying causes higher reading comprehension scores for all students at the university.",
+     "uz": "O'qiyotganda sokin musiqa tinglash universitetdagi barcha talabalar uchun matnni tushunish ballarini oshiradi."
+    },
+    {
+     "letter": "B",
+     "en": "Listening to calm music while studying causes higher reading comprehension scores, but only for students like those in the study.",
+     "uz": "O'qiyotganda sokin musiqa tinglash matnni tushunish ballarini oshiradi, lekin faqat tadqiqotda qatnashganlarga o'xshash talabalar uchun."
+    },
+    {
+     "letter": "C",
+     "en": "Among all students at the university, listening to calm music while studying is linked to higher reading comprehension scores, but it cannot be concluded that it causes them.",
+     "uz": "Universitetdagi barcha talabalar orasida o'qiyotganda sokin musiqa tinglash yuqoriroq matnni tushunish ballari bilan bog'liq, ammo uni sabab deb xulosa qilib bo'lmaydi."
+    },
+    {
+     "letter": "D",
+     "en": "The study shows no relationship at all between listening to calm music while studying and reading comprehension scores.",
+     "uz": "Tadqiqot o'qiyotganda sokin musiqa tinglash va matnni tushunish ballari o'rtasida hech qanday bog'liqlik ko'rsatmaydi."
+    }
+   ]
+  },
+  {
+   "id": "claims-15",
+   "topic": "claims",
+   "domain": "data",
+   "skill": "4.6",
+   "level": 1,
+   "promptEn": "A researcher selected 200 adults at random from a large city and asked whether they walk 30 minutes a day. Adults who walked 30 minutes a day had higher sleep quality ratings on average than the others. No one was told what to do. Which conclusion is best supported?",
+   "promptUz": "Tadqiqotchi katta bir shahar aholisi orasidan tasodifan 200 kishi tanladi va kuniga 30 daqiqa piyoda yurish odati haqida so'radi. Kuniga 30 daqiqa yurgan kattalarning uyqu sifati baholari qolganlarnikidan o'rtacha yuqoriroq chiqdi. Hech kimga nima qilish aytilmagan. Qaysi xulosa eng to'g'ri asoslangan?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "The study shows no relationship at all between walking 30 minutes a day and sleep quality ratings.",
+     "uz": "Tadqiqot kuniga 30 daqiqa piyoda yurish va uyqu sifati baholari o'rtasida hech qanday bog'liqlik ko'rsatmaydi."
+    },
+    {
+     "letter": "B",
+     "en": "Walking 30 minutes a day causes higher sleep quality ratings for all adults in the city.",
+     "uz": "Kuniga 30 daqiqa piyoda yurish shahardagi barcha kattalar uchun uyqu sifati baholarini oshiradi."
+    },
+    {
+     "letter": "C",
+     "en": "Walking 30 minutes a day causes higher sleep quality ratings, but only for adults like those in the study.",
+     "uz": "Kuniga 30 daqiqa piyoda yurish uyqu sifati baholarini oshiradi, lekin faqat tadqiqotda qatnashganlarga o'xshash kishilar uchun."
+    },
+    {
+     "letter": "D",
+     "en": "Among all adults in the city, walking 30 minutes a day is linked to higher sleep quality ratings, but it cannot be concluded that it causes them.",
+     "uz": "Shahardagi barcha kattalar orasida kuniga 30 daqiqa piyoda yurish yuqoriroq uyqu sifati baholari bilan bog'liq, ammo uni sabab deb xulosa qilib bo'lmaydi."
+    }
+   ]
+  },
+  {
+   "id": "claims-16",
+   "topic": "claims",
+   "domain": "data",
+   "skill": "4.6",
+   "level": 1,
+   "promptEn": "A researcher selected 240 students at random from a city's high schools and asked whether they solve a 15-minute practice quiz each evening. Students who solved the evening quiz had higher math exam scores on average than the others. No one was told what to do. Which conclusion is best supported?",
+   "promptUz": "Tadqiqotchi shahar maktablari o'quvchilari orasidan tasodifan 240 o'quvchi tanladi va har kecha 15 daqiqalik mashq testini yechish odati haqida so'radi. Har kecha test yechgan o'quvchilarning matematika imtihon ballari qolganlarnikidan o'rtacha yuqoriroq chiqdi. Hech kimga nima qilish aytilmagan. Qaysi xulosa eng to'g'ri asoslangan?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "Among all high school students in the city, solving a 15-minute practice quiz each evening is linked to higher math exam scores, but it cannot be concluded that it causes them.",
+     "uz": "Shahardagi barcha maktab o'quvchilari orasida har kecha 15 daqiqalik mashq testini yechish yuqoriroq matematika imtihon ballari bilan bog'liq, ammo uni sabab deb xulosa qilib bo'lmaydi."
+    },
+    {
+     "letter": "B",
+     "en": "Solving a 15-minute practice quiz each evening causes higher math exam scores, but only for students like those in the study.",
+     "uz": "Har kecha 15 daqiqalik mashq testini yechish matematika imtihon ballarini oshiradi, lekin faqat tadqiqotda qatnashganlarga o'xshash o'quvchilar uchun."
+    },
+    {
+     "letter": "C",
+     "en": "The study shows no relationship at all between solving a 15-minute practice quiz each evening and math exam scores.",
+     "uz": "Tadqiqot har kecha 15 daqiqalik mashq testini yechish va matematika imtihon ballari o'rtasida hech qanday bog'liqlik ko'rsatmaydi."
+    },
+    {
+     "letter": "D",
+     "en": "Solving a 15-minute practice quiz each evening causes higher math exam scores for all high school students in the city.",
+     "uz": "Har kecha 15 daqiqalik mashq testini yechish shahardagi barcha maktab o'quvchilari uchun matematika imtihon ballarini oshiradi."
+    }
+   ]
+  },
+  {
+   "id": "claims-21",
+   "topic": "claims",
+   "domain": "data",
+   "skill": "4.6",
+   "level": 2,
+   "promptEn": "80 employees from a large company volunteered for a study. The researcher randomly assigned half of them to use a standing desk for 8 weeks and the other half not to. The first group had higher energy ratings on average. Which conclusion is best supported?",
+   "promptUz": "Katta bir kompaniya xodimlari orasidan 80 xodim tadqiqotga o'z xohishi bilan yozildi. Tadqiqotchi ularning yarmini tasodifiy tarzda 8 hafta davomida tik turib ishlanadigan stoldan foydalanish guruhiga, qolgan yarmini esa bunday qilmaydigan guruhga ajratdi. Birinchi guruhning tetiklik baholari o'rtacha yuqoriroq chiqdi. Qaysi xulosa eng to'g'ri asoslangan?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "Using a standing desk causes higher energy ratings, but only for employees like those in the study.",
+     "uz": "Tik turib ishlanadigan stoldan foydalanish tetiklik baholarini oshiradi, lekin faqat tadqiqotda qatnashganlarga o'xshash xodimlar uchun."
+    },
+    {
+     "letter": "B",
+     "en": "Using a standing desk causes higher energy ratings for all employees of the company.",
+     "uz": "Tik turib ishlanadigan stoldan foydalanish kompaniyadagi barcha xodimlar uchun tetiklik baholarini oshiradi."
+    },
+    {
+     "letter": "C",
+     "en": "Among all employees of the company, using a standing desk is linked to higher energy ratings, but it cannot be concluded that it causes them.",
+     "uz": "Kompaniyadagi barcha xodimlar orasida tik turib ishlanadigan stoldan foydalanish yuqoriroq tetiklik baholari bilan bog'liq, ammo uni sabab deb xulosa qilib bo'lmaydi."
+    },
+    {
+     "letter": "D",
+     "en": "The study shows no relationship at all between using a standing desk and energy ratings.",
+     "uz": "Tadqiqot tik turib ishlanadigan stoldan foydalanish va tetiklik baholari o'rtasida hech qanday bog'liqlik ko'rsatmaydi."
+    }
+   ]
+  },
+  {
+   "id": "claims-22",
+   "topic": "claims",
+   "domain": "data",
+   "skill": "4.6",
+   "level": 2,
+   "promptEn": "100 students from a large high school volunteered for a study. The researcher randomly assigned half of them to use a vocabulary app every day for 8 weeks and the other half not to. The first group had higher vocabulary test scores on average. Which conclusion is best supported?",
+   "promptUz": "Katta bir maktab o'quvchilari orasidan 100 o'quvchi tadqiqotga o'z xohishi bilan yozildi. Tadqiqotchi ularning yarmini tasodifiy tarzda 8 hafta davomida har kuni lug'at ilovasidan foydalanish guruhiga, qolgan yarmini esa bunday qilmaydigan guruhga ajratdi. Birinchi guruhning lug'at testi ballari o'rtacha yuqoriroq chiqdi. Qaysi xulosa eng to'g'ri asoslangan?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "Using a vocabulary app every day causes higher vocabulary test scores for all students at the school.",
+     "uz": "Har kuni lug'at ilovasidan foydalanish maktabdagi barcha o'quvchilar uchun lug'at testi ballarini oshiradi."
+    },
+    {
+     "letter": "B",
+     "en": "Using a vocabulary app every day causes higher vocabulary test scores, but only for students like those in the study.",
+     "uz": "Har kuni lug'at ilovasidan foydalanish lug'at testi ballarini oshiradi, lekin faqat tadqiqotda qatnashganlarga o'xshash o'quvchilar uchun."
+    },
+    {
+     "letter": "C",
+     "en": "The study shows no relationship at all between using a vocabulary app every day and vocabulary test scores.",
+     "uz": "Tadqiqot har kuni lug'at ilovasidan foydalanish va lug'at testi ballari o'rtasida hech qanday bog'liqlik ko'rsatmaydi."
+    },
+    {
+     "letter": "D",
+     "en": "Among all students at the school, using a vocabulary app every day is linked to higher vocabulary test scores, but it cannot be concluded that it causes them.",
+     "uz": "Maktabdagi barcha o'quvchilar orasida har kuni lug'at ilovasidan foydalanish yuqoriroq lug'at testi ballari bilan bog'liq, ammo uni sabab deb xulosa qilib bo'lmaydi."
+    }
+   ]
+  },
+  {
+   "id": "claims-23",
+   "topic": "claims",
+   "domain": "data",
+   "skill": "4.6",
+   "level": 2,
+   "promptEn": "100 students from a city's high schools volunteered for a study. The researcher randomly assigned half of them to solve a 15-minute practice quiz each evening for 8 weeks and the other half not to. The first group had higher math exam scores on average. Which conclusion is best supported?",
+   "promptUz": "Shahar maktablari o'quvchilari orasidan 100 o'quvchi tadqiqotga o'z xohishi bilan yozildi. Tadqiqotchi ularning yarmini tasodifiy tarzda 8 hafta davomida har kecha 15 daqiqalik mashq testini yechish guruhiga, qolgan yarmini esa bunday qilmaydigan guruhga ajratdi. Birinchi guruhning matematika imtihon ballari o'rtacha yuqoriroq chiqdi. Qaysi xulosa eng to'g'ri asoslangan?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "The study shows no relationship at all between solving a 15-minute practice quiz each evening and math exam scores.",
+     "uz": "Tadqiqot har kecha 15 daqiqalik mashq testini yechish va matematika imtihon ballari o'rtasida hech qanday bog'liqlik ko'rsatmaydi."
+    },
+    {
+     "letter": "B",
+     "en": "Solving a 15-minute practice quiz each evening causes higher math exam scores, but only for students like those in the study.",
+     "uz": "Har kecha 15 daqiqalik mashq testini yechish matematika imtihon ballarini oshiradi, lekin faqat tadqiqotda qatnashganlarga o'xshash o'quvchilar uchun."
+    },
+    {
+     "letter": "C",
+     "en": "Solving a 15-minute practice quiz each evening causes higher math exam scores for all high school students in the city.",
+     "uz": "Har kecha 15 daqiqalik mashq testini yechish shahardagi barcha maktab o'quvchilari uchun matematika imtihon ballarini oshiradi."
+    },
+    {
+     "letter": "D",
+     "en": "Among all high school students in the city, solving a 15-minute practice quiz each evening is linked to higher math exam scores, but it cannot be concluded that it causes them.",
+     "uz": "Shahardagi barcha maktab o'quvchilari orasida har kecha 15 daqiqalik mashq testini yechish yuqoriroq matematika imtihon ballari bilan bog'liq, ammo uni sabab deb xulosa qilib bo'lmaydi."
+    }
+   ]
+  },
+  {
+   "id": "claims-24",
+   "topic": "claims",
+   "domain": "data",
+   "skill": "4.6",
+   "level": 2,
+   "promptEn": "300 students from a large high school volunteered for a study. The researcher randomly assigned half of them to use a vocabulary app every day for 8 weeks and the other half not to. The first group had higher vocabulary test scores on average. Which conclusion is best supported?",
+   "promptUz": "Katta bir maktab o'quvchilari orasidan 300 o'quvchi tadqiqotga o'z xohishi bilan yozildi. Tadqiqotchi ularning yarmini tasodifiy tarzda 8 hafta davomida har kuni lug'at ilovasidan foydalanish guruhiga, qolgan yarmini esa bunday qilmaydigan guruhga ajratdi. Birinchi guruhning lug'at testi ballari o'rtacha yuqoriroq chiqdi. Qaysi xulosa eng to'g'ri asoslangan?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "Using a vocabulary app every day causes higher vocabulary test scores for all students at the school.",
+     "uz": "Har kuni lug'at ilovasidan foydalanish maktabdagi barcha o'quvchilar uchun lug'at testi ballarini oshiradi."
+    },
+    {
+     "letter": "B",
+     "en": "The study shows no relationship at all between using a vocabulary app every day and vocabulary test scores.",
+     "uz": "Tadqiqot har kuni lug'at ilovasidan foydalanish va lug'at testi ballari o'rtasida hech qanday bog'liqlik ko'rsatmaydi."
+    },
+    {
+     "letter": "C",
+     "en": "Among all students at the school, using a vocabulary app every day is linked to higher vocabulary test scores, but it cannot be concluded that it causes them.",
+     "uz": "Maktabdagi barcha o'quvchilar orasida har kuni lug'at ilovasidan foydalanish yuqoriroq lug'at testi ballari bilan bog'liq, ammo uni sabab deb xulosa qilib bo'lmaydi."
+    },
+    {
+     "letter": "D",
+     "en": "Using a vocabulary app every day causes higher vocabulary test scores, but only for students like those in the study.",
+     "uz": "Har kuni lug'at ilovasidan foydalanish lug'at testi ballarini oshiradi, lekin faqat tadqiqotda qatnashganlarga o'xshash o'quvchilar uchun."
+    }
+   ]
+  },
+  {
+   "id": "claims-25",
+   "topic": "claims",
+   "domain": "data",
+   "skill": "4.6",
+   "level": 2,
+   "promptEn": "120 employees from a large company volunteered for a study. The researcher randomly assigned half of them to use a standing desk for 8 weeks and the other half not to. The first group had higher energy ratings on average. Which conclusion is best supported?",
+   "promptUz": "Katta bir kompaniya xodimlari orasidan 120 xodim tadqiqotga o'z xohishi bilan yozildi. Tadqiqotchi ularning yarmini tasodifiy tarzda 8 hafta davomida tik turib ishlanadigan stoldan foydalanish guruhiga, qolgan yarmini esa bunday qilmaydigan guruhga ajratdi. Birinchi guruhning tetiklik baholari o'rtacha yuqoriroq chiqdi. Qaysi xulosa eng to'g'ri asoslangan?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "The study shows no relationship at all between using a standing desk and energy ratings.",
+     "uz": "Tadqiqot tik turib ishlanadigan stoldan foydalanish va tetiklik baholari o'rtasida hech qanday bog'liqlik ko'rsatmaydi."
+    },
+    {
+     "letter": "B",
+     "en": "Using a standing desk causes higher energy ratings for all employees of the company.",
+     "uz": "Tik turib ishlanadigan stoldan foydalanish kompaniyadagi barcha xodimlar uchun tetiklik baholarini oshiradi."
+    },
+    {
+     "letter": "C",
+     "en": "Using a standing desk causes higher energy ratings, but only for employees like those in the study.",
+     "uz": "Tik turib ishlanadigan stoldan foydalanish tetiklik baholarini oshiradi, lekin faqat tadqiqotda qatnashganlarga o'xshash xodimlar uchun."
+    },
+    {
+     "letter": "D",
+     "en": "Among all employees of the company, using a standing desk is linked to higher energy ratings, but it cannot be concluded that it causes them.",
+     "uz": "Kompaniyadagi barcha xodimlar orasida tik turib ishlanadigan stoldan foydalanish yuqoriroq tetiklik baholari bilan bog'liq, ammo uni sabab deb xulosa qilib bo'lmaydi."
+    }
+   ]
+  },
+  {
+   "id": "claims-26",
+   "topic": "claims",
+   "domain": "data",
+   "skill": "4.6",
+   "level": 2,
+   "promptEn": "80 students from a city's high schools volunteered for a study. The researcher randomly assigned half of them to solve a 15-minute practice quiz each evening for 8 weeks and the other half not to. The first group had higher math exam scores on average. Which conclusion is best supported?",
+   "promptUz": "Shahar maktablari o'quvchilari orasidan 80 o'quvchi tadqiqotga o'z xohishi bilan yozildi. Tadqiqotchi ularning yarmini tasodifiy tarzda 8 hafta davomida har kecha 15 daqiqalik mashq testini yechish guruhiga, qolgan yarmini esa bunday qilmaydigan guruhga ajratdi. Birinchi guruhning matematika imtihon ballari o'rtacha yuqoriroq chiqdi. Qaysi xulosa eng to'g'ri asoslangan?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "The study shows no relationship at all between solving a 15-minute practice quiz each evening and math exam scores.",
+     "uz": "Tadqiqot har kecha 15 daqiqalik mashq testini yechish va matematika imtihon ballari o'rtasida hech qanday bog'liqlik ko'rsatmaydi."
+    },
+    {
+     "letter": "B",
+     "en": "Solving a 15-minute practice quiz each evening causes higher math exam scores for all high school students in the city.",
+     "uz": "Har kecha 15 daqiqalik mashq testini yechish shahardagi barcha maktab o'quvchilari uchun matematika imtihon ballarini oshiradi."
+    },
+    {
+     "letter": "C",
+     "en": "Solving a 15-minute practice quiz each evening causes higher math exam scores, but only for students like those in the study.",
+     "uz": "Har kecha 15 daqiqalik mashq testini yechish matematika imtihon ballarini oshiradi, lekin faqat tadqiqotda qatnashganlarga o'xshash o'quvchilar uchun."
+    },
+    {
+     "letter": "D",
+     "en": "Among all high school students in the city, solving a 15-minute practice quiz each evening is linked to higher math exam scores, but it cannot be concluded that it causes them.",
+     "uz": "Shahardagi barcha maktab o'quvchilari orasida har kecha 15 daqiqalik mashq testini yechish yuqoriroq matematika imtihon ballari bilan bog'liq, ammo uni sabab deb xulosa qilib bo'lmaydi."
+    }
+   ]
+  },
+  {
+   "id": "claims-31",
+   "topic": "claims",
+   "domain": "data",
+   "skill": "4.6",
+   "level": 3,
+   "promptEn": "A researcher selected 200 employees at random from a large company, then randomly assigned half of them to use a standing desk for 8 weeks and the other half not to. The first group had higher energy ratings on average. Which conclusion is best supported?",
+   "promptUz": "Tadqiqotchi katta bir kompaniya xodimlari orasidan tasodifan 200 xodim tanladi, so'ng ularning yarmini tasodifiy tarzda 8 hafta davomida tik turib ishlanadigan stoldan foydalanish guruhiga, qolgan yarmini esa bunday qilmaydigan guruhga ajratdi. Birinchi guruhning tetiklik baholari o'rtacha yuqoriroq chiqdi. Qaysi xulosa eng to'g'ri asoslangan?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "Among all employees of the company, using a standing desk is linked to higher energy ratings, but it cannot be concluded that it causes them.",
+     "uz": "Kompaniyadagi barcha xodimlar orasida tik turib ishlanadigan stoldan foydalanish yuqoriroq tetiklik baholari bilan bog'liq, ammo uni sabab deb xulosa qilib bo'lmaydi."
+    },
+    {
+     "letter": "B",
+     "en": "The study shows no relationship at all between using a standing desk and energy ratings.",
+     "uz": "Tadqiqot tik turib ishlanadigan stoldan foydalanish va tetiklik baholari o'rtasida hech qanday bog'liqlik ko'rsatmaydi."
+    },
+    {
+     "letter": "C",
+     "en": "Using a standing desk causes higher energy ratings, but only for employees like those in the study.",
+     "uz": "Tik turib ishlanadigan stoldan foydalanish tetiklik baholarini oshiradi, lekin faqat tadqiqotda qatnashganlarga o'xshash xodimlar uchun."
+    },
+    {
+     "letter": "D",
+     "en": "Using a standing desk causes higher energy ratings for all employees of the company.",
+     "uz": "Tik turib ishlanadigan stoldan foydalanish kompaniyadagi barcha xodimlar uchun tetiklik baholarini oshiradi."
+    }
+   ]
+  },
+  {
+   "id": "claims-32",
+   "topic": "claims",
+   "domain": "data",
+   "skill": "4.6",
+   "level": 3,
+   "promptEn": "A researcher selected 80 students at random from a large high school, then randomly assigned half of them to use a vocabulary app every day for 8 weeks and the other half not to. The first group had higher vocabulary test scores on average. Which conclusion is best supported?",
+   "promptUz": "Tadqiqotchi katta bir maktab o'quvchilari orasidan tasodifan 80 o'quvchi tanladi, so'ng ularning yarmini tasodifiy tarzda 8 hafta davomida har kuni lug'at ilovasidan foydalanish guruhiga, qolgan yarmini esa bunday qilmaydigan guruhga ajratdi. Birinchi guruhning lug'at testi ballari o'rtacha yuqoriroq chiqdi. Qaysi xulosa eng to'g'ri asoslangan?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "Using a vocabulary app every day causes higher vocabulary test scores, but only for students like those in the study.",
+     "uz": "Har kuni lug'at ilovasidan foydalanish lug'at testi ballarini oshiradi, lekin faqat tadqiqotda qatnashganlarga o'xshash o'quvchilar uchun."
+    },
+    {
+     "letter": "B",
+     "en": "Using a vocabulary app every day causes higher vocabulary test scores for all students at the school.",
+     "uz": "Har kuni lug'at ilovasidan foydalanish maktabdagi barcha o'quvchilar uchun lug'at testi ballarini oshiradi."
+    },
+    {
+     "letter": "C",
+     "en": "Among all students at the school, using a vocabulary app every day is linked to higher vocabulary test scores, but it cannot be concluded that it causes them.",
+     "uz": "Maktabdagi barcha o'quvchilar orasida har kuni lug'at ilovasidan foydalanish yuqoriroq lug'at testi ballari bilan bog'liq, ammo uni sabab deb xulosa qilib bo'lmaydi."
+    },
+    {
+     "letter": "D",
+     "en": "The study shows no relationship at all between using a vocabulary app every day and vocabulary test scores.",
+     "uz": "Tadqiqot har kuni lug'at ilovasidan foydalanish va lug'at testi ballari o'rtasida hech qanday bog'liqlik ko'rsatmaydi."
+    }
+   ]
+  },
+  {
+   "id": "claims-33",
+   "topic": "claims",
+   "domain": "data",
+   "skill": "4.6",
+   "level": 3,
+   "promptEn": "A researcher selected 120 adults at random from a large city, then randomly assigned half of them to walk 30 minutes a day for 8 weeks and the other half not to. The first group had higher sleep quality ratings on average. Which conclusion is best supported?",
+   "promptUz": "Tadqiqotchi katta bir shahar aholisi orasidan tasodifan 120 kishi tanladi, so'ng ularning yarmini tasodifiy tarzda 8 hafta davomida kuniga 30 daqiqa piyoda yurish guruhiga, qolgan yarmini esa bunday qilmaydigan guruhga ajratdi. Birinchi guruhning uyqu sifati baholari o'rtacha yuqoriroq chiqdi. Qaysi xulosa eng to'g'ri asoslangan?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "Walking 30 minutes a day causes higher sleep quality ratings for all adults in the city.",
+     "uz": "Kuniga 30 daqiqa piyoda yurish shahardagi barcha kattalar uchun uyqu sifati baholarini oshiradi."
+    },
+    {
+     "letter": "B",
+     "en": "The study shows no relationship at all between walking 30 minutes a day and sleep quality ratings.",
+     "uz": "Tadqiqot kuniga 30 daqiqa piyoda yurish va uyqu sifati baholari o'rtasida hech qanday bog'liqlik ko'rsatmaydi."
+    },
+    {
+     "letter": "C",
+     "en": "Among all adults in the city, walking 30 minutes a day is linked to higher sleep quality ratings, but it cannot be concluded that it causes them.",
+     "uz": "Shahardagi barcha kattalar orasida kuniga 30 daqiqa piyoda yurish yuqoriroq uyqu sifati baholari bilan bog'liq, ammo uni sabab deb xulosa qilib bo'lmaydi."
+    },
+    {
+     "letter": "D",
+     "en": "Walking 30 minutes a day causes higher sleep quality ratings, but only for adults like those in the study.",
+     "uz": "Kuniga 30 daqiqa piyoda yurish uyqu sifati baholarini oshiradi, lekin faqat tadqiqotda qatnashganlarga o'xshash kishilar uchun."
+    }
+   ]
+  },
+  {
+   "id": "claims-34",
+   "topic": "claims",
+   "domain": "data",
+   "skill": "4.6",
+   "level": 3,
+   "promptEn": "A researcher selected 300 students at random from a city's high schools, then randomly assigned half of them to solve a 15-minute practice quiz each evening for 8 weeks and the other half not to. The first group had higher math exam scores on average. Which conclusion is best supported?",
+   "promptUz": "Tadqiqotchi shahar maktablari o'quvchilari orasidan tasodifan 300 o'quvchi tanladi, so'ng ularning yarmini tasodifiy tarzda 8 hafta davomida har kecha 15 daqiqalik mashq testini yechish guruhiga, qolgan yarmini esa bunday qilmaydigan guruhga ajratdi. Birinchi guruhning matematika imtihon ballari o'rtacha yuqoriroq chiqdi. Qaysi xulosa eng to'g'ri asoslangan?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "Solving a 15-minute practice quiz each evening causes higher math exam scores, but only for students like those in the study.",
+     "uz": "Har kecha 15 daqiqalik mashq testini yechish matematika imtihon ballarini oshiradi, lekin faqat tadqiqotda qatnashganlarga o'xshash o'quvchilar uchun."
+    },
+    {
+     "letter": "B",
+     "en": "Among all high school students in the city, solving a 15-minute practice quiz each evening is linked to higher math exam scores, but it cannot be concluded that it causes them.",
+     "uz": "Shahardagi barcha maktab o'quvchilari orasida har kecha 15 daqiqalik mashq testini yechish yuqoriroq matematika imtihon ballari bilan bog'liq, ammo uni sabab deb xulosa qilib bo'lmaydi."
+    },
+    {
+     "letter": "C",
+     "en": "The study shows no relationship at all between solving a 15-minute practice quiz each evening and math exam scores.",
+     "uz": "Tadqiqot har kecha 15 daqiqalik mashq testini yechish va matematika imtihon ballari o'rtasida hech qanday bog'liqlik ko'rsatmaydi."
+    },
+    {
+     "letter": "D",
+     "en": "Solving a 15-minute practice quiz each evening causes higher math exam scores for all high school students in the city.",
+     "uz": "Har kecha 15 daqiqalik mashq testini yechish shahardagi barcha maktab o'quvchilari uchun matematika imtihon ballarini oshiradi."
+    }
+   ]
+  },
+  {
+   "id": "claims-35",
+   "topic": "claims",
+   "domain": "data",
+   "skill": "4.6",
+   "level": 3,
+   "promptEn": "A researcher selected 200 students at random from a large middle school, then randomly assigned half of them to drink a glass of water before class for 8 weeks and the other half not to. The first group had higher attention test scores on average. Which conclusion is best supported?",
+   "promptUz": "Tadqiqotchi katta bir maktab o'quvchilari orasidan tasodifan 200 o'quvchi tanladi, so'ng ularning yarmini tasodifiy tarzda 8 hafta davomida darsdan oldin bir stakan suv ichish guruhiga, qolgan yarmini esa bunday qilmaydigan guruhga ajratdi. Birinchi guruhning diqqat testi ballari o'rtacha yuqoriroq chiqdi. Qaysi xulosa eng to'g'ri asoslangan?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "Drinking a glass of water before class causes higher attention test scores, but only for students like those in the study.",
+     "uz": "Darsdan oldin bir stakan suv ichish diqqat testi ballarini oshiradi, lekin faqat tadqiqotda qatnashganlarga o'xshash o'quvchilar uchun."
+    },
+    {
+     "letter": "B",
+     "en": "The study shows no relationship at all between drinking a glass of water before class and attention test scores.",
+     "uz": "Tadqiqot darsdan oldin bir stakan suv ichish va diqqat testi ballari o'rtasida hech qanday bog'liqlik ko'rsatmaydi."
+    },
+    {
+     "letter": "C",
+     "en": "Drinking a glass of water before class causes higher attention test scores for all students at the school.",
+     "uz": "Darsdan oldin bir stakan suv ichish maktabdagi barcha o'quvchilar uchun diqqat testi ballarini oshiradi."
+    },
+    {
+     "letter": "D",
+     "en": "Among all students at the school, drinking a glass of water before class is linked to higher attention test scores, but it cannot be concluded that it causes them.",
+     "uz": "Maktabdagi barcha o'quvchilar orasida darsdan oldin bir stakan suv ichish yuqoriroq diqqat testi ballari bilan bog'liq, ammo uni sabab deb xulosa qilib bo'lmaydi."
+    }
+   ]
+  },
+  {
+   "id": "claims-36",
+   "topic": "claims",
+   "domain": "data",
+   "skill": "4.6",
+   "level": 3,
+   "promptEn": "A researcher selected 240 adults at random from a large city, then randomly assigned half of them to walk 30 minutes a day for 8 weeks and the other half not to. The first group had higher sleep quality ratings on average. Which conclusion is best supported?",
+   "promptUz": "Tadqiqotchi katta bir shahar aholisi orasidan tasodifan 240 kishi tanladi, so'ng ularning yarmini tasodifiy tarzda 8 hafta davomida kuniga 30 daqiqa piyoda yurish guruhiga, qolgan yarmini esa bunday qilmaydigan guruhga ajratdi. Birinchi guruhning uyqu sifati baholari o'rtacha yuqoriroq chiqdi. Qaysi xulosa eng to'g'ri asoslangan?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "Walking 30 minutes a day causes higher sleep quality ratings, but only for adults like those in the study.",
+     "uz": "Kuniga 30 daqiqa piyoda yurish uyqu sifati baholarini oshiradi, lekin faqat tadqiqotda qatnashganlarga o'xshash kishilar uchun."
+    },
+    {
+     "letter": "B",
+     "en": "The study shows no relationship at all between walking 30 minutes a day and sleep quality ratings.",
+     "uz": "Tadqiqot kuniga 30 daqiqa piyoda yurish va uyqu sifati baholari o'rtasida hech qanday bog'liqlik ko'rsatmaydi."
+    },
+    {
+     "letter": "C",
+     "en": "Walking 30 minutes a day causes higher sleep quality ratings for all adults in the city.",
+     "uz": "Kuniga 30 daqiqa piyoda yurish shahardagi barcha kattalar uchun uyqu sifati baholarini oshiradi."
+    },
+    {
+     "letter": "D",
+     "en": "Among all adults in the city, walking 30 minutes a day is linked to higher sleep quality ratings, but it cannot be concluded that it causes them.",
+     "uz": "Shahardagi barcha kattalar orasida kuniga 30 daqiqa piyoda yurish yuqoriroq uyqu sifati baholari bilan bog'liq, ammo uni sabab deb xulosa qilib bo'lmaydi."
     }
    ]
   },
