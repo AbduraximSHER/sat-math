@@ -100,6 +100,13 @@ const SCHEMA = [
      locked_until INTEGER NOT NULL DEFAULT 0,
      updated_at INTEGER NOT NULL
    )`,
+  `CREATE TABLE IF NOT EXISTS app_push (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     title TEXT NOT NULL,
+     body TEXT NOT NULL,
+     link TEXT NOT NULL DEFAULT '',
+     created_at INTEGER NOT NULL
+   )`,
   `CREATE INDEX IF NOT EXISTS students_class ON students(class_id)`,
   `CREATE INDEX IF NOT EXISTS messages_student ON messages(student_id)`,
   `CREATE INDEX IF NOT EXISTS assignments_class ON assignments(class_id)`,

@@ -4,6 +4,7 @@ import { db, now, type D1 } from "@/lib/db";
 import { exams } from "@/lib/exam";
 import { findLesson } from "@/lib/guide";
 import { satPractice } from "@/lib/sat-practice";
+import { isPushLink } from "@/lib/app-push";
 
 export const dynamic = "force-dynamic";
 
@@ -141,6 +142,21 @@ export async function POST(request: NextRequest) {
       return json({ ok: true });
     case "deleteReport":
       await database.prepare("DELETE FROM reports WHERE id = ?").bind(id(body.id)).run();
+      return json({ ok: true });
+    case "sendPush": {
+      // A notification for every phone with the Android app; the app checks about every 15 minutes.
+      const message = text(body.body, 300);
+      if (!message) return json({ error: "text" }, 400);
+      const title = text(body.title, 60) || "SAT Math";
+      const link = text(body.link, 200);
+      await database
+        .prepare("INSERT INTO app_push (title, body, link, created_at) VALUES (?, ?, ?, ?)")
+        .bind(title, message, isPushLink(link) ? link : "", now())
+        .run();
+      return json({ ok: true });
+    }
+    case "deletePush":
+      await database.prepare("DELETE FROM app_push WHERE id = ?").bind(id(body.id)).run();
       return json({ ok: true });
     case "deleteAnnouncement":
       await database.prepare("DELETE FROM announcements WHERE id = ?").bind(id(body.id)).run();
