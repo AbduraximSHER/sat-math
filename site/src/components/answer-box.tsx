@@ -203,13 +203,15 @@ export function AnswerBox({
         </p>
       )}
       {feedback?.result === "incorrect" && status !== "ok" && !solution && (
-        <Link
-          href={`/dars/${code}#xatolar`}
-          target={onLesson ? undefined : "_blank"}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline"
-        >
-          <BookOpen className="size-3.5" aria-hidden /> {code}-darsdagi tez-tez uchraydigan xatolarni ko&apos;ring
-        </Link>
+        <p>
+          <Link
+            href={`/dars/${code}#xatolar`}
+            target={onLesson ? undefined : "_blank"}
+            className="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline"
+          >
+            <BookOpen className="size-3.5" aria-hidden /> {code}-darsdagi tez-tez uchraydigan xatolarni ko&apos;ring
+          </Link>
+        </p>
       )}
       {canReveal && (
         <button type="button" className="btn h-8 text-xs" onClick={reveal} disabled={busy}>
