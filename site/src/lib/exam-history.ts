@@ -35,6 +35,8 @@ export type ExamSession = {
   m1: Record<string, string>;
   m2: Record<string, string>;
   flags: string[];
+  /** Choices the student crossed out, by question id. Missing in sessions saved before this was added. */
+  struck?: Record<string, string[]>;
   index: number;
   /** When the current module's time runs out, in ms since the epoch. */
   deadline: number;
