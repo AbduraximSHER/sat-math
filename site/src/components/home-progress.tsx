@@ -2,15 +2,18 @@
 
 import { ArrowRight, ChartColumn, ListChecks, PlayCircle, Sigma, Target, Timer } from "lucide-react";
 import Link from "next/link";
+import { nextLesson } from "@/lib/plan";
 import { mistakesOf, solvedCount, useProgress } from "@/lib/progress";
 
-export function ContinueButton({ titles }: { titles: Record<string, string> }) {
-  const { last } = useProgress();
-  const code = last && titles[last] ? last : "0.1";
+export function ContinueButton({ titles, order }: { titles: Record<string, string>; order: string[] }) {
+  const progress = useProgress();
+  const last = progress.last && titles[progress.last] ? progress.last : null;
+  const code = last ? (nextLesson(progress, order, titles) ?? last) : (order[0] ?? "0.1");
+  const label = !last ? "Birinchi darsdan boshlash" : code === last ? `Davom etish: ${code}` : `Keyingi dars: ${code}`;
   return (
     <Link href={`/dars/${code}`} className="btn-primary h-11 px-5 text-base">
       <PlayCircle className="size-5" aria-hidden />
-      {last && titles[last] ? `Davom etish: ${code}` : "Birinchi darsdan boshlash"}
+      {label}
     </Link>
   );
 }
