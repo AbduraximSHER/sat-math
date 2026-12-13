@@ -3,6 +3,7 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { BookA, ChartColumn, CheckCircle2, ClipboardCheck, Home, Menu, Printer, Sigma, Target, X, Timer, RotateCcw } from "lucide-react";
 import { AccountBoot, AccountButton, AnnouncementBar } from "@/components/account";
+import { AndroidAppLink } from "@/components/android-app-link";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -275,6 +276,8 @@ function Nav({ units, pathname, onNavigate }: { units: IndexUnit[]; pathname: st
           );
         })}
       </ul>
+
+      <AndroidAppLink />
 
       <div className="rounded-lg border border-line bg-surface px-3 py-2.5">
         <div className="flex items-baseline justify-between text-xs">
