@@ -66,7 +66,7 @@ export default function HomePage() {
               misol, beshta sinf mashqi va o&apos;zini o&apos;zi tekshiradigan 100 ta bank savoli.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <ContinueButton titles={titles} />
+              <ContinueButton titles={titles} order={order} />
               <Link href="/mini" className="btn h-11 px-4 text-base">
                 <ClipboardCheck className="size-5" aria-hidden /> Mini-test
               </Link>
@@ -77,10 +77,9 @@ export default function HomePage() {
           </div>
           <dl className="grid grid-cols-2 gap-2 md:grid-cols-1" aria-label="Saytda nima bor">
             {STATS.map((stat) => (
-              <div key={stat.label} className="rounded-xl border border-line bg-surface-2 px-3 py-2">
-                <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-serif text-2xl leading-tight tabular-nums text-heading">{stat.value}</dd>
-                <dd className="text-xs leading-snug text-ink-muted">{stat.label}</dd>
+              <div key={stat.label} className="flex flex-col rounded-xl border border-line bg-surface-2 px-3 py-2">
+                <dt className="order-2 text-xs leading-snug text-ink-muted">{stat.label}</dt>
+                <dd className="order-1 font-serif text-2xl leading-tight tabular-nums text-heading">{stat.value}</dd>
               </div>
             ))}
           </dl>

@@ -34,6 +34,22 @@ export function reviewCap(left: number | null): number {
   return left !== null && left >= 0 && left <= 14 ? 25 : 15;
 }
 
+/**
+ * The lesson to study next. The class may start in the middle of the course,
+ * so follow the lesson the student opened last: that lesson if it is not done
+ * yet, otherwise the first unfinished lesson after it, and only then the first
+ * unfinished lesson from the start.
+ */
+export function nextLesson(progress: Progress, order: string[], titles: Record<string, string>, skip: Set<string> = new Set()): string | undefined {
+  const open = (code: string) => !progress.done[code] && !skip.has(code) && Boolean(titles[code]);
+  const at = progress.last ? order.indexOf(progress.last) : -1;
+  if (at >= 0) {
+    const after = order.slice(at).find(open);
+    if (after) return after;
+  }
+  return order.find(open);
+}
+
 export function dailyPlan({ progress, today, weak, order, titles, lastTestDay }: PlanInput): PlanTask[] {
   const left = progress.examDate ? daysUntil(progress.examDate, today) : null;
   const tasks: PlanTask[] = [];
@@ -68,13 +84,13 @@ export function dailyPlan({ progress, today, weak, order, titles, lastTestDay }:
   });
 
   const weakCodes = new Set(weakLessons.map((row) => row.code));
-  const next = order.find((code) => !progress.done[code] && !weakCodes.has(code) && titles[code]);
+  const next = nextLesson(progress, order, titles, weakCodes);
   if (next && (left === null || left > 7))
     tasks.push({
       id: "next",
       kind: "next",
       title: `Yangi dars: ${next}. ${titles[next]}`,
-      detail: progress.last === next ? "Davom eting: shu darsni ochgan edingiz." : "Keyingi tugallanmagan dars.",
+      detail: progress.last === next ? "Davom eting: shu darsni ochgan edingiz." : "Oxirgi ochgan darsingizdan keyingi tugallanmagan dars.",
       href: `/dars/${next}`,
       minutes: 15,
     });
