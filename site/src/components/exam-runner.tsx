@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Clock, Grid3x3, TriangleAlert } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Clock, Eye, EyeOff, Grid3x3, Strikethrough, TriangleAlert, Undo2, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ExamResults } from "@/components/exam-results";
@@ -27,45 +27,76 @@ async function post<T>(body: unknown): Promise<T> {
   return (await response.json()) as T;
 }
 
-function Choices({ item, value, onPick }: { item: ExamItem; value: string; onPick: (letter: string) => void }) {
+function Choices({
+  item,
+  value,
+  onPick,
+  struck,
+  striking,
+  onStrike,
+}: {
+  item: ExamItem;
+  value: string;
+  onPick: (letter: string) => void;
+  struck: string[];
+  striking: boolean;
+  onStrike: (letter: string) => void;
+}) {
   return (
     <div className="mt-4 space-y-2" role="radiogroup" aria-label="Javob variantlari">
       {(item.choices ?? []).map((choice) => {
         const picked = value === choice.letter;
+        const crossed = struck.includes(choice.letter);
         return (
-          <button
-            key={choice.letter}
-            type="button"
-            role="radio"
-            aria-checked={picked}
-            onClick={() => onPick(picked ? "" : choice.letter)}
-            className={`flex w-full items-start gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors ${
-              picked ? "border-selected bg-hover" : "border-line bg-surface hover:bg-hover"
-            }`}
-          >
-            <span
-              className={`grid size-7 shrink-0 place-items-center rounded-full border text-sm font-bold ${
-                picked ? "border-selected bg-selected text-on-selected" : "border-line text-ink"
-              }`}
+          <div key={choice.letter} className="flex items-stretch gap-2">
+            <button
+              type="button"
+              role="radio"
+              aria-checked={picked}
+              aria-describedby={crossed ? `struck-${item.id}` : undefined}
+              onClick={() => onPick(picked ? "" : choice.letter)}
+              className={`flex min-w-0 flex-1 items-start gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors ${
+                picked ? "border-selected bg-hover" : "border-line bg-surface hover:bg-hover"
+              } ${crossed ? "opacity-50" : ""}`}
             >
-              {choice.letter}
-            </span>
-            <span className="pt-0.5">
-              <span lang="en" className="lang-en">
-                <M>{choice.en}</M>
+              <span
+                className={`grid size-7 shrink-0 place-items-center rounded-full border text-sm font-bold ${
+                  picked ? "border-selected bg-selected text-on-selected" : "border-line text-ink"
+                }`}
+              >
+                {choice.letter}
               </span>
-              {choice.uz !== choice.en && (
-                <>
-                  <span className="lang-both text-ink-muted"> / </span>
-                  <span lang="uz" className="lang-uz text-uz">
-                    <M>{choice.uz}</M>
-                  </span>
-                </>
-              )}
-            </span>
-          </button>
+              <span className={`pt-0.5 ${crossed ? "line-through decoration-2" : ""}`}>
+                <span lang="en" className="lang-en">
+                  <M>{choice.en}</M>
+                </span>
+                {choice.uz !== choice.en && (
+                  <>
+                    <span className="lang-both text-ink-muted"> / </span>
+                    <span lang="uz" className="lang-uz text-uz">
+                      <M>{choice.uz}</M>
+                    </span>
+                  </>
+                )}
+              </span>
+            </button>
+            {striking && (
+              <button
+                type="button"
+                onClick={() => onStrike(choice.letter)}
+                aria-pressed={crossed}
+                aria-label={crossed ? `${choice.letter} variantini qaytarish` : `${choice.letter} variantini chizib tashlash`}
+                className="btn w-11 shrink-0 justify-center px-0 text-xs"
+              >
+                {crossed ? <Undo2 className="size-4" aria-hidden /> : <X className="size-4" aria-hidden />}
+              </button>
+            )}
+          </div>
         );
       })}
+      <span id={`struck-${item.id}`} className="sr-only">
+        chizib tashlangan
+      </span>
     </div>
   );
 }
@@ -105,6 +136,8 @@ export function ExamRunner({ form }: { form: number }) {
   const [now, setNow] = useState(() => Date.now());
   const [showGrid, setShowGrid] = useState(false);
   const [reviewing, setReviewing] = useState(false);
+  const [striking, setStriking] = useState(false);
+  const [clockHidden, setClockHidden] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [outcome, setOutcome] = useState<ExamAttempt | null>(null);
@@ -149,6 +182,24 @@ export function ExamRunner({ form }: { form: number }) {
     if (!session || !item) return;
     const key = session.phase;
     update({ [key]: { ...session[key], [item.id]: text } } as Partial<ExamSession>);
+  }
+
+  // Crossing out a choice, like the eliminator on the real test. Picking a crossed choice brings it back.
+  function toggleStrike(letter: string) {
+    if (!session || !item) return;
+    const all = session.struck ?? {};
+    const current = all[item.id] ?? [];
+    const next = current.includes(letter) ? current.filter((l) => l !== letter) : [...current, letter];
+    update({ struck: { ...all, [item.id]: next } });
+  }
+
+  function pick(letter: string) {
+    if (!session || !item) return;
+    const key = session.phase;
+    const crossed = session.struck?.[item.id] ?? [];
+    const patch: Partial<ExamSession> = { [key]: { ...session[key], [item.id]: letter } } as Partial<ExamSession>;
+    if (letter && crossed.includes(letter)) patch.struck = { ...session.struck, [item.id]: crossed.filter((l) => l !== letter) };
+    update(patch);
   }
 
   function toggleFlag() {
@@ -272,15 +323,39 @@ export function ExamRunner({ form }: { form: number }) {
     <div className="mt-4">
       <div className="sticky top-0 z-30 -mx-4 flex items-center gap-2 border-b border-line bg-surface/95 px-4 py-2 backdrop-blur sm:mx-0 sm:rounded-lg sm:border">
         <span className="text-sm font-semibold text-heading">{moduleLabel}</span>
-        <span
-          className={`ml-auto inline-flex items-center gap-1 rounded-md px-2 py-1 font-mono text-sm tabular-nums ${
-            lowTime ? "bg-bad-bg text-bad" : "text-ink"
-          }`}
-          role="timer"
-          aria-label="Qolgan vaqt"
-        >
-          <Clock className="size-4" aria-hidden /> {clock(left)}
-        </span>
+        {clockHidden && !lowTime ? (
+          <button
+            type="button"
+            onClick={() => setClockHidden(false)}
+            className="btn ml-auto h-8 px-2 text-xs"
+            aria-label="Vaqtni ko'rsatish"
+          >
+            <Eye className="size-4" aria-hidden /> Vaqt
+          </button>
+        ) : (
+          <span className="ml-auto inline-flex items-center gap-1">
+            <span
+              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-mono text-sm tabular-nums ${
+                lowTime ? "bg-bad-bg text-bad" : "text-ink"
+              }`}
+              role="timer"
+              aria-label="Qolgan vaqt"
+            >
+              <Clock className="size-4" aria-hidden /> {clock(left)}
+            </span>
+            {!lowTime && (
+              <button
+                type="button"
+                onClick={() => setClockHidden(true)}
+                className="grid size-8 place-items-center rounded-md text-ink-muted hover:bg-hover"
+                aria-label="Vaqtni yashirish"
+                title="Vaqtni yashirish (oxirgi 5 daqiqada o'zi chiqadi)"
+              >
+                <EyeOff className="size-4" aria-hidden />
+              </button>
+            )}
+          </span>
+        )}
         <ExamTools />
       </div>
 
@@ -334,13 +409,32 @@ export function ExamRunner({ form }: { form: number }) {
                 )}
                 Keyinroq ko&apos;rish
               </button>
-              <span className="ml-auto text-xs text-ink-muted">{item.type === "mc" ? "Bitta javobni tanlang" : "Javobni yozing"}</span>
+              {item.type === "mc" ? (
+                <button
+                  type="button"
+                  onClick={() => setStriking((on) => !on)}
+                  aria-pressed={striking}
+                  className={`btn ml-auto h-8 px-2 text-xs ${striking ? "border-selected bg-hover" : ""}`}
+                  title="Noto'g'ri deb bilgan variantlarni chizib tashlang"
+                >
+                  <Strikethrough className="size-4" aria-hidden /> Chizish
+                </button>
+              ) : (
+                <span className="ml-auto text-xs text-ink-muted">Javobni yozing</span>
+              )}
             </div>
             <div className="text-lg">
               <Prompt en={item.promptEn} uz={item.promptUz} />
             </div>
             {item.type === "mc" ? (
-              <Choices item={item} value={answers[item.id] ?? ""} onPick={answer} />
+              <Choices
+                item={item}
+                value={answers[item.id] ?? ""}
+                onPick={pick}
+                struck={session.struck?.[item.id] ?? []}
+                striking={striking}
+                onStrike={toggleStrike}
+              />
             ) : (
               <GridInput item={item} value={answers[item.id] ?? ""} onChange={answer} />
             )}
