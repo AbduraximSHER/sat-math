@@ -28,6 +28,8 @@ export type Progress = {
   goal: number;
   /** The student's SAT date, "YYYY-MM-DD". */
   examDate?: string;
+  /** The SAT Math score the student aims for, 200–800 in steps of 10. */
+  target?: number;
   /** The lesson opened most recently, for "continue". */
   last?: string;
 };
@@ -36,6 +38,13 @@ export const EMPTY_PROGRESS: Progress = { done: {}, bank: {}, tries: {}, sat: {}
 
 export const isObject = (value: unknown): value is Record<string, unknown> =>
   Boolean(value) && typeof value === "object" && !Array.isArray(value);
+
+/** A target score rounded to the SAT's steps of 10, or undefined when it is not a score. */
+export function cleanTarget(value: unknown): number | undefined {
+  if (typeof value !== "number" || !Number.isFinite(value)) return undefined;
+  const rounded = Math.round(value / 10) * 10;
+  return rounded >= 200 && rounded <= 800 ? rounded : undefined;
+}
 
 /** Accept stored or imported progress, dropping anything malformed. */
 export function normalizeProgress(input: unknown): Progress {
@@ -73,6 +82,8 @@ export function normalizeProgress(input: unknown): Progress {
   const goal = typeof input.goal === "number" && input.goal >= 1 && input.goal <= 200 ? Math.floor(input.goal) : DEFAULT_GOAL;
   const progress: Progress = { done, bank, tries, sat, review, days, goal };
   if (isDayKey(input.examDate)) progress.examDate = input.examDate;
+  const target = cleanTarget(input.target);
+  if (target) progress.target = target;
   if (typeof input.last === "string") progress.last = input.last;
   return progress;
 }
@@ -104,6 +115,8 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
   const merged: Progress = { done: { ...a.done, ...b.done }, bank, tries, sat, review, days, goal: a.goal };
   const examDate = a.examDate ?? b.examDate;
   if (examDate) merged.examDate = examDate;
+  const target = a.target ?? b.target;
+  if (target) merged.target = target;
   const last = a.last ?? b.last;
   if (last) merged.last = last;
   return merged;

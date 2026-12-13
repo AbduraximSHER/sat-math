@@ -49,7 +49,7 @@ export default function ResultsPage() {
 
       <section className="mt-10 scroll-mt-20" id="reja" aria-labelledby="reja-title">
         <h2 id="reja-title" className="font-serif text-2xl text-heading">
-          Reja: kunlik maqsad va imtihon sanasi
+          Reja: kunlik maqsad, imtihon sanasi va maqsad bali
         </h2>
         <StudyPlan />
       </section>

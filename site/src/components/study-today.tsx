@@ -3,7 +3,7 @@
 import { CalendarClock, Flame, RotateCcw, Target } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { setExamDate, setGoal, useProgress } from "@/lib/progress";
+import { setExamDate, setGoal, setTarget, useProgress } from "@/lib/progress";
 import { addDays, dayKey, daysUntil, dueReviews, streak } from "@/lib/study";
 
 const MONTHS = ["yan", "fev", "mar", "apr", "may", "iyun", "iyul", "avg", "sen", "okt", "noy", "dek"];
@@ -104,12 +104,13 @@ export function StudyPlan() {
   const progress = useProgress();
   const today = useToday();
   const [goalText, setGoalText] = useState<string | null>(null);
+  const [targetText, setTargetText] = useState<string | null>(null);
   const week = today ? Array.from({ length: 14 }, (_, index) => addDays(today, index - 13)) : [];
   const top = Math.max(progress.goal, ...week.map((day) => progress.days[day] ?? 0));
 
   return (
     <div className="card mt-4 space-y-5 p-5">
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <label className="flex flex-col gap-1 text-sm">
           <span className="font-semibold text-heading">Kunlik maqsad (savol)</span>
           <input
@@ -144,6 +145,25 @@ export function StudyPlan() {
             )}
           </span>
           <span className="text-xs text-ink-muted">Ro&apos;yxatdan o&apos;tgan sanangizni kiriting: bosh sahifada kunlar sanog&apos;i chiqadi.</span>
+        </label>
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-semibold text-heading">SAT Math maqsad bali</span>
+          <input
+            type="number"
+            min={200}
+            max={800}
+            step={10}
+            inputMode="numeric"
+            placeholder="masalan, 700"
+            value={targetText ?? (progress.target ? String(progress.target) : "")}
+            onChange={(event) => setTargetText(event.target.value)}
+            onBlur={() => {
+              if (targetText !== null) setTarget(targetText.trim() ? Number(targetText) : null);
+              setTargetText(null);
+            }}
+            className="field h-10"
+          />
+          <span className="text-xs text-ink-muted">200 dan 800 gacha. Har test natijasida maqsadgacha qancha qolgani ko&apos;rinadi.</span>
         </label>
       </div>
 

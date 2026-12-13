@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { createStore, readItem, writeItem } from "@/lib/local-store";
-import { EMPTY_PROGRESS as EMPTY, isObject, normalizeProgress, type BankStatus, type Progress } from "@/lib/progress-data";
+import { EMPTY_PROGRESS as EMPTY, cleanTarget, isObject, normalizeProgress, type BankStatus, type Progress } from "@/lib/progress-data";
 import { addActivity, dayKey, isDayKey, scheduleReview } from "@/lib/study";
 
 export * from "@/lib/progress-data";
@@ -87,6 +87,16 @@ export function recordActivity(count: number): void {
 
 export function setGoal(goal: number): void {
   progressStore.set((previous) => ({ ...previous, goal: Math.min(200, Math.max(1, Math.round(goal) || 1)) }));
+}
+
+export function setTarget(score: number | null): void {
+  progressStore.set((previous) => {
+    const next = { ...previous };
+    const target = cleanTarget(score);
+    if (target) next.target = target;
+    else delete next.target;
+    return next;
+  });
 }
 
 export function setExamDate(day: string | null): void {

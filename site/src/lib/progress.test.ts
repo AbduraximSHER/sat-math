@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  cleanTarget,
   exportProgress,
   importProgress,
   mergeProgress,
@@ -125,5 +126,24 @@ describe("transfer code", () => {
     expect(m.days).toEqual({ "2026-12-01": 9, "2026-12-02": 3 });
     expect(m.goal).toBe(20);
     expect(m.examDate).toBe("2027-05-01");
+  });
+});
+
+describe("target score", () => {
+  it("keeps SAT scores in steps of 10 and drops anything else", () => {
+    expect(cleanTarget(700)).toBe(700);
+    expect(cleanTarget(694)).toBe(690);
+    expect(cleanTarget(150)).toBeUndefined();
+    expect(cleanTarget(900)).toBeUndefined();
+    expect(cleanTarget("700")).toBeUndefined();
+    expect(normalizeProgress({ target: 650 }).target).toBe(650);
+    expect(normalizeProgress({ target: 50 }).target).toBeUndefined();
+  });
+
+  it("prefers this browser's target when merging", () => {
+    const local = normalizeProgress({ target: 720 });
+    const saved = normalizeProgress({ target: 600 });
+    expect(mergeProgress(local, saved).target).toBe(720);
+    expect(mergeProgress(normalizeProgress({}), saved).target).toBe(600);
   });
 });

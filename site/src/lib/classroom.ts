@@ -31,6 +31,8 @@ export type StudentSummary = {
   streak: number;
   reviewsDue: number;
   examDate: string | null;
+  /** The SAT Math score the student aims for, when they set one. */
+  scoreTarget: number | null;
   lessonsDone: number;
   activity: number[];
   weak: SkillRow[];
@@ -77,6 +79,7 @@ export function summarize(progress: Progress, exams: ExamAttempt[], satSkill: Re
     streak: streak(progress.days, progress.goal, today),
     reviewsDue: dueReviews(progress.review, today).length,
     examDate: progress.examDate ?? null,
+    scoreTarget: progress.target ?? null,
     lessonsDone: Object.keys(progress.done).length,
     activity: Array.from({ length: 14 }, (_, index) => progress.days[addDays(today, index - 13)] ?? 0),
     weak: weakSkills(skillTotals(progress, satSkill, exams.slice(0, 3).map((row) => row.skills)), 5),
