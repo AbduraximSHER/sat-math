@@ -7,6 +7,7 @@ import { M, Prompt } from "@/components/text";
 import { exams, findForm, secondModule, type Domain, type ExamItem } from "@/lib/exam";
 import type { ExamAttempt, ExamItemResult } from "@/lib/exam-history";
 import { sameAnswer } from "@/lib/exam-retry";
+import { ScoreTarget } from "@/components/score-target";
 
 type Filter = "all" | "wrong";
 
@@ -164,6 +165,7 @@ export function ExamResults({ attempt }: { attempt: ExamAttempt }) {
         <p className="mt-1 text-ink-muted">
           oraliq {attempt.score.low}–{attempt.score.high} · 44 dan {attempt.score.raw} ta to&apos;g&apos;ri · {minutes} daqiqa
         </p>
+        <ScoreTarget score={attempt.score.point} className="mt-3 justify-center" />
         <div className="mx-auto mt-4 grid max-w-md grid-cols-2 gap-3 text-sm">
           <div className="rounded-lg bg-surface-2 p-3">
             <p className="text-ink-muted">1-modul</p>

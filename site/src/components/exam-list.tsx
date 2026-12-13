@@ -3,6 +3,7 @@
 import { ArrowRight, ClipboardList } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { ScoreTarget } from "@/components/score-target";
 import { readSession, useExamHistory } from "@/lib/exam-history";
 
 const MONTHS = ["yan", "fev", "mar", "apr", "may", "iyun", "iyul", "avg", "sen", "okt", "noy", "dek"];
@@ -51,27 +52,30 @@ export function ExamList({ forms }: { forms: number[] }) {
         {history.length === 0 ? (
           <p className="mt-2 text-sm text-ink-muted">Hali test topshirilmagan. Natijalar shu qurilmada saqlanadi.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-line rounded-lg border border-line bg-surface">
-            {history.map((row, index) => {
-              const delta = change(index);
-              return (
-                <li key={row.finishedAt}>
-                  <Link href={`/test/${row.form}?natija=${row.finishedAt}`} className="flex items-center gap-3 px-4 py-3 hover:bg-hover">
-                    <span className="font-serif text-2xl tabular-nums text-heading">{row.score.point}</span>
-                    <span className="text-sm text-ink-muted">
-                      {row.form}-variant · {row.score.raw}/44 · {when(row.finishedAt)}
-                    </span>
-                    {delta !== null && delta !== 0 && (
-                      <span className={`ml-auto text-sm font-semibold tabular-nums ${delta > 0 ? "text-good" : "text-bad"}`} title="Oldingi testga nisbatan">
-                        {delta > 0 ? `+${delta}` : `−${-delta}`}
+          <>
+            <ScoreTarget score={Math.max(...history.map((row) => row.score.point))} className="mt-2" />
+            <ul className="mt-3 divide-y divide-line rounded-lg border border-line bg-surface">
+              {history.map((row, index) => {
+                const delta = change(index);
+                return (
+                  <li key={row.finishedAt}>
+                    <Link href={`/test/${row.form}?natija=${row.finishedAt}`} className="flex items-center gap-3 px-4 py-3 hover:bg-hover">
+                      <span className="font-serif text-2xl tabular-nums text-heading">{row.score.point}</span>
+                      <span className="text-sm text-ink-muted">
+                        {row.form}-variant · {row.score.raw}/44 · {when(row.finishedAt)}
                       </span>
-                    )}
-                    <ArrowRight className={`${delta ? "" : "ml-auto "}size-4 text-ink-muted`} aria-hidden />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+                      {delta !== null && delta !== 0 && (
+                        <span className={`ml-auto text-sm font-semibold tabular-nums ${delta > 0 ? "text-good" : "text-bad"}`} title="Oldingi testga nisbatan">
+                          {delta > 0 ? `+${delta}` : `−${-delta}`}
+                        </span>
+                      )}
+                      <ArrowRight className={`${delta ? "" : "ml-auto "}size-4 text-ink-muted`} aria-hidden />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
         )}
       </section>
     </div>
