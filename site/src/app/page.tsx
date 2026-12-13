@@ -4,6 +4,7 @@ import { ContinueButton, StudentPanel, UnitLink, UnitProgress } from "@/componen
 import { StudyToday } from "@/components/study-today";
 import { TodayPlan } from "@/components/today-plan";
 import { AssignmentsPanel } from "@/components/account";
+import { exams } from "@/lib/exam";
 import { guide } from "@/lib/guide";
 import { satPractice } from "@/lib/sat-practice";
 
@@ -43,31 +44,46 @@ export default function HomePage() {
   const order = guide.units.flatMap((unit) => unit.lessons.map((lesson) => lesson.code));
   const satSkill = Object.fromEntries(satPractice.items.map((item) => [item.id, item.skill]));
   const totalLessons = guide.units.reduce((sum, unit) => sum + unit.lessons.length, 0);
+  const bankTotal = guide.units.reduce((sum, unit) => sum + unit.lessons.reduce((inner, lesson) => inner + lesson.bank.length, 0), 0);
+  const STATS = [
+    { value: String(totalLessons), label: "dars, ikki tilda" },
+    { value: String(exams.forms.length), label: "to'liq amaliy test" },
+    { value: String(satPractice.items.length), label: "SAT uslubidagi savol" },
+    { value: bankTotal.toLocaleString("en-US").replace(/,/g, " "), label: "dars bank savoli" },
+  ];
 
   return (
     <div className="reading mx-auto max-w-4xl">
       <section className="relative overflow-hidden rounded-3xl border border-line bg-surface px-6 py-10 sm:px-10 sm:py-14">
-        <svg viewBox="0 0 120 120" className="pointer-events-none absolute top-10 right-10 hidden size-36 text-brand opacity-[0.12] md:block" aria-hidden>
-          <rect x="10" y="22" width="100" height="18" rx="5" fill="currentColor" />
-          <rect x="10" y="51" width="100" height="18" rx="5" fill="currentColor" opacity="0.55" />
-          <rect x="10" y="80" width="100" height="18" rx="5" fill="currentColor" />
-        </svg>
-        <p className="text-sm font-bold tracking-widest text-brand">DIGITAL SAT · SINF UCHUN</p>
-        <h1 className="mt-3 font-serif text-5xl leading-[1.05] text-heading sm:text-6xl">SAT Math</h1>
-        <p className="mt-2 font-serif text-2xl text-ink-muted">O&apos;qituvchi va o&apos;quvchi uchun</p>
-        <p className="prose-text mt-6 max-w-2xl">
-          Kasrlarni qo&apos;shish, ayirish, ko&apos;paytirish va bo&apos;lishni biladigan sinf uchun. {totalLessons} dars raqamli
-          SAT Math bo&apos;limining qolganini tartib bilan o&apos;tadi. Har bir dars ikki tilda: chuqur tushuntirish, ikki yechilgan
-          misol, beshta sinf mashqi va o&apos;zini o&apos;zi tekshiradigan 100 ta bank savoli.
-        </p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <ContinueButton titles={titles} />
-          <Link href="/mini" className="btn h-11 px-4 text-base">
-            <ClipboardCheck className="size-5" aria-hidden /> Mini-test
-          </Link>
-          <Link href="/varaq" className="btn h-11 px-4 text-base">
-            <Printer className="size-5" aria-hidden /> Mashq varag&apos;i
-          </Link>
+        <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_11rem] md:items-start">
+          <div>
+            <p className="text-sm font-bold tracking-widest text-brand">DIGITAL SAT · SINF UCHUN</p>
+            <h1 className="mt-3 font-serif text-5xl leading-[1.05] text-heading sm:text-6xl">SAT Math</h1>
+            <p className="mt-2 font-serif text-2xl text-ink-muted">O&apos;qituvchi va o&apos;quvchi uchun</p>
+            <p className="prose-text mt-6 max-w-2xl">
+              Kasrlarni qo&apos;shish, ayirish, ko&apos;paytirish va bo&apos;lishni biladigan sinf uchun. {totalLessons} dars raqamli
+              SAT Math bo&apos;limining qolganini tartib bilan o&apos;tadi. Har bir dars ikki tilda: chuqur tushuntirish, ikki yechilgan
+              misol, beshta sinf mashqi va o&apos;zini o&apos;zi tekshiradigan 100 ta bank savoli.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <ContinueButton titles={titles} />
+              <Link href="/mini" className="btn h-11 px-4 text-base">
+                <ClipboardCheck className="size-5" aria-hidden /> Mini-test
+              </Link>
+              <Link href="/varaq" className="btn h-11 px-4 text-base">
+                <Printer className="size-5" aria-hidden /> Mashq varag&apos;i
+              </Link>
+            </div>
+          </div>
+          <dl className="grid grid-cols-2 gap-2 md:grid-cols-1" aria-label="Saytda nima bor">
+            {STATS.map((stat) => (
+              <div key={stat.label} className="rounded-xl border border-line bg-surface-2 px-3 py-2">
+                <dt className="sr-only">{stat.label}</dt>
+                <dd className="font-serif text-2xl leading-tight tabular-nums text-heading">{stat.value}</dd>
+                <dd className="text-xs leading-snug text-ink-muted">{stat.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -79,6 +95,26 @@ export default function HomePage() {
         <TodayPlan satSkill={satSkill} titles={titles} order={order} />
         <AssignmentsPanel />
         <StudentPanel titles={titles} />
+      </section>
+
+      <section className="mt-10" aria-labelledby="units">
+        <h2 id="units" className="font-serif text-2xl text-heading">
+          Bo&apos;limlar
+        </h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {guide.units.map((unit) => (
+            <UnitLink key={unit.code} href={`/dars/${unit.lessons[0].code}`}>
+              <p className="text-xs font-bold tracking-wide text-brand">
+                {unit.code}-BO&apos;LIM · {unit.lessons.length} DARS
+              </p>
+              <p className="mt-1 font-serif text-xl text-heading">{unit.titleUz}</p>
+              <p lang="en" className="text-sm italic text-ink-muted">
+                {unit.titleEn}
+              </p>
+              <UnitProgress codes={unit.lessons.map((lesson) => lesson.code)} />
+            </UnitLink>
+          ))}
+        </div>
       </section>
 
       <section className="mt-10" aria-labelledby="exam">
@@ -102,7 +138,7 @@ export default function HomePage() {
 
       <section className="mt-10" aria-labelledby="class">
         <h2 id="class" className="font-serif text-2xl text-heading">
-          Sinfda
+          O&apos;qituvchi uchun: sinfda
         </h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {STEPS.map(({ icon: Icon, title, body }, index) => (
@@ -125,26 +161,6 @@ export default function HomePage() {
           <kbd className="rounded border border-line px-1">F</kbd> ekran rejimi, <kbd className="rounded border border-line px-1">/</kbd> qidirish,{" "}
           <kbd className="rounded border border-line px-1">?</kbd> hammasi.
         </p>
-      </section>
-
-      <section className="mt-10" aria-labelledby="units">
-        <h2 id="units" className="font-serif text-2xl text-heading">
-          Bo&apos;limlar
-        </h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {guide.units.map((unit) => (
-            <UnitLink key={unit.code} href={`/dars/${unit.lessons[0].code}`}>
-              <p className="text-xs font-bold tracking-wide text-brand">
-                {unit.code}-BO&apos;LIM · {unit.lessons.length} DARS
-              </p>
-              <p className="mt-1 font-serif text-xl text-heading">{unit.titleUz}</p>
-              <p lang="en" className="text-sm italic text-ink-muted">
-                {unit.titleEn}
-              </p>
-              <UnitProgress codes={unit.lessons.map((lesson) => lesson.code)} />
-            </UnitLink>
-          ))}
-        </div>
       </section>
     </div>
   );
