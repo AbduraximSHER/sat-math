@@ -150,13 +150,24 @@ export function ExamResults({ attempt }: { attempt: ExamAttempt }) {
         {weakest.length > 0 && (
           <div className="mt-5 border-t border-line pt-4">
             <p className="text-sm font-semibold text-heading">Birinchi navbatda takrorlang</p>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <ul className="mt-2 space-y-1.5">
               {weakest.map(([skill, tally]) => (
-                <Link key={skill} href={`/mashq?dars=${skill}`} className="chip hover:border-brand">
-                  {skill}-dars · {tally.correct}/{tally.total}
-                </Link>
+                <li key={skill} className="flex flex-wrap items-center gap-2 text-sm">
+                  <span className="w-28 font-semibold tabular-nums text-heading">
+                    {skill}-dars · {tally.correct}/{tally.total}
+                  </span>
+                  <Link href={`/dars/${skill}`} className="chip hover:border-brand">
+                    Dars
+                  </Link>
+                  <Link href={`/mashq?dars=${skill}`} className="chip hover:border-brand">
+                    Dars savollari
+                  </Link>
+                  <Link href={`/mashq/sat?dars=${skill}`} className="chip hover:border-brand">
+                    SAT uslubida
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         )}
       </section>

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, BookOpen, Target } from "lucide-react";
+import { ArrowRight, BookOpen, ListChecks, Target } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
 import { useExamHistory } from "@/lib/exam-history";
@@ -16,6 +16,7 @@ export function WeakSkills({ satSkill, titles }: { satSkill: Record<string, stri
     [progress, satSkill, history, titles],
   );
   const weak = weakSkills(rows);
+  const satLessons = useMemo(() => new Set(Object.values(satSkill)), [satSkill]);
   const strong = rows.filter((row) => row.total >= MIN_ANSWERS && row.share >= 0.9).length;
   const answered = rows.reduce((sum, row) => sum + row.total, 0);
 
@@ -58,6 +59,11 @@ export function WeakSkills({ satSkill, titles }: { satSkill: Record<string, stri
                 <Link href={`/dars/${row.code}`} className="btn h-8 px-2 text-xs">
                   <BookOpen className="size-3.5" aria-hidden /> Dars
                 </Link>
+                {satLessons.has(row.code) && (
+                  <Link href={`/mashq/sat?dars=${row.code}`} className="btn h-8 px-2 text-xs" title="SAT uslubidagi A–D savollar">
+                    <ListChecks className="size-3.5" aria-hidden /> SAT
+                  </Link>
+                )}
                 <Link href={`/mashq?dars=${row.code}`} className="btn-primary h-8 px-2 text-xs">
                   <Target className="size-3.5" aria-hidden /> Mashq <ArrowRight className="size-3.5" aria-hidden />
                 </Link>

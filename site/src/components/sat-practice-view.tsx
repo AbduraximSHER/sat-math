@@ -250,8 +250,11 @@ export function SatPracticeView({ topics, domains }: { topics: TopicInfo[]; doma
   const params = useSearchParams();
   const topic = topics.find((row) => row.id === params.get("mavzu"));
   const domain = domains.find((row) => row.id === params.get("bolim"));
+  const lesson = params.get("dars");
   if (params.get("rejim") === MISTAKES) return <Drill key="xato" source={MISTAKES} title="SAT xatolarim" topics={topics} />;
   if (topic) return <Drill key={topic.id} source={`topic=${topic.id}`} title={topic.uz} topics={topics} />;
   if (domain) return <Drill key={domain.id} source={`domain=${domain.id}`} title={`${domain.uz} · aralash`} topics={topics} />;
+  if (lesson && /^\d\.\d{1,2}$/.test(lesson))
+    return <Drill key={`dars-${lesson}`} source={`skill=${lesson}`} title={`${lesson}-dars bo'yicha SAT savollari`} topics={topics} />;
   return <TopicGrid topics={topics} domains={domains} />;
 }
