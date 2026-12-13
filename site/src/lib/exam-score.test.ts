@@ -42,8 +42,8 @@ describe("score estimate", () => {
 });
 
 describe("exam data", () => {
-  it("has three forms with three 22-question modules each", () => {
-    expect(exams.forms).toHaveLength(3);
+  it("has six forms with three 22-question modules each", () => {
+    expect(exams.forms).toHaveLength(6);
     for (const form of exams.forms)
       for (const key of ["m1", "m2-hard", "m2-easy"] as const) {
         expect(form.modules[key]).toHaveLength(22);

@@ -27,7 +27,7 @@ KEYS_PATH = ROOT / "site" / "data" / "exams-keys.json"
 PRACTICE_PATH = ROOT / "site" / "data" / "sat-practice.json"
 PRACTICE_KEYS_PATH = ROOT / "site" / "data" / "sat-practice-keys.json"
 
-FORMS = 3
+FORMS = 6
 MODULE_SIZE = 22
 SPR_PER_MODULE = 6
 MODULE_MINUTES = 35
