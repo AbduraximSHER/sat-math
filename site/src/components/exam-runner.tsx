@@ -43,61 +43,63 @@ function Choices({
   onStrike: (letter: string) => void;
 }) {
   return (
-    <div className="mt-4 space-y-2" role="radiogroup" aria-label="Javob variantlari">
-      {(item.choices ?? []).map((choice) => {
-        const picked = value === choice.letter;
-        const crossed = struck.includes(choice.letter);
-        return (
-          <div key={choice.letter} className="flex items-stretch gap-2">
-            <button
-              type="button"
-              role="radio"
-              aria-checked={picked}
-              aria-describedby={crossed ? `struck-${item.id}` : undefined}
-              onClick={() => onPick(picked ? "" : choice.letter)}
-              className={`flex min-w-0 flex-1 items-start gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors ${
-                picked ? "border-selected bg-hover" : "border-line bg-surface hover:bg-hover"
-              } ${crossed ? "opacity-50" : ""}`}
-            >
-              <span
-                className={`grid size-7 shrink-0 place-items-center rounded-full border text-sm font-bold ${
-                  picked ? "border-selected bg-selected text-on-selected" : "border-line text-ink"
-                }`}
-              >
-                {choice.letter}
-              </span>
-              <span className={`pt-0.5 ${crossed ? "line-through decoration-2" : ""}`}>
-                <span lang="en" className="lang-en">
-                  <M>{choice.en}</M>
-                </span>
-                {choice.uz !== choice.en && (
-                  <>
-                    <span className="lang-both text-ink-muted"> / </span>
-                    <span lang="uz" className="lang-uz text-uz">
-                      <M>{choice.uz}</M>
-                    </span>
-                  </>
-                )}
-              </span>
-            </button>
-            {striking && (
+    <>
+      <div className="mt-4 space-y-2" role="radiogroup" aria-label="Javob variantlari">
+        {(item.choices ?? []).map((choice) => {
+          const picked = value === choice.letter;
+          const crossed = struck.includes(choice.letter);
+          return (
+            <div key={choice.letter} className="flex items-stretch gap-2">
               <button
                 type="button"
-                onClick={() => onStrike(choice.letter)}
-                aria-pressed={crossed}
-                aria-label={crossed ? `${choice.letter} variantini qaytarish` : `${choice.letter} variantini chizib tashlash`}
-                className="btn w-11 shrink-0 justify-center px-0 text-xs"
+                role="radio"
+                aria-checked={picked}
+                aria-describedby={crossed ? `struck-${item.id}` : undefined}
+                onClick={() => onPick(picked ? "" : choice.letter)}
+                className={`flex min-w-0 flex-1 items-start gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors ${
+                  picked ? "border-selected bg-hover" : "border-line bg-surface hover:bg-hover"
+                } ${crossed ? "opacity-50" : ""}`}
               >
-                {crossed ? <Undo2 className="size-4" aria-hidden /> : <X className="size-4" aria-hidden />}
+                <span
+                  className={`grid size-7 shrink-0 place-items-center rounded-full border text-sm font-bold ${
+                    picked ? "border-selected bg-selected text-on-selected" : "border-line text-ink"
+                  }`}
+                >
+                  {choice.letter}
+                </span>
+                <span className={`pt-0.5 ${crossed ? "line-through decoration-2" : ""}`}>
+                  <span lang="en" className="lang-en">
+                    <M>{choice.en}</M>
+                  </span>
+                  {choice.uz !== choice.en && (
+                    <>
+                      <span className="lang-both text-ink-muted"> / </span>
+                      <span lang="uz" className="lang-uz text-uz">
+                        <M>{choice.uz}</M>
+                      </span>
+                    </>
+                  )}
+                </span>
               </button>
-            )}
-          </div>
-        );
-      })}
-      <span id={`struck-${item.id}`} className="sr-only">
+              {striking && (
+                <button
+                  type="button"
+                  onClick={() => onStrike(choice.letter)}
+                  aria-pressed={crossed}
+                  aria-label={crossed ? `${choice.letter} variantini qaytarish` : `${choice.letter} variantini chizib tashlash`}
+                  className="btn w-11 shrink-0 justify-center px-0 text-xs"
+                >
+                  {crossed ? <Undo2 className="size-4" aria-hidden /> : <X className="size-4" aria-hidden />}
+                </button>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <span id={`struck-${item.id}`} hidden>
         chizib tashlangan
       </span>
-    </div>
+    </>
   );
 }
 
@@ -271,6 +273,9 @@ export function ExamRunner({ form }: { form: number }) {
             2-modul 1-modul natijasiga qarab tanlanadi: yaxshi ishlasangiz qiyinroq modul chiqadi va yuqori ball olish imkoni ochiladi.
           </li>
           <li>Desmos kalkulyatori va formulalar varag&apos;i hamma savolda ochiq, xuddi haqiqiy SAT&apos;dagidek.</li>
+          <li>
+            «Chizish» tugmasi bilan noto&apos;g&apos;ri deb bilgan variantlarni chizib tashlash, ko&apos;z belgisi bilan vaqtni yashirish mumkin.
+          </li>
           <li>Vaqt tugasa, modul o&apos;zi topshiriladi. Javob berilmagan savol xato hisoblanadi, shuning uchun hech birini bo&apos;sh qoldirmang.</li>
           <li>Natija taxminiy ball bo&apos;ladi (200–800 shkalasida), har bir savolning yechimi bilan.</li>
         </ul>
