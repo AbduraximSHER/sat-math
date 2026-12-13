@@ -1559,6 +1559,76 @@ def g_volume(rng: random.Random, level: int) -> Q:
     )
 
 
+RADIAN_DEGREES = [30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330, 360]
+
+
+def g_radians(rng: random.Random, level: int) -> Q:
+    """Radians and the sine-cosine complement rule. Practice set only."""
+    if level == 1:
+        deg = rng.choice(RADIAN_DEGREES)
+        coef = sp.Rational(deg, 180)
+        assert sp.simplify(coef * sp.pi - sp.rad(deg)) == 0
+        return q(
+            skill="5.4",
+            en=f"What is the measure of an angle of {deg}° in radians?",
+            uz=f"{deg}° li burchak radianda nechaga teng?",
+            answer=pi_text(coef),
+            sen=f"π radians = 180°, so multiply by π/180: {deg} · π/180 = {pi_text(coef)}.",
+            suz=f"π radian = 180°, shuning uchun π/180 ga ko'paytiring: {deg} · π/180 = {pi_text(coef)}.",
+            wrong=[pi_text(sp.Rational(deg, 360)), pi_text(sp.Rational(deg, 90)), pi_text(sp.Rational(180, deg))],
+            check=c_pi(coef),
+        )
+    if level == 2:
+        if rng.random() < 0.5:
+            deg = rng.choice([d for d in RADIAN_DEGREES if d not in (180, 360)])
+            coef = sp.Rational(deg, 180)
+            assert sp.deg(coef * sp.pi) == deg
+            return q(
+                skill="5.4",
+                en=f"An angle measures {pi_text(coef)} radians. What is its measure in degrees?",
+                uz=f"Burchak {pi_text(coef)} radianga teng. U necha gradus?",
+                answer=str(deg),
+                sen=f"Replace π with 180°: {pi_text(coef)} = {num(coef)} · 180° = {deg}°.",
+                suz=f"π o'rniga 180° qo'ying: {pi_text(coef)} = {num(coef)} · 180° = {deg}°.",
+                wrong=[str(deg * 2), str(deg // 2) if deg % 2 == 0 else str(deg + 90), str(360 - deg)],
+                check=c_num(deg),
+            )
+        a, b, c = rng.choice(TRIPLES[:4])
+        value = sp.Rational(a, c)
+        assert sp.Rational(a, c) ** 2 + sp.Rational(b, c) ** 2 == 1
+        return q(
+            skill="5.4",
+            en=f"In right triangle ABC, angle C is the right angle and sin A = {num(value)}. What is the value of cos B?",
+            uz=f"ABC to'g'ri burchakli uchburchakda C — to'g'ri burchak va sin A = {num(value)}. cos B nechaga teng?",
+            answer=num(value),
+            sen=f"A and B add up to 90°. The side opposite A is the side next to B, so cos B = sin A = {num(value)}.",
+            suz=f"A va B yig'indisi 90°. A qarshisidagi tomon B ga yondosh tomon, shuning uchun cos B = sin A = {num(value)}.",
+            wrong=[num(sp.Rational(b, c)), num(sp.Rational(a, b)), num(sp.Rational(c, a))],
+            check=c_num(value),
+        )
+    p, r = rng.randint(2, 5), rng.randint(1, 4)
+    while True:
+        s, t = rng.randint(-10, 25), rng.randint(-10, 25)
+        if (90 - s - t) % (p + r) == 0:
+            k = (90 - s - t) // (p + r)
+            if k > 0 and 0 < p * k + s < 90 and 0 < r * k + t < 90:
+                break
+    kk = sp.Symbol("k")
+    assert sp.solve(sp.Eq(p * kk + s + r * kk + t, 90), kk) == [k]
+    assert sp.simplify(sp.sin(sp.rad(p * k + s)) - sp.cos(sp.rad(r * k + t))) == 0
+    rk = f"{r}k" if r > 1 else "k"
+    return q(
+        skill="5.4",
+        en=f"For acute angles, sin({p}k {eq_num(s)})° = cos({rk} {eq_num(t)})°. What is the value of k?",
+        uz=f"O'tkir burchaklar uchun sin({p}k {eq_num(s)})° = cos({rk} {eq_num(t)})°. k nechaga teng?",
+        answer=str(k),
+        sen=f"sin x° = cos y° for acute angles exactly when x + y = 90: {p + r}k {eq_num(s + t)} = 90, so k = {k}.",
+        suz=f"O'tkir burchaklarda sin x° = cos y° faqat x + y = 90 bo'lganda: {p + r}k {eq_num(s + t)} = 90, demak k = {k}.",
+        wrong=[num(sp.Rational(180 - s - t, p + r)), str(k + 1), num(sp.Rational(90, p + r))],
+        check=c_num(k),
+    )
+
+
 POOLS = {
     "algebra": [g_lin_eq, g_lin_word, g_slope, g_line_choice, g_system, g_ineq, g_func, g_interpret],
     "advanced": [g_quad, g_vertex, g_factor, g_exponent, g_exp_model, g_poly_ops, g_rational_eq, g_radical_eq, g_nonlinear],
@@ -1567,7 +1637,7 @@ POOLS = {
 }
 
 # Question types for the SAT-style practice set only. Kept out of POOLS so the full practice tests stay as they are.
-PRACTICE_EXTRA = {"data": [g_claims]}
+PRACTICE_EXTRA = {"data": [g_claims], "geometry": [g_radians]}
 
 
 def practice_pools() -> dict[str, list]:
@@ -1783,6 +1853,7 @@ TOPICS = {
     "g_pythag": ("Right triangles", "To'g'ri burchakli uchburchak"),
     "g_similar": ("Similar triangles", "O'xshash uchburchaklar"),
     "g_trig": ("Trigonometry", "Trigonometriya"),
+    "g_radians": ("Radians and sin–cos complements", "Radian va sin–cos bog'liqligi"),
     "g_circle": ("Circles", "Aylana va doira"),
     "g_angles": ("Lines and angles", "To'g'ri chiziqlar va burchaklar"),
     "g_volume": ("Area and volume", "Yuza va hajm"),

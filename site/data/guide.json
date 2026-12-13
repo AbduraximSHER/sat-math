@@ -30073,6 +30073,14 @@
             },
             {
               "type": "p",
+              "text": "The two acute angles of a right triangle add up to 90°, and the side opposite one of them is the side next to the other. So the sine of one acute angle is the cosine of the other: sin x° = cos(90 − x)°. If sin A = 3/5, then cos B = 3/5. When the SAT writes sin(2k + 10)° = cos(3k − 5)°, set the two angles to add up to 90: 5k + 5 = 90, so k = 17."
+            },
+            {
+              "type": "p",
+              "text": "Angles can also be measured in radians. A half turn is 180° and also π radians, so to go from degrees to radians multiply by π/180, and to go back replace π with 180°. 90° = π/2, 60° = π/3, 45° = π/4, and 3π/4 = 135°. Desmos has a degree and a radian mode; check which one it is in before you trust a sine."
+            },
+            {
+              "type": "p",
               "text": "In a right triangle, sine is opposite/hypotenuse, cosine adjacent/hypotenuse, tangent opposite/adjacent. SOH-CAH-TOA is a memory hook, not a substitute for labeling the sides relative to the angle in play."
             },
             {
@@ -30108,6 +30116,14 @@
             {
               "type": "p",
               "text": "SAT uchta nisbatdan bittasini yoki nisbat berilganda tomonni so'raydi. Tuzoqlar — qarama-qarshi va yondoshni almashtirish, sinusning maxrajiga katet qo'yish va aniq kasr bor ekan, yaxlitlangan kalkulyator o'nli kasridan foydalanish."
+            },
+            {
+              "type": "p",
+              "text": "To'g'ri burchakli uchburchakning ikki o'tkir burchagi yig'indisi 90°, va biri qarshisidagi tomon ikkinchisiga yondosh tomon. Shuning uchun bir o'tkir burchakning sinusi ikkinchisining kosinusiga teng: sin x° = cos(90 − x)°. sin A = 3/5 bo'lsa, cos B = 3/5. SAT sin(2k + 10)° = cos(3k − 5)° deb yozsa, ikki burchak yig'indisini 90 ga tenglang: 5k + 5 = 90, demak k = 17."
+            },
+            {
+              "type": "p",
+              "text": "Burchak radianda ham o'lchanadi. Yarim aylanish 180°, u π radian ham. Gradusdan radianga o'tish uchun π/180 ga ko'paytiring, orqaga qaytish uchun π o'rniga 180° qo'ying. 90° = π/2, 60° = π/3, 45° = π/4, 3π/4 = 135°. Desmos'da gradus va radian rejimi bor; sinusga ishonishdan oldin qaysi rejimdaligini tekshiring."
             },
             {
               "type": "p",
