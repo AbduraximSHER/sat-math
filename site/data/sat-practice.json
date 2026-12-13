@@ -180,6 +180,12 @@
    "domain": "geometry",
    "en": "Area and volume",
    "uz": "Yuza va hajm"
+  },
+  {
+   "id": "radians",
+   "domain": "geometry",
+   "en": "Radians and sin–cos complements",
+   "uz": "Radian va sin–cos bog'liqligi"
   }
  ],
  "items": [
@@ -16920,6 +16926,564 @@
      "letter": "D",
      "en": "8π",
      "uz": "8π"
+    }
+   ]
+  },
+  {
+   "id": "radians-11",
+   "topic": "radians",
+   "domain": "geometry",
+   "skill": "5.4",
+   "level": 1,
+   "promptEn": "What is the measure of an angle of 210° in radians?",
+   "promptUz": "210° li burchak radianda nechaga teng?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "7π/12",
+     "uz": "7π/12"
+    },
+    {
+     "letter": "B",
+     "en": "6π/7",
+     "uz": "6π/7"
+    },
+    {
+     "letter": "C",
+     "en": "7π/3",
+     "uz": "7π/3"
+    },
+    {
+     "letter": "D",
+     "en": "7π/6",
+     "uz": "7π/6"
+    }
+   ]
+  },
+  {
+   "id": "radians-12",
+   "topic": "radians",
+   "domain": "geometry",
+   "skill": "5.4",
+   "level": 1,
+   "promptEn": "What is the measure of an angle of 150° in radians?",
+   "promptUz": "150° li burchak radianda nechaga teng?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "6π/5",
+     "uz": "6π/5"
+    },
+    {
+     "letter": "B",
+     "en": "5π/3",
+     "uz": "5π/3"
+    },
+    {
+     "letter": "C",
+     "en": "5π/6",
+     "uz": "5π/6"
+    },
+    {
+     "letter": "D",
+     "en": "5π/12",
+     "uz": "5π/12"
+    }
+   ]
+  },
+  {
+   "id": "radians-13",
+   "topic": "radians",
+   "domain": "geometry",
+   "skill": "5.4",
+   "level": 1,
+   "promptEn": "What is the measure of an angle of 120° in radians?",
+   "promptUz": "120° li burchak radianda nechaga teng?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "4π/3",
+     "uz": "4π/3"
+    },
+    {
+     "letter": "B",
+     "en": "3π/2",
+     "uz": "3π/2"
+    },
+    {
+     "letter": "C",
+     "en": "2π/3",
+     "uz": "2π/3"
+    },
+    {
+     "letter": "D",
+     "en": "π/3",
+     "uz": "π/3"
+    }
+   ]
+  },
+  {
+   "id": "radians-14",
+   "topic": "radians",
+   "domain": "geometry",
+   "skill": "5.4",
+   "level": 1,
+   "promptEn": "What is the measure of an angle of 30° in radians?",
+   "promptUz": "30° li burchak radianda nechaga teng?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "6π",
+     "uz": "6π"
+    },
+    {
+     "letter": "B",
+     "en": "π/12",
+     "uz": "π/12"
+    },
+    {
+     "letter": "C",
+     "en": "π/3",
+     "uz": "π/3"
+    },
+    {
+     "letter": "D",
+     "en": "π/6",
+     "uz": "π/6"
+    }
+   ]
+  },
+  {
+   "id": "radians-15",
+   "topic": "radians",
+   "domain": "geometry",
+   "skill": "5.4",
+   "level": 1,
+   "promptEn": "What is the measure of an angle of 315° in radians?",
+   "promptUz": "315° li burchak radianda nechaga teng?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "7π/2",
+     "uz": "7π/2"
+    },
+    {
+     "letter": "B",
+     "en": "7π/4",
+     "uz": "7π/4"
+    },
+    {
+     "letter": "C",
+     "en": "7π/8",
+     "uz": "7π/8"
+    },
+    {
+     "letter": "D",
+     "en": "4π/7",
+     "uz": "4π/7"
+    }
+   ]
+  },
+  {
+   "id": "radians-16",
+   "topic": "radians",
+   "domain": "geometry",
+   "skill": "5.4",
+   "level": 1,
+   "promptEn": "What is the measure of an angle of 330° in radians?",
+   "promptUz": "330° li burchak radianda nechaga teng?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "11π/3",
+     "uz": "11π/3"
+    },
+    {
+     "letter": "B",
+     "en": "11π/12",
+     "uz": "11π/12"
+    },
+    {
+     "letter": "C",
+     "en": "6π/11",
+     "uz": "6π/11"
+    },
+    {
+     "letter": "D",
+     "en": "11π/6",
+     "uz": "11π/6"
+    }
+   ]
+  },
+  {
+   "id": "radians-21",
+   "topic": "radians",
+   "domain": "geometry",
+   "skill": "5.4",
+   "level": 2,
+   "promptEn": "An angle measures π/2 radians. What is its measure in degrees?",
+   "promptUz": "Burchak π/2 radianga teng. U necha gradus?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "45",
+     "uz": "45"
+    },
+    {
+     "letter": "B",
+     "en": "180",
+     "uz": "180"
+    },
+    {
+     "letter": "C",
+     "en": "90",
+     "uz": "90"
+    },
+    {
+     "letter": "D",
+     "en": "270",
+     "uz": "270"
+    }
+   ]
+  },
+  {
+   "id": "radians-22",
+   "topic": "radians",
+   "domain": "geometry",
+   "skill": "5.4",
+   "level": 2,
+   "promptEn": "An angle measures π/3 radians. What is its measure in degrees?",
+   "promptUz": "Burchak π/3 radianga teng. U necha gradus?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "120",
+     "uz": "120"
+    },
+    {
+     "letter": "B",
+     "en": "30",
+     "uz": "30"
+    },
+    {
+     "letter": "C",
+     "en": "60",
+     "uz": "60"
+    },
+    {
+     "letter": "D",
+     "en": "300",
+     "uz": "300"
+    }
+   ]
+  },
+  {
+   "id": "radians-23",
+   "topic": "radians",
+   "domain": "geometry",
+   "skill": "5.4",
+   "level": 2,
+   "promptEn": "An angle measures 5π/4 radians. What is its measure in degrees?",
+   "promptUz": "Burchak 5π/4 radianga teng. U necha gradus?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "225",
+     "uz": "225"
+    },
+    {
+     "letter": "B",
+     "en": "315",
+     "uz": "315"
+    },
+    {
+     "letter": "C",
+     "en": "135",
+     "uz": "135"
+    },
+    {
+     "letter": "D",
+     "en": "450",
+     "uz": "450"
+    }
+   ]
+  },
+  {
+   "id": "radians-24",
+   "topic": "radians",
+   "domain": "geometry",
+   "skill": "5.4",
+   "level": 2,
+   "promptEn": "An angle measures 3π/2 radians. What is its measure in degrees?",
+   "promptUz": "Burchak 3π/2 radianga teng. U necha gradus?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "540",
+     "uz": "540"
+    },
+    {
+     "letter": "B",
+     "en": "270",
+     "uz": "270"
+    },
+    {
+     "letter": "C",
+     "en": "90",
+     "uz": "90"
+    },
+    {
+     "letter": "D",
+     "en": "135",
+     "uz": "135"
+    }
+   ]
+  },
+  {
+   "id": "radians-25",
+   "topic": "radians",
+   "domain": "geometry",
+   "skill": "5.4",
+   "level": 2,
+   "promptEn": "In right triangle ABC, angle C is the right angle and sin A = 5/13. What is the value of cos B?",
+   "promptUz": "ABC to'g'ri burchakli uchburchakda C — to'g'ri burchak va sin A = 5/13. cos B nechaga teng?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "5/13",
+     "uz": "5/13"
+    },
+    {
+     "letter": "B",
+     "en": "13/5",
+     "uz": "13/5"
+    },
+    {
+     "letter": "C",
+     "en": "5/12",
+     "uz": "5/12"
+    },
+    {
+     "letter": "D",
+     "en": "12/13",
+     "uz": "12/13"
+    }
+   ]
+  },
+  {
+   "id": "radians-26",
+   "topic": "radians",
+   "domain": "geometry",
+   "skill": "5.4",
+   "level": 2,
+   "promptEn": "In right triangle ABC, angle C is the right angle and sin A = 3/5. What is the value of cos B?",
+   "promptUz": "ABC to'g'ri burchakli uchburchakda C — to'g'ri burchak va sin A = 3/5. cos B nechaga teng?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "3/4",
+     "uz": "3/4"
+    },
+    {
+     "letter": "B",
+     "en": "3/5",
+     "uz": "3/5"
+    },
+    {
+     "letter": "C",
+     "en": "5/3",
+     "uz": "5/3"
+    },
+    {
+     "letter": "D",
+     "en": "4/5",
+     "uz": "4/5"
+    }
+   ]
+  },
+  {
+   "id": "radians-31",
+   "topic": "radians",
+   "domain": "geometry",
+   "skill": "5.4",
+   "level": 3,
+   "promptEn": "For acute angles, sin(2k + 22)° = cos(k − 10)°. What is the value of k?",
+   "promptUz": "O'tkir burchaklar uchun sin(2k + 22)° = cos(k − 10)°. k nechaga teng?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "30",
+     "uz": "30"
+    },
+    {
+     "letter": "B",
+     "en": "26",
+     "uz": "26"
+    },
+    {
+     "letter": "C",
+     "en": "27",
+     "uz": "27"
+    },
+    {
+     "letter": "D",
+     "en": "56",
+     "uz": "56"
+    }
+   ]
+  },
+  {
+   "id": "radians-32",
+   "topic": "radians",
+   "domain": "geometry",
+   "skill": "5.4",
+   "level": 3,
+   "promptEn": "For acute angles, sin(2k − 7)° = cos(3k − 8)°. What is the value of k?",
+   "promptUz": "O'tkir burchaklar uchun sin(2k − 7)° = cos(3k − 8)°. k nechaga teng?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "22",
+     "uz": "22"
+    },
+    {
+     "letter": "B",
+     "en": "18",
+     "uz": "18"
+    },
+    {
+     "letter": "C",
+     "en": "21",
+     "uz": "21"
+    },
+    {
+     "letter": "D",
+     "en": "39",
+     "uz": "39"
+    }
+   ]
+  },
+  {
+   "id": "radians-33",
+   "topic": "radians",
+   "domain": "geometry",
+   "skill": "5.4",
+   "level": 3,
+   "promptEn": "For acute angles, sin(4k − 6)° = cos(4k + 24)°. What is the value of k?",
+   "promptUz": "O'tkir burchaklar uchun sin(4k − 6)° = cos(4k + 24)°. k nechaga teng?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "45/4",
+     "uz": "45/4"
+    },
+    {
+     "letter": "B",
+     "en": "9",
+     "uz": "9"
+    },
+    {
+     "letter": "C",
+     "en": "10",
+     "uz": "10"
+    },
+    {
+     "letter": "D",
+     "en": "81/4",
+     "uz": "81/4"
+    }
+   ]
+  },
+  {
+   "id": "radians-34",
+   "topic": "radians",
+   "domain": "geometry",
+   "skill": "5.4",
+   "level": 3,
+   "promptEn": "For acute angles, sin(5k + 19)° = cos(4k − 10)°. What is the value of k?",
+   "promptUz": "O'tkir burchaklar uchun sin(5k + 19)° = cos(4k − 10)°. k nechaga teng?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "19",
+     "uz": "19"
+    },
+    {
+     "letter": "B",
+     "en": "9",
+     "uz": "9"
+    },
+    {
+     "letter": "C",
+     "en": "10",
+     "uz": "10"
+    },
+    {
+     "letter": "D",
+     "en": "8",
+     "uz": "8"
+    }
+   ]
+  },
+  {
+   "id": "radians-35",
+   "topic": "radians",
+   "domain": "geometry",
+   "skill": "5.4",
+   "level": 3,
+   "promptEn": "For acute angles, sin(4k − 4)° = cos(2k + 16)°. What is the value of k?",
+   "promptUz": "O'tkir burchaklar uchun sin(4k − 4)° = cos(2k + 16)°. k nechaga teng?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "28",
+     "uz": "28"
+    },
+    {
+     "letter": "B",
+     "en": "14",
+     "uz": "14"
+    },
+    {
+     "letter": "C",
+     "en": "13",
+     "uz": "13"
+    },
+    {
+     "letter": "D",
+     "en": "15",
+     "uz": "15"
+    }
+   ]
+  },
+  {
+   "id": "radians-36",
+   "topic": "radians",
+   "domain": "geometry",
+   "skill": "5.4",
+   "level": 3,
+   "promptEn": "For acute angles, sin(5k + 20)° = cos(2k − 7)°. What is the value of k?",
+   "promptUz": "O'tkir burchaklar uchun sin(5k + 20)° = cos(2k − 7)°. k nechaga teng?",
+   "choices": [
+    {
+     "letter": "A",
+     "en": "12",
+     "uz": "12"
+    },
+    {
+     "letter": "B",
+     "en": "11",
+     "uz": "11"
+    },
+    {
+     "letter": "C",
+     "en": "90/7",
+     "uz": "90/7"
+    },
+    {
+     "letter": "D",
+     "en": "167/7",
+     "uz": "167/7"
     }
    ]
   }

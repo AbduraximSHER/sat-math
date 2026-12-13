@@ -3238,5 +3238,113 @@
   "answer": "8π",
   "solutionEn": "Cylinder: π · 2² · 3 = 12π. Cone: one third of that, 4π. Difference: 8π.",
   "solutionUz": "Silindr: π · 2² · 3 = 12π. Konus: uning uchdan biri, 4π. Farq: 8π."
+ },
+ "radians-11": {
+  "correct": "D",
+  "answer": "7π/6",
+  "solutionEn": "π radians = 180°, so multiply by π/180: 210 · π/180 = 7π/6.",
+  "solutionUz": "π radian = 180°, shuning uchun π/180 ga ko'paytiring: 210 · π/180 = 7π/6."
+ },
+ "radians-12": {
+  "correct": "C",
+  "answer": "5π/6",
+  "solutionEn": "π radians = 180°, so multiply by π/180: 150 · π/180 = 5π/6.",
+  "solutionUz": "π radian = 180°, shuning uchun π/180 ga ko'paytiring: 150 · π/180 = 5π/6."
+ },
+ "radians-13": {
+  "correct": "C",
+  "answer": "2π/3",
+  "solutionEn": "π radians = 180°, so multiply by π/180: 120 · π/180 = 2π/3.",
+  "solutionUz": "π radian = 180°, shuning uchun π/180 ga ko'paytiring: 120 · π/180 = 2π/3."
+ },
+ "radians-14": {
+  "correct": "D",
+  "answer": "π/6",
+  "solutionEn": "π radians = 180°, so multiply by π/180: 30 · π/180 = π/6.",
+  "solutionUz": "π radian = 180°, shuning uchun π/180 ga ko'paytiring: 30 · π/180 = π/6."
+ },
+ "radians-15": {
+  "correct": "B",
+  "answer": "7π/4",
+  "solutionEn": "π radians = 180°, so multiply by π/180: 315 · π/180 = 7π/4.",
+  "solutionUz": "π radian = 180°, shuning uchun π/180 ga ko'paytiring: 315 · π/180 = 7π/4."
+ },
+ "radians-16": {
+  "correct": "D",
+  "answer": "11π/6",
+  "solutionEn": "π radians = 180°, so multiply by π/180: 330 · π/180 = 11π/6.",
+  "solutionUz": "π radian = 180°, shuning uchun π/180 ga ko'paytiring: 330 · π/180 = 11π/6."
+ },
+ "radians-21": {
+  "correct": "C",
+  "answer": "90",
+  "solutionEn": "Replace π with 180°: π/2 = 1/2 · 180° = 90°.",
+  "solutionUz": "π o'rniga 180° qo'ying: π/2 = 1/2 · 180° = 90°."
+ },
+ "radians-22": {
+  "correct": "C",
+  "answer": "60",
+  "solutionEn": "Replace π with 180°: π/3 = 1/3 · 180° = 60°.",
+  "solutionUz": "π o'rniga 180° qo'ying: π/3 = 1/3 · 180° = 60°."
+ },
+ "radians-23": {
+  "correct": "A",
+  "answer": "225",
+  "solutionEn": "Replace π with 180°: 5π/4 = 5/4 · 180° = 225°.",
+  "solutionUz": "π o'rniga 180° qo'ying: 5π/4 = 5/4 · 180° = 225°."
+ },
+ "radians-24": {
+  "correct": "B",
+  "answer": "270",
+  "solutionEn": "Replace π with 180°: 3π/2 = 3/2 · 180° = 270°.",
+  "solutionUz": "π o'rniga 180° qo'ying: 3π/2 = 3/2 · 180° = 270°."
+ },
+ "radians-25": {
+  "correct": "A",
+  "answer": "5/13",
+  "solutionEn": "A and B add up to 90°. The side opposite A is the side next to B, so cos B = sin A = 5/13.",
+  "solutionUz": "A va B yig'indisi 90°. A qarshisidagi tomon B ga yondosh tomon, shuning uchun cos B = sin A = 5/13."
+ },
+ "radians-26": {
+  "correct": "B",
+  "answer": "3/5",
+  "solutionEn": "A and B add up to 90°. The side opposite A is the side next to B, so cos B = sin A = 3/5.",
+  "solutionUz": "A va B yig'indisi 90°. A qarshisidagi tomon B ga yondosh tomon, shuning uchun cos B = sin A = 3/5."
+ },
+ "radians-31": {
+  "correct": "B",
+  "answer": "26",
+  "solutionEn": "sin x° = cos y° for acute angles exactly when x + y = 90: 3k + 12 = 90, so k = 26.",
+  "solutionUz": "O'tkir burchaklarda sin x° = cos y° faqat x + y = 90 bo'lganda: 3k + 12 = 90, demak k = 26."
+ },
+ "radians-32": {
+  "correct": "C",
+  "answer": "21",
+  "solutionEn": "sin x° = cos y° for acute angles exactly when x + y = 90: 5k − 15 = 90, so k = 21.",
+  "solutionUz": "O'tkir burchaklarda sin x° = cos y° faqat x + y = 90 bo'lganda: 5k − 15 = 90, demak k = 21."
+ },
+ "radians-33": {
+  "correct": "B",
+  "answer": "9",
+  "solutionEn": "sin x° = cos y° for acute angles exactly when x + y = 90: 8k + 18 = 90, so k = 9.",
+  "solutionUz": "O'tkir burchaklarda sin x° = cos y° faqat x + y = 90 bo'lganda: 8k + 18 = 90, demak k = 9."
+ },
+ "radians-34": {
+  "correct": "B",
+  "answer": "9",
+  "solutionEn": "sin x° = cos y° for acute angles exactly when x + y = 90: 9k + 9 = 90, so k = 9.",
+  "solutionUz": "O'tkir burchaklarda sin x° = cos y° faqat x + y = 90 bo'lganda: 9k + 9 = 90, demak k = 9."
+ },
+ "radians-35": {
+  "correct": "C",
+  "answer": "13",
+  "solutionEn": "sin x° = cos y° for acute angles exactly when x + y = 90: 6k + 12 = 90, so k = 13.",
+  "solutionUz": "O'tkir burchaklarda sin x° = cos y° faqat x + y = 90 bo'lganda: 6k + 12 = 90, demak k = 13."
+ },
+ "radians-36": {
+  "correct": "B",
+  "answer": "11",
+  "solutionEn": "sin x° = cos y° for acute angles exactly when x + y = 90: 7k + 13 = 90, so k = 11.",
+  "solutionUz": "O'tkir burchaklarda sin x° = cos y° faqat x + y = 90 bo'lganda: 7k + 13 = 90, demak k = 11."
  }
 }
