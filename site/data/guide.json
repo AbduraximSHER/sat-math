@@ -2578,7 +2578,7 @@
             },
             {
               "type": "say",
-              "text": "O'quvchi xona nomini baland aytisin: o'nlik, yuzlik, minglik. Nomlash 0.4 → 4/100 xatosini to'sadi."
+              "text": "O'quvchi xona nomini baland aytsin: o'nlik, yuzlik, minglik. Nomlash 0.4 → 4/100 xatosini to'sadi."
             }
           ],
           "explainEn": [
@@ -11169,7 +11169,7 @@
             },
             {
               "type": "say",
-              "text": "Ko'paytirishdan oldin UM ni tenglama ustiga yozing. Shu qatorni tashlagan o'quvchi omilni yo'qotadi."
+              "text": "Ko'paytirishdan oldin umumiy maxrajni tenglama ustiga yozing. Shu qatorni tashlagan o'quvchi omilni yo'qotadi."
             }
           ],
           "explainEn": [
@@ -11225,7 +11225,7 @@
             },
             {
               "type": "p",
-              "text": "Kasrli tenglamalar har bir maxrajning, jumladan o'zgaruvchili maxrajlarning, UM Mini bilan ko'paytirib tozalanadi. Maxrajda o'zgaruvchi bo'lsa, ko'paytirishdan oldin emas, keyin qisqartiring."
+              "text": "Kasrli tenglamalar har bir maxrajning, jumladan o'zgaruvchili maxrajlarning, eng kichik umumiy maxrajiga ko'paytirib tozalanadi. Maxrajda o'zgaruvchi bo'lsa, ko'paytirishdan oldin emas, keyin qisqartiring."
             },
             {
               "type": "p",
@@ -33372,7 +33372,7 @@
             },
             {
               "type": "p",
-              "text": "The Digital SAT Math section is two equal modules with a short break structure built into the adaptive design. Timing is a resource: easy points first, marked skips second, stubborn algebra last inside a module."
+              "text": "The Digital SAT Math section is two modules of 22 questions and 35 minutes each, with no break between them; the second module adapts to how the first one went. Timing is a resource: easy points first, marked skips second, stubborn algebra last inside a module."
             },
             {
               "type": "p",
@@ -33398,11 +33398,11 @@
             },
             {
               "type": "p",
-              "text": "Raqamli SAT Math bo'limi — adaptive tuzilmadagi ikki teng modul. Vaqt — resurs: avval oson ochkolar, keyin belgilangan o'tkazishlar, modul ichida qaysar algebra oxirida."
+              "text": "Raqamli SAT Math bo'limi — har biri 22 savol va 35 daqiqalik ikki modul, oralarida tanaffus yo'q; ikkinchi modul birinchisining natijasiga moslashadi. Vaqt — resurs: avval oson ballar, keyin belgilangan o'tkazishlar, modul ichida qaysar algebra oxirida."
             },
             {
               "type": "p",
-              "text": "Desmos bor; u o'qishning o'rnini bosmaydi. Noto'g'ri tenglamarning mukammal grafigi nol beradi. To'rni tekshirish uchun ishlating, o'ylashdan qochish uchun emas."
+              "text": "Desmos bor; u o'qishning o'rnini bosmaydi. Noto'g'ri tenglamaning mukammal grafigi nol beradi. To'rni tekshirish uchun ishlating, o'ylashdan qochish uchun emas."
             }
           ],
           "examples": [

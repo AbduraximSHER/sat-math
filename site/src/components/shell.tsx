@@ -143,11 +143,21 @@ function useServiceWorker() {
   }, []);
 }
 
+/** Folded sections (the teacher's notes) still go on paper. */
+function useOpenFoldsForPrint() {
+  useEffect(() => {
+    const open = () => document.querySelectorAll("details").forEach((element) => (element.open = true));
+    window.addEventListener("beforeprint", open);
+    return () => window.removeEventListener("beforeprint", open);
+  }, []);
+}
+
 export function Shell({ units, children }: { units: IndexUnit[]; children: React.ReactNode }) {
   const pathname = usePathname();
   const [drawer, setDrawer] = useState(false);
   useShortcuts(units);
   useServiceWorker();
+  useOpenFoldsForPrint();
 
   return (
     <div className="min-h-dvh bg-paper text-ink">

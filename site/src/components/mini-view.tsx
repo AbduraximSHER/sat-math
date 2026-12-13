@@ -13,7 +13,13 @@ import type { MiniKey } from "@/lib/keys";
 import { readItem, writeItem } from "@/lib/local-store";
 
 type Result = Verdict | { result: "blank" };
-type Saved = { answers: Record<string, string>; results?: Record<string, Result>; startedAt?: number };
+type Solution = { answer: string; analysisEn: string; analysisUz: string };
+type Saved = {
+  answers: Record<string, string>;
+  results?: Record<string, Result>;
+  solutions?: Record<string, Solution>;
+  startedAt?: number;
+};
 
 const STORAGE = "sat-mini-v1";
 const MINUTES = 35;
@@ -21,7 +27,7 @@ const MINUTES = 35;
 function load(): Saved {
   try {
     const parsed = JSON.parse(readItem(STORAGE) ?? "{}") as Saved;
-    return { answers: parsed.answers ?? {}, results: parsed.results, startedAt: parsed.startedAt };
+    return { answers: parsed.answers ?? {}, results: parsed.results, solutions: parsed.solutions, startedAt: parsed.startedAt };
   } catch {
     return { answers: {} };
   }
@@ -70,8 +76,8 @@ export function MiniView({ items, review }: { items: MiniItem[]; review: Record<
         body: JSON.stringify({ mini: true, answers: saved.answers }),
       });
       if (!response.ok) throw new Error(String(response.status));
-      const data = (await response.json()) as { results: Record<string, Result> };
-      update({ ...saved, results: data.results });
+      const data = (await response.json()) as { results: Record<string, Result>; solutions?: Record<string, Solution> };
+      update({ ...saved, results: data.results, solutions: data.solutions });
       window.scrollTo({ top: 0 });
     } catch {
       setError(true);
@@ -157,7 +163,7 @@ export function MiniView({ items, review }: { items: MiniItem[]; review: Record<
       <ol className="mt-8 space-y-4">
         {items.map((item) => {
           const result = results?.[item.number];
-          const key = keyByNumber.get(item.number);
+          const key = keyByNumber.get(item.number) ?? (results ? saved.solutions?.[item.number] : undefined);
           return (
             <li key={item.number} className="avoid-break card p-4 sm:p-5">
               <div className="mb-2 flex items-center gap-2 text-xs font-semibold tracking-wide">
@@ -207,7 +213,7 @@ export function MiniView({ items, review }: { items: MiniItem[]; review: Record<
                 value={saved.answers[item.number] ?? ""}
                 onChange={(event) => {
                   const answers = { ...saved.answers, [item.number]: event.target.value };
-                  update({ ...saved, answers, results: undefined, startedAt: saved.startedAt ?? Date.now() });
+                  update({ ...saved, answers, results: undefined, solutions: undefined, startedAt: saved.startedAt ?? Date.now() });
                 }}
                 disabled={Boolean(results)}
                 placeholder="Javob"

@@ -21,8 +21,8 @@ Lesson text comes from `data/guide.json` and answers from `data/keys.json`, both
 | `src/app/mini` | Interactive 20-question mini-test |
 | `src/app/varaq` | Printable worksheet from a lesson's bank |
 | `src/app/api/check` | Grades a bank or mini-test answer without revealing it |
-| `src/app/api/keys` | Answer key, behind the optional `TEACHER_PIN` |
-| `src/app/api/teacher` | PIN status, unlock, lock |
+| `src/app/api/keys` | Answer key, for an admin session or a teacher unlocked with `TEACHER_PIN` |
+| `src/app/api/teacher` | Key status; unlock with the PIN or the admin password (throttled); lock |
 | `src/lib/answer-check.ts` | Rational and expression parser, SAT entry rules, hints |
 | `public/sw.js` | Offline support for pages already opened |
 | `scripts/smoke.mjs` | Smoke test against a running worker |
@@ -57,4 +57,4 @@ node scripts/smoke.mjs http://127.0.0.1:8787
 
 ## Teacher PIN
 
-Optional. Set a `TEACHER_PIN` secret on the Worker (`npx wrangler secret put TEACHER_PIN`); for local development put `TEACHER_PIN=...` in `.dev.vars`. Without it, the key opens with one click as before.
+Optional. Set a `TEACHER_PIN` secret on the Worker (`npx wrangler secret put TEACHER_PIN`); for local development put `TEACHER_PIN=...` in `.dev.vars`. Without it, the key opens only for a signed-in admin, or when the admin password is typed into the key dialog. Eight wrong tries from one address lock unlock and admin sign-in for 15 minutes (`src/lib/throttle.ts`).

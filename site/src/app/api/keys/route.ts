@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { loadKeys, publicLessonKeys, publicMiniKeys } from "@/lib/keys";
-import { NO_STORE, teacherUnlocked } from "@/lib/teacher";
+import { canSeeKeys } from "@/lib/key-access";
+import { NO_STORE } from "@/lib/teacher";
 
 export const dynamic = "force-dynamic";
 
-/** Answers and solutions. Sent only when the teacher opens the key, never cached. */
+/** Answers and solutions. Sent only to the teacher (admin session or PIN), never cached. */
 export async function GET(request: NextRequest) {
-  if (!(await teacherUnlocked(request))) {
+  if (!(await canSeeKeys(request))) {
     return NextResponse.json({ error: "pin" }, { status: 401, headers: NO_STORE });
   }
 

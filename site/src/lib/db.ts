@@ -94,6 +94,12 @@ const SCHEMA = [
      created_at INTEGER NOT NULL,
      resolved_at INTEGER
    )`,
+  `CREATE TABLE IF NOT EXISTS throttle (
+     key TEXT PRIMARY KEY,
+     failed INTEGER NOT NULL DEFAULT 0,
+     locked_until INTEGER NOT NULL DEFAULT 0,
+     updated_at INTEGER NOT NULL
+   )`,
   `CREATE INDEX IF NOT EXISTS students_class ON students(class_id)`,
   `CREATE INDEX IF NOT EXISTS messages_student ON messages(student_id)`,
   `CREATE INDEX IF NOT EXISTS assignments_class ON assignments(class_id)`,
