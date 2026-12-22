@@ -215,18 +215,18 @@ def _circle() -> None:
 
 def _scatter() -> None:
     fig, ax = plt.subplots(figsize=(7.2, 4.6))
-    points = [(1, 2), (2, 3.2), (3, 5), (4, 5.8), (5, 8)]
+    points = [(1, 1.6), (2, 3.9), (3, 4.6), (4, 6.9), (5, 8)]
     xs, ys = zip(*points)
-    ax.scatter(xs, ys, s=48, color=TEAL, zorder=3, label="measured points")
+    ax.scatter(xs, ys, s=48, color=TEAL, zorder=3)
     line_x = [0.4, 6]
-    ax.plot(line_x, [1.5 * x + 0.5 for x in line_x], color=NAVY, lw=2, label="y = 1.5x + 0.5")
+    ax.plot(line_x, [1.5 * x + 0.5 for x in line_x], color=NAVY, lw=2)
+    ax.text(3.9, 7.6, "y = 1.5x + 0.5", ha="right", fontsize=13, color=NAVY)
     ax.set_xlim(0, 6.4)
     ax.set_ylim(0, 10.5)
     ax.set_xlabel("x")
     ax.set_ylabel("y")
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.legend(frameon=False, loc="upper left")
     fig.tight_layout()
     _save(fig, "scatter")
 
@@ -594,6 +594,101 @@ def _radical_square() -> None:
     _save(fig, "radical_square")
 
 
+def _ratio_bars() -> None:
+    fig, ax = _blank(7.4, 2.8)
+    for y, count, color in ((1.35, 3, LIGHT), (0, 5, CREAM)):
+        for i in range(count):
+            ax.add_patch(plt.Rectangle((1.45 * i, y), 1.45, 0.9, facecolor=color, edgecolor=NAVY, lw=1.6))
+            ax.text(1.45 * i + 0.725, y + 0.45, "k", ha="center", va="center", fontsize=15, color=NAVY)
+        ax.text(-0.2, y + 0.45, f"{count}k", ha="right", va="center", fontsize=16, color=TEAL)
+    ax.annotate("", xy=(4.38, 1.55), xytext=(7.22, 1.55), arrowprops=dict(arrowstyle="<->", color=GOLD, lw=1.8))
+    ax.text(5.8, 1.68, "2k = 16", ha="center", va="bottom", fontsize=15, color=GOLD)
+    ax.set_xlim(-1.0, 7.5)
+    ax.set_ylim(-0.2, 2.5)
+    _save(fig, "ratio_bars")
+
+
+def _table_graph() -> None:
+    fig, (left, ax) = plt.subplots(1, 2, figsize=(7.8, 3.7), gridspec_kw=dict(width_ratios=(1, 2)))
+    left.axis("off")
+    rows = (("x", "y"), ("2", "7"), ("5", "16"), ("8", "25"))
+    for i, row in enumerate(rows):
+        for j, cell in enumerate(row):
+            left.add_patch(plt.Rectangle((j, 3 - i), 1, 1, facecolor=LIGHT if i == 0 else "white", edgecolor=NAVY, lw=1.4))
+            left.text(j + 0.5, 3.5 - i, cell, ha="center", va="center", fontsize=15, color=NAVY)
+    left.set_xlim(-0.1, 2.1)
+    left.set_ylim(-0.7, 4.7)
+    ax.plot([0, 9], [1, 28], color=NAVY, lw=2)
+    ax.scatter([2, 5, 8], [7, 16, 25], s=60, color=TEAL, zorder=3)
+    ax.scatter([0], [1], s=60, facecolor="white", edgecolor=GOLD, lw=2.2, zorder=4, clip_on=False)
+    for x, y in ((2, 7), (5, 16), (8, 25)):
+        ax.annotate(f"({x}, {y})", (x, y), textcoords="offset points", xytext=(9, -14), fontsize=12, color=INK)
+    ax.annotate("1", (0, 1), textcoords="offset points", xytext=(10, -5), fontsize=13, color=GOLD)
+    ax.text(3.7, 20, "y = 3x + 1", ha="right", fontsize=14, color=NAVY)
+    ax.set_xlim(0, 9.8)
+    ax.set_ylim(0, 30)
+    ax.set_xticks(range(0, 10))
+    ax.set_xlabel("x")
+    ax.set_ylabel("y")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    fig.tight_layout()
+    _save(fig, "table_graph")
+
+
+def _mean_median() -> None:
+    fig, ax = _blank(7.6, 3.6)
+    for y, last, mean in ((2, 11, 7), (0, 31, 11)):
+        ax.plot([2, 32], [y, y], color=NAVY, lw=1.6)
+        for x, height in ((4, 0.2), (4, 0.5), (7, 0.2), (9, 0.2), (last, 0.2)):
+            ax.scatter([x], [y + height], s=95, color=NAVY, zorder=3)
+        for x in (4, 9, last):
+            if x != mean:
+                ax.text(x, y - 0.12, str(x), ha="center", va="top", fontsize=12, color=INK)
+        shift = 0.35 if mean == 7 else 0
+        ax.scatter([7 - shift], [y - 0.17], marker="^", s=130, color=TEAL, zorder=4)
+        ax.scatter([mean + shift], [y - 0.17], marker="^", s=130, color=GOLD, zorder=4)
+        ax.text(7, y - 0.36, "7", ha="center", va="top", fontsize=14, color=TEAL)
+        if mean != 7:
+            ax.text(mean, y - 0.36, str(mean), ha="center", va="top", fontsize=14, color=GOLD)
+    ax.text(11, 1.88, "11", ha="center", va="top", fontsize=12, color=INK)
+    ax.set_xlim(1.5, 32.5)
+    ax.set_ylim(-0.9, 2.8)
+    ax.set_aspect("auto")
+    _save(fig, "mean_median")
+
+
+def _two_way_table() -> None:
+    fig, ax = _blank(5.6, 3.6)
+    rows = (("", "✓", "✗", "Σ"), ("9-A", "18", "6", "24"), ("9-B", "12", "12", "24"), ("Σ", "30", "18", "48"))
+    for i, row in enumerate(rows):
+        for j, cell in enumerate(row):
+            fill = CREAM if j == 1 and i else LIGHT if not i or not j else "white"
+            ax.add_patch(plt.Rectangle((1.5 * j, 3 - i), 1.5, 1, facecolor=fill, edgecolor=NAVY, lw=1.2))
+            ax.text(1.5 * j + 0.75, 3.5 - i, cell, ha="center", va="center", fontsize=16, color=NAVY)
+    ax.add_patch(plt.Rectangle((1.5, 0), 1.5, 3, fill=False, edgecolor=GOLD, lw=3, zorder=4))
+    ax.set_xlim(-0.1, 6.1)
+    ax.set_ylim(-0.1, 4.1)
+    _save(fig, "two_way_table")
+
+
+def _margin_interval() -> None:
+    fig, ax = _blank(7.4, 2.3)
+    ax.annotate("", xy=(74, 0), xytext=(46, 0), arrowprops=dict(arrowstyle="<->", color=NAVY, lw=1.5))
+    ax.plot([58, 66], [0, 0], color=TEAL, lw=7, solid_capstyle="butt", zorder=2)
+    for x in (50, 58, 62, 66, 70):
+        inside = 58 <= x <= 66
+        ax.plot([x, x], [-0.12, 0.12], color=NAVY, lw=1.6, zorder=3)
+        ax.text(x, -0.22, f"{x}%", ha="center", va="top", fontsize=14, color=TEAL if inside else INK)
+    for x, end, label in ((60, 58, "−4"), (64, 66, "+4")):
+        ax.annotate("", xy=(end, 0.42), xytext=(62, 0.42), arrowprops=dict(arrowstyle="->", color=GOLD, lw=1.8))
+        ax.text(x, 0.5, label, ha="center", va="bottom", fontsize=14, color=GOLD)
+    ax.set_xlim(45, 75)
+    ax.set_ylim(-0.7, 1.0)
+    ax.set_aspect("auto")
+    _save(fig, "margin_interval")
+
+
 def make_figures() -> dict[str, Path]:
     _style()
     _number_line()
@@ -618,6 +713,11 @@ def make_figures() -> dict[str, Path]:
     _percent_bar()
     _percent_steps()
     _radical_square()
+    _ratio_bars()
+    _table_graph()
+    _mean_median()
+    _two_way_table()
+    _margin_interval()
     names = (
         "number_line",
         "line_slope",
@@ -641,6 +741,11 @@ def make_figures() -> dict[str, Path]:
         "percent_bar",
         "percent_steps",
         "radical_square",
+        "ratio_bars",
+        "table_graph",
+        "mean_median",
+        "two_way_table",
+        "margin_interval",
     )
     return {name: ASSET_DIR / f"{name}.png" for name in names}
 
