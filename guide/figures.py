@@ -533,6 +533,67 @@ def _system_lines() -> None:
     _save(fig, "system_lines")
 
 
+def _decimal_line() -> None:
+    fig, ax = _blank(7.4, 2.0)
+    ax.plot([0, 1], [0, 0], color=NAVY, lw=1.8)
+    points = ((0, "0", "0"), (0.125, "1/8", "0.125"), (0.25, "1/4", "0.25"), (0.375, "3/8", "0.375"))
+    points += ((0.5, "1/2", "0.5"), (0.75, "3/4", "0.75"), (1, "1", "1"))
+    for x, fraction, decimal in points:
+        ax.plot([x, x], [-0.05, 0.05], color=NAVY, lw=1.4)
+        ax.scatter([x], [0], s=40, color=TEAL, zorder=3)
+        ax.text(x, 0.12, fraction, ha="center", va="bottom", fontsize=14, color=TEAL)
+        ax.text(x, -0.12, decimal, ha="center", va="top", fontsize=12, color=NAVY)
+    ax.set_xlim(-0.06, 1.06)
+    ax.set_ylim(-0.4, 0.42)
+    ax.set_aspect("auto")
+    _save(fig, "decimal_line")
+
+
+def _percent_bar() -> None:
+    fig, ax = _blank(7.4, 2.3)
+    for i in range(4):
+        ax.add_patch(plt.Rectangle((i, 0), 1, 0.9, facecolor=CREAM if i == 3 else LIGHT, edgecolor=NAVY, lw=1.6))
+    for i in range(5):
+        ax.text(i, 1.02, f"{25 * i}%", ha="center", va="bottom", fontsize=13, color=TEAL)
+        ax.text(i, -0.12, f"${10 * i}", ha="center", va="top", fontsize=13, color=NAVY)
+    ax.text(1.5, 0.45, "$30", ha="center", va="center", fontsize=16, color=NAVY)
+    ax.text(3.5, 0.45, "−$10", ha="center", va="center", fontsize=16, color=GOLD)
+    ax.set_xlim(-0.3, 4.3)
+    ax.set_ylim(-0.6, 1.5)
+    _save(fig, "percent_bar")
+
+
+def _percent_steps() -> None:
+    fig, ax = _blank(6.2, 3.6)
+    for x, height, color in ((0, 100, LIGHT), (2, 120, CREAM), (4, 96, LIGHT)):
+        ax.add_patch(plt.Rectangle((x, 0), 1.1, height, facecolor=color, edgecolor=NAVY, lw=1.8))
+        ax.text(x + 0.55, height / 2, str(height), ha="center", va="center", fontsize=17, color=NAVY)
+    for x, change, factor in ((1.55, "+20", "× 1.2"), (3.55, "−24", "× 0.8")):
+        ax.annotate("", xy=(x + 0.36, 60), xytext=(x - 0.36, 60), arrowprops=dict(arrowstyle="->", color=TEAL, lw=2))
+        ax.text(x, 67, factor, ha="center", va="bottom", fontsize=12, color=TEAL)
+        ax.text(x, 53, change, ha="center", va="top", fontsize=13, color=GOLD)
+    ax.plot([-0.2, 5.3], [0, 0], color=NAVY, lw=1.6)
+    ax.set_xlim(-0.3, 5.4)
+    ax.set_ylim(-6, 126)
+    ax.set_aspect("auto")
+    _save(fig, "percent_steps")
+
+
+def _radical_square() -> None:
+    fig, ax = _blank(4.4, 4.2)
+    for i in range(3):
+        for j in range(3):
+            ax.add_patch(plt.Rectangle((i, j), 1, 1, facecolor=LIGHT if (i + j) % 2 else "white", edgecolor=NAVY, lw=1.4))
+            ax.text(i + 0.5, j + 0.5, "2", ha="center", va="center", fontsize=17, color=NAVY)
+        ax.text(i + 0.5, -0.12, "√2", ha="center", va="top", fontsize=15, color=TEAL)
+        ax.text(-0.12, i + 0.5, "√2", ha="right", va="center", fontsize=15, color=TEAL)
+    ax.text(1.5, 3.12, "√18 = 3√2", ha="center", va="bottom", fontsize=16, color=NAVY)
+    ax.set_xlim(-0.6, 3.3)
+    ax.set_ylim(-0.6, 3.6)
+    ax.set_aspect("equal")
+    _save(fig, "radical_square")
+
+
 def make_figures() -> dict[str, Path]:
     _style()
     _number_line()
@@ -553,6 +614,10 @@ def make_figures() -> dict[str, Path]:
     _fraction_bar()
     _inequality_lines()
     _system_lines()
+    _decimal_line()
+    _percent_bar()
+    _percent_steps()
+    _radical_square()
     names = (
         "number_line",
         "line_slope",
@@ -572,6 +637,10 @@ def make_figures() -> dict[str, Path]:
         "fraction_bar",
         "inequality_lines",
         "system_lines",
+        "decimal_line",
+        "percent_bar",
+        "percent_steps",
+        "radical_square",
     )
     return {name: ASSET_DIR / f"{name}.png" for name in names}
 

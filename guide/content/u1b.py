@@ -401,12 +401,12 @@ L18 = Lesson(
     prereq_uz="O'quvchilar 2³ degani 2 × 2 × 2 ekanini biladi va 1/8 kabi kasrni qisqartira oladi.",
     teacher_en=(
         "Expand 2³ × 2² as five factors of 2 before you write the rule. The rule is a summary of counting, not a spell. Then show one negative exponent as a reciprocal so it does not look like a sign change.",
-        "SAY: Darajalarni ko'paytirganda ko'rsatkichlar qo'shiladi, asoslar emas. 2³ × 2² — bu 4³ emas. Manfiy daraja sonni manfiy qilmaydi. U kasrning suratiga tushiradi.",
+        "SAY: Darajalarni ko'paytirganda ko'rsatkichlar qo'shiladi, asoslar emas. 2³ × 2² — bu 4³ emas. Manfiy daraja sonni manfiy qilmaydi. U darajani kasrning maxrajiga tushiradi.",
         "Keep the base the same in every first example. Different bases, such as 2³ × 3², do not combine.",
     ),
     teacher_uz=(
         "Qoidani yozishdan oldin 2³ × 2² ni beshta 2 ko'paytmasi qilib yoying. Qoida — sanashning qisqartmasi, afsun emas. So'ng bitta manfiy darajani teskari kasr qilib ko'rsating, u ishora almashtirishdek ko'rinmasin.",
-        "SAY: Darajalarni ko'paytirganda ko'rsatkichlar qo'shiladi, asoslar emas. 2³ × 2² — bu 4³ emas. Manfiy daraja sonni manfiy qilmaydi. U kasrning suratiga tushiradi.",
+        "SAY: Darajalarni ko'paytirganda ko'rsatkichlar qo'shiladi, asoslar emas. 2³ × 2² — bu 4³ emas. Manfiy daraja sonni manfiy qilmaydi. U darajani kasrning maxrajiga tushiradi.",
         "Birinchi misollarda asosni bir xil saqlang. 2³ × 3² kabi turli asoslar qo'shilmaydi.",
     ),
     explain_en=(
@@ -426,8 +426,8 @@ L18 = Lesson(
         "F: (a^m)^n = a^(mn)",
         "F: a^0 = 1, a ≠ 0 bo'lganda,    va    a^(−n) = 1/a^n",
         "Demak 2³ × 2² = 2⁵ = 32, chunki uchta ko'paytuvchi va yana ikkitasi bor. (3²)³ / 3⁴ = 3⁶ / 3⁴ = 3² = 9. Darajaning darajasi ko'rsatkichlarni ko'paytiradi. Qo'shmaydi. 4⁰ = 1, nol emas. Nol daraja degani ko'paytuvchilarning hammasi qisqargan va 1 qolgan. 2⁻³ = 1/2³ = 1/8. Manfiy daraja javobni manfiy qilmaydi. U asosni maxrajga tushiradi.",
-        "SAT bitta daraja yoki qiymat so'raydi. Tuzoqlar — asoslarni qo'shish (2³ × 2² = 4⁵), asoslarni ko'paytirish va 2⁻³ ni −8 deb o'qish. Asoslar turlicha bo'lsa, to'xtang. 2³ × 3² = 8 × 9 = 72, va bitta asosli qisqa yo'l yo'q. Kasr shu yerga qaytadi: manfiy daraja — teskari kasr, sinf uni allaqachon hisoblaydi.",
-        "Foydali tekshiruv — katta misolda qisqa yo'lga ishonishdan oldin bitta kichik holatni yoyish. 10³ / 10¹ = 1000/10 = 100 = 10², bu ko'rsatkichlarni ayirishga mos. Rasm turg'un bo'lsa, qisqa yo'l xavfsiz.",
+        "SAT bitta daraja yoki qiymat so'raydi. Tuzoqlar — asoslarni qo'shish (2³ × 2² = 4⁵), asoslarni ko'paytirish va 2⁻³ ni −8 deb o'qish. Asoslar turlicha bo'lsa, to'xtang. 2³ × 3² = 8 × 9 = 72, va bitta asosli qisqa yo'l yo'q. Manfiy daraja — teskari kasr, uni hisoblash sizga tanish.",
+        "Foydali tekshiruv — katta misolda qisqa yo'lga ishonishdan oldin bitta kichik holatni yoyish. 10³ / 10¹ = 1000/10 = 100 = 10², bu ko'rsatkichlarni ayirishga mos. Kichik misolda qoida to'g'ri chiqsa, kattasida ham ishlating.",
     ),
     examples=(
         Example(
@@ -443,6 +443,19 @@ L18 = Lesson(
             checks=value("2**3 * 2**2", "32"),
         ),
         Example(
+            kind="foundation",
+            prompt_en="Simplify (3x²)³ / (9x⁴).",
+            prompt_uz="(3x²)³ / (9x⁴) ifodasini soddalashtiring.",
+            steps=(
+                ("The power 3 works on every factor in the bracket: (3x²)³ = 3³ × x⁶ = 27x⁶.", "3-daraja qavs ichidagi har bir ko'paytuvchiga tegishli: (3x²)³ = 3³ × x⁶ = 27x⁶."),
+                ("Divide the numbers: 27/9 = 3.", "Avval sonlarni bo'ling: 27/9 = 3."),
+                ("Subtract the exponents of x: x⁶ / x⁴ = x². The result is 3x².", "x ning ko'rsatkichlarini ayiring: x⁶ / x⁴ = x². Natija 3x²."),
+                ("Test with x = 1: 27/9 = 3 and 3 × 1 = 3.", "x = 1 bilan tekshiring: 27/9 = 3 va 3 × 1 = 3."),
+            ),
+            answer="3x²",
+            checks=eq("(3*x**2)**3/(9*x**4)", "3*x**2", "3x²"),
+        ),
+        Example(
             kind="sat",
             prompt_en="What is the value of (3²)³ / 3⁴?",
             prompt_uz="(3²)³ / 3⁴ ifodaning qiymati nechaga teng?",
@@ -456,10 +469,48 @@ L18 = Lesson(
             steps=(
                 ("A power of a power multiplies the exponents: (3²)³ = 3⁶.", "Darajaning darajasi ko'rsatkichlarni ko'paytiradi: (3²)³ = 3⁶."),
                 ("Dividing powers subtracts exponents: 3⁶ / 3⁴ = 3^(6−4) = 3².", "Darajalarni bo'lish ko'rsatkichlarni ayiradi: 3⁶ / 3⁴ = 3^(6-4) = 3²."),
-                ("3² = 9. A subtracts 2 − something and lands on 3¹. C is 3³, from adding 2 + something. D is 3⁴, the denominator left behind.", "3² = 9. A 2 ni ayirib 3¹ ga tushadi. C — 3³, qayerdandir qo'shishdan. D — 3⁴, maxrajning o'zi qolib ketgan."),
+                ("3² = 9. A adds the exponents: 3⁵ / 3⁴ = 3. C is 3³, with one factor too many. D is 3⁴, the denominator left behind.", "3² = 9. A ko'rsatkichlarni qo'shadi: 3⁵ / 3⁴ = 3. C — 3³, bitta ortiqcha ko'paytuvchi qolgan. D — 3⁴, maxrajning o'zi qolib ketgan."),
             ),
             answer="B. 9",
             checks=value("(3**2)**3 / 3**4", "9"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="If 8ˣ = 4⁶, what is the value of x?",
+            prompt_uz="Agar 8ˣ = 4⁶ bo'lsa, x ning qiymati necha?",
+            choices=(
+                ("A", "3", "3"),
+                ("B", "4", "4"),
+                ("C", "6", "6"),
+                ("D", "12", "12"),
+            ),
+            steps=(
+                ("The bases are different, but both are powers of 2: 8 = 2³ and 4 = 2².", "Asoslar har xil, lekin ikkalasi ham 2 ning darajasi: 8 = 2³ va 4 = 2²."),
+                ("Rewrite both sides. The left side is 2 to the power 3x, and the right side is 2¹².", "Ikki tomonni qayta yozing. Chap tomon 2 ning 3x-darajasi, o'ng tomon 2¹²."),
+                ("Equal bases mean equal exponents: 3x = 12, so x = 4. Check: 8⁴ = 4096 and 4⁶ = 4096.", "Asoslar teng bo'lsa, ko'rsatkichlar ham teng: 3x = 12, demak x = 4. Tekshiruv: 8⁴ = 4096 va 4⁶ = 4096."),
+                ("A halves the 6 because 8 is twice 4. C copies the exponent 6. D stops at 12, which is 3x.", "A 8 soni 4 dan ikki baravar katta deb 6 ni 2 ga bo'ladi. C 6 ni ko'chirib qo'yadi. D 12 da to'xtaydi, bu 3x ning qiymati."),
+            ),
+            answer="B. 4",
+            checks=solve("3*x-2*6", "4"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="If 2ˣ = 7, what is the value of 2ˣ × 2³?",
+            prompt_uz="Agar 2ˣ = 7 bo'lsa, 2ˣ × 2³ ning qiymati necha?",
+            choices=(
+                ("A", "10", "10"),
+                ("B", "21", "21"),
+                ("C", "56", "56"),
+                ("D", "343", "343"),
+            ),
+            steps=(
+                ("You do not need x. The question already gives the whole value of 2ˣ.", "x ni topish shart emas. 2ˣ ning butun qiymati savolda berilgan."),
+                ("Put 7 in its place: 2ˣ × 2³ = 7 × 8.", "Uning o'rniga 7 ni qo'ying: 2ˣ × 2³ = 7 × 8."),
+                ("7 × 8 = 56. The SAT may also write the same product as one power with exponent x + 3.", "7 × 8 = 56. SAT shu ko'paytmani ko'rsatkichi x + 3 bo'lgan bitta daraja qilib ham yozishi mumkin."),
+                ("A adds 7 + 3. B multiplies 7 by 3 instead of 2³. D raises 7 to the power 3.", "A 7 + 3 ni qo'shadi. B 7 ni 2³ ga emas, 3 ga ko'paytiradi. D 7 ni 3-darajaga oshiradi."),
+            ),
+            answer="C. 56",
+            checks=value("7*2**3", "56"),
         ),
     ),
     mistakes=(
@@ -552,6 +603,10 @@ L19 = Lesson(
         "Ildizlarni faqat ildiz osti bir xil bo'lgandan keyin qo'shasiz. √50 + √8 = √(25 × 2) + √(4 × 2) = 5√2 + 2√2 = 7√2. Bu 5x + 2x = 7x bilan bir xil amal. √2 — umumiy o'xshash had. √50 + √8 bu √58 emas, xuddi 5x + 2y hech narsaning 7 tasi bo'lmaganidek.",
         "Belgining o'zi bitta qiymat qaytaradi, manfiy bo'lmaganini. Keyinroq x² = 49 tenglamaning ikki yechimi bor, 7 va −7, chunki ikkalasining kvadrati ham 49. O'sha ikki javobni oddiy √49 ga olib kirmang. Ko'p tanlovda chalg'ituvchi variant ko'pincha soddalashtirilmagan ildiz, ildiz ostidagi sonlarning yig'indisi yoki manfiy son bo'ladi.",
     ),
+    figure="radical_square",
+    figure_caption_en="A square of area 18 is made of 9 small squares of area 2. Its side is 3 small sides: √18 = 3√2.",
+    figure_caption_uz="Yuzi 18 bo'lgan kvadrat yuzi 2 bo'lgan 9 ta kichik kvadratdan iborat. Tomoni 3 ta kichik tomonga teng: √18 = 3√2.",
+    figure_width_cm=8.5,
     examples=(
         Example(
             kind="foundation",
@@ -564,6 +619,19 @@ L19 = Lesson(
             ),
             answer="11",
             checks=value("sqrt(49)+sqrt(16)", "11"),
+        ),
+        Example(
+            kind="foundation",
+            prompt_en="Simplify 3√20 − √45.",
+            prompt_uz="3√20 − √45 ifodasini soddalashtiring.",
+            steps=(
+                ("Take the square factor out of the first root: 3√20 = 3 × √(4 × 5) = 3 × 2√5 = 6√5.", "Birinchi ildizdan kvadrat ko'paytuvchini chiqaring: 3√20 = 3 × √(4 × 5) = 3 × 2√5 = 6√5."),
+                ("Do the same with the second: √45 = √(9 × 5) = 3√5.", "Ikkinchisi bilan ham shunday qiling: √45 = √(9 × 5) = 3√5."),
+                ("Now the roots match, so subtract the numbers in front: 6√5 − 3√5 = 3√5.", "Endi ildizlar bir xil, oldidagi sonlarni ayiring: 6√5 − 3√5 = 3√5."),
+                ("The 3 in front of √20 is multiplied by the 2 that comes out. It is not added to it.", "√20 oldidagi 3 ildizdan chiqqan 2 ga ko'paytiriladi, unga qo'shilmaydi."),
+            ),
+            answer="3√5",
+            checks=eq("3*sqrt(20)-sqrt(45)", "3*sqrt(5)", "3√5"),
         ),
         Example(
             kind="sat",
@@ -579,10 +647,48 @@ L19 = Lesson(
             steps=(
                 ("Factor out squares: √50 = √(25 × 2) = 5√2, and √8 = √(4 × 2) = 2√2.", "Kvadratlarni chiqaring: √50 = √(25 × 2) = 5√2 va √8 = √(4 × 2) = 2√2."),
                 ("The radicand is now the same, so add the coefficients: 5√2 + 2√2 = 7√2.", "Ildiz osti endi bir xil, demak oldidagi sonlarni qo'shing: 5√2 + 2√2 = 7√2."),
-                ("A adds under the root. C adds the numbers that were under the root before simplifying, 5 + something wrong, or 50 and 8's roots added as 5√2 + 5√2. D multiplies 50 × 8.", "A ildiz ostida qo'shadi. C soddalashtirishdan oldingi sonlarni qo'shadi. D 50 × 8 ni ko'paytiradi."),
+                ("A adds under the root. C multiplies 5 and 2 instead of adding them. D multiplies 50 × 8.", "A ildiz ostida qo'shadi. C 5 va 2 ni qo'shish o'rniga ko'paytiradi. D 50 × 8 ni ko'paytiradi."),
             ),
             answer="B. 7√2",
             checks=eq("sqrt(50)+sqrt(8)", "7*sqrt(2)", "7√2"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="A square has an area of 72 square units. What is the length of its side?",
+            prompt_uz="Kvadratning yuzi 72 kvadrat birlik. Uning tomoni necha birlik?",
+            choices=(
+                ("A", "6√2", "6√2"),
+                ("B", "18", "18"),
+                ("C", "36", "36"),
+                ("D", "36√2", "36√2"),
+            ),
+            steps=(
+                ("The area is the side times itself, so the side is √72.", "Yuza tomonning kvadratiga teng, demak tomon √72 ga teng."),
+                ("The largest square factor of 72 is 36: √72 = √(36 × 2) = 6√2.", "72 ning eng katta kvadrat ko'paytuvchisi 36: √72 = √(36 × 2) = 6√2."),
+                ("Another way, in two steps: √72 = √(9 × 8) = 3√8 = 3 × 2√2 = 6√2.", "Boshqa usul, ikki qadamda: √72 = √(9 × 8) = 3√8 = 3 × 2√2 = 6√2."),
+                ("B divides 72 by 4, as if 72 were the perimeter. C halves 72. D takes out 36 without its root.", "B 72 ni perimetr deb o'ylab, 4 ga bo'ladi. C 72 ning yarmini oladi. D 36 ni ildizini olmasdan chiqaradi."),
+            ),
+            answer="A. 6√2",
+            checks=eq("sqrt(72)", "6*sqrt(2)", "6√2"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="What is the value of (√10 + √6)(√10 − √6)?",
+            prompt_uz="(√10 + √6)(√10 − √6) ifodaning qiymati nechaga teng?",
+            choices=(
+                ("A", "2", "2"),
+                ("B", "4", "4"),
+                ("C", "16", "16"),
+                ("D", "4√15", "4√15"),
+            ),
+            steps=(
+                ("Multiply every term: √10 × √10 = 10, −√10 × √6 = −√60, +√6 × √10 = +√60, −√6 × √6 = −6.", "Har bir hadni ko'paytiring: √10 × √10 = 10, −√10 × √6 = −√60, +√6 × √10 = +√60, −√6 × √6 = −6."),
+                ("The two middle terms cancel: 10 − √60 + √60 − 6 = 4.", "O'rtadagi ikki had yo'qoladi: 10 − √60 + √60 − 6 = 4."),
+                ("This always happens with a sum times a difference: (√a + √b)(√a − √b) = a − b.", "Yig'indi bilan ayirma ko'paytirilsa, doim shunday bo'ladi: (√a + √b)(√a − √b) = a − b."),
+                ("A takes the root of 4. C adds 10 and 6. D is 2√60, the middle terms without their opposite signs.", "A 4 ning ildizini oladi. C 10 va 6 ni qo'shadi. D — 2√60, ya'ni o'rta hadlar bir xil ishora bilan olingan."),
+            ),
+            answer="B. 4",
+            checks=value("(sqrt(10)+sqrt(6))*(sqrt(10)-sqrt(6))", "4"),
         ),
     ),
     mistakes=(
@@ -670,10 +776,10 @@ L110 = Lesson(
         "The SAT asks for a conversion inside a rate, or for a number written in scientific notation, or for the result of multiplying two such numbers. A reference sheet will not do this arithmetic. The trap is moving the decimal the right number of places in the wrong direction, which swaps 10³ with 10⁻³ and makes a tiny number huge.",
     ),
     explain_uz=(
-        "Birlikni aylantirish — 1 ga teng kasrga ko'paytirish. 2.5 soat × (60 daqiqa / 1 soat) = 150 daqiqa. Soat qisqaradi. 350 santimetr × (1 metr / 100 santimetr) = 3.5 metr. Kasrni shunday tanlangki, yo'qotmoqchi bo'lgan birlik maxrajda tursin. Hisob — sinf allaqachon biladigan kasr ko'paytmasi. Yangi mahorat — o'sha 1 ni nomlash.",
+        "Birlikni aylantirish — 1 ga teng kasrga ko'paytirish. 2.5 soat × (60 daqiqa / 1 soat) = 150 daqiqa. Soat qisqaradi. 350 santimetr × (1 metr / 100 santimetr) = 3.5 metr. Kasrni shunday tanlangki, yo'qotmoqchi bo'lgan birlik maxrajda tursin. Hisobning o'zi — oddiy kasr ko'paytirish. Yangi narsa — 1 ga teng kasrni to'g'ri tanlash.",
         "Ilmiy yozuv sonni 1 dan 10 gacha (10 ning o'zi kirmaydi) bo'lgan koeffitsientning 10 darajasiga ko'paytmasi qilib yozadi. 32,000 = 3.2 × 10⁴. 4,500 = 4.5 × 10³. 0.00045 = 4.5 × 10⁻⁴. Nuqta necha o'rin siljishini sanang. Chapga siljish musbat daraja beradi. Kichik sonni 1 va 10 orasidagi songa o'xshatish uchun o'ngga siljish manfiy daraja beradi.",
         "F: (a × 10^m) × (b × 10^n) = (a×b) × 10^(m+n)",
-        "Ilmiy yozuvda ko'paytirganda koeffitsientlarni ko'paytiring va darajalarni qo'shing. (3 × 10⁴) × (2 × 10³) = 6 × 10⁷. Koeffitsiyentlar ko'paytmasi 10 yoki undan katta bo'lsa, bir o'rin suring. 3 × 2 = 6 o'z joyida qoladi. Vergul hali ham o'nli belgi emas. 3,500 bu 3.5 × 10³, va u 3.5 emas.",
+        "Ilmiy yozuvda ko'paytirganda koeffitsientlarni ko'paytiring va darajalarni qo'shing. (3 × 10⁴) × (2 × 10³) = 6 × 10⁷. Koeffitsientlar ko'paytmasi 10 yoki undan katta bo'lsa, bir o'rin suring. 3 × 2 = 6 o'z joyida qoladi. Vergul hali ham o'nli belgi emas. 3,500 bu 3.5 × 10³, va u 3.5 emas.",
         "SAT tezlik ichidagi aylantirishni, ilmiy yozuvdagi sonni yoki ikki shunday sonning ko'paytmasini so'raydi. Formula varaqasi bu hisobni qilmaydi. Tuzoq — nuqtani to'g'ri sondagi o'rin, lekin noto'g'ri tomonga surish. Bu 10³ ni 10⁻³ bilan almashtiradi va mayda sonni ulkan qiladi.",
     ),
     examples=(
@@ -689,6 +795,19 @@ L110 = Lesson(
             ),
             answer="32000",
             checks=value("(32/10)*10**4", "32000"),
+        ),
+        Example(
+            kind="foundation",
+            prompt_en="Write 0.00062 in scientific notation.",
+            prompt_uz="0.00062 sonini ilmiy yozuvda yozing.",
+            steps=(
+                ("Move the point until one nonzero digit stands before it: 6.2.", "Nuqta oldida noldan farqli bitta raqam qolguncha uni suring: 6.2."),
+                ("The point moved 4 places to the right: 0.00062 → 6.2.", "Nuqta 4 o'rin o'ngga siljidi: 0.00062 → 6.2."),
+                ("The number is less than 1, so the exponent is negative: 6.2 × 10⁻⁴.", "Son 1 dan kichik, demak daraja manfiy: 6.2 × 10⁻⁴."),
+                ("Check: 6.2 ÷ 10,000 = 0.00062.", "Teskari amal bilan tekshiring: 6.2 ÷ 10,000 = 0.00062."),
+            ),
+            answer="6.2 × 10⁻⁴",
+            checks=eq("(62/10)*10**(-4)", "62/100000", "6.2 × 10⁻⁴"),
         ),
         Example(
             kind="sat",
@@ -709,6 +828,44 @@ L110 = Lesson(
             answer="B. 4.5 × 10³",
             checks=eq("4500", "(45/10)*10**3", "4.5 × 10³"),
         ),
+        Example(
+            kind="sat",
+            prompt_en="A car travels at 90 kilometers per hour. What is its speed in meters per second?",
+            prompt_uz="Avtomobil soatiga 90 kilometr tezlikda yuradi. Uning tezligi sekundiga necha metr?",
+            choices=(
+                ("A", "1.5", "1.5"),
+                ("B", "25", "25"),
+                ("C", "324", "324"),
+                ("D", "1500", "1500"),
+            ),
+            steps=(
+                ("Change the kilometers: 90 km = 90,000 meters.", "Kilometrni metrga aylantiring: 90 km = 90,000 metr."),
+                ("Change the hour: 1 hour = 60 × 60 = 3,600 seconds.", "Soatni sekundga aylantiring: 1 soat = 60 × 60 = 3,600 sekund."),
+                ("Divide: 90,000/3,600 = 25 meters per second.", "Metrni sekundga bo'ling: 90,000/3,600 = 25, ya'ni sekundiga 25 metr."),
+                ("A divides 90 by 60. C multiplies by 3.6 instead of dividing. D divides 90,000 by 60, which is meters per minute.", "A 90 ni 60 ga bo'ladi. C 3.6 ga bo'lish o'rniga ko'paytiradi. D 90,000 ni 60 ga bo'ladi, bu minutiga metr."),
+            ),
+            answer="B. 25",
+            checks=value("90*1000/3600", "25"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="Light travels about 3 × 10⁸ meters per second. About how many seconds does light need to travel 4.5 × 10¹¹ meters?",
+            prompt_uz="Yorug'lik sekundiga taxminan 3 × 10⁸ metr yo'l bosadi. 4.5 × 10¹¹ metr yo'lni u taxminan necha sekundda bosib o'tadi?",
+            choices=(
+                ("A", "1.5 × 10⁻³", "1.5 × 10⁻³"),
+                ("B", "1.5 × 10³", "1.5 × 10³"),
+                ("C", "1.5 × 10¹⁹", "1.5 × 10¹⁹"),
+                ("D", "1.35 × 10²⁰", "1.35 × 10²⁰"),
+            ),
+            steps=(
+                ("Time is distance divided by speed: (4.5 × 10¹¹)/(3 × 10⁸).", "Vaqt — masofaning tezlikka nisbati: (4.5 × 10¹¹)/(3 × 10⁸)."),
+                ("Divide the coefficients: 4.5/3 = 1.5.", "Avval koeffitsientlarni bo'ling: 4.5/3 = 1.5."),
+                ("Subtract the exponents: 11 − 8 = 3. The time is 1.5 × 10³ seconds, that is 1,500 seconds.", "Ko'rsatkichlarni ayiring: 11 − 8 = 3. Vaqt 1.5 × 10³ sekund, ya'ni 1,500 sekund."),
+                ("A subtracts in the wrong order, 8 − 11. C adds the exponents. D multiplies distance by speed.", "A teskari tartibda ayiradi: 8 − 11. C ko'rsatkichlarni qo'shadi. D masofani tezlikka ko'paytiradi."),
+            ),
+            answer="B. 1.5 × 10³",
+            checks=eq("(45/10)*10**11/(3*10**8)", "1500", "1.5 × 10³"),
+        ),
     ),
     mistakes=(
         Mistake(
@@ -721,7 +878,7 @@ L110 = Lesson(
         ),
         Mistake(
             en="Adding exponents and also adding coefficients. (3 × 10⁴) × (2 × 10³) is 6 × 10⁷, not 5 × 10⁷ and not 6 × 10¹². Coefficients multiply. Exponents add.",
-            uz="Darajalarni ham, koeffitsientlarni ham qo'shish. (3 × 10⁴) × (2 × 10³) bu 6 × 10⁷, 5 × 10⁷ emas va 6 × 10¹² ham emas. Koeffitsiyentlar ko'payadi. Darajalar qo'shiladi.",
+            uz="Darajalarni ham, koeffitsientlarni ham qo'shish. (3 × 10⁴) × (2 × 10³) bu 6 × 10⁷, 5 × 10⁷ emas va 6 × 10¹² ham emas. Koeffitsientlar ko'payadi. Darajalar qo'shiladi.",
         ),
     ),
     practice=(
@@ -762,7 +919,7 @@ L110 = Lesson(
             prompt_uz="(3 × 10⁴) × (2 × 10³) ni ko'paytiring va ko'paytmani ilmiy yozuvda yozing.",
             answer="6 × 10^7",
             solution_en="Multiply the coefficients, 3 × 2 = 6, and add the exponents, 4 + 3 = 7. The product is 6 × 10⁷.",
-            solution_uz="Koeffitsiyentlarni ko'paytiring, 3 × 2 = 6, va darajalarni qo'shing, 4 + 3 = 7. Ko'paytma 6 × 10⁷.",
+            solution_uz="Koeffitsientlarni ko'paytiring, 3 × 2 = 6, va darajalarni qo'shing, 4 + 3 = 7. Ko'paytma 6 × 10⁷.",
             checks=eq("(3*10**4)*(2*10**3)", "6*10**7", "6 × 10^7"),
         ),
     ),

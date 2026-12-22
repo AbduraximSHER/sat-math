@@ -918,7 +918,7 @@
             },
             {
               "type": "say",
-              "text": "Ask out loud: distance from what to what? If the student cannot name both endpoints, they are not ready to compute."
+              "text": "Ask out loud: distance from what to what? If the student cannot name both endpoints, it is too early to compute."
             }
           ],
           "teacherUz": [
@@ -961,12 +961,20 @@
               "text": "A fraction still lives on this line. −1/2 is halfway between −1 and 0. The class already added a negative fraction; the new picture is why −4/10 + 3/10 landed at −1/10, closer to zero but still on the left. The SAT uses this in two quiet ways: a distance on a number line, and an expression such as |x − 2| that measures how far x is from 2. If a choice is negative and the question asked for a distance or an absolute value, that choice is finished before you compute."
             },
             {
-              "type": "p",
-              "text": "Absolute value is distance, not 'drop the minus.' |a − b| and |b − a| are the same number; the order inside only changes the sign of the expression before the bars swallow it."
+              "type": "formula",
+              "text": "a − (−b) = a + b,   a + (−b) = a − b"
             },
             {
               "type": "p",
-              "text": "On a number-line stem, mark both points first. The length of the segment is the absolute value; the direction is not."
+              "text": "Clean the double signs before you compute. After that only additions and subtractions are left, and you go from left to right."
+            },
+            {
+              "type": "p",
+              "text": "Read |x − 3| = 5 as 'x is 5 away from 3'. That gives two answers, 3 + 5 and 3 − 5. The equation |x + 4| = 3 is the same idea, because x + 4 = x − (−4): the center is −4."
+            },
+            {
+              "type": "p",
+              "text": "In a story, up, gain and deposit are plus; down, loss and withdrawal are minus. Write the whole story as one expression and then compute."
             }
           ],
           "explainUz": [
@@ -984,19 +992,27 @@
             },
             {
               "type": "p",
-              "text": "Modul o'sha masofa, shuning uchun u manfiy bo'lmaydi. |−3| = 3, |3| = 3 va |0| = 0. Chiziqlar 'yoqmagan minusni o'chir' degani emas. Ular 'noldan qanchalik uzoq' degani. Ikki son orasidagi masofa ular ayirmasining moduli, ichidagi tartib esa muhim emas: |3 − (−4)| va |(−4) − 3| ikkalasi ham 7."
+              "text": "Modul o'sha masofa, shuning uchun u manfiy bo'lmaydi. |−3| = 3, |3| = 3 va |0| = 0. Modul belgisi 'minusni o'chir' degani emas. U 'noldan qancha uzoqda' degani. Ikki son orasidagi masofa ular ayirmasining moduli, ichidagi tartib esa muhim emas: |3 − (−4)| va |(−4) − 3| ikkalasi ham 7."
             },
             {
               "type": "p",
-              "text": "Kasr ham shu o'qda yashaydi. −1/2 soni −1 va 0 ning o'rtasida. Sinf manfiy kasrni qo'shgan; yangi rasm — nima uchun −4/10 + 3/10 javobi −1/10 chiqqanini, nolga yaqinroq, lekin hali chapda. SAT buni ikki tinch joyda ishlatadi: son o'qidagi masofa va |x − 2| kabi ifoda, ya'ni x 2 dan qanchalik uzoq. Agar savol masofa yoki modul so'rasa va variant manfiy bo'lsa, u variant hisobdan oldin yiqiladi."
+              "text": "Kasrlar ham shu o'qda joylashadi. −1/2 soni −1 va 0 ning o'rtasida. Son o'qi −4/10 + 3/10 nega −1/10 ekanini ham ko'rsatadi: nuqta nolga yaqinlashadi, lekin hali uning chap tomonida. SAT buni ikki xil savolda ishlatadi: son o'qidagi masofa va |x − 2| kabi ifoda, ya'ni x 2 dan qanchalik uzoq. Agar savol masofa yoki modul so'rasa va variant manfiy bo'lsa, u variantni hisoblamasdan ham tashlab yuborish mumkin."
+            },
+            {
+              "type": "formula",
+              "text": "a − (−b) = a + b,   a + (−b) = a − b"
             },
             {
               "type": "p",
-              "text": "Modul — masofa, 'minusni tashlash' emas. |a − b| va |b − a| bir xil son; ayirish tartibi faqat modul ichidagi ifodaning ishorasini o'zgartiradi, modul esa ishorani olib tashlaydi."
+              "text": "Hisoblashdan oldin qo'sh ishoralarni soddalashtiring. Shundan keyin faqat qo'shish va ayirish qoladi, ularni chapdan o'ngga bajarasiz."
             },
             {
               "type": "p",
-              "text": "Son o'qi savolida avval ikkala nuqtani belgilang. Kesma uzunligi — modul; yo'nalish emas."
+              "text": "|x − 3| = 5 ni 'x soni 3 dan 5 birlik uzoqda' deb o'qing. Bundan ikki javob chiqadi: 3 + 5 va 3 − 5. |x + 4| = 3 ham shunday, chunki x + 4 = x − (−4): markaz −4 da."
+            },
+            {
+              "type": "p",
+              "text": "Matnli masalada ko'tarilish va kirim — plyus, pasayish va chiqim — minus. Butun masalani bitta ifoda qilib yozing, keyin hisoblang."
             }
           ],
           "examples": [
@@ -1021,6 +1037,28 @@
                 }
               ],
               "answer": "4"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Evaluate −7 − (−4) + (−5).",
+              "promptUz": "−7 − (−4) + (−5) ifodaning qiymatini toping.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Rewrite the double signs first: −(−4) becomes +4 and +(−5) becomes −5. The expression is −7 + 4 − 5.",
+                  "uz": "Avval qo'sh ishoralarni soddalashtiring: −(−4) o'rniga +4, +(−5) o'rniga −5. Ifoda: −7 + 4 − 5."
+                },
+                {
+                  "en": "Move on the number line from left to right: −7 + 4 = −3.",
+                  "uz": "Son o'qida chapdan o'ngga hisoblang: −7 + 4 = −3."
+                },
+                {
+                  "en": "Then go 5 more to the left: −3 − 5 = −8.",
+                  "uz": "Keyin yana 5 birlik chapga: −3 − 5 = −8."
+                }
+              ],
+              "answer": "−8"
             },
             {
               "kind": "sat",
@@ -1064,6 +1102,100 @@
                 }
               ],
               "answer": "B. 7"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "The equation |x − 3| = 5 has two solutions. What is the smaller one?",
+              "promptUz": "|x − 3| = 5 tenglamasining ikki yechimi bor. Ularning kichigi necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "−8",
+                  "uz": "−8"
+                },
+                {
+                  "letter": "B",
+                  "en": "−2",
+                  "uz": "−2"
+                },
+                {
+                  "letter": "C",
+                  "en": "2",
+                  "uz": "2"
+                },
+                {
+                  "letter": "D",
+                  "en": "8",
+                  "uz": "8"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Read it as a distance: x is 5 units away from 3.",
+                  "uz": "Buni masofa deb o'qing: x soni 3 dan 5 birlik uzoqda."
+                },
+                {
+                  "en": "Go 5 to the right and 5 to the left: 3 + 5 = 8 and 3 − 5 = −2.",
+                  "uz": "5 birlik o'ngga va 5 birlik chapga yuring: 3 + 5 = 8 va 3 − 5 = −2."
+                },
+                {
+                  "en": "The smaller one is −2. Check: |−2 − 3| = |−5| = 5.",
+                  "uz": "Kichigi −2. Tekshiruv: |−2 − 3| = |−5| = 5."
+                },
+                {
+                  "en": "A subtracts 3 instead of adding it: −5 − 3. C computes 5 − 3. D is the larger solution.",
+                  "uz": "A 3 ni qo'shish o'rniga ayiradi: −5 − 3. C 5 − 3 ni hisoblaydi. D — katta yechim."
+                }
+              ],
+              "answer": "B. −2"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "At dawn the temperature was −9°C. By noon it rose 14 degrees, and by night it fell 8 degrees. What was the temperature at night, in °C?",
+              "promptUz": "Tongda harorat −9°C edi. Tushgacha u 14 daraja ko'tarildi, kechgacha 8 daraja pasaydi. Kechasi harorat necha °C bo'ldi?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "−31",
+                  "uz": "−31"
+                },
+                {
+                  "letter": "B",
+                  "en": "−3",
+                  "uz": "−3"
+                },
+                {
+                  "letter": "C",
+                  "en": "3",
+                  "uz": "3"
+                },
+                {
+                  "letter": "D",
+                  "en": "15",
+                  "uz": "15"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Write the story as one expression: −9 + 14 − 8.",
+                  "uz": "Masalani bitta ifoda qilib yozing: −9 + 14 − 8."
+                },
+                {
+                  "en": "By noon: −9 + 14 = 5. It passed zero and stopped at 5.",
+                  "uz": "Tushda: −9 + 14 = 5. Harorat noldan o'tib, 5 ga yetdi."
+                },
+                {
+                  "en": "By night: 5 − 8 = −3, below zero again.",
+                  "uz": "Kechasi: 5 − 8 = −3, ya'ni yana noldan past."
+                },
+                {
+                  "en": "A subtracts the rise as well: −9 − 14 − 8. C loses the minus of the answer. D starts from 9 instead of −9.",
+                  "uz": "A ko'tarilishni ham ayiradi: −9 − 14 − 8. C javobning minusini yo'qotadi. D −9 o'rniga 9 dan boshlaydi."
+                }
+              ],
+              "answer": "B. −3"
             }
           ],
           "mistakes": [
@@ -1737,7 +1869,7 @@
             },
             {
               "type": "say",
-              "text": "Force one rewrite with parentheses inserted where the student claims the order lives. Wrong parentheses reveal the misconception."
+              "text": "Ask the student to add the brackets where they think the order is. A wrong bracket shows the wrong idea at once."
             }
           ],
           "teacherUz": [
@@ -1755,7 +1887,7 @@
             },
             {
               "type": "say",
-              "text": "O'quvchi tartib bor deb o'ylagan joyga qavs qo'yib qayta yozdiring. Noto'g'ri qavs xato g'oyani ochadi."
+              "text": "O'quvchi amallar tartibini qavslar bilan ko'rsatib yozsin. Noto'g'ri qo'yilgan qavs xato fikrni darrov ko'rsatadi."
             }
           ],
           "explainEn": [
@@ -1781,17 +1913,21 @@
             },
             {
               "type": "p",
-              "text": "Order of operations is a reading skill before it is a computing skill. Circle every grouping symbol, then every exponent, then decide whether multiplication and division run left to right."
+              "text": "Multiplication does not come before division. They have the same rank, so take them in the order they are written: 12 ÷ 4 × 3 = 9, not 1. Addition and subtraction work the same way."
             },
             {
               "type": "p",
-              "text": "A fraction bar is a grouping symbol for the whole numerator and the whole denominator. Do those stacks completely before you divide."
+              "text": "When you put a negative number in place of a letter, use brackets. (−3)² = 9, but −3² = −9, because without brackets the power works only on 3."
+            },
+            {
+              "type": "p",
+              "text": "Rewrite the whole expression after each step and change only one thing at a time. The lines get longer, but a lost sign is easy to find."
             }
           ],
           "explainUz": [
             {
               "type": "p",
-              "text": "Ifoda — retsept, va retseptning tartibi qalam kimda ekaniga bog'liq emas. Avval qavs va boshqa guruhlash belgilari. So'ng daraja. So'ng ko'paytirish va bo'lish birga, chapdan o'ngga. Qo'shish va ayirish birga, chapdan o'ngga, eng oxirida."
+              "text": "Ifodani kim hisoblasa ham, amallar tartibi bir xil. Avval qavs va boshqa guruhlash belgilari. So'ng daraja. So'ng ko'paytirish va bo'lish birga, chapdan o'ngga. Qo'shish va ayirish birga, chapdan o'ngga, eng oxirida."
             },
             {
               "type": "formula",
@@ -1799,23 +1935,27 @@
             },
             {
               "type": "p",
-              "text": "Kasr chizig'i — qavs yozilmagan bo'lsa ham guruhlash belgisi. a/b da avval butun surat, avval butun maxraj hisoblanadi, so'ng bo'linadi. Sinfning kasr ishi bu qoidaga nomini aytmasdan allaqachon bo'ysungan. 12/4 degani (12) ÷ (4), keyinroq qo'shishning orqasida kutadigan narsa emas."
+              "text": "Kasr chizig'i — qavs yozilmagan bo'lsa ham guruhlash belgisi. a/b da avval butun surat, avval butun maxraj hisoblanadi, so'ng bo'linadi. Siz kasrlar bilan ishlaganda bu qoidani qo'llab kelgansiz. 12/4 degani (12) ÷ (4), shuning uchun u qo'shishdan oldin hisoblanadi."
             },
             {
               "type": "p",
-              "text": "Bir daraja ichida chapdan o'ng muhim. 20 − 8 − 2 bu (20 − 8) − 2 = 10, 20 − (8 − 2) emas. Ayirish va bo'lishni qo'shish va ko'paytirishdek erkin almashtirib bo'lmaydi. Darajalar minorasi — bugun o'ylab topilmaydigan istisno: daraja noto'g'ri o'qilishi mumkin bo'lsa, qavs yozamiz."
+              "text": "Bir daraja ichida chapdan o'ng muhim. 20 − 8 − 2 bu (20 − 8) − 2 = 10, 20 − (8 − 2) emas. Ayirish va bo'lishni qo'shish va ko'paytirishdek erkin almashtirib bo'lmaydi. Daraja noto'g'ri o'qilishi mumkin bo'lsa, qavs yozing."
             },
             {
               "type": "p",
-              "text": "SAT da bu o'quvchi yozadigan qiymat yoki bir-biriga o'xshash to'rt ifoda bo'lib chiqadi. Noto'g'ri variantlar deyarli har doim to'g'ri hisob, lekin noto'g'ri tartibda: ko'paytirishdan oldin qo'shish yoki ko'paytmaning faqat bitta bo'lagini kvadratga oshirish. Ikki o'quvchi kelishmasa, javoblarini o'rtachalamang. Guruhlashdan qayta hisoblang."
+              "text": "SAT da bu o'quvchi yozadigan qiymat yoki bir-biriga o'xshash to'rt ifoda bo'lib chiqadi. Noto'g'ri variantlar deyarli har doim to'g'ri hisob, lekin noto'g'ri tartibda: ko'paytirishdan oldin qo'shish yoki ko'paytmaning faqat bitta bo'lagini kvadratga oshirish. Javobingiz variantlarga to'g'ri kelmasa, qavslardan boshlab qayta hisoblang."
             },
             {
               "type": "p",
-              "text": "Amallar tartibi avval o'qish mahorati, keyin hisob. Har bir guruhlash belgisini aylana qiling, so'ng darajani, keyin ko'paytirish va bo'lish chapdan o'ngga ketishini tekshiring."
+              "text": "Ko'paytirish bo'lishdan oldin turmaydi. Ular teng kuchli, shuning uchun yozilgan tartibda bajariladi: 12 ÷ 4 × 3 = 9, 1 emas. Qo'shish va ayirish ham shunday."
             },
             {
               "type": "p",
-              "text": "Kasr chizig'i — butun surat va butun maxraj uchun guruhlash. Bo'lishdan oldin ikkala ustunni to'liq hisoblang."
+              "text": "Harf o'rniga manfiy son qo'yganda qavs yozing. (−3)² = 9, lekin −3² = −9, chunki qavssiz daraja faqat 3 ga tegishli."
+            },
+            {
+              "type": "p",
+              "text": "Har qadamdan keyin butun ifodani qayta yozing va bir vaqtda faqat bitta amalni bajaring. Yozuv ko'payadi, lekin yo'qolgan ishorani topish oson bo'ladi."
             }
           ],
           "examples": [
@@ -1840,6 +1980,28 @@
                 }
               ],
               "answer": "5"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Evaluate 20 − 12 ÷ 4 × 3.",
+              "promptUz": "20 − 12 ÷ 4 × 3 ifodaning qiymatini toping.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Division and multiplication have the same rank, so go from left to right: 12 ÷ 4 = 3 first.",
+                  "uz": "Bo'lish va ko'paytirish teng kuchli, shuning uchun chapdan o'ngga boring: avval 12 ÷ 4 = 3."
+                },
+                {
+                  "en": "Then 3 × 3 = 9. Doing 4 × 3 first would give 12 ÷ 12 = 1, which is wrong.",
+                  "uz": "Keyin 3 × 3 = 9. Avval 4 × 3 qilinsa, 12 ÷ 12 = 1 chiqadi, bu xato."
+                },
+                {
+                  "en": "Subtract last: 20 − 9 = 11.",
+                  "uz": "Ayirish eng oxirida: 20 − 9 = 11."
+                }
+              ],
+              "answer": "11"
             },
             {
               "kind": "sat",
@@ -1887,6 +2049,100 @@
                 }
               ],
               "answer": "B. 120"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "If a = −3 and b = 2, what is the value of a² − 2ab + b?",
+              "promptUz": "Agar a = −3 va b = 2 bo'lsa, a² − 2ab + b ning qiymati necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "−1",
+                  "uz": "−1"
+                },
+                {
+                  "letter": "B",
+                  "en": "5",
+                  "uz": "5"
+                },
+                {
+                  "letter": "C",
+                  "en": "23",
+                  "uz": "23"
+                },
+                {
+                  "letter": "D",
+                  "en": "25",
+                  "uz": "25"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Put each number in brackets: (−3)² − 2(−3)(2) + 2.",
+                  "uz": "Har bir sonni qavs bilan qo'ying: (−3)² − 2(−3)(2) + 2."
+                },
+                {
+                  "en": "The power first: (−3)² = 9. Then the product: −2 × (−3) × 2 = +12.",
+                  "uz": "Avval daraja: (−3)² = 9. Keyin ko'paytma: −2 × (−3) × 2 = +12."
+                },
+                {
+                  "en": "Add from left to right: 9 + 12 + 2 = 23.",
+                  "uz": "Chapdan o'ngga qo'shing: 9 + 12 + 2 = 23."
+                },
+                {
+                  "en": "A writes −12 instead of +12. B writes −9 for (−3)². D squares the last b: 9 + 12 + 4.",
+                  "uz": "A +12 o'rniga −12 yozadi. B (−3)² ni −9 deb oladi. D oxirgi b ni ham kvadratga oshiradi: 9 + 12 + 4."
+                }
+              ],
+              "answer": "C. 23"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "What is the value of (18 − 2 × 3)/(2² + 2)?",
+              "promptUz": "(18 − 2 × 3)/(2² + 2) ifodaning qiymati nechaga teng?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "2",
+                  "uz": "2"
+                },
+                {
+                  "letter": "B",
+                  "en": "5",
+                  "uz": "5"
+                },
+                {
+                  "letter": "C",
+                  "en": "8",
+                  "uz": "8"
+                },
+                {
+                  "letter": "D",
+                  "en": "18.5",
+                  "uz": "18.5"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "The fraction bar groups the top and the bottom. Finish each of them before you divide.",
+                  "uz": "Kasr chizig'i surat va maxrajni alohida guruhlaydi. Bo'lishdan oldin ikkalasini oxirigacha hisoblang."
+                },
+                {
+                  "en": "Top: 18 − 2 × 3 = 18 − 6 = 12. Bottom: 2² + 2 = 4 + 2 = 6.",
+                  "uz": "Surat: 18 − 2 × 3 = 18 − 6 = 12. Maxraj: 2² + 2 = 4 + 2 = 6."
+                },
+                {
+                  "en": "Now divide the top by the bottom: 12/6 = 2.",
+                  "uz": "Endi suratni maxrajga bo'ling: 12/6 = 2."
+                },
+                {
+                  "en": "B divides 12 by 4 and then adds 2. C subtracts before multiplying: 16 × 3 = 48 and 48/6 = 8. D ignores the fraction bar: 18 − 6/4 + 2.",
+                  "uz": "B 12 ni 4 ga bo'lib, keyin 2 ni qo'shadi. C ko'paytirishdan oldin ayiradi: 16 × 3 = 48 va 48/6 = 8. D kasr chizig'ini hisobga olmaydi: 18 − 6/4 + 2."
+                }
+              ],
+              "answer": "A. 2"
             }
           ],
           "mistakes": [
@@ -2578,7 +2834,7 @@
             },
             {
               "type": "say",
-              "text": "O'quvchi xona nomini baland aytsin: o'nlik, yuzlik, minglik. Nomlash 0.4 → 4/100 xatosini to'sadi."
+              "text": "O'quvchi xona nomini baland aytsin: o'ndan, yuzdan, mingdan. Shunda 0.4 → 4/100 xatosi kamayadi."
             }
           ],
           "explainEn": [
@@ -2604,11 +2860,19 @@
             },
             {
               "type": "p",
-              "text": "Converting a terminating decimal is place-value work: 0.375 is 375/1000, then cancel. A repeating decimal needs the geometric series idea or the 9s / 99s / 999s pattern — only the short patterns appear on the SAT."
+              "text": "To compare decimals, give them the same number of digits after the point. Then 0.35 and 0.308 become 0.350 and 0.308, and the first is clearly greater."
             },
             {
               "type": "p",
-              "text": "When a stem mixes a decimal and a fraction, convert both to the same form before you add. Mixing forms mid-step is how signs and place values drift."
+              "text": "To divide by a decimal, multiply both numbers by the same power of 10 until the divisor is whole: 3.6 ÷ 0.15 = 360 ÷ 15. The quotient does not change."
+            },
+            {
+              "type": "p",
+              "text": "When a question mixes a fraction and a decimal, write both in the same form first. Choose the form that is exact: 1/3 stays a fraction."
+            },
+            {
+              "type": "p",
+              "text": "Estimate before you accept an answer. Dividing by a number less than 1 gives a result greater than the number you started with."
             }
           ],
           "explainUz": [
@@ -2630,15 +2894,23 @@
             },
             {
               "type": "p",
-              "text": "Vergul — aynan shu sinfga tegadigan tuzoq. Imtihonda 3.5 — uch butun besh o'ndan. 3,500 soni — uch ming besh yuz. 3,500 ni 'uch yarim' deb o'qigan o'quvchi algebra g'oyasini qo'ldan chiqarmagan. U tinish belgisini noto'g'ri o'qigan. Shu oy katta son chiqqan sayin qoidani ayting."
+              "text": "Vergul — ko'p uchraydigan tuzoq. Imtihonda 3.5 — uch butun besh o'ndan. 3,500 soni — uch ming besh yuz. 3,500 ni 'uch yarim' deb o'qigan o'quvchi matematikada xato qilmagan, u faqat belgini noto'g'ri o'qigan. SAT da vergul mingliklarni ajratadi, nuqta esa o'nli kasrni."
             },
             {
               "type": "p",
-              "text": "Tugaydigan o'nli kasrni aylantirish — xona qiymati: 0.375 bu 375/1000, so'ng qisqartirish. Takrorlanuvchi o'nli kasr uchun 9 / 99 / 999 qoidasi yetadi — SAT da uzun qatorlar chiqmaydi."
+              "text": "O'nli kasrlarni solishtirish uchun nuqtadan keyingi raqamlar sonini tenglang. 0.35 va 0.308 o'rniga 0.350 va 0.308 yozilsa, birinchisi kattaligi darrov ko'rinadi."
             },
             {
               "type": "p",
-              "text": "Savolda o'nli kasr va oddiy kasr aralashsa, qo'shishdan oldin ikkalasini bir xil shaklga keltiring. O'rtada aralashtirish ishora va xona qiymatini yo'qotadi."
+              "text": "O'nli kasrga bo'lish uchun bo'luvchi butun bo'lguncha ikkala sonni 10 ning bir xil darajasiga ko'paytiring: 3.6 ÷ 0.15 = 360 ÷ 15. Bo'linma o'zgarmaydi."
+            },
+            {
+              "type": "p",
+              "text": "Savolda oddiy va o'nli kasr aralash bo'lsa, avval ikkalasini bir xil ko'rinishga keltiring. Aniq chiqadigan ko'rinishni tanlang: 1/3 kasrligicha qoladi."
+            },
+            {
+              "type": "p",
+              "text": "Javobni qabul qilishdan oldin chamalab ko'ring. 1 dan kichik musbat songa bo'linganda natija bo'linuvchidan katta chiqadi."
             }
           ],
           "examples": [
@@ -2663,6 +2935,28 @@
                 }
               ],
               "answer": "19/20"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Evaluate 0.6 × 0.35.",
+              "promptUz": "0.6 × 0.35 ifodaning qiymatini toping.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Multiply without the points: 6 × 35 = 210.",
+                  "uz": "Nuqtalarsiz ko'paytiring: 6 × 35 = 210."
+                },
+                {
+                  "en": "Count the digits after the points: one in 0.6 and two in 0.35, three in total. So 0.210 = 0.21.",
+                  "uz": "Nuqtadan keyingi raqamlarni sanang: 0.6 da bitta, 0.35 da ikkita, jami uchta. Demak 0.210 = 0.21."
+                },
+                {
+                  "en": "Check with fractions: 6/10 × 35/100 = 210/1000 = 21/100. Also, 0.6 of 0.35 must be less than 0.35.",
+                  "uz": "Kasr bilan tekshiring: 6/10 × 35/100 = 210/1000 = 21/100. Bundan tashqari, 0.35 ning 0.6 qismi 0.35 dan kichik bo'lishi kerak."
+                }
+              ],
+              "answer": "0.21"
             },
             {
               "kind": "sat",
@@ -2706,6 +3000,100 @@
                 }
               ],
               "answer": "B. 0.375"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "A ribbon 3.6 meters long is cut into equal pieces, each 3/20 meter long. How many pieces are there?",
+              "promptUz": "Uzunligi 3.6 metr tasma har biri 3/20 metr bo'lgan teng bo'laklarga kesildi. Nechta bo'lak chiqdi?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "0.54",
+                  "uz": "0.54"
+                },
+                {
+                  "letter": "B",
+                  "en": "2.4",
+                  "uz": "2.4"
+                },
+                {
+                  "letter": "C",
+                  "en": "24",
+                  "uz": "24"
+                },
+                {
+                  "letter": "D",
+                  "en": "240",
+                  "uz": "240"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Write both numbers in the same form: 3/20 = 15/100 = 0.15.",
+                  "uz": "Ikkala sonni bir xil ko'rinishga keltiring: 3/20 = 15/100 = 0.15."
+                },
+                {
+                  "en": "The number of pieces is 3.6 ÷ 0.15. Multiply both by 100: 360 ÷ 15 = 24.",
+                  "uz": "Bo'laklar soni 3.6 ÷ 0.15. Ikkalasini 100 ga ko'paytiring: 360 ÷ 15 = 24."
+                },
+                {
+                  "en": "Another way: 3.6 × 20/3 = 72/3 = 24.",
+                  "uz": "Boshqa usul, kasr bilan: 3.6 × 20/3 = 72/3 = 24."
+                },
+                {
+                  "en": "A multiplies instead of dividing: 3.6 × 0.15. B and D put the decimal point in the wrong place.",
+                  "uz": "A bo'lish o'rniga ko'paytiradi: 3.6 × 0.15. B va D nuqtani noto'g'ri joyga qo'yadi."
+                }
+              ],
+              "answer": "C. 24"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "Which number is greater than 3/8 and less than 0.4?",
+              "promptUz": "Qaysi son 3/8 dan katta va 0.4 dan kichik?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "0.308",
+                  "uz": "0.308"
+                },
+                {
+                  "letter": "B",
+                  "en": "0.35",
+                  "uz": "0.35"
+                },
+                {
+                  "letter": "C",
+                  "en": "0.39",
+                  "uz": "0.39"
+                },
+                {
+                  "letter": "D",
+                  "en": "0.41",
+                  "uz": "0.41"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Turn the fraction into a decimal: 3 ÷ 8 = 0.375.",
+                  "uz": "Kasrni o'nli kasrga aylantiring: 3 ÷ 8 = 0.375."
+                },
+                {
+                  "en": "Write everything with three digits after the point: the number must be between 0.375 and 0.400.",
+                  "uz": "Hammasini nuqtadan keyin uch raqam bilan yozing: son 0.375 va 0.400 orasida bo'lishi kerak."
+                },
+                {
+                  "en": "0.390 is between them, so the answer is 0.39.",
+                  "uz": "0.390 ular orasida turadi, demak javob 0.39."
+                },
+                {
+                  "en": "A is 0.308 and B is 0.350, both less than 0.375. D is 0.410, more than 0.400.",
+                  "uz": "A — 0.308 va B — 0.350, ikkalasi ham 0.375 dan kichik. D — 0.410, bu 0.400 dan katta."
+                }
+              ],
+              "answer": "C. 0.39"
             }
           ],
           "mistakes": [
@@ -3351,9 +3739,9 @@
               "promptUz": "Agar 0.05x = 7/10 bo'lsa, x ning qiymati necha?"
             }
           ],
-          "figure": "",
-          "figureCaptionEn": "",
-          "figureCaptionUz": "",
+          "figure": "decimal_line",
+          "figureCaptionEn": "The same points written as fractions and as decimals. 3/8 = 0.375 is between 1/4 and 1/2.",
+          "figureCaptionUz": "Bir xil nuqtalar kasr va o'nli kasr ko'rinishida. 3/8 = 0.375 soni 1/4 va 1/2 orasida.",
           "extras": []
         },
         {
@@ -3376,6 +3764,10 @@
             {
               "type": "p",
               "text": "The sale-price example is the one to act out: the 10 dollars off is not the price you pay. Circle the question's last noun before they pick a choice."
+            },
+            {
+              "type": "say",
+              "text": "Before computing, ask the class which number is the whole, that is 100%. Most percent mistakes are a wrong whole."
             }
           ],
           "teacherUz": [
@@ -3390,6 +3782,10 @@
             {
               "type": "p",
               "text": "Chegirma misolini o'ynating: 10 dollar ayirilgan summa — siz to'laydigan narx emas. Variant tanlashdan oldin savolning oxirgi otini aylana qilib belgilang."
+            },
+            {
+              "type": "say",
+              "text": "Hisoblashdan oldin sinfdan qaysi son butun, ya'ni 100% ekanini so'rang. Foizdagi xatolarning ko'pi butunni noto'g'ri tanlashdan chiqadi."
             }
           ],
           "explainEn": [
@@ -3419,21 +3815,25 @@
             },
             {
               "type": "p",
-              "text": "Percent is a fraction with denominator 100 wearing a percent sign. Translating 'p percent of n' as (p/100)×n is the whole skill; the rest is arithmetic."
+              "text": "There are three question types and one equation: part = (p/100) × whole. Find which of the three numbers is missing, put x there and solve."
             },
             {
               "type": "formula",
-              "text": "p% of n = (p/100)·n"
+              "text": "part = (p/100) × whole"
             },
             {
               "type": "p",
-              "text": "When the stem gives a percent and asks for a fraction of a fraction, convert the percent first, then multiply. Do not leave the % symbol inside an algebra step."
+              "text": "Ten percent is a fast tool. Find 10% by moving the point one place, then build the rest: 35% is three times 10% plus half of it."
+            },
+            {
+              "type": "p",
+              "text": "With two percents, ask what each one is taken from. '35% of the girls' starts from the number of girls, not from the whole school."
             }
           ],
           "explainUz": [
             {
               "type": "p",
-              "text": "Foiz — maxraji 100 bo'lgan kasr. 15% degani 15/100, ya'ni 3/20, ya'ni 0.15. 100% degani 100/100, bitta butun. 25% degani 25/100 = 1/4. 5% degani 5/100 = 1/20. Sinf kasrni qisqartira olsa, foizni ham qisqartira oladi. G'oya shu."
+              "text": "Foiz — maxraji 100 bo'lgan kasr. 15% degani 15/100, ya'ni 3/20, ya'ni 0.15. 100% degani 100/100, bitta butun. 25% degani 25/100 = 1/4. 5% degani 5/100 = 1/20. Kasrni qisqartira olsangiz, foizni ham qisqartira olasiz."
             },
             {
               "type": "formula",
@@ -3449,23 +3849,27 @@
             },
             {
               "type": "p",
-              "text": "Chegirma — olib tashlangan foiz, qolgan narx emas. 40 dollarlik ko'ylakdan 25% olib tashlansa, (1/4) × 40 = 10 ketadi, to'lanadigan narx 40 − 10 = 30, bu 40 ning 75 foizi ham. SAT ikkala savolni ham yozadi. Oxirgi gap qaysi son javob ekanini hal qiladi: olib tashlangan qismmi yoki qolgan qismmi. Chiroyli hisoblab, keyin boshqa sonni ramkaga olgan o'quvchi foizni qo'ldan chiqarmagan. U otni qo'ldan chiqargan."
+              "text": "Chegirma — olib tashlangan foiz, qolgan narx emas. 40 dollarlik ko'ylakdan 25% olib tashlansa, (1/4) × 40 = 10 ketadi, to'lanadigan narx 40 − 10 = 30, bu 40 ning 75 foizi ham. SAT ikkala savolni ham yozadi. Oxirgi gap qaysi son javob ekanini hal qiladi: olib tashlangan qismmi yoki qolgan qismmi. Hisob to'g'ri bo'lsa ham, so'ralmagan sonni yozgan o'quvchi ball yo'qotadi."
             },
             {
               "type": "p",
-              "text": "Foiz 100 dan o'tishi mumkin. 20 ning 150 foizi (3/2) × 20 = 30, asl sondan katta. Sonning 1 foizi — o'sha sonni 100 ga bo'lish. Shuning uchun 80 ning 1 foizi 0.8, 15 foizi esa uning o'n besh baravari, ya'ni 12. Kasrni ko'z oldida tutsangiz, katta foiz yangi amaldek ko'rinmaydi."
+              "text": "Foiz 100 dan o'tishi mumkin. 20 ning 150 foizi (3/2) × 20 = 30, asl sondan katta. Sonning 1 foizi — o'sha sonni 100 ga bo'lish. Shuning uchun 80 ning 1 foizi 0.8, 15 foizi esa uning o'n besh baravari, ya'ni 12. Demak, 100% dan katta foiz uchun ham usul o'sha."
             },
             {
               "type": "p",
-              "text": "Foiz — maxraji 100 bo'lgan kasr, foiz belgisi bilan. 'n ning p foizi' ni (p/100)×n deb o'qish — butun mahorat; qolgani hisob."
+              "text": "Savol uch xil bo'ladi, tenglama esa bitta: qism = (p/100) × butun. Uch sondan qaysi biri noma'lum ekanini toping, o'rniga x yozing va yeching."
             },
             {
               "type": "formula",
-              "text": "n ning p% i = (p/100)·n"
+              "text": "qism = (p/100) × butun"
             },
             {
               "type": "p",
-              "text": "Savol foiz bersa va kasrdan kasr so'rasa, avval foizni aylantiring, so'ng ko'paytiring. Algebra qadamida % belgisini qoldirmang."
+              "text": "10 foiz — tez hisoblash usuli. Nuqtani bir o'rin surib 10% ni toping, qolganini undan yig'ing: 35% — uchta 10% va yana uning yarmi."
+            },
+            {
+              "type": "p",
+              "text": "Ikkita foiz berilgan bo'lsa, har biri nimadan olinganini so'rang. 'Qizlarning 35 foizi' butun maktabdan emas, qizlar sonidan olinadi."
             }
           ],
           "examples": [
@@ -3490,6 +3894,32 @@
                 }
               ],
               "answer": "12"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "18 is 30% of what number?",
+              "promptUz": "18 soni qaysi sonning 30 foizi?",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Name the unknown whole x. The sentence says (30/100) × x = 18.",
+                  "uz": "Noma'lum butunni x deb belgilang. Shartga ko'ra (30/100) × x = 18."
+                },
+                {
+                  "en": "Divide by 0.3: x = 18 ÷ 0.3 = 60.",
+                  "uz": "Ikki tomonni 0.3 ga bo'ling: x = 18 ÷ 0.3 = 60."
+                },
+                {
+                  "en": "Another way: 30% is 18, so 10% is 6, and 100% is 60.",
+                  "uz": "Boshqa usul: 30% — bu 18, demak 10% — 6, 100% esa 60."
+                },
+                {
+                  "en": "Check: 30% of 60 is 18.",
+                  "uz": "Tekshiruv: 60 ning 30 foizi 18 ga teng."
+                }
+              ],
+              "answer": "60"
             },
             {
               "kind": "sat",
@@ -3533,6 +3963,100 @@
                 }
               ],
               "answer": "C. 30"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "25% of 40% of a number is 12. What is the number?",
+              "promptUz": "Bir son 40 foizining 25 foizi 12 ga teng. Shu son necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "1.2",
+                  "uz": "1.2"
+                },
+                {
+                  "letter": "B",
+                  "en": "30",
+                  "uz": "30"
+                },
+                {
+                  "letter": "C",
+                  "en": "48",
+                  "uz": "48"
+                },
+                {
+                  "letter": "D",
+                  "en": "120",
+                  "uz": "120"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Each 'of' is a multiplication: 0.25 × 0.4 × x = 12.",
+                  "uz": "Foizning foizi — bu ko'paytirish: 0.25 × 0.4 × x = 12."
+                },
+                {
+                  "en": "0.25 × 0.4 = 0.1, so 0.1x = 12.",
+                  "uz": "0.25 × 0.4 = 0.1, demak 0.1x = 12 bo'ladi."
+                },
+                {
+                  "en": "Divide by 0.1: x = 120. Check: 40% of 120 is 48, and 25% of 48 is 12.",
+                  "uz": "0.1 ga bo'ling: x = 120. Tekshiruv: 120 ning 40 foizi 48, 48 ning 25 foizi 12."
+                },
+                {
+                  "en": "A multiplies 12 by 0.1 instead of dividing. B uses only the 40%. C uses only the 25%.",
+                  "uz": "A 12 ni 0.1 ga bo'lish o'rniga ko'paytiradi. B faqat 40% ni, C faqat 25% ni hisobga oladi."
+                }
+              ],
+              "answer": "D. 120"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "A school has 500 students. 40% of the students are girls, and 35% of the girls play chess. How many girls play chess?",
+              "promptUz": "Maktabda 500 o'quvchi bor. O'quvchilarning 40 foizi qizlar, qizlarning 35 foizi shaxmat o'ynaydi. Nechta qiz shaxmat o'ynaydi?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "70",
+                  "uz": "70"
+                },
+                {
+                  "letter": "B",
+                  "en": "175",
+                  "uz": "175"
+                },
+                {
+                  "letter": "C",
+                  "en": "200",
+                  "uz": "200"
+                },
+                {
+                  "letter": "D",
+                  "en": "375",
+                  "uz": "375"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Ask what each percent is taken from. The 40% is of all students: 0.4 × 500 = 200 girls.",
+                  "uz": "Har bir foiz nimadan olinganini so'rang. 40% — hamma o'quvchilardan: 0.4 × 500 = 200 qiz."
+                },
+                {
+                  "en": "The 35% is of the girls, not of the school: 0.35 × 200 = 70.",
+                  "uz": "35% — butun maktabdan emas, qizlardan: 0.35 × 200 = 70."
+                },
+                {
+                  "en": "In one line: 500 × 0.4 × 0.35 = 70.",
+                  "uz": "Bitta qatorda yozsak: 500 × 0.4 × 0.35 = 70."
+                },
+                {
+                  "en": "B takes 35% of all 500 students. C stops at the number of girls. D adds the percents and takes 75% of 500.",
+                  "uz": "B 35 foizni 500 o'quvchidan oladi. C qizlar sonida to'xtaydi. D foizlarni qo'shib, 500 ning 75 foizini oladi."
+                }
+              ],
+              "answer": "A. 70"
             }
           ],
           "mistakes": [
@@ -4178,9 +4702,9 @@
               "promptUz": "Idishda 16 litr 30 foizli kislota eritmasi bor. Unga 8 litr suv qo'shildi. Yangi eritmaning necha foizi kislota?"
             }
           ],
-          "figure": "",
-          "figureCaptionEn": "",
-          "figureCaptionUz": "",
+          "figure": "percent_bar",
+          "figureCaptionEn": "The whole price, $40, is 100%. A 25% discount takes $10, and $30 is left, which is 75%.",
+          "figureCaptionUz": "Butun narx 40 dollar — 100%. 25% chegirma 10 dollarni oladi, 30 dollar qoladi, bu 75%.",
           "extras": []
         },
         {
@@ -4206,7 +4730,7 @@
             },
             {
               "type": "say",
-              "text": "Write the factor 1.08 or 0.92 before you touch the calculator. The factor is the idea; the decimal is only the clothing."
+              "text": "Write the factor 1.08 or 0.92 before you touch the calculator, and say what it means: 108% or 92% of the old number."
             }
           ],
           "teacherUz": [
@@ -4224,7 +4748,7 @@
             },
             {
               "type": "say",
-              "text": "Kalkulyatorga tegishdan oldin 1.08 yoki 0.92 koeffitsientini yozing. G'oya — koeffitsient; o'nli kasr — faqat kiyim."
+              "text": "Kalkulyatorni olishdan oldin 1.08 yoki 0.92 ko'paytuvchisini yozing va ma'nosini ayting: eski sonning 108% yoki 92% i."
             }
           ],
           "explainEn": [
@@ -4250,11 +4774,19 @@
             },
             {
               "type": "p",
-              "text": "Percent change always divides by the original amount, not the new one. Successive percents multiply the growth factors; adding the percents is the trap the test writers love."
+              "text": "Turn every change into a factor: up 15% is × 1.15, down 20% is × 0.8. For several changes multiply the factors in any order."
             },
             {
               "type": "formula",
               "text": "new = original × (1 ± r/100)"
+            },
+            {
+              "type": "p",
+              "text": "To go back to the original, divide by the factor. If the price after a 15% increase is 230, the original is 230 ÷ 1.15. Taking 15% off 230 is wrong, because that 15% belongs to another number."
+            },
+            {
+              "type": "p",
+              "text": "If no starting number is given, take 100. The final number then shows the percent directly: 100 → 70 → 56 means a total discount of 44%."
             }
           ],
           "explainUz": [
@@ -4268,7 +4800,7 @@
             },
             {
               "type": "p",
-              "text": "Musbat natija — o'sish. Manfiy natija — kamayish. Ko'p savol 'necha foizga kamaydi?' deb so'raydi va −20 ni emas, musbat 20% ni kutadi. Otni o'qing. O'zgarish savolida maxraj — eski son. Yangi sonni butun qilib olish odatiy tuzoq, u tartibli ko'ringan kichikroq foiz beradi."
+              "text": "Musbat natija — o'sish. Manfiy natija — kamayish. Ko'p savol 'necha foizga kamaydi?' deb so'raydi va −20 ni emas, musbat 20% ni kutadi. Savolda nima so'ralganini diqqat bilan o'qing. O'zgarish savolida maxraj — eski son. Odatiy xato — yangi songa bo'lish."
             },
             {
               "type": "p",
@@ -4280,11 +4812,19 @@
             },
             {
               "type": "p",
-              "text": "Foiz o'zgarishi har doim eski qiymatga bo'linadi, yangisiga emas. Ketma-ket foizlar o'sish koeffitsientlarini ko'paytiradi; foizlarni qo'shish — tuzoq."
+              "text": "Har bir o'zgarishni ko'paytuvchiga aylantiring: 15% o'sish — × 1.15, 20% kamayish — × 0.8. O'zgarishlar bir nechta bo'lsa, ko'paytuvchilarni istalgan tartibda ko'paytiring."
             },
             {
               "type": "formula",
               "text": "yangi = eski × (1 ± r/100)"
+            },
+            {
+              "type": "p",
+              "text": "Dastlabki songa qaytish uchun ko'paytuvchiga bo'ling. 15% o'sishdan keyingi narx 230 bo'lsa, dastlabkisi 230 ÷ 1.15. 230 dan 15% ni ayirish xato, chunki u 15% boshqa sondan olingan."
+            },
+            {
+              "type": "p",
+              "text": "Boshlang'ich son berilmagan bo'lsa, 100 ni oling. Shunda oxirgi son foizni o'zi ko'rsatadi: 100 → 70 → 56, demak umumiy chegirma 44%."
             }
           ],
           "examples": [
@@ -4309,6 +4849,32 @@
                 }
               ],
               "answer": "30%"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "After a 15% increase, a price is $230. What was the original price?",
+              "promptUz": "Narx 15% oshgandan keyin 230 dollar bo'ldi. Dastlabki narx necha dollar edi?",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "An increase of 15% multiplies the price by 1.15. So 1.15x = 230.",
+                  "uz": "15% o'sish narxni 1.15 ga ko'paytiradi. Demak 1.15x = 230."
+                },
+                {
+                  "en": "Divide by 1.15: x = 230 ÷ 1.15 = 200.",
+                  "uz": "Ikki tomonni 1.15 ga bo'ling: x = 230 ÷ 1.15 = 200."
+                },
+                {
+                  "en": "Do not take 15% off 230. That gives 195.5, because it is 15% of the new price.",
+                  "uz": "230 dan 15% ni ayirmang. Unda 195.5 chiqadi, chunki bu yangi narxning 15 foizi."
+                },
+                {
+                  "en": "Check: 200 + 15% of 200 = 200 + 30 = 230.",
+                  "uz": "Tekshiruv: 200 ga uning 15 foizini qo'shing: 200 + 30 = 230."
+                }
+              ],
+              "answer": "200"
             },
             {
               "kind": "sat",
@@ -4352,6 +4918,100 @@
                 }
               ],
               "answer": "B. 96"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "A store takes 30% off a jacket and then an extra 20% off the sale price. What single percent discount gives the same final price?",
+              "promptUz": "Do'kon kurtka narxini 30% ga tushirdi, keyin yangi narxdan yana 20% chegirma qildi. Qanday bitta chegirma foizi xuddi shu oxirgi narxni beradi?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "6%",
+                  "uz": "6%"
+                },
+                {
+                  "letter": "B",
+                  "en": "44%",
+                  "uz": "44%"
+                },
+                {
+                  "letter": "C",
+                  "en": "50%",
+                  "uz": "50%"
+                },
+                {
+                  "letter": "D",
+                  "en": "56%",
+                  "uz": "56%"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Turn each discount into what is left: 70% and then 80%. The factors are 0.7 and 0.8.",
+                  "uz": "Har bir chegirmadan keyin qancha qolishini yozing: 70%, keyin 80%. Ko'paytuvchilar 0.7 va 0.8."
+                },
+                {
+                  "en": "Multiply: 0.7 × 0.8 = 0.56. The customer pays 56% of the original price.",
+                  "uz": "Ko'paytiring: 0.7 × 0.8 = 0.56. Xaridor dastlabki narxning 56 foizini to'laydi."
+                },
+                {
+                  "en": "The discount is what is missing from 100%: 100% − 56% = 44%.",
+                  "uz": "Chegirma — 100% ga yetmagan qismi: 100% − 56% = 44%."
+                },
+                {
+                  "en": "Test with $100: 100, then 70, then 56. A multiplies 30% by 20%. C adds the percents. D is the part that is paid.",
+                  "uz": "100 dollar bilan tekshiring: 100, keyin 70, keyin 56. A 30% ni 20% ga ko'paytiradi. C foizlarni qo'shadi. D — to'lanadigan qism."
+                }
+              ],
+              "answer": "B. 44%"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "A town's population falls from 5000 to 4000 in one year and then grows by 35% the next year. By what percent did it grow over the two years?",
+              "promptUz": "Shahar aholisi bir yilda 5000 dan 4000 ga kamaydi, keyingi yili esa 35% ga o'sdi. Ikki yilda aholi necha foizga o'sgan?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "8%",
+                  "uz": "8%"
+                },
+                {
+                  "letter": "B",
+                  "en": "15%",
+                  "uz": "15%"
+                },
+                {
+                  "letter": "C",
+                  "en": "35%",
+                  "uz": "35%"
+                },
+                {
+                  "letter": "D",
+                  "en": "55%",
+                  "uz": "55%"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "The 35% works on the new number: 4000 × 1.35 = 5400.",
+                  "uz": "35% yangi songa qo'llanadi: 4000 × 1.35 = 5400."
+                },
+                {
+                  "en": "Compare the end with the start: 5400 − 5000 = 400.",
+                  "uz": "Oxirgi sonni boshlang'ich son bilan solishtiring: 5400 − 5000 = 400."
+                },
+                {
+                  "en": "Divide by the start: 400/5000 = 0.08 = 8%.",
+                  "uz": "Boshlang'ich songa bo'ling: 400/5000 = 0.08 = 8%."
+                },
+                {
+                  "en": "B computes −20% + 35%. C counts only the second year. D adds 20% and 35%.",
+                  "uz": "B −20% + 35% ni hisoblaydi. C faqat ikkinchi yilni hisobga oladi. D 20% va 35% ni qo'shadi."
+                }
+              ],
+              "answer": "A. 8%"
             }
           ],
           "mistakes": [
@@ -4997,9 +5657,9 @@
               "promptUz": "Shahar aholisi bir yilda 2000 dan 1600 ga kamaydi, keyingi yili 30% ga o'sdi. Ikki yilda aholi necha foizga o'sgan?"
             }
           ],
-          "figure": "",
-          "figureCaptionEn": "",
-          "figureCaptionUz": "",
+          "figure": "percent_steps",
+          "figureCaptionEn": "Up 20%, then down 20%. The second 20% is taken from 120, so it is 24, not 20.",
+          "figureCaptionUz": "Avval 20% o'sish, keyin 20% kamayish. Ikkinchi 20% 120 dan olinadi, shuning uchun u 20 emas, 24.",
           "extras": []
         },
         {
@@ -5051,7 +5711,7 @@
             },
             {
               "type": "say",
-              "text": "Savoldagi ikkita otni chizing. Baland so'rang: qism-qismmi, yoki butunning ulushimi? Javob b ga bo'lishni yoki a + b ga bo'lishni belgilaydi."
+              "text": "Savolda qaysi ikki narsa solishtirilayotganini belgilang. Baland so'rang: qism-qismmi, yoki butunning ulushimi? Javob b ga bo'lishni yoki a + b ga bo'lishni belgilaydi."
             }
           ],
           "explainEn": [
@@ -5191,7 +5851,7 @@
             },
             {
               "type": "p",
-              "text": "Xarita va retsept savollari — turli kiyimdagi bir xil masshtab. Xaritadagi masofa / xarita birligi = haqiqiy masofa / haqiqiy birlik; stakan / partiya o'lchami doimiy."
+              "text": "Xarita va retsept savollarida usul bir xil: masshtab o'zgarmaydi. Xaritadagi masofa / xarita birligi = haqiqiy masofa / haqiqiy birlik; stakan / partiya o'lchami doimiy."
             }
           ],
           "examples": [
@@ -6049,7 +6709,7 @@
             },
             {
               "type": "say",
-              "text": "Chatishtirishdan oldin ikkala nisbatni otlari bilan baland o'qing. Otlar mos kelmasa, hisobni majburlamang — proporsiyani qayta quring."
+              "text": "Ayqash ko'paytirishdan oldin ikkala nisbatni birliklari bilan ovoz chiqarib o'qing. Ular mos kelmasa, proporsiyani qaytadan tuzing."
             }
           ],
           "explainEn": [
@@ -6173,7 +6833,7 @@
             },
             {
               "type": "p",
-              "text": "Proporsiya — ikkita teng nisbat. Ayqash ko'paytirish faqat ikkala nisbatda ot tartibi bir xil bo'lgach qonuniy. Teskari proporsiya ko'paytmasi doimiy: xy = k."
+              "text": "Proporsiya — ikkita teng nisbat. Ayqash ko'paytirish faqat ikkala nisbatda miqdorlar tartibi bir xil bo'lsa to'g'ri. Teskari proporsiya ko'paytmasi doimiy: xy = k."
             },
             {
               "type": "formula",
@@ -6181,7 +6841,7 @@
             },
             {
               "type": "p",
-              "text": "Matnli masalada bo'shliqni har safar bir xil joydagi o'zgaruvchi qilib yozing. Bo'shliqni ko'chirish javobni ag'daradi."
+              "text": "Matnli masalada noma'lumni ikkala nisbatda mos o'ringa yozing. Surat va maxraj almashib qolsa, javob xato chiqadi."
             }
           ],
           "examples": [
@@ -7005,11 +7665,15 @@
             },
             {
               "type": "say",
-              "text": "Darajalarni ko'paytirganda ko'rsatkichlar qo'shiladi, asoslar emas. 2³ × 2² — bu 4³ emas. Manfiy daraja sonni manfiy qilmaydi. U kasrning suratiga tushiradi."
+              "text": "Darajalarni ko'paytirganda ko'rsatkichlar qo'shiladi, asoslar emas. 2³ × 2² — bu 4³ emas. Manfiy daraja sonni manfiy qilmaydi. U darajani kasrning maxrajiga tushiradi."
             },
             {
               "type": "p",
               "text": "Keep the base the same in every first example. Different bases, such as 2³ × 3², do not combine."
+            },
+            {
+              "type": "say",
+              "text": "When a student is not sure which rule to use, have them write out the factors for small exponents and count."
             }
           ],
           "teacherUz": [
@@ -7019,11 +7683,15 @@
             },
             {
               "type": "say",
-              "text": "Darajalarni ko'paytirganda ko'rsatkichlar qo'shiladi, asoslar emas. 2³ × 2² — bu 4³ emas. Manfiy daraja sonni manfiy qilmaydi. U kasrning suratiga tushiradi."
+              "text": "Darajalarni ko'paytirganda ko'rsatkichlar qo'shiladi, asoslar emas. 2³ × 2² — bu 4³ emas. Manfiy daraja sonni manfiy qilmaydi. U darajani kasrning maxrajiga tushiradi."
             },
             {
               "type": "p",
               "text": "Birinchi misollarda asosni bir xil saqlang. 2³ × 3² kabi turli asoslar qo'shilmaydi."
+            },
+            {
+              "type": "say",
+              "text": "O'quvchi qaysi qoidani ishlatishni bilmasa, kichik ko'rsatkichlar uchun ko'paytuvchilarni yoyib yozsin va sanasin."
             }
           ],
           "explainEn": [
@@ -7061,15 +7729,19 @@
             },
             {
               "type": "p",
-              "text": "Exponent rules rearrange multiplication of the same base. They do not move addition: a² + a³ is not a⁵. When bases differ, factor or rewrite before you combine."
+              "text": "The rules work for multiplication and division of the same base. They do not work for addition: a² + a³ is not a⁵."
             },
             {
               "type": "formula",
-              "text": "aᵐ·aⁿ = aᵐ⁺ⁿ ·  (aᵐ)ⁿ = aᵐⁿ ·  a⁰ = 1 (a ≠ 0)"
+              "text": "(ab)ⁿ = aⁿ × bⁿ,   (a/b)ⁿ = aⁿ / bⁿ"
             },
             {
               "type": "p",
-              "text": "Negative exponents are reciprocals, not negative numbers. a⁻ⁿ = 1/aⁿ. Students who 'bring the minus down' fail every SAT item that uses them."
+              "text": "A power outside a bracket works on every factor, the number too: (3x²)³ = 27x⁶, not 3x⁶."
+            },
+            {
+              "type": "p",
+              "text": "If the unknown is in the exponent, write both sides with the same base. Useful families are 2, 4, 8, 16, 32 and 3, 9, 27, 81. Then set the exponents equal."
             }
           ],
           "explainUz": [
@@ -7099,23 +7771,27 @@
             },
             {
               "type": "p",
-              "text": "SAT bitta daraja yoki qiymat so'raydi. Tuzoqlar — asoslarni qo'shish (2³ × 2² = 4⁵), asoslarni ko'paytirish va 2⁻³ ni −8 deb o'qish. Asoslar turlicha bo'lsa, to'xtang. 2³ × 3² = 8 × 9 = 72, va bitta asosli qisqa yo'l yo'q. Kasr shu yerga qaytadi: manfiy daraja — teskari kasr, sinf uni allaqachon hisoblaydi."
+              "text": "SAT bitta daraja yoki qiymat so'raydi. Tuzoqlar — asoslarni qo'shish (2³ × 2² = 4⁵), asoslarni ko'paytirish va 2⁻³ ni −8 deb o'qish. Asoslar turlicha bo'lsa, to'xtang. 2³ × 3² = 8 × 9 = 72, va bitta asosli qisqa yo'l yo'q. Manfiy daraja — teskari kasr, uni hisoblash sizga tanish."
             },
             {
               "type": "p",
-              "text": "Foydali tekshiruv — katta misolda qisqa yo'lga ishonishdan oldin bitta kichik holatni yoyish. 10³ / 10¹ = 1000/10 = 100 = 10², bu ko'rsatkichlarni ayirishga mos. Rasm turg'un bo'lsa, qisqa yo'l xavfsiz."
+              "text": "Foydali tekshiruv — katta misolda qisqa yo'lga ishonishdan oldin bitta kichik holatni yoyish. 10³ / 10¹ = 1000/10 = 100 = 10², bu ko'rsatkichlarni ayirishga mos. Kichik misolda qoida to'g'ri chiqsa, kattasida ham ishlating."
             },
             {
               "type": "p",
-              "text": "Daraja qoidalari bir xil asosning ko'paytmasini qayta tartiblaydi. Qo'shishni ko'chirmaydi: a² + a³ bu a⁵ emas. Asoslar turlicha bo'lsa, birlashtirishdan oldin ajrating yoki qayta yozing."
+              "text": "Qoidalar bir xil asosli darajalarni ko'paytirish va bo'lishda ishlaydi. Qo'shishda ishlamaydi: a² + a³ bu a⁵ emas."
             },
             {
               "type": "formula",
-              "text": "aᵐ·aⁿ = aᵐ⁺ⁿ ·  (aᵐ)ⁿ = aᵐⁿ ·  a⁰ = 1 (a ≠ 0)"
+              "text": "(ab)ⁿ = aⁿ × bⁿ,   (a/b)ⁿ = aⁿ / bⁿ"
             },
             {
               "type": "p",
-              "text": "Manfiy daraja — teskari son, manfiy son emas. a⁻ⁿ = 1/aⁿ. Minusni pastga tushiradigan o'quvchi shu mavzudagi har bir SAT savolida yiqiladi."
+              "text": "Qavs tashqarisidagi daraja har bir ko'paytuvchiga, songa ham tegishli: (3x²)³ = 27x⁶, 3x⁶ emas."
+            },
+            {
+              "type": "p",
+              "text": "Noma'lum daraja ko'rsatkichida bo'lsa, ikki tomonni bir xil asosda yozing. Foydali qatorlar: 2, 4, 8, 16, 32 va 3, 9, 27, 81. Keyin ko'rsatkichlarni tenglang."
             }
           ],
           "examples": [
@@ -7140,6 +7816,32 @@
                 }
               ],
               "answer": "32"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Simplify (3x²)³ / (9x⁴).",
+              "promptUz": "(3x²)³ / (9x⁴) ifodasini soddalashtiring.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "The power 3 works on every factor in the bracket: (3x²)³ = 3³ × x⁶ = 27x⁶.",
+                  "uz": "3-daraja qavs ichidagi har bir ko'paytuvchiga tegishli: (3x²)³ = 3³ × x⁶ = 27x⁶."
+                },
+                {
+                  "en": "Divide the numbers: 27/9 = 3.",
+                  "uz": "Avval sonlarni bo'ling: 27/9 = 3."
+                },
+                {
+                  "en": "Subtract the exponents of x: x⁶ / x⁴ = x². The result is 3x².",
+                  "uz": "x ning ko'rsatkichlarini ayiring: x⁶ / x⁴ = x². Natija 3x²."
+                },
+                {
+                  "en": "Test with x = 1: 27/9 = 3 and 3 × 1 = 3.",
+                  "uz": "x = 1 bilan tekshiring: 27/9 = 3 va 3 × 1 = 3."
+                }
+              ],
+              "answer": "3x²"
             },
             {
               "kind": "sat",
@@ -7178,11 +7880,105 @@
                   "uz": "Darajalarni bo'lish ko'rsatkichlarni ayiradi: 3⁶ / 3⁴ = 3^(6-4) = 3²."
                 },
                 {
-                  "en": "3² = 9. A subtracts 2 − something and lands on 3¹. C is 3³, from adding 2 + something. D is 3⁴, the denominator left behind.",
-                  "uz": "3² = 9. A 2 ni ayirib 3¹ ga tushadi. C — 3³, qayerdandir qo'shishdan. D — 3⁴, maxrajning o'zi qolib ketgan."
+                  "en": "3² = 9. A adds the exponents: 3⁵ / 3⁴ = 3. C is 3³, with one factor too many. D is 3⁴, the denominator left behind.",
+                  "uz": "3² = 9. A ko'rsatkichlarni qo'shadi: 3⁵ / 3⁴ = 3. C — 3³, bitta ortiqcha ko'paytuvchi qolgan. D — 3⁴, maxrajning o'zi qolib ketgan."
                 }
               ],
               "answer": "B. 9"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "If 8ˣ = 4⁶, what is the value of x?",
+              "promptUz": "Agar 8ˣ = 4⁶ bo'lsa, x ning qiymati necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "3",
+                  "uz": "3"
+                },
+                {
+                  "letter": "B",
+                  "en": "4",
+                  "uz": "4"
+                },
+                {
+                  "letter": "C",
+                  "en": "6",
+                  "uz": "6"
+                },
+                {
+                  "letter": "D",
+                  "en": "12",
+                  "uz": "12"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "The bases are different, but both are powers of 2: 8 = 2³ and 4 = 2².",
+                  "uz": "Asoslar har xil, lekin ikkalasi ham 2 ning darajasi: 8 = 2³ va 4 = 2²."
+                },
+                {
+                  "en": "Rewrite both sides. The left side is 2 to the power 3x, and the right side is 2¹².",
+                  "uz": "Ikki tomonni qayta yozing. Chap tomon 2 ning 3x-darajasi, o'ng tomon 2¹²."
+                },
+                {
+                  "en": "Equal bases mean equal exponents: 3x = 12, so x = 4. Check: 8⁴ = 4096 and 4⁶ = 4096.",
+                  "uz": "Asoslar teng bo'lsa, ko'rsatkichlar ham teng: 3x = 12, demak x = 4. Tekshiruv: 8⁴ = 4096 va 4⁶ = 4096."
+                },
+                {
+                  "en": "A halves the 6 because 8 is twice 4. C copies the exponent 6. D stops at 12, which is 3x.",
+                  "uz": "A 8 soni 4 dan ikki baravar katta deb 6 ni 2 ga bo'ladi. C 6 ni ko'chirib qo'yadi. D 12 da to'xtaydi, bu 3x ning qiymati."
+                }
+              ],
+              "answer": "B. 4"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "If 2ˣ = 7, what is the value of 2ˣ × 2³?",
+              "promptUz": "Agar 2ˣ = 7 bo'lsa, 2ˣ × 2³ ning qiymati necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "10",
+                  "uz": "10"
+                },
+                {
+                  "letter": "B",
+                  "en": "21",
+                  "uz": "21"
+                },
+                {
+                  "letter": "C",
+                  "en": "56",
+                  "uz": "56"
+                },
+                {
+                  "letter": "D",
+                  "en": "343",
+                  "uz": "343"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "You do not need x. The question already gives the whole value of 2ˣ.",
+                  "uz": "x ni topish shart emas. 2ˣ ning butun qiymati savolda berilgan."
+                },
+                {
+                  "en": "Put 7 in its place: 2ˣ × 2³ = 7 × 8.",
+                  "uz": "Uning o'rniga 7 ni qo'ying: 2ˣ × 2³ = 7 × 8."
+                },
+                {
+                  "en": "7 × 8 = 56. The SAT may also write the same product as one power with exponent x + 3.",
+                  "uz": "7 × 8 = 56. SAT shu ko'paytmani ko'rsatkichi x + 3 bo'lgan bitta daraja qilib ham yozishi mumkin."
+                },
+                {
+                  "en": "A adds 7 + 3. B multiplies 7 by 3 instead of 2³. D raises 7 to the power 3.",
+                  "uz": "A 7 + 3 ni qo'shadi. B 7 ni 2³ ga emas, 3 ga ko'paytiradi. D 7 ni 3-darajaga oshiradi."
+                }
+              ],
+              "answer": "C. 56"
             }
           ],
           "mistakes": [
@@ -7856,7 +8652,7 @@
             },
             {
               "type": "say",
-              "text": "Before simplifying, ask whether the radicand is a perfect square, a product with a perfect square, or neither."
+              "text": "Use the figure. Ask how many small squares fit along one side, and why the side is 3√2 and not 9√2."
             }
           ],
           "teacherUz": [
@@ -7874,7 +8670,7 @@
             },
             {
               "type": "say",
-              "text": "Soddalashtirishdan oldin so'rang: ildiz osti to'la kvadratmi, to'la kvadrat ko'paytuvchilimi, yoki yo'qmi?"
+              "text": "Rasmdan foydalaning. Bir tomonga nechta kichik kvadrat sig'ishini va nega tomon 9√2 emas, 3√2 ekanini so'rang."
             }
           ],
           "explainEn": [
@@ -7900,11 +8696,19 @@
             },
             {
               "type": "p",
-              "text": "A square root asks for the non-negative number whose square is the radicand. √(a²) = |a|, not a, when a might be negative. On the SAT, domain restrictions hide inside radical equations."
+              "text": "To simplify, look for the largest square factor: 4, 9, 16, 25, 36, 49. If you miss the largest one, continue: √72 = 3√8 = 6√2. The answer is the same."
+            },
+            {
+              "type": "formula",
+              "text": "√(a/b) = √a / √b,   (√a + √b)(√a − √b) = a − b"
             },
             {
               "type": "p",
-              "text": "Simplifying √(72) = √(36·2) = 6√2 is factoring out perfect squares, not 'dividing by 2 under the root.'"
+              "text": "A number in front of the root is multiplied by what comes out: 2√50 = 2 × 5√2 = 10√2."
+            },
+            {
+              "type": "p",
+              "text": "To put a number back under the root, square it: 5√3 = √(25 × 3) = √75. This helps when you compare two roots."
             }
           ],
           "explainUz": [
@@ -7930,11 +8734,19 @@
             },
             {
               "type": "p",
-              "text": "Kvadrat ildiz — kvadrati ildiz ostidagi songa teng bo'lgan manfiy bo'lmagan son. a manfiy bo'lishi mumkin bo'lsa √(a²) = |a|, a emas. SAT da soha cheklovi ildizli tenglamalarda yashirinadi."
+              "text": "Soddalashtirish uchun eng katta kvadrat ko'paytuvchini qidiring: 4, 9, 16, 25, 36, 49. Eng kattasini topmasangiz, davom eting: √72 = 3√8 = 6√2. Javob o'zgarmaydi."
+            },
+            {
+              "type": "formula",
+              "text": "√(a/b) = √a / √b,   (√a + √b)(√a − √b) = a − b"
             },
             {
               "type": "p",
-              "text": "√(72) = √(36·2) = 6√2 — to'la kvadratlarni ajratish, 'ildiz ostini 2 ga bo'lish' emas."
+              "text": "Ildiz oldidagi son ildizdan chiqqan songa ko'paytiriladi: 2√50 = 2 × 5√2 = 10√2."
+            },
+            {
+              "type": "p",
+              "text": "Sonni ildiz ostiga qaytarish uchun uni kvadratga oshiring: 5√3 = √(25 × 3) = √75. Bu ikki ildizni solishtirishda yordam beradi."
             }
           ],
           "examples": [
@@ -7959,6 +8771,32 @@
                 }
               ],
               "answer": "11"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Simplify 3√20 − √45.",
+              "promptUz": "3√20 − √45 ifodasini soddalashtiring.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Take the square factor out of the first root: 3√20 = 3 × √(4 × 5) = 3 × 2√5 = 6√5.",
+                  "uz": "Birinchi ildizdan kvadrat ko'paytuvchini chiqaring: 3√20 = 3 × √(4 × 5) = 3 × 2√5 = 6√5."
+                },
+                {
+                  "en": "Do the same with the second: √45 = √(9 × 5) = 3√5.",
+                  "uz": "Ikkinchisi bilan ham shunday qiling: √45 = √(9 × 5) = 3√5."
+                },
+                {
+                  "en": "Now the roots match, so subtract the numbers in front: 6√5 − 3√5 = 3√5.",
+                  "uz": "Endi ildizlar bir xil, oldidagi sonlarni ayiring: 6√5 − 3√5 = 3√5."
+                },
+                {
+                  "en": "The 3 in front of √20 is multiplied by the 2 that comes out. It is not added to it.",
+                  "uz": "√20 oldidagi 3 ildizdan chiqqan 2 ga ko'paytiriladi, unga qo'shilmaydi."
+                }
+              ],
+              "answer": "3√5"
             },
             {
               "kind": "sat",
@@ -7997,11 +8835,105 @@
                   "uz": "Ildiz osti endi bir xil, demak oldidagi sonlarni qo'shing: 5√2 + 2√2 = 7√2."
                 },
                 {
-                  "en": "A adds under the root. C adds the numbers that were under the root before simplifying, 5 + something wrong, or 50 and 8's roots added as 5√2 + 5√2. D multiplies 50 × 8.",
-                  "uz": "A ildiz ostida qo'shadi. C soddalashtirishdan oldingi sonlarni qo'shadi. D 50 × 8 ni ko'paytiradi."
+                  "en": "A adds under the root. C multiplies 5 and 2 instead of adding them. D multiplies 50 × 8.",
+                  "uz": "A ildiz ostida qo'shadi. C 5 va 2 ni qo'shish o'rniga ko'paytiradi. D 50 × 8 ni ko'paytiradi."
                 }
               ],
               "answer": "B. 7√2"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "A square has an area of 72 square units. What is the length of its side?",
+              "promptUz": "Kvadratning yuzi 72 kvadrat birlik. Uning tomoni necha birlik?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "6√2",
+                  "uz": "6√2"
+                },
+                {
+                  "letter": "B",
+                  "en": "18",
+                  "uz": "18"
+                },
+                {
+                  "letter": "C",
+                  "en": "36",
+                  "uz": "36"
+                },
+                {
+                  "letter": "D",
+                  "en": "36√2",
+                  "uz": "36√2"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "The area is the side times itself, so the side is √72.",
+                  "uz": "Yuza tomonning kvadratiga teng, demak tomon √72 ga teng."
+                },
+                {
+                  "en": "The largest square factor of 72 is 36: √72 = √(36 × 2) = 6√2.",
+                  "uz": "72 ning eng katta kvadrat ko'paytuvchisi 36: √72 = √(36 × 2) = 6√2."
+                },
+                {
+                  "en": "Another way, in two steps: √72 = √(9 × 8) = 3√8 = 3 × 2√2 = 6√2.",
+                  "uz": "Boshqa usul, ikki qadamda: √72 = √(9 × 8) = 3√8 = 3 × 2√2 = 6√2."
+                },
+                {
+                  "en": "B divides 72 by 4, as if 72 were the perimeter. C halves 72. D takes out 36 without its root.",
+                  "uz": "B 72 ni perimetr deb o'ylab, 4 ga bo'ladi. C 72 ning yarmini oladi. D 36 ni ildizini olmasdan chiqaradi."
+                }
+              ],
+              "answer": "A. 6√2"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "What is the value of (√10 + √6)(√10 − √6)?",
+              "promptUz": "(√10 + √6)(√10 − √6) ifodaning qiymati nechaga teng?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "2",
+                  "uz": "2"
+                },
+                {
+                  "letter": "B",
+                  "en": "4",
+                  "uz": "4"
+                },
+                {
+                  "letter": "C",
+                  "en": "16",
+                  "uz": "16"
+                },
+                {
+                  "letter": "D",
+                  "en": "4√15",
+                  "uz": "4√15"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Multiply every term: √10 × √10 = 10, −√10 × √6 = −√60, +√6 × √10 = +√60, −√6 × √6 = −6.",
+                  "uz": "Har bir hadni ko'paytiring: √10 × √10 = 10, −√10 × √6 = −√60, +√6 × √10 = +√60, −√6 × √6 = −6."
+                },
+                {
+                  "en": "The two middle terms cancel: 10 − √60 + √60 − 6 = 4.",
+                  "uz": "O'rtadagi ikki had yo'qoladi: 10 − √60 + √60 − 6 = 4."
+                },
+                {
+                  "en": "This always happens with a sum times a difference: (√a + √b)(√a − √b) = a − b.",
+                  "uz": "Yig'indi bilan ayirma ko'paytirilsa, doim shunday bo'ladi: (√a + √b)(√a − √b) = a − b."
+                },
+                {
+                  "en": "A takes the root of 4. C adds 10 and 6. D is 2√60, the middle terms without their opposite signs.",
+                  "uz": "A 4 ning ildizini oladi. C 10 va 6 ni qo'shadi. D — 2√60, ya'ni o'rta hadlar bir xil ishora bilan olingan."
+                }
+              ],
+              "answer": "B. 4"
             }
           ],
           "mistakes": [
@@ -8647,9 +9579,9 @@
               "promptUz": "To'g'ri to'rtburchakning tomonlari 5√2 va 20√2. Yuzi necha?"
             }
           ],
-          "figure": "",
-          "figureCaptionEn": "",
-          "figureCaptionUz": "",
+          "figure": "radical_square",
+          "figureCaptionEn": "A square of area 18 is made of 9 small squares of area 2. Its side is 3 small sides: √18 = 3√2.",
+          "figureCaptionUz": "Yuzi 18 bo'lgan kvadrat yuzi 2 bo'lgan 9 ta kichik kvadratdan iborat. Tomoni 3 ta kichik tomonga teng: √18 = 3√2.",
           "extras": []
         },
         {
@@ -8675,7 +9607,7 @@
             },
             {
               "type": "say",
-              "text": "Write the conversion factor as a fraction equal to 1, with the unwanted unit in the denominator. Cancel units like factors."
+              "text": "Write the conversion as a fraction equal to 1, with the unwanted unit in the denominator, and cancel the units aloud."
             }
           ],
           "teacherUz": [
@@ -8693,7 +9625,7 @@
             },
             {
               "type": "say",
-              "text": "Aylantirish koeffitsientini 1 ga teng kasr qilib yozing, keraksiz birlik maxrajda. Birliklarni omildek qisqartiring."
+              "text": "Birlikni aylantirishni 1 ga teng kasr qilib yozing, keraksiz birlik maxrajda tursin. Birliklarni ovoz chiqarib qisqartiring."
             }
           ],
           "explainEn": [
@@ -8719,17 +9651,25 @@
             },
             {
               "type": "p",
-              "text": "Scientific notation is a × 10ᵏ with 1 ≤ |a| < 10. Converting is sliding the decimal and counting the slides as the exponent. Units conversion is the same idea with a conversion factor of 1."
+              "text": "For a speed change two units, one at a time: first kilometers to meters, then hours to seconds. Write the units next to the numbers and cancel them."
+            },
+            {
+              "type": "formula",
+              "text": "(a × 10ᵐ) / (b × 10ⁿ) = (a/b) × 10ᵐ⁻ⁿ"
             },
             {
               "type": "p",
-              "text": "When two scientific numbers multiply, multiply the leading factors and add the exponents, then renormalize if the leading factor leaves the [1, 10) window."
+              "text": "If the coefficient comes out as 10 or more, move the point and raise the exponent: 12 × 10⁵ = 1.2 × 10⁶. If it is less than 1, do the opposite: 0.4 × 10⁵ = 4 × 10⁴."
+            },
+            {
+              "type": "p",
+              "text": "A quick check of the sign: numbers greater than 10 have a positive exponent, numbers between 0 and 1 have a negative one."
             }
           ],
           "explainUz": [
             {
               "type": "p",
-              "text": "Birlikni aylantirish — 1 ga teng kasrga ko'paytirish. 2.5 soat × (60 daqiqa / 1 soat) = 150 daqiqa. Soat qisqaradi. 350 santimetr × (1 metr / 100 santimetr) = 3.5 metr. Kasrni shunday tanlangki, yo'qotmoqchi bo'lgan birlik maxrajda tursin. Hisob — sinf allaqachon biladigan kasr ko'paytmasi. Yangi mahorat — o'sha 1 ni nomlash."
+              "text": "Birlikni aylantirish — 1 ga teng kasrga ko'paytirish. 2.5 soat × (60 daqiqa / 1 soat) = 150 daqiqa. Soat qisqaradi. 350 santimetr × (1 metr / 100 santimetr) = 3.5 metr. Kasrni shunday tanlangki, yo'qotmoqchi bo'lgan birlik maxrajda tursin. Hisobning o'zi — oddiy kasr ko'paytirish. Yangi narsa — 1 ga teng kasrni to'g'ri tanlash."
             },
             {
               "type": "p",
@@ -8741,7 +9681,7 @@
             },
             {
               "type": "p",
-              "text": "Ilmiy yozuvda ko'paytirganda koeffitsientlarni ko'paytiring va darajalarni qo'shing. (3 × 10⁴) × (2 × 10³) = 6 × 10⁷. Koeffitsiyentlar ko'paytmasi 10 yoki undan katta bo'lsa, bir o'rin suring. 3 × 2 = 6 o'z joyida qoladi. Vergul hali ham o'nli belgi emas. 3,500 bu 3.5 × 10³, va u 3.5 emas."
+              "text": "Ilmiy yozuvda ko'paytirganda koeffitsientlarni ko'paytiring va darajalarni qo'shing. (3 × 10⁴) × (2 × 10³) = 6 × 10⁷. Koeffitsientlar ko'paytmasi 10 yoki undan katta bo'lsa, bir o'rin suring. 3 × 2 = 6 o'z joyida qoladi. Vergul hali ham o'nli belgi emas. 3,500 bu 3.5 × 10³, va u 3.5 emas."
             },
             {
               "type": "p",
@@ -8749,11 +9689,19 @@
             },
             {
               "type": "p",
-              "text": "Ilmiy yozuv — a × 10ᵏ, bunda 1 ≤ |a| < 10. Aylantirish — o'nli nuqtani siljitish va siljishlar sonini daraja qilish. Birlik aylantirish — koeffitsienti 1 bo'lgan o'sha g'oya."
+              "text": "Tezlikda ikki birlik o'zgaradi, ularni birma-bir aylantiring: avval kilometrni metrga, keyin soatni sekundga. Birliklarni sonlar yoniga yozing va qisqartiring."
+            },
+            {
+              "type": "formula",
+              "text": "(a × 10ᵐ) / (b × 10ⁿ) = (a/b) × 10ᵐ⁻ⁿ"
             },
             {
               "type": "p",
-              "text": "Ikki ilmiy son ko'paytirilganda yetakchi omillarni ko'paytiring va darajalarni qo'shing, yetakchi [1, 10) dan chiqsa qayta normallang."
+              "text": "Koeffitsient 10 yoki undan katta chiqsa, nuqtani suring va darajani oshiring: 12 × 10⁵ = 1.2 × 10⁶. 1 dan kichik chiqsa, aksincha: 0.4 × 10⁵ = 4 × 10⁴."
+            },
+            {
+              "type": "p",
+              "text": "Daraja ishorasini tez tekshirish: 10 dan katta sonlarda daraja musbat, 0 va 1 orasidagi sonlarda manfiy."
             }
           ],
           "examples": [
@@ -8778,6 +9726,32 @@
                 }
               ],
               "answer": "32000"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Write 0.00062 in scientific notation.",
+              "promptUz": "0.00062 sonini ilmiy yozuvda yozing.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Move the point until one nonzero digit stands before it: 6.2.",
+                  "uz": "Nuqta oldida noldan farqli bitta raqam qolguncha uni suring: 6.2."
+                },
+                {
+                  "en": "The point moved 4 places to the right: 0.00062 → 6.2.",
+                  "uz": "Nuqta 4 o'rin o'ngga siljidi: 0.00062 → 6.2."
+                },
+                {
+                  "en": "The number is less than 1, so the exponent is negative: 6.2 × 10⁻⁴.",
+                  "uz": "Son 1 dan kichik, demak daraja manfiy: 6.2 × 10⁻⁴."
+                },
+                {
+                  "en": "Check: 6.2 ÷ 10,000 = 0.00062.",
+                  "uz": "Teskari amal bilan tekshiring: 6.2 ÷ 10,000 = 0.00062."
+                }
+              ],
+              "answer": "6.2 × 10⁻⁴"
             },
             {
               "kind": "sat",
@@ -8821,6 +9795,100 @@
                 }
               ],
               "answer": "B. 4.5 × 10³"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "A car travels at 90 kilometers per hour. What is its speed in meters per second?",
+              "promptUz": "Avtomobil soatiga 90 kilometr tezlikda yuradi. Uning tezligi sekundiga necha metr?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "1.5",
+                  "uz": "1.5"
+                },
+                {
+                  "letter": "B",
+                  "en": "25",
+                  "uz": "25"
+                },
+                {
+                  "letter": "C",
+                  "en": "324",
+                  "uz": "324"
+                },
+                {
+                  "letter": "D",
+                  "en": "1500",
+                  "uz": "1500"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Change the kilometers: 90 km = 90,000 meters.",
+                  "uz": "Kilometrni metrga aylantiring: 90 km = 90,000 metr."
+                },
+                {
+                  "en": "Change the hour: 1 hour = 60 × 60 = 3,600 seconds.",
+                  "uz": "Soatni sekundga aylantiring: 1 soat = 60 × 60 = 3,600 sekund."
+                },
+                {
+                  "en": "Divide: 90,000/3,600 = 25 meters per second.",
+                  "uz": "Metrni sekundga bo'ling: 90,000/3,600 = 25, ya'ni sekundiga 25 metr."
+                },
+                {
+                  "en": "A divides 90 by 60. C multiplies by 3.6 instead of dividing. D divides 90,000 by 60, which is meters per minute.",
+                  "uz": "A 90 ni 60 ga bo'ladi. C 3.6 ga bo'lish o'rniga ko'paytiradi. D 90,000 ni 60 ga bo'ladi, bu minutiga metr."
+                }
+              ],
+              "answer": "B. 25"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "Light travels about 3 × 10⁸ meters per second. About how many seconds does light need to travel 4.5 × 10¹¹ meters?",
+              "promptUz": "Yorug'lik sekundiga taxminan 3 × 10⁸ metr yo'l bosadi. 4.5 × 10¹¹ metr yo'lni u taxminan necha sekundda bosib o'tadi?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "1.5 × 10⁻³",
+                  "uz": "1.5 × 10⁻³"
+                },
+                {
+                  "letter": "B",
+                  "en": "1.5 × 10³",
+                  "uz": "1.5 × 10³"
+                },
+                {
+                  "letter": "C",
+                  "en": "1.5 × 10¹⁹",
+                  "uz": "1.5 × 10¹⁹"
+                },
+                {
+                  "letter": "D",
+                  "en": "1.35 × 10²⁰",
+                  "uz": "1.35 × 10²⁰"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Time is distance divided by speed: (4.5 × 10¹¹)/(3 × 10⁸).",
+                  "uz": "Vaqt — masofaning tezlikka nisbati: (4.5 × 10¹¹)/(3 × 10⁸)."
+                },
+                {
+                  "en": "Divide the coefficients: 4.5/3 = 1.5.",
+                  "uz": "Avval koeffitsientlarni bo'ling: 4.5/3 = 1.5."
+                },
+                {
+                  "en": "Subtract the exponents: 11 − 8 = 3. The time is 1.5 × 10³ seconds, that is 1,500 seconds.",
+                  "uz": "Ko'rsatkichlarni ayiring: 11 − 8 = 3. Vaqt 1.5 × 10³ sekund, ya'ni 1,500 sekund."
+                },
+                {
+                  "en": "A subtracts in the wrong order, 8 − 11. C adds the exponents. D multiplies distance by speed.",
+                  "uz": "A teskari tartibda ayiradi: 8 − 11. C ko'rsatkichlarni qo'shadi. D masofani tezlikka ko'paytiradi."
+                }
+              ],
+              "answer": "B. 1.5 × 10³"
             }
           ],
           "mistakes": [
@@ -8834,7 +9902,7 @@
             },
             {
               "en": "Adding exponents and also adding coefficients. (3 × 10⁴) × (2 × 10³) is 6 × 10⁷, not 5 × 10⁷ and not 6 × 10¹². Coefficients multiply. Exponents add.",
-              "uz": "Darajalarni ham, koeffitsientlarni ham qo'shish. (3 × 10⁴) × (2 × 10³) bu 6 × 10⁷, 5 × 10⁷ emas va 6 × 10¹² ham emas. Koeffitsiyentlar ko'payadi. Darajalar qo'shiladi."
+              "uz": "Darajalarni ham, koeffitsientlarni ham qo'shish. (3 × 10⁴) × (2 × 10³) bu 6 × 10⁷, 5 × 10⁷ emas va 6 × 10¹² ham emas. Koeffitsientlar ko'payadi. Darajalar qo'shiladi."
             }
           ],
           "practice": [
