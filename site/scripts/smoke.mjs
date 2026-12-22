@@ -42,6 +42,7 @@ async function expectJson(label, request, check) {
 await waitForServer();
 
 await expectPage("/", 200, "SAT Math");
+await expectPage("/darslar", 200, "Kasr malakasi");
 await expectPage("/dars/0.1", 200, "DARS 0.1");
 await expectPage("/dars/2.6", 200, "Burchak koeffitsienti");
 await expectPage("/dars/1.10", 200, "DARS 1.10");
