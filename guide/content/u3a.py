@@ -154,7 +154,7 @@ L32 = Lesson(
         "Ajratish ko'phadni ko'paytma qilib yozadi. Birinchi qarash — umumiy ko'paytuvchi. 3x² + 6x = 3x(x + 2), chunki 3x ikkala hadda ham bor. Uni avval chiqarish keyingi har bir kvadratni osonlashtiradi va ba'zan ishning o'zi shu.",
         "x² + bx + c uchun ko'paytmasi c, yig'indisi b bo'lgan ikki butun son toping. x² + 5x + 6 uchun juft 2 va 3, chunki 2 × 3 = 6 va 2 + 3 = 5. Demak x² + 5x + 6 = (x + 2)(x + 3). x² − 5x + 6 uchun juft −2 va −3: ularning ko'paytmasi musbat 6, yig'indisi −5. Ishoralar qidiruvning qismi, oxiridagi bezak emas.",
         "F: x² − a² = (x − a)(x + a)",
-        "Ayirmalar kvadratiga o'rta had kerak emas. x² − 9 = (x − 3)(x + 3). Yetakchi koeffitsiyent 1 bo'lmasa va sonlar kichik bo'lsa, sinash hali ishlaydi. 2x² + 7x + 3 = (2x + 1)(x + 3), chunki 2x × x = 2x², tashqi va ichki 6x + x = 7x beradi va 1 × 3 = 3. Ishonishdan oldin qayta ko'paytiring.",
+        "Ayirmalar kvadratiga o'rta had kerak emas. x² − 9 = (x − 3)(x + 3). Yetakchi koeffitsient 1 bo'lmasa va sonlar kichik bo'lsa, sinash hali ishlaydi. 2x² + 7x + 3 = (2x + 1)(x + 3), chunki 2x × x = 2x², tashqi va ichki 6x + x = 7x beradi va 1 × 3 = 3. Ishonishdan oldin qayta ko'paytiring.",
         "SAT ajratishni keyingi tenglamani soddalashtirish yoki ifodani qayta yozish uchun ishlatadi. Noto'g'ri juftning ko'paytmasi ko'pincha ozod hadga to'g'ri keladi, lekin yig'indisi o'rta hadni bermaydi, yoki aksincha. Tekshiruv — oldingi darsdagi qavslarni ochish. Qavslarni ochganda asl ifoda chiqmasa, ko'paytuvchilarga ajratish hali to'g'ri emas.",
     ),
     examples=(
@@ -497,7 +497,7 @@ L34 = Lesson(
             prompt_uz="y = −x² + 9 ning maksimum qiymati necha?",
             answer="9",
             solution_en="The coefficient of x² is negative, so the vertex is a maximum. At x = 0, y = 9.",
-            solution_uz="x² ning koeffitsiyenti manfiy, demak uch maksimum. x = 0 da y = 9.",
+            solution_uz="x² ning koeffitsienti manfiy, demak uch maksimum. x = 0 da y = 9.",
             checks=value("-(0)**2 + 9", "9"),
         ),
     ),

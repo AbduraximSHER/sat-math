@@ -671,9 +671,9 @@ L110 = Lesson(
     ),
     explain_uz=(
         "Birlikni aylantirish — 1 ga teng kasrga ko'paytirish. 2.5 soat × (60 daqiqa / 1 soat) = 150 daqiqa. Soat qisqaradi. 350 santimetr × (1 metr / 100 santimetr) = 3.5 metr. Kasrni shunday tanlangki, yo'qotmoqchi bo'lgan birlik maxrajda tursin. Hisob — sinf allaqachon biladigan kasr ko'paytmasi. Yangi mahorat — o'sha 1 ni nomlash.",
-        "Ilmiy yozuv sonni 1 dan 10 gacha (10 ning o'zi kirmaydi) bo'lgan koeffitsiyentning 10 darajasiga ko'paytmasi qilib yozadi. 32,000 = 3.2 × 10⁴. 4,500 = 4.5 × 10³. 0.00045 = 4.5 × 10⁻⁴. Nuqta necha o'rin siljishini sanang. Chapga siljish musbat daraja beradi. Kichik sonni 1 va 10 orasidagi songa o'xshatish uchun o'ngga siljish manfiy daraja beradi.",
+        "Ilmiy yozuv sonni 1 dan 10 gacha (10 ning o'zi kirmaydi) bo'lgan koeffitsientning 10 darajasiga ko'paytmasi qilib yozadi. 32,000 = 3.2 × 10⁴. 4,500 = 4.5 × 10³. 0.00045 = 4.5 × 10⁻⁴. Nuqta necha o'rin siljishini sanang. Chapga siljish musbat daraja beradi. Kichik sonni 1 va 10 orasidagi songa o'xshatish uchun o'ngga siljish manfiy daraja beradi.",
         "F: (a × 10^m) × (b × 10^n) = (a×b) × 10^(m+n)",
-        "Ilmiy yozuvda ko'paytirganda koeffitsiyentlarni ko'paytiring va darajalarni qo'shing. (3 × 10⁴) × (2 × 10³) = 6 × 10⁷. Koeffitsiyentlar ko'paytmasi 10 yoki undan katta bo'lsa, bir o'rin suring. 3 × 2 = 6 o'z joyida qoladi. Vergul hali ham o'nli belgi emas. 3,500 bu 3.5 × 10³, va u 3.5 emas.",
+        "Ilmiy yozuvda ko'paytirganda koeffitsientlarni ko'paytiring va darajalarni qo'shing. (3 × 10⁴) × (2 × 10³) = 6 × 10⁷. Koeffitsiyentlar ko'paytmasi 10 yoki undan katta bo'lsa, bir o'rin suring. 3 × 2 = 6 o'z joyida qoladi. Vergul hali ham o'nli belgi emas. 3,500 bu 3.5 × 10³, va u 3.5 emas.",
         "SAT tezlik ichidagi aylantirishni, ilmiy yozuvdagi sonni yoki ikki shunday sonning ko'paytmasini so'raydi. Formula varaqasi bu hisobni qilmaydi. Tuzoq — nuqtani to'g'ri sondagi o'rin, lekin noto'g'ri tomonga surish. Bu 10³ ni 10⁻³ bilan almashtiradi va mayda sonni ulkan qiladi.",
     ),
     examples=(
@@ -703,8 +703,8 @@ L110 = Lesson(
             ),
             steps=(
                 ("4,500 is four thousand five hundred, not four and five tenths. The comma is not a decimal point.", "4,500 — to'rt ming besh yuz, to'rt butun besh o'ndan emas. Vergul o'nli nuqta emas."),
-                ("Move the point from after the last zero to after the 4: three places left. The exponent is 3, and the coefficient is 4.5.", "Nuqtani oxirgi noldan keyin turgan joydan 4 dan keyingi joyga suring: uch o'rin chapga. Daraja 3, koeffitsiyent 4.5."),
-                ("A stops one place early. C is numerically 45,000 and the coefficient is not between 1 and 10. D sends the point the wrong way and makes a small number.", "A bir o'rin erta to'xtaydi. C son jihatdan 45,000 va koeffitsiyent 1 bilan 10 orasida emas. D nuqtani noto'g'ri tomonga yuboradi va kichik son qiladi."),
+                ("Move the point from after the last zero to after the 4: three places left. The exponent is 3, and the coefficient is 4.5.", "Nuqtani oxirgi noldan keyin turgan joydan 4 dan keyingi joyga suring: uch o'rin chapga. Daraja 3, koeffitsient 4.5."),
+                ("A stops one place early. C is numerically 45,000 and the coefficient is not between 1 and 10. D sends the point the wrong way and makes a small number.", "A bir o'rin erta to'xtaydi. C son jihatdan 45,000 va koeffitsient 1 bilan 10 orasida emas. D nuqtani noto'g'ri tomonga yuboradi va kichik son qiladi."),
             ),
             answer="B. 4.5 × 10^3",
             checks=eq("4500", "(45/10)*10**3", "4.5 × 10^3"),
@@ -721,7 +721,7 @@ L110 = Lesson(
         ),
         Mistake(
             en="Adding exponents and also adding coefficients. (3 × 10⁴) × (2 × 10³) is 6 × 10⁷, not 5 × 10⁷ and not 6 × 10¹². Coefficients multiply. Exponents add.",
-            uz="Darajalarni ham, koeffitsiyentlarni ham qo'shish. (3 × 10⁴) × (2 × 10³) bu 6 × 10⁷, 5 × 10⁷ emas va 6 × 10¹² ham emas. Koeffitsiyentlar ko'payadi. Darajalar qo'shiladi.",
+            uz="Darajalarni ham, koeffitsientlarni ham qo'shish. (3 × 10⁴) × (2 × 10³) bu 6 × 10⁷, 5 × 10⁷ emas va 6 × 10¹² ham emas. Koeffitsiyentlar ko'payadi. Darajalar qo'shiladi.",
         ),
     ),
     practice=(
