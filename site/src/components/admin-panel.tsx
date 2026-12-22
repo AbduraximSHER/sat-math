@@ -22,10 +22,12 @@ import {
   Mail,
   Send,
   Smartphone,
+  Zap,
 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { assignmentHref, shortDay } from "@/components/account";
+import { ClassTab } from "@/components/admin-class";
 import type { Assignment, AssignmentStatus, StudentSummary } from "@/lib/classroom";
 import type { SkillRow } from "@/lib/insights";
 import { classCsv, classReport, csvName, longDay, reportText } from "@/lib/report";
@@ -71,11 +73,12 @@ type Data = {
   reports: ReportView[];
 };
 type PushView = { id: number; title: string; body: string; link: string; created_at: number };
-type Tab = "stats" | "classes" | "report" | "tasks" | "notes" | "errors" | "settings";
+type Tab = "stats" | "classes" | "lesson" | "report" | "tasks" | "notes" | "errors" | "settings";
 
 const TABS: { id: Tab; label: string; icon: typeof School }[] = [
   { id: "stats", label: "Statistika", icon: ChartColumn },
   { id: "classes", label: "Sinflar", icon: School },
+  { id: "lesson", label: "Darsda", icon: Zap },
   { id: "report", label: "Hisobot", icon: FileText },
   { id: "tasks", label: "Topshiriqlar", icon: ClipboardList },
   { id: "notes", label: "E'lonlar", icon: Megaphone },
@@ -1243,6 +1246,8 @@ export function AdminPanel({ options }: { options: AdminOptions }) {
           <Stats data={data} titles={options.titles} />
         ) : tab === "classes" ? (
           <Classes data={data} titles={options.titles} act={act} />
+        ) : tab === "lesson" ? (
+          <ClassTab topics={options.topics} classes={data.classes.map((row) => ({ id: row.id, name: row.name }))} />
         ) : tab === "report" ? (
           <Report data={data} titles={options.titles} act={act} />
         ) : tab === "tasks" ? (

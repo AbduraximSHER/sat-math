@@ -150,6 +150,21 @@ await expectJson("report: needs a message", { path: "/api/report", method: "POST
 await expectJson("teacher: status", { path: "/api/teacher" }, (r, d) =>
   r.ok && typeof d?.required === "boolean" ? null : `got ${r.status}`,
 );
+await expectPage("/keldim", 200, "Keldim");
+await expectPage("/sertifikat", 200, "Sertifikatni tekshirish");
+for (const [label, path, body] of [
+  ["live: join needs sign-in", "/api/live/join", { code: "123456" }],
+  ["live: answer needs sign-in", "/api/live/answer", { id: "0123456789abcdef", qi: 0, choice: 0 }],
+  ["attend: needs sign-in", "/api/attend", { code: "123456" }],
+  ["ask: needs sign-in", "/api/my/ask", { body: "Savol" }],
+  ["admin: class tools need sign-in", "/api/admin/class", { type: "liveCreate", topic: "slope" }],
+]) {
+  await expectJson(label, { path, method: "POST", body }, (r) => ([401, 503].includes(r.status) ? null : `got ${r.status}`));
+}
+await expectJson("live: state needs sign-in", { path: "/api/live/state?id=0123456789abcdef" }, (r) => ([401, 503].includes(r.status) ? null : `got ${r.status}`));
+await expectJson("certificate: needs sign-in", { path: "/api/my/certificate" }, (r) => ([401, 503].includes(r.status) ? null : `got ${r.status}`));
+await expectJson("cert: bad code", { path: "/api/cert?c=abc" }, (r) => ([400, 503].includes(r.status) ? null : `got ${r.status}`));
+await expectJson("cert: unknown code", { path: "/api/cert?c=AAAAAAAAAA" }, (r) => ([404, 503].includes(r.status) ? null : `got ${r.status}`));
 
 if (failures.length) {
   console.error(`\n${failures.length} smoke check(s) failed:\n- ${failures.join("\n- ")}`);
