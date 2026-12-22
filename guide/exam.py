@@ -12,6 +12,7 @@ multiple-choice question is checked to have exactly one correct option.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 import re
@@ -20,10 +21,12 @@ from pathlib import Path
 import sympy as sp
 
 from guide.bank import MINUS, X, c_num, c_pi, num, par, pi_text, poly
+from guide.exam_figures import FIGURE_POOLS
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_PATH = ROOT / "site" / "data" / "exams.json"
 KEYS_PATH = ROOT / "site" / "data" / "exams-keys.json"
+FIGURES_DIR = ROOT / "site" / "public" / "figures" / "exam"
 PRACTICE_PATH = ROOT / "site" / "data" / "sat-practice.json"
 PRACTICE_KEYS_PATH = ROOT / "site" / "data" / "sat-practice-keys.json"
 
@@ -1714,30 +1717,93 @@ def build_module(rng: random.Random, levels: list[int], form: int, label: str) -
         if items[index]["check"] is not None and not items[index]["choicesUz"]:
             items[index]["type"] = "spr"
             typed += 1
-    out = []
-    for number, raw in enumerate(items, start=1):
-        kind = raw.get("type", "mc")
-        row = {
-            "id": f"{form}-{label}-{number:02d}",
-            "number": number,
-            "domain": raw["domain"],
-            "skill": raw["skill"],
-            "level": raw["level"],
-            "type": kind,
-            "promptEn": raw["promptEn"],
-            "promptUz": raw["promptUz"],
-            "answer": raw["answer"],
-            "solutionEn": raw["solutionEn"],
-            "solutionUz": raw["solutionUz"],
-        }
-        if kind == "mc":
-            choices = as_choices(raw, rng)
-            row["choices"] = choices
-            row["correct"] = next(c["letter"] for c in choices if c["en"] == raw["answer"])
-        else:
-            row["check"] = raw["check"]
-        out.append(row)
-    return out
+    return [
+        make_row(raw, raw.get("type", "mc"), f"{form}-{label}-{number:02d}", number, rng) for number, raw in enumerate(items, start=1)
+    ]
+
+
+def make_row(raw: dict, kind: str, row_id: str, number: int, rng: random.Random) -> dict:
+    row = {
+        "id": row_id,
+        "number": number,
+        "gen": raw["gen"],
+        **{field: raw[field] for field in ("domain", "skill", "level")},
+        "type": kind,
+        **{field: raw[field] for field in ("promptEn", "promptUz", "answer", "solutionEn", "solutionUz")},
+        **{field: raw[field] for field in ("figure", "altEn", "altUz") if field in raw},
+    }
+    if kind == "mc":
+        choices = as_choices(raw, rng)
+        row["choices"] = choices
+        row["correct"] = next(c["letter"] for c in choices if c["en"] == raw["answer"])
+    else:
+        row["check"] = raw["check"]
+    return row
+
+
+# Text questions on the same ideas as the figures; these give up their place first.
+FIGURE_PLACES = {
+    "algebra": {"g_slope", "g_line_choice", "g_system", "g_interpret", "g_func"},
+    "advanced": {"g_vertex", "g_quad", "g_exp_model", "g_nonlinear", "g_factor"},
+    "data": {"g_fit", "g_stats", "g_probability", "g_rate"},
+    "geometry": {"g_angles", "g_pythag", "g_similar", "g_circle", "g_trig"},
+}
+
+
+# Difficulty of the figure questions, by module: (algebra, advanced, data, geometry), turning from test to test.
+FIGURE_LEVELS = {"m1": (1, 2, 3, 2), "m2-hard": (2, 3, 2, 3), "m2-easy": (1, 2, 1, 2)}
+
+
+def fresh(make, seed: str, seen: set[str], old: dict, suffix: str) -> dict | None:
+    """A new question for the place of an old one: same domain, level and answer type, never seen before."""
+    rng = random.Random(seed)
+    for _ in range(400):
+        raw = make(rng, old["level"])
+        text = raw["promptEn"] + raw.get("altEn", "")
+        if text in seen or (old["type"] == "spr" and (raw["check"] is None or raw["check"]["kind"] != "number")):
+            continue
+        try:
+            row = make_row(
+                {"domain": old["domain"], "level": old["level"], "gen": make.__name__, **raw}, old["type"], old["id"] + suffix, old["number"], rng
+            )
+        except AssertionError:  # Fewer than four different choices; draw again.
+            continue
+        seen.add(text)
+        return row
+    return None
+
+
+def freshen(forms: list[dict]) -> None:
+    """Give every module one figure question per domain, then replace questions that repeat across the tests.
+
+    A replaced question gets a new id ("f" for a figure, "b" for a new text question),
+    so results saved on a phone never show an old answer next to a new question.
+    """
+    modules = [(form["form"], key, module) for form in forms for key, module in form["modules"].items()]
+    count: dict[str, int] = {}
+    repeated: set[str] = set()
+    for _, _, module in modules:
+        for row in module:
+            count[row["promptEn"]] = count.get(row["promptEn"], 0) + 1
+            if count[row["promptEn"]] > 1:
+                repeated.add(row["id"])
+    seen = set(count)
+    for index, (form, key, module) in enumerate(modules):
+        for shift, (domain, pool) in enumerate(FIGURE_POOLS.items()):
+            places = [i for i, row in enumerate(module) if row["domain"] == domain]
+            aim = FIGURE_LEVELS[key][(shift + form) % 4]
+            spot = min(places, key=lambda i: (abs(module[i]["level"] - aim), module[i]["id"] not in repeated, module[i]["gen"] not in FIGURE_PLACES[domain], i))
+            turn = index + shift + index // len(pool)
+            # Not every figure can ask for a typed number at every level; then the next kind takes the place.
+            tries = (fresh(pool[(turn + n) % len(pool)], f"figure-{form}-{key}-{domain}", seen, module[spot], "f") for n in range(len(pool)))
+            module[spot] = next(row for row in tries if row)
+    generators = {gen.__name__: gen for gens in POOLS.values() for gen in gens}
+    for _, _, module in modules:
+        for i, row in enumerate(module):
+            if row["id"] in repeated:
+                new = fresh(generators[row["gen"]], f"fresh-{row['id']}", seen, row, "b")
+                assert new, f"{row['id']}: no new question found"
+                module[i] = new
 
 
 def build_forms() -> list[dict]:
@@ -1750,17 +1816,21 @@ def build_forms() -> list[dict]:
                 "modules": {key: build_module(rng, LEVELS[key], form, key) for key in LEVELS},
             }
         )
+    freshen(forms)
     return forms
 
 
 def verify(forms: list[dict]) -> None:
+    every = [row for form in forms for module in form["modules"].values() for row in module]
+    texts = [row["promptEn"] + row.get("altEn", "") for row in every]
+    assert len(set(texts)) == len(texts), "a question repeats across the practice tests"
+    assert len({row["id"] for row in every}) == len(every)
     for form in forms:
         for key, module in form["modules"].items():
             assert len(module) == MODULE_SIZE, (form["form"], key)
             spr = sum(1 for row in module if row["type"] == "spr")
             assert spr == SPR_PER_MODULE, (form["form"], key, spr)
-            prompts = [row["promptEn"] for row in module]
-            assert len(set(prompts)) == len(prompts), (form["form"], key)
+            assert {row["domain"] for row in module if "figure" in row} == set(DOMAINS), (form["form"], key, "needs a figure in every domain")
             for row in module:
                 if row["type"] == "mc":
                     letters = [c["letter"] for c in row["choices"]]
@@ -1773,7 +1843,25 @@ def verify(forms: list[dict]) -> None:
                     assert "zoo" not in row[field], (row["id"], field)
 
 
-PUBLIC_FIELDS = ("id", "number", "domain", "skill", "level", "type", "promptEn", "promptUz", "choices")
+PUBLIC_FIELDS = ("id", "number", "domain", "skill", "level", "type", "promptEn", "promptUz", "figure", "altEn", "altUz", "choices")
+
+
+def write_figures(forms: list[dict]) -> None:
+    """Save each drawing and leave its file name in the row. The name changes with the drawing, so caches never show an old one."""
+    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+    keep = set()
+    for form in forms:
+        for module in form["modules"].values():
+            for row in module:
+                if "figure" not in row:
+                    continue
+                name = f"{row['id']}-{hashlib.sha256(row['figure'].encode()).hexdigest()[:6]}"
+                (FIGURES_DIR / f"{name}.svg").write_text(row["figure"], encoding="utf-8")
+                keep.add(name)
+                row["figure"] = name
+    for path in FIGURES_DIR.glob("*.svg"):
+        if path.stem not in keep:
+            path.unlink()
 
 
 def export(forms: list[dict]) -> tuple[dict, dict]:
@@ -1813,6 +1901,7 @@ def export(forms: list[dict]) -> tuple[dict, dict]:
 def write_exams() -> tuple[Path, Path]:
     forms = build_forms()
     verify(forms)
+    write_figures(forms)
     public, keys = export(forms)
     PUBLIC_PATH.write_text(json.dumps(public, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     KEYS_PATH.write_text(json.dumps(keys, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

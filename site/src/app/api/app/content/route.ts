@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import exams from "../../../../../data/exams.json";
 import guide from "../../../../../data/guide.json";
 import sat from "../../../../../data/sat-practice.json";
+import { exams as tests } from "@/lib/exam";
+import { withFigureText } from "@/lib/exam-text";
 
 /**
  * Lesson content for the Android app, so new lessons and questions reach phones without a new app.
@@ -9,6 +10,8 @@ import sat from "../../../../../data/sat-practice.json";
  *   GET /api/app/content                 → { guide, sat, exams } version of each part
  *   GET /api/app/content?part=guide&v=…  → { v, data }, or { v, same: true } when the phone already has it
  */
+// The app shows text only, so a figure reaches it as a description inside the question.
+const exams = withFigureText(tests);
 const PARTS = { guide, sat, exams } as const;
 type Part = keyof typeof PARTS;
 const versions: Partial<Record<Part, Promise<string>>> = {};
