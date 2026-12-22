@@ -419,14 +419,14 @@ def _spot_recompute(lessons: list[Lesson], mini: tuple[MiniItem, ...], errors: l
     # (x/2) + (x/4) = 9 → x = 12
     if sym("9 / (1/2 + 1/4)") != 12:
         errors.append("spot fraction equation failed")
-    need("2.3", "example", 1, "12", "fraction equation")
+    need("2.3", "example", 2, "12", "fraction equation")
 
     # 2x + 3y = 12 and x - y = 1 → (3, 2)
     x, y = sp.symbols("x y")
     solved = sp.solve([2 * x + 3 * y - 12, x - y - 1], [x, y], dict=True)[0]
     if solved[x] != 3 or solved[y] != 2:
         errors.append("spot system failed")
-    answer = _find(lessons, "2.7").examples[1].answer
+    answer = _find(lessons, "2.7").examples[2].answer
     if not (answer_has_value(answer, "3") and answer_has_value(answer, "2")):
         errors.append(f"spot system answer {answer!r}")
 
