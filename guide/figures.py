@@ -10,7 +10,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Polygon, Wedge
+from matplotlib.patches import Arc, Ellipse, Polygon, Wedge
 
 NAVY = "#1B3A4B"
 TEAL = "#0F6E6B"
@@ -174,12 +174,11 @@ def _triangle() -> None:
     points = [(0, 0), (4, 0), (0, 3)]
     poly = Polygon(points, closed=True, fill=True, facecolor=LIGHT, edgecolor=NAVY, lw=2.2)
     ax.add_patch(poly)
-    square = Polygon([(0, 0.28), (0.28, 0.28), (0.28, 0)], closed=True, fill=False, edgecolor=GOLD, lw=1.3)
+    square = Polygon([(0, 0.28), (0.28, 0.28), (0.28, 0)], closed=False, fill=False, edgecolor=GOLD, lw=1.3)
     ax.add_patch(square)
     ax.text(2, -0.28, "4", ha="center", va="top", fontsize=14, color=NAVY)
     ax.text(-0.22, 1.5, "3", ha="right", va="center", fontsize=14, color=NAVY)
     ax.text(2.15, 1.7, "5", ha="left", va="center", fontsize=14, color=TEAL)
-    ax.text(0.45, 0.08, "right angle", fontsize=10, color=GOLD)
     ax.set_xlim(-0.9, 4.8)
     ax.set_ylim(-0.7, 3.55)
     _save(fig, "triangle")
@@ -200,9 +199,9 @@ def _circle() -> None:
     ax.scatter([0], [0], s=28, color=NAVY, zorder=3)
     ax.text(-0.08, -0.1, "O", ha="right", va="top", fontsize=12, color=NAVY)
     ax.text(0.48, -0.12, "r", color=TEAL, fontsize=13)
-    ax.text(0.72, 0.38, "72°", color=GOLD, fontsize=13)
+    ax.text(0.3, 0.2, "72°", color=GOLD, fontsize=13)
     ax.annotate(
-        "arc",
+        "yoy / arc",
         xy=(math.cos(math.radians(36)) * 1.02, math.sin(math.radians(36)) * 1.02),
         xytext=(1.25, 0.85),
         fontsize=12,
@@ -341,6 +340,146 @@ def _nonlinear() -> None:
     _save(fig, "nonlinear")
 
 
+def _blank(width: float, height: float, panels: int = 1):
+    fig, axes = plt.subplots(1, panels, figsize=(width, height))
+    for ax in [axes] if panels == 1 else axes:
+        ax.set_aspect("equal")
+        ax.axis("off")
+    return fig, axes
+
+
+def _parallel_lines() -> None:
+    import math
+
+    fig, ax = _blank(6.6, 4.6)
+    slope = math.tan(math.radians(60))
+    low, high = 0.0, 2.6
+    for y, name in ((low, "n"), (high, "m")):
+        ax.plot([-1.6, 4.6], [y, y], color=NAVY, lw=2.2)
+        ax.text(4.75, y, name, fontsize=15, color=NAVY, va="center", style="italic")
+        ax.plot([3.6, 3.8, 3.6], [y + 0.12, y, y - 0.12], color=NAVY, lw=1.6)
+    ax.plot([-0.75, 2.25], [-0.75 * slope, 2.25 * slope], color=TEAL, lw=2.0)
+    for y in (low, high):
+        x = y / slope
+        for dx, dy, label, color in (
+            (0.52, 0.3, "60°", TEAL),
+            (-0.4, 0.3, "120°", GOLD),
+            (-0.62, -0.32, "60°", TEAL),
+            (0.4, -0.32, "120°", GOLD),
+        ):
+            ax.text(x + dx, y + dy, label, ha="center", va="center", fontsize=13, color=color)
+    ax.set_xlim(-1.8, 5.1)
+    ax.set_ylim(-1.4, 4.0)
+    _save(fig, "parallel_lines")
+
+
+def _similar_triangles() -> None:
+    fig, ax = _blank(6.0, 4.6)
+    a, b, c = (2.6, 4.6), (0.0, 0.0), (6.4, 0.0)
+    d = tuple(p + (r - p) * 2 / 3 for p, r in zip(a, b))
+    e = tuple(p + (r - p) * 2 / 3 for p, r in zip(a, c))
+    ax.add_patch(Polygon([a, b, c], closed=True, facecolor=CREAM, edgecolor=NAVY, lw=2.2))
+    ax.add_patch(Polygon([a, d, e], closed=True, facecolor=LIGHT, edgecolor=TEAL, lw=2.0))
+    for (x, y), name, dx, dy in (
+        (a, "A", 0, 0.28),
+        (b, "B", -0.28, -0.1),
+        (c, "C", 0.28, -0.1),
+        (d, "D", -0.3, 0.08),
+        (e, "E", 0.3, 0.08),
+    ):
+        ax.text(x + dx, y + dy, name, ha="center", va="center", fontsize=14, color=NAVY)
+    ax.text((a[0] + d[0]) / 2 - 0.3, (a[1] + d[1]) / 2 + 0.05, "4", fontsize=14, color=TEAL, ha="center")
+    ax.text((d[0] + b[0]) / 2 - 0.3, (d[1] + b[1]) / 2 + 0.05, "2", fontsize=14, color=NAVY, ha="center")
+    ax.text((d[0] + e[0]) / 2, d[1] - 0.15, "6", fontsize=14, color=TEAL, ha="center", va="top")
+    ax.text((b[0] + c[0]) / 2, -0.15, "9", fontsize=14, color=NAVY, ha="center", va="top")
+    ax.set_xlim(-0.7, 7.1)
+    ax.set_ylim(-0.7, 5.2)
+    _save(fig, "similar_triangles")
+
+
+def _corner(ax: plt.Axes, x: float, y: float, size: float = 0.26, left: bool = False) -> None:
+    step = -size if left else size
+    ax.plot([x + step, x + step, x], [y, y + size, y + size], color=GOLD, lw=1.4)
+
+
+def _right_triangles() -> None:
+    fig, axes = _blank(7.8, 3.2, 3)
+    root3 = 3**0.5
+    cases = (
+        (4.0, 3.0, "4", "3", "5", "", ""),
+        (3.0, 3.0, "x", "x", "x√2", "45°", "45°"),
+        (3.2 / root3, 3.2, "x", "x√3", "2x", "60°", "30°"),
+    )
+    for ax, (w, h, base, side, hyp, right, top) in zip(axes, cases):
+        ax.add_patch(Polygon([(0, 0), (w, 0), (0, h)], closed=True, facecolor=LIGHT, edgecolor=NAVY, lw=2.2))
+        _corner(ax, 0, 0)
+        ax.text(w / 2, -0.15, base, ha="center", va="top", fontsize=15, color=NAVY)
+        ax.text(-0.15, h / 2, side, ha="right", va="center", fontsize=15, color=NAVY)
+        ax.text(w / 2 + 0.15, h / 2 + 0.12, hyp, ha="left", va="bottom", fontsize=15, color=TEAL)
+        ax.text(w - 0.55, 0.08, right, ha="right", va="bottom", fontsize=11, color=GOLD)
+        ax.text(0.07, h - 1.4, top, ha="left", va="top", fontsize=11, color=GOLD)
+        ax.set_xlim(-1.0, 4.4)
+        ax.set_ylim(-0.7, 3.5)
+    fig.tight_layout()
+    _save(fig, "right_triangles")
+
+
+def _area_heights() -> None:
+    fig, axes = _blank(7.8, 2.6, 3)
+    shapes = (
+        ([(0, 0), (4, 0), (1.3, 2.4)], 1.3),
+        ([(0, 0), (3.2, 0), (4.3, 2.4), (1.1, 2.4)], 1.1),
+        ([(0, 0), (4.4, 0), (3.2, 2.4), (1.0, 2.4)], 1.0),
+    )
+    labels = (((2, "b"), None), ((1.6, "b"), None), ((2.2, "b₂"), (2.1, "b₁")))
+    for ax, (points, foot), (low, up) in zip(axes, shapes, labels):
+        ax.add_patch(Polygon(points, closed=True, facecolor=LIGHT, edgecolor=NAVY, lw=2.2))
+        ax.plot([foot, foot], [0, 2.4], color=TEAL, lw=1.8, ls="--")
+        _corner(ax, foot, 0)
+        ax.text(foot + 0.18, 1.2, "h", fontsize=15, color=TEAL, va="center")
+        ax.text(low[0], -0.15, low[1], ha="center", va="top", fontsize=15, color=NAVY)
+        if up:
+            ax.text(up[0], 2.5, up[1], ha="center", va="bottom", fontsize=15, color=NAVY)
+        ax.set_xlim(-0.3, 4.7)
+        ax.set_ylim(-0.7, 3.1)
+    fig.tight_layout()
+    _save(fig, "area_heights")
+
+
+def _solids() -> None:
+    fig, axes = _blank(7.8, 3.6, 3)
+    r, h, flat = 1.3, 3.0, 0.36
+
+    def base(ax: plt.Axes, y: float) -> None:
+        ax.add_patch(Arc((0, y), 2 * r, 2 * flat, theta1=180, theta2=360, color=NAVY, lw=2.2))
+        ax.add_patch(Arc((0, y), 2 * r, 2 * flat, theta1=0, theta2=180, color=NAVY, lw=1.2, ls="--"))
+        ax.plot([0, r], [y, y], color=TEAL, lw=1.8)
+        ax.text(r / 2, y - 0.03, "r", fontsize=13, color=TEAL, ha="center", va="top")
+
+    cylinder, cone, sphere = axes
+    base(cylinder, 0)
+    cylinder.add_patch(Ellipse((0, h), 2 * r, 2 * flat, facecolor=LIGHT, edgecolor=NAVY, lw=2.2))
+    for x in (-r, r):
+        cylinder.plot([x, x], [0, h], color=NAVY, lw=2.2)
+    cylinder.text(r + 0.15, h / 2, "h", fontsize=15, color=GOLD, va="center")
+    cylinder.set_title("V = πr²h", fontsize=14, color=NAVY)
+
+    base(cone, 0)
+    cone.plot([-r, 0, r], [0, h, 0], color=NAVY, lw=2.2)
+    cone.plot([0, 0], [0, h], color=GOLD, lw=1.6, ls="--")
+    cone.text(-0.12, h * 0.42, "h", fontsize=15, color=GOLD, ha="right", va="center")
+    cone.set_title("V = (1/3)πr²h", fontsize=14, color=NAVY)
+
+    sphere.add_patch(plt.Circle((0, h / 2), r, facecolor=LIGHT, edgecolor=NAVY, lw=2.2))
+    base(sphere, h / 2)
+    sphere.set_title("V = (4/3)πr³", fontsize=14, color=NAVY)
+    for ax in axes:
+        ax.set_xlim(-1.8, 1.9)
+        ax.set_ylim(-0.6, 3.6)
+    fig.tight_layout()
+    _save(fig, "solids")
+
+
 def make_figures() -> dict[str, Path]:
     _style()
     _number_line()
@@ -353,6 +492,11 @@ def make_figures() -> dict[str, Path]:
     _discriminant()
     _extraneous_root()
     _nonlinear()
+    _parallel_lines()
+    _similar_triangles()
+    _right_triangles()
+    _area_heights()
+    _solids()
     names = (
         "number_line",
         "line_slope",
@@ -364,6 +508,11 @@ def make_figures() -> dict[str, Path]:
         "discriminant",
         "extraneous_root",
         "nonlinear",
+        "parallel_lines",
+        "similar_triangles",
+        "right_triangles",
+        "area_heights",
+        "solids",
     )
     return {name: ASSET_DIR / f"{name}.png" for name in names}
 

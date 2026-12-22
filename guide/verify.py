@@ -441,10 +441,10 @@ def _spot_recompute(lessons: list[Lesson], mini: tuple[MiniItem, ...], errors: l
     if sym("3/5") != sp.Rational(3, 5):
         errors.append("spot sine failed")
     need("5.4", "example", 0, "3/5", "sine")
-    need("5.4", "example", 1, "3/4", "tangent")
+    need("5.4", "example", 2, "3/4", "tangent")
 
     # Quarter circle r = 6 has area 9π. Checked as an equality show in the lesson.
-    sector = _find(lessons, "5.7").examples[1].answer
+    sector = _find(lessons, "5.7").examples[2].answer
     if "9π" not in sector:
         errors.append(f"spot sector answer {sector!r}")
 
