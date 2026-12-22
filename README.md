@@ -1,6 +1,6 @@
 # SAT Math — o'qituvchi qo'llanmasi
 
-Kasrlarni qo'shish, ayirish, ko'paytirish va bo'lishni biladigan sinf uchun raqamli SAT Math kursi. Har bir dars inglizcha va o'zbekcha: maqsad, o'qituvchi yo'li, chuqurlashtirilgan tushuntirish, ikki yechilgan misol, uchta odatiy xato, beshta sinf mashqi va saytda o'quvchi o'zi tekshiradigan 100 ta qo'shimcha misol.
+Kasrlarni qo'shish, ayirish, ko'paytirish va bo'lishni biladigan sinf uchun raqamli SAT Math kursi. Har bir dars inglizcha va o'zbekcha: maqsad, o'qituvchi yo'li, chuqurlashtirilgan tushuntirish, yechilgan misollar, uchta odatiy xato, beshta sinf mashqi va saytda o'quvchi o'zi tekshiradigan 100 ta qo'shimcha misol.
 
 Bu College Board nashri emas. Savollar original.
 

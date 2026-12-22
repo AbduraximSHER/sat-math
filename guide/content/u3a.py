@@ -7,7 +7,7 @@ L31 = Lesson(
     title_en="Polynomials",
     title_uz="Ko'phadlar",
     goal_en="Add, subtract, and multiply polynomials, and use a difference of squares when it saves the expansion.",
-    goal_uz="Ko'phadlarni qo'shish, ayirish va ko'paytirish hamda ayirmalar kvadrati yoyishni qisqartirsa, undan foydalanish.",
+    goal_uz="Ko'phadlarni qo'shish, ayirish va ko'paytirish hamda kvadratlar ayirmasi yoyishni qisqartirsa, undan foydalanish.",
     prereq_en="Students can distribute, combine like terms, and multiply binomials one term at a time.",
     prereq_uz="O'quvchilar qavsni ocha oladi, o'xshash hadlarni birlashtira oladi va ikkihadlarni hadma-had ko'paytira oladi.",
     teacher_en=(
@@ -18,7 +18,7 @@ L31 = Lesson(
     teacher_uz=(
         "Doskada ikkita qisqa ko'phadni o'xshash hadlarni ustma-ust qo'yib qo'shing, sinf o'xshash kasrlarni qo'yganidek. So'ng (x + 2)(x + 5) ni katakka yoki FOIL bilan ko'paytiring va har bir ko'paytmani nomlang.",
         "SAY: Ko'phad — hadlari darajali ifoda. Qo'shishda bir xil darajadagilar qo'shiladi. Ko'paytirishda har bir had ikkinchi qavsdagi har bir hadga tegadi.",
-        "SAT misoli niqoblangan ayirmalar kvadrati. Uzun yoyilma va qisqa naqshni yonma-yon ko'rsating.",
+        "SAT misoli niqoblangan kvadratlar ayirmasi. Uzun yoyilma va qisqa naqshni yonma-yon ko'rsating.",
     ),
     explain_en=(
         "A polynomial is a sum of terms like 4x² − x + 2, where the exponents are nonnegative integers. Adding polynomials is combining like terms: the x² pieces with the x² pieces, the x pieces with the x pieces, the constants with the constants. (4x² − x + 2) + (x² + 3x − 5) = 5x² + 2x − 3. Subtraction distributes a minus through the second polynomial first. (5x − 2) − (2x + 4) = 5x − 2 − 2x − 4 = 3x − 6.",
@@ -29,11 +29,15 @@ L31 = Lesson(
     ),
     explain_uz=(
         "Ko'phad — 4x² − x + 2 kabi hadlar yig'indisi, darajalar manfiy bo'lmagan butun son. Ko'phadlarni qo'shish — o'xshash hadlarni birlashtirish: x² lar x² lar bilan, x lar x lar bilan, o'zgarmaslar o'zgarmaslar bilan. (4x² − x + 2) + (x² + 3x − 5) = 5x² + 2x − 3. Ayirishda avval minus ikkinchi ko'phadga tarqaladi. (5x − 2) − (2x + 4) = 5x − 2 − 2x − 4 = 3x − 6.",
-        "Ko'paytirish — taqsimlash, ikki marta. (x + 2)(x + 5) = x² + 5x + 2x + 10 = x² + 7x + 10. (2x − 1)(x + 3) = 2x² + 6x − x − 3 = 2x² + 5x − 3. Birinchi ko'paytuvchidagi har bir had ikkinchisidagi har bir had bilan uchrashadi. Uchrashtirmaslik — odatiy xato.",
+        "Ko'paytirish — taqsimlash, ikki marta. (x + 2)(x + 5) = x² + 5x + 2x + 10 = x² + 7x + 10. (2x − 1)(x + 3) = 2x² + 6x − x − 3 = 2x² + 5x − 3. Birinchi qavsdagi har bir had ikkinchi qavsdagi har bir hadga ko'paytiriladi. Bitta juftni tashlab ketish — eng ko'p uchraydigan xato.",
         "F: (a + b)(a − b) = a² − b²",
-        "Ayirmalar kvadrati o'rtani tashlab ketadi. (x + 3)² − (x − 1)² da a = x + 3 va b = x − 1. Unda a − b = 4 va a + b = 2x + 2, demak (a − b)(a + b) = 4(2x + 2) = 8x + 8. Ikkala kvadratni yoyib ayirish ham 8x + 8 beradi. Naqsh tezroq va bir marta uzun yo'l bilan mos kelganini ko'rgandan keyin ishonish osonroq.",
+        "Kvadratlar ayirmasi o'rtani tashlab ketadi. (x + 3)² − (x − 1)² da a = x + 3 va b = x − 1. Unda a − b = 4 va a + b = 2x + 2, demak (a − b)(a + b) = 4(2x + 2) = 8x + 8. Ikkala kvadratni yoyib ayirish ham 8x + 8 beradi. Naqsh tezroq va bir marta uzun yo'l bilan mos kelganini ko'rgandan keyin ishonish osonroq.",
         "SAT soddalashtirilgan ko'phadni yoki teng kuchli ko'paytmani so'raydi. Tuzoqlar — ayirishda yo'qolgan ishora, kvadratda tushib qolgan o'rta had va 4x² ni 3x bilan qo'shish, chunki ikkalasida ham qayerdadir x bor. Daraja mos kelishi kerak.",
     ),
+    figure="area_model",
+    figure_caption_en="The rectangle is x + 2 by x + 5. Its four parts add to x² + 7x + 10.",
+    figure_caption_uz="To'g'ri to'rtburchakning tomonlari x + 2 va x + 5. To'rt bo'lagining yig'indisi x² + 7x + 10.",
+    figure_width_cm=10.5,
     examples=(
         Example(
             kind="foundation",
@@ -48,6 +52,19 @@ L31 = Lesson(
             checks=eq("(2*x+3)+(x-5)", "3*x-2", "3x − 2"),
         ),
         Example(
+            kind="foundation",
+            prompt_en="Expand (3x − 2)².",
+            prompt_uz="(3x − 2)² ifodasini qavssiz yozing.",
+            steps=(
+                ("A square is the bracket times itself: (3x − 2)(3x − 2).", "Kvadrat — qavsni o'ziga ko'paytirish: (3x − 2)(3x − 2)."),
+                ("Multiply every pair: 9x² − 6x − 6x + 4. The last term is +4, because (−2) × (−2) = 4.", "Har bir juftni ko'paytiring: 9x² − 6x − 6x + 4. Oxirgi had +4, chunki (−2) × (−2) = 4."),
+                ("Combine the middle: 9x² − 12x + 4.", "O'rta hadlarni birlashtiring: 9x² − 12x + 4."),
+                ("Another way: (a − b)² = a² − 2ab + b² with a = 3x and b = 2 gives 9x² − 12x + 4 at once.", "Boshqa usul: (a − b)² = a² − 2ab + b² formulasida a = 3x, b = 2. Darrov 9x² − 12x + 4 chiqadi."),
+            ),
+            answer="9x² − 12x + 4",
+            checks=eq("(3*x-2)**2", "9*x**2-12*x+4", "9x² − 12x + 4"),
+        ),
+        Example(
             kind="sat",
             prompt_en="Which expression is equivalent to (x + 3)² − (x − 1)²?",
             prompt_uz="Qaysi ifoda (x + 3)² − (x − 1)² ga teng kuchli?",
@@ -59,12 +76,51 @@ L31 = Lesson(
                 ("D", "4", "4"),
             ),
             steps=(
-                ("This is a difference of squares with a = x + 3 and b = x − 1.", "Bu a = x + 3 va b = x − 1 bo'lgan ayirmalar kvadrati."),
+                ("This is a difference of squares with a = x + 3 and b = x − 1.", "Bu a = x + 3 va b = x − 1 bo'lgan kvadratlar ayirmasi."),
                 ("a − b = 4 and a + b = 2x + 2. Their product is 4(2x + 2) = 8x + 8.", "a − b = 4 va a + b = 2x + 2. Ko'paytma 4(2x + 2) = 8x + 8."),
                 ("Expanding confirms it: (x² + 6x + 9) − (x² − 2x + 1) = 8x + 8. B stops after a − b. D is only a − b.", "Yoyish tasdiqlaydi: (x² + 6x + 9) − (x² − 2x + 1) = 8x + 8. B a − b dan keyin to'xtaydi. D — faqat a − b."),
             ),
             answer="A. 8x + 8",
             checks=eq("(x+3)**2-(x-1)**2", "8*x+8", "8x + 8"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="When (x + 2)(x² − 3x + 4) is expanded, what is the coefficient of x²?",
+            prompt_uz="(x + 2)(x² − 3x + 4) qavssiz yozilganda x² ning koeffitsienti necha bo'ladi?",
+            gloss="coefficient — koeffitsient, ya'ni harf oldidagi son",
+            choices=(
+                ("A", "−3", "−3"),
+                ("B", "−1", "−1"),
+                ("C", "2", "2"),
+                ("D", "5", "5"),
+            ),
+            steps=(
+                ("Only x² terms matter, so look for the pairs whose product has x². There are two of them.", "Faqat x² li hadlar kerak. Ko'paytmasi x² beradigan juftlarni qidiring, ular ikkita."),
+                ("x × (−3x) = −3x² and 2 × x² = 2x².", "x × (−3x) = −3x² va 2 × x² = 2x²."),
+                ("Add the coefficients: −3 + 2 = −1. The full expansion x³ − x² − 2x + 8 confirms it.", "Koeffitsientlarni qo'shing: −3 + 2 = −1. To'liq yoyilma x³ − x² − 2x + 8 buni tasdiqlaydi."),
+                ("A and C each use only one of the two pairs. D loses the minus sign and adds 3 + 2.", "A va C ikki juftdan faqat bittasini oladi. D minusni yo'qotib, 3 + 2 ni qo'shadi."),
+            ),
+            answer="B. −1",
+            checks=eq("(x+2)*(x**2-3*x+4)", "x**3-x**2-2*x+8", "−1"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="If x² − y² = 48 and x − y = 6, what is the value of x + y?",
+            prompt_uz="Agar x² − y² = 48 va x − y = 6 bo'lsa, x + y ning qiymati necha?",
+            choices=(
+                ("A", "8", "8"),
+                ("B", "42", "42"),
+                ("C", "54", "54"),
+                ("D", "288", "288"),
+            ),
+            steps=(
+                ("The left side is a difference of squares: x² − y² = (x − y)(x + y).", "Chap tomon — kvadratlar ayirmasi: x² − y² = (x − y)(x + y)."),
+                ("Put in the known values: 48 = 6(x + y).", "Ma'lum qiymatlarni qo'ying: 48 = 6(x + y)."),
+                ("Divide by 6: x + y = 8. You never need x and y separately.", "6 ga bo'ling: x + y = 8. x va y ni alohida topish shart emas."),
+                ("B subtracts 6 instead of dividing. C adds and D multiplies.", "B bo'lish o'rniga 6 ni ayiradi. C qo'shadi, D esa ko'paytiradi."),
+            ),
+            answer="A. 8",
+            checks=value("48/6", "8"),
         ),
     ),
     mistakes=(
@@ -111,7 +167,7 @@ L31 = Lesson(
             prompt_uz="(x + 2)(x + 5) ifodasini yoying.",
             answer="x² + 7x + 10",
             solution_en="Each term meets each term: x² + 5x + 2x + 10. Combine the middle to get x² + 7x + 10.",
-            solution_uz="Har bir had har bir had bilan uchrashadi: x² + 5x + 2x + 10. O'rtani birlashtirib x² + 7x + 10 oling.",
+            solution_uz="Har bir had har bir hadga ko'paytiriladi: x² + 5x + 2x + 10. O'rtani birlashtirib x² + 7x + 10 oling.",
             checks=eq("(x+2)*(x+5)", "x**2+7*x+10", "x² + 7x + 10"),
         ),
         Practice(
@@ -130,7 +186,7 @@ L32 = Lesson(
     title_en="Factoring",
     title_uz="Ko'paytuvchilarga ajratish",
     goal_en="Factor out a common monomial, factor a quadratic trinomial, and factor a difference of squares.",
-    goal_uz="Umumiy birhadni tashqariga chiqarish, kvadrat uchhadni ajratish va ayirmalar kvadratini ajratish.",
+    goal_uz="Umumiy birhadni tashqariga chiqarish, kvadrat uchhadni ajratish va kvadratlar ayirmasini ajratish.",
     prereq_en="Students can multiply two binomials and can list factor pairs of a whole number.",
     prereq_uz="O'quvchilar ikkita ikkihadni ko'paytira oladi va butun sonning ko'paytuvchi juftlarini sana oladi.",
     teacher_en=(
@@ -154,7 +210,7 @@ L32 = Lesson(
         "Ajratish ko'phadni ko'paytma qilib yozadi. Birinchi qarash — umumiy ko'paytuvchi. 3x² + 6x = 3x(x + 2), chunki 3x ikkala hadda ham bor. Uni avval chiqarish keyingi har bir kvadratni osonlashtiradi va ba'zan ishning o'zi shu.",
         "x² + bx + c uchun ko'paytmasi c, yig'indisi b bo'lgan ikki butun son toping. x² + 5x + 6 uchun juft 2 va 3, chunki 2 × 3 = 6 va 2 + 3 = 5. Demak x² + 5x + 6 = (x + 2)(x + 3). x² − 5x + 6 uchun juft −2 va −3: ularning ko'paytmasi musbat 6, yig'indisi −5. Ishoralar qidiruvning qismi, oxiridagi bezak emas.",
         "F: x² − a² = (x − a)(x + a)",
-        "Ayirmalar kvadratiga o'rta had kerak emas. x² − 9 = (x − 3)(x + 3). Yetakchi koeffitsient 1 bo'lmasa va sonlar kichik bo'lsa, sinash hali ishlaydi. 2x² + 7x + 3 = (2x + 1)(x + 3), chunki 2x × x = 2x², tashqi va ichki 6x + x = 7x beradi va 1 × 3 = 3. Ishonishdan oldin qayta ko'paytiring.",
+        "Kvadratlar ayirmasiga o'rta had kerak emas. x² − 9 = (x − 3)(x + 3). Yetakchi koeffitsient 1 bo'lmasa va sonlar kichik bo'lsa, sinash hali ishlaydi. 2x² + 7x + 3 = (2x + 1)(x + 3), chunki 2x × x = 2x², tashqi va ichki 6x + x = 7x beradi va 1 × 3 = 3. Ishonishdan oldin qayta ko'paytiring.",
         "SAT ajratishni keyingi tenglamani soddalashtirish yoki ifodani qayta yozish uchun ishlatadi. Noto'g'ri juftning ko'paytmasi ko'pincha ozod hadga to'g'ri keladi, lekin yig'indisi o'rta hadni bermaydi, yoki aksincha. Tekshiruv — oldingi darsdagi qavslarni ochish. Qavslarni ochganda asl ifoda chiqmasa, ko'paytuvchilarga ajratish hali to'g'ri emas.",
     ),
     examples=(
@@ -170,6 +226,19 @@ L32 = Lesson(
             ),
             answer="(x + 2)(x + 3)",
             checks=eq("(x+2)*(x+3)", "x**2+5*x+6", "(x + 2)(x + 3)"),
+        ),
+        Example(
+            kind="foundation",
+            prompt_en="Factor 2x² − 8 completely.",
+            prompt_uz="2x² − 8 ni to'liq ko'paytuvchilarga ajrating.",
+            steps=(
+                ("Take out the common factor first: 2x² − 8 = 2(x² − 4).", "Avval umumiy ko'paytuvchini chiqaring: 2x² − 8 = 2(x² − 4)."),
+                ("Look inside again. x² − 4 = x² − 2² is a difference of squares.", "Qavs ichiga yana qarang. x² − 4 = x² − 2² — kvadratlar ayirmasi."),
+                ("So x² − 4 = (x − 2)(x + 2), and the answer is 2(x − 2)(x + 2).", "Demak x² − 4 = (x − 2)(x + 2), javob esa 2(x − 2)(x + 2)."),
+                ("Stopping at 2(x² − 4) is not complete, because x² − 4 still factors.", "2(x² − 4) da to'xtash to'liq emas, chunki x² − 4 yana ajraladi."),
+            ),
+            answer="2(x − 2)(x + 2)",
+            checks=eq("2*x**2-8", "2*(x-2)*(x+2)", "2(x − 2)(x + 2)"),
         ),
         Example(
             kind="sat",
@@ -190,6 +259,45 @@ L32 = Lesson(
             answer="B. (2x + 1)(x + 3)",
             checks=eq("(2*x+1)*(x+3)", "2*x**2+7*x+3", "(2x + 1)(x + 3)"),
         ),
+        Example(
+            kind="sat",
+            prompt_en="If x − 4 is a factor of x² + kx − 20, what is the value of k?",
+            prompt_uz="Agar x − 4 ifodasi x² + kx − 20 ning ko'paytuvchisi bo'lsa, k ning qiymati necha?",
+            gloss="factor — ko'paytuvchi",
+            choices=(
+                ("A", "−9", "−9"),
+                ("B", "−1", "−1"),
+                ("C", "1", "1"),
+                ("D", "9", "9"),
+            ),
+            steps=(
+                ("If x − 4 is a factor, the expression is 0 when x = 4.", "x − 4 ko'paytuvchi bo'lsa, x = 4 da ifodaning qiymati 0 bo'ladi."),
+                ("Substitute x = 4: 16 + 4k − 20 = 0, so 4k = 4 and k = 1.", "x = 4 ni qo'ying: 16 + 4k − 20 = 0, demak 4k = 4 va k = 1."),
+                ("Another way: the constants multiply to −20, so the other factor is x + 5. Then k = −4 + 5 = 1.", "Boshqa usul: ozod hadlar ko'paytmasi −20, demak ikkinchi ko'paytuvchi x + 5. Unda k = −4 + 5 = 1."),
+                ("B has the wrong sign. A and D add 4 and 5 as if both had the same sign.", "B da ishora teskari. A va D 4 bilan 5 ni bir xil ishorali deb qo'shadi."),
+            ),
+            answer="C. 1",
+            checks=solve("16+4*k-20", "1", var="k"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="The expression 3x² − 10x + 8 is equal to (3x − a)(x − b), where a and b are positive integers. What is a + b?",
+            prompt_uz="3x² − 10x + 8 ifodasi (3x − a)(x − b) ga teng, bunda a va b — musbat butun sonlar. a + b necha?",
+            choices=(
+                ("A", "6", "6"),
+                ("B", "8", "8"),
+                ("C", "9", "9"),
+                ("D", "10", "10"),
+            ),
+            steps=(
+                ("Multiply 3 by 8 to get 24. Find two numbers with product 24 and sum −10: they are −6 and −4.", "3 ni 8 ga ko'paytiring: 24. Ko'paytmasi 24, yig'indisi −10 bo'lgan sonlar: −6 va −4."),
+                ("Split the middle term and group: 3x² − 6x − 4x + 8 = 3x(x − 2) − 4(x − 2).", "O'rta hadni ajratib, guruhlang: 3x² − 6x − 4x + 8 = 3x(x − 2) − 4(x − 2)."),
+                ("This is (3x − 4)(x − 2), so a = 4, b = 2 and a + b = 6.", "Bu (3x − 4)(x − 2), demak a = 4, b = 2 va a + b = 6."),
+                ("B is the product ab. C comes from the pair 8 and 1, which gives the middle term −11x. D is the middle coefficient without its sign.", "B — ko'paytma ab. C 8 va 1 juftidan chiqadi, lekin u juft −11x o'rta hadni beradi. D — o'rta koeffitsientning ishorasiz qiymati."),
+            ),
+            answer="A. 6",
+            checks=(eq("3*x**2-10*x+8", "(3*x-4)*(x-2)", "6"), value("4+2", "6")),
+        ),
     ),
     mistakes=(
         Mistake(
@@ -202,7 +310,7 @@ L32 = Lesson(
         ),
         Mistake(
             en="Factoring a sum of squares as if it were a difference. x² + 9 does not factor over the integers as (x + 3)(x − 3). That product is x² − 9.",
-            uz="Kvadratlar yig'indisini ayirma kabi ajratish. x² + 9 butun sonlar ustida (x + 3)(x − 3) bo'lib ajralmaydi. O'sha ko'paytma x² − 9.",
+            uz="Kvadratlar yig'indisini ayirma kabi ajratish. x² + 9 butun koeffitsientli (x + 3)(x − 3) ko'paytmaga ajralmaydi. O'sha ko'paytma x² − 9.",
         ),
     ),
     practice=(
@@ -219,7 +327,7 @@ L32 = Lesson(
             prompt_uz="x² − 9 ni ko'paytuvchilarga ajrating.",
             answer="(x − 3)(x + 3)",
             solution_en="This is a difference of squares: x² − 3² = (x − 3)(x + 3). Multiplying the factors returns x² − 9.",
-            solution_uz="Bu ayirmalar kvadrati: x² − 3² = (x − 3)(x + 3). Ko'paytuvchilarni ko'paytirish x² − 9 ni qaytaradi.",
+            solution_uz="Bu kvadratlar ayirmasi: x² − 3² = (x − 3)(x + 3). Ko'paytuvchilarni ko'paytirish x² − 9 ni qaytaradi.",
             checks=eq("(x-3)*(x+3)", "x**2-9", "(x − 3)(x + 3)"),
         ),
         Practice(
@@ -281,6 +389,10 @@ L33 = Lesson(
         "Ajratish xunuk bo'lsa, formulani ishlating. x² + 6x + 4 = 0 uchun a = 1, b = 6, c = 4. Diskriminant 36 − 16 = 20. x = (−6 ± √20) / 2 = (−6 ± 2√5) / 2 = −3 ± √5. Ikki aniq javob. Musbat diskriminant ikki ildiz beradi, nol bitta takroriy ildiz beradi, manfiy diskriminant haqiqiy ildiz bermaydi. SAT bu darajada haqiqiy sonlarda qoladi.",
         "Odatiy tuzoqlar — manfiy ildizni yo'qotish, faqat bitta hadni 2 ga bo'lish va yechmasdan ko'paytuvchida to'xtash. (x − 2)(x − 3) = 0 hali yechim emas. Yechimlar — ko'paytuvchini nol qiladigan qiymatlar.",
     ),
+    figure="discriminant",
+    figure_caption_en="The number of x-intercepts is the number of real solutions: two when D > 0, one when D = 0, none when D < 0. D is the discriminant b² − 4ac.",
+    figure_caption_uz="Grafik x o'qini necha marta kessa, tenglamaning shuncha haqiqiy yechimi bor: D > 0 da ikkita, D = 0 da bitta, D < 0 da yo'q. D — diskriminant b² − 4ac.",
+    figure_width_cm=15.4,
     examples=(
         Example(
             kind="foundation",
@@ -293,6 +405,19 @@ L33 = Lesson(
             ),
             answer="x = 2 or x = 3",
             checks=solve("x**2 - 5*x + 6", "2, 3"),
+        ),
+        Example(
+            kind="foundation",
+            prompt_en="Solve (x − 3)² = 16.",
+            prompt_uz="(x − 3)² = 16 tenglamasini yeching.",
+            steps=(
+                ("The left side is already a square, so take the square root of both sides and keep both signs.", "Chap tomon tayyor kvadrat. Ikki tomondan ildiz oling va ikkala ishorani saqlang."),
+                ("x − 3 = 4 or x − 3 = −4.", "x − 3 = 4 yoki x − 3 = −4 bo'ladi."),
+                ("So x = 7 or x = −1. Check: 4² = 16 and (−4)² = 16.", "Demak x = 7 yoki x = −1. Tekshiruv: 4² = 16 va (−4)² = 16."),
+                ("Expanding to x² − 6x − 7 = 0 also works, but it takes longer.", "Qavsni ochib x² − 6x − 7 = 0 ni yechsa ham bo'ladi, lekin bu uzunroq yo'l."),
+            ),
+            answer="x = 7 or x = −1",
+            checks=solve("(x-3)**2 - 16", "7, -1"),
         ),
         Example(
             kind="sat",
@@ -312,6 +437,44 @@ L33 = Lesson(
             ),
             answer="A. −3 ± √5",
             checks=solve("x**2 + 6*x + 4", "-3 + sqrt(5), -3 - sqrt(5)", "−3 ± √5"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="The equation 2x² − 12x + k = 0 has exactly one real solution. What is the value of k?",
+            prompt_uz="2x² − 12x + k = 0 tenglamasi roppa-rosa bitta haqiqiy yechimga ega. k ning qiymati necha?",
+            choices=(
+                ("A", "6", "6"),
+                ("B", "18", "18"),
+                ("C", "36", "36"),
+                ("D", "72", "72"),
+            ),
+            steps=(
+                ("Exactly one real solution means the discriminant b² − 4ac is 0.", "Bitta haqiqiy yechim — diskriminant b² − 4ac nolga teng degani."),
+                ("Here a = 2, b = −12, c = k: 144 − 4 × 2 × k = 0, so 144 = 8k.", "Bu yerda a = 2, b = −12, c = k: 144 − 4 × 2 × k = 0, demak 144 = 8k."),
+                ("k = 18. Check: 2x² − 12x + 18 = 2(x − 3)², which is 0 only at x = 3.", "k = 18. Tekshiruv: 2x² − 12x + 18 = 2(x − 3)², u faqat x = 3 da nol bo'ladi."),
+                ("C forgets a = 2 and solves 144 = 4k. A is half of 12. D is half of 144.", "C a = 2 ni unutib, 144 = 4k ni yechadi. A — 12 ning yarmi. D — 144 ning yarmi."),
+            ),
+            answer="B. 18",
+            checks=solve("144-8*k", "18", var="k"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="What is the sum of the solutions of 3x² − 15x + 7 = 0?",
+            prompt_uz="3x² − 15x + 7 = 0 tenglamasi yechimlarining yig'indisi necha?",
+            choices=(
+                ("A", "−5", "−5"),
+                ("B", "7/3", "7/3"),
+                ("C", "5", "5"),
+                ("D", "15", "15"),
+            ),
+            steps=(
+                ("The equation does not factor nicely, but the question asks only for the sum.", "Tenglama chiroyli ajralmaydi, lekin savol faqat yig'indini so'rayapti."),
+                ("For ax² + bx + c = 0 the sum of the solutions is −b/a. This is Vieta's theorem.", "ax² + bx + c = 0 uchun yechimlar yig'indisi −b/a ga teng. Bu — Viyet teoremasi."),
+                ("−(−15)/3 = 5. The discriminant 225 − 84 = 141 is positive, so there really are two solutions.", "−(−15)/3 = 5. Diskriminant 225 − 84 = 141 musbat, demak ikkita yechim bor."),
+                ("A loses a sign. B is c/a, the product of the solutions. D forgets to divide by 3.", "A da ishora xato. B — c/a, ya'ni yechimlar ko'paytmasi. D 3 ga bo'lishni unutadi."),
+            ),
+            answer="C. 5",
+            checks=value("-(-15)/3", "5"),
         ),
     ),
     mistakes=(
@@ -426,6 +589,19 @@ L34 = Lesson(
             ),
         ),
         Example(
+            kind="foundation",
+            prompt_en="Write y = x² − 6x + 11 in the form y = (x − h)² + k.",
+            prompt_uz="y = x² − 6x + 11 ni y = (x − h)² + k ko'rinishida yozing.",
+            steps=(
+                ("Take half of the x coefficient: −6 ÷ 2 = −3. Its square is 9.", "x oldidagi koeffitsientning yarmini oling: −6 ÷ 2 = −3. Uning kvadrati 9."),
+                ("Split 11 into 9 + 2: y = (x² − 6x + 9) + 2.", "11 ni 9 + 2 deb yozing: y = (x² − 6x + 9) + 2."),
+                ("The bracket is a perfect square: y = (x − 3)² + 2. The vertex is (3, 2).", "Qavs ichi to'la kvadrat: y = (x − 3)² + 2. Parabolaning uchi (3, 2)."),
+                ("Check with the formula: −b/(2a) = 6/2 = 3, and 9 − 18 + 11 = 2.", "Formula bilan tekshiring: −b/(2a) = 6/2 = 3 va 9 − 18 + 11 = 2."),
+            ),
+            answer="y = (x − 3)² + 2",
+            checks=eq("x**2-6*x+11", "(x-3)**2+2", "(x − 3)² + 2"),
+        ),
+        Example(
             kind="sat",
             prompt_en="What is the maximum value of y = −(x − 1)² + 4?",
             prompt_uz="y = −(x − 1)² + 4 funksiyaning maksimum qiymati necha?",
@@ -443,6 +619,44 @@ L34 = Lesson(
             ),
             answer="B. 4",
             checks=value("-(1-1)**2 + 4", "4"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="A ball's height in meters after t seconds is h(t) = −5t² + 20t + 2. What is the greatest height of the ball, in meters?",
+            prompt_uz="To'pning t sekunddan keyingi balandligi (metrda) h(t) = −5t² + 20t + 2. To'pning eng katta balandligi necha metr?",
+            choices=(
+                ("A", "2", "2"),
+                ("B", "20", "20"),
+                ("C", "22", "22"),
+                ("D", "42", "42"),
+            ),
+            steps=(
+                ("The coefficient of t² is negative, so the parabola opens down and its vertex is the highest point.", "t² oldidagi son manfiy, demak parabola pastga ochiladi va uchi eng baland nuqta."),
+                ("The time at the vertex is t = −20/(2 × (−5)) = 2 seconds.", "Uchdagi vaqt: t = −20/(2 × (−5)) = 2 sekund."),
+                ("The height there is h(2) = −5 × 4 + 40 + 2 = 22 meters.", "O'sha paytdagi balandlik: h(2) = −5 × 4 + 40 + 2 = 22 metr."),
+                ("A is the time (and also the starting height), not the greatest height. B forgets the + 2. D forgets −5t².", "A — vaqt (boshlang'ich balandlik ham 2), eng katta balandlik emas. B + 2 ni unutadi. D −5t² ni unutadi."),
+            ),
+            answer="C. 22",
+            checks=value("-5*2**2+20*2+2", "22"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="A parabola crosses the x-axis at x = −2 and x = 6 and passes through (0, −24). What is the y-coordinate of its vertex?",
+            prompt_uz="Parabola x o'qini x = −2 va x = 6 da kesadi va (0, −24) nuqtadan o'tadi. Uchining y-koordinatasi necha?",
+            choices=(
+                ("A", "−32", "−32"),
+                ("B", "−24", "−24"),
+                ("C", "−16", "−16"),
+                ("D", "2", "2"),
+            ),
+            steps=(
+                ("The zeros give the factored form y = a(x + 2)(x − 6).", "Nollari ma'lum, demak y = a(x + 2)(x − 6)."),
+                ("Use (0, −24): −24 = a × 2 × (−6) = −12a, so a = 2.", "(0, −24) nuqtani qo'ying: −24 = a × 2 × (−6) = −12a, demak a = 2."),
+                ("The vertex is halfway between the zeros: x = (−2 + 6)/2 = 2.", "Uch nollarning o'rtasida turadi: x = (−2 + 6)/2 = 2."),
+                ("y = 2 × (2 + 2) × (2 − 6) = 2 × 4 × (−4) = −32. C forgets a = 2. B is the y-intercept and D is the x-coordinate.", "y = 2 × (2 + 2) × (2 − 6) = 2 × 4 × (−4) = −32. C a = 2 ni unutadi. B — y o'qini kesish nuqtasi, D — uchning x-koordinatasi."),
+            ),
+            answer="A. −32",
+            checks=value("2*(2+2)*(2-6)", "-32"),
         ),
     ),
     mistakes=(

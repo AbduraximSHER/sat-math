@@ -430,7 +430,7 @@ L64 = Lesson(
                 ("Percent increase = 30/50 = 3/5 = 60%.", "O'sish foizi = 30/50 = 3/5 = 60%."),
                 ("B divides by the new price. A is the raw change, not a percent of the original. The correct percent is 60.", "B yangi narxga bo'ladi. A — foiz emas, xom o'zgarish. To'g'ri foiz 60."),
             ),
-            answer="C. 60",
+            answer="C. 60%",
             checks=value("(80-50)/50*100", "60"),
         ),
     ),
