@@ -64,6 +64,7 @@ await expectPage("/sitemap.xml", 200, "/dars/5.7");
 await expectPage("/manifest.webmanifest", 200, "SAT Math");
 await expectPage("/figures/parabola.svg", 200, "<svg");
 await expectPage("/sw.js", 200, "sat-math-v1");
+await expectPage("/sw.js", 200, "startsWith(\"/downloads/\")");
 
 // Video lessons must be seekable: the route has to answer Range requests with 206.
 {

@@ -5,6 +5,7 @@
  * when the classroom internet drops, any page opened before still loads.
  * Build assets, fonts and figures: cache first (their names change when they change).
  * /api/*: never cached. Answer keys and grading always go to the server.
+ * /downloads/* (the Android app): never touched, the browser downloads it directly.
  */
 const VERSION = "sat-math-v1";
 const PAGES = `${VERSION}-pages`;
@@ -37,6 +38,9 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
+  // Downloads (the Android app) go straight to the network. Handling them here
+  // broke the download in Chrome ("check your internet connection").
+  if (url.pathname.startsWith("/downloads/") || url.pathname.endsWith(".apk")) return;
 
   if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/figures/") || url.pathname.startsWith("/icons/")) {
     event.respondWith(cacheFirst(request));
