@@ -191,19 +191,29 @@ def item(en: str, uz: str, answer: str, sen: str, suz: str, check: dict) -> dict
     }
 
 
+BAND = 10_000  # k = band * BAND + step, with band 0 easy, 1 medium, 2 SAT
+
+
 def take(gen) -> list[dict]:
+    """40 easy, 40 medium and 20 SAT items, all with different prompts.
+
+    Each level is filled only from its own pool. A repeated prompt is skipped
+    and replaced from the same pool, so it never pulls in the next level.
+    """
     rows = []
     seen: set[str] = set()
-    k = 0
-    while len(rows) < 100:
-        row = gen(k)
-        k += 1
-        if row["promptEn"] in seen:
-            if k > 4000:
-                raise RuntimeError(f"could not find 100 unique prompts, stuck at {len(rows)}")
-            continue
-        seen.add(row["promptEn"])
-        rows.append(row)
+    for band, size in enumerate((40, 40, 20)):
+        found = step = 0
+        while found < size:
+            if step >= 2000:
+                raise RuntimeError(f"level {band}: only {found} of {size} unique prompts")
+            row = gen(band * BAND + step)
+            step += 1
+            if row["promptEn"] in seen:
+                continue
+            seen.add(row["promptEn"])
+            rows.append(row)
+            found += 1
     for index, row in enumerate(rows):
         row["id"] = f"{index + 1:03d}"
         row["level"] = level_of(index)
@@ -433,9 +443,9 @@ def g_percent(k: int) -> dict:
         return item(
             f"A ${price} item is discounted by {p}%. How many dollars are taken off?",
             f"{price} dollarlik mahsulotga {p}% chegirma. Necha dollar ayiriladi?",
-            num(off),
-            f"The discount is {p}% of {price}: ({p}/100) × {price} = {num(off)}.",
-            f"Chegirma — {price} ning {p} foizi: ({p}/100) × {price} = {num(off)}.",
+            dec(off),
+            f"The discount is {p}% of {price}: ({p}/100) × {price} = {dec(off)}.",
+            f"Chegirma — {price} ning {p} foizi: ({p}/100) × {price} = {dec(off)}.",
             c_num(off),
         )
 
@@ -446,9 +456,9 @@ def g_percent(k: int) -> dict:
         return item(
             f"A ${price} jacket is {p}% off. What is the sale price, in dollars?",
             f"{price} dollarlik kurtka {p}% chegirmada. Sotuv narxi necha dollar?",
-            num(paid),
-            f"You pay {100 - p}% of the original: ({100 - p}/100) × {price} = {num(paid)}.",
-            f"To'lanadigan qism {100 - p}%: ({100 - p}/100) × {price} = {num(paid)}.",
+            dec(paid),
+            f"You pay {100 - p}% of the original: ({100 - p}/100) × {price} = {dec(paid)}.",
+            f"To'lanadigan qism {100 - p}%: ({100 - p}/100) × {price} = {dec(paid)}.",
             c_num(paid),
         )
 
@@ -500,9 +510,9 @@ def g_change(k: int) -> dict:
         return item(
             f"A price of {start} rises by {first}% and then falls by {second}%. What is the final price?",
             f"{start} narx {first}% ga oshadi, so'ng {second}% ga tushadi. Oxirgi narx necha?",
-            num(final),
-            f"Multiply by {100 + first}/100 and then by {100 - second}/100. The result is {num(final)}.",
-            f"{100 + first}/100 ga, so'ng {100 - second}/100 ga ko'paytiring. Natija {num(final)}.",
+            dec(final),
+            f"Multiply by {100 + first}/100 and then by {100 - second}/100. The result is {dec(final)}.",
+            f"{100 + first}/100 ga, so'ng {100 - second}/100 ga ko'paytiring. Natija {dec(final)}.",
             c_num(final),
         )
     old = (20, 25, 40, 50, 80, 100, 125, 160, 200, 250, 400, 500)[k % 12]
@@ -966,7 +976,7 @@ def g_vertex(k: int) -> dict:
         f"y = {rule} ning {uz} qiymati necha?",
         str(top),
         f"The squared part is 0 at x = {num(h)}. With a {word} leading coefficient that is the {name}, so the value is {top}.",
-        f"Kvadrat qism x = {num(h)} da 0 bo'ladi. Yetakchi koeffitsiyent {word_uz}, demak bu {uz} qiymat: {top}.",
+        f"Kvadrat qism x = {num(h)} da 0 bo'ladi. Yetakchi koeffitsient {word_uz}, demak bu {uz} qiymat: {top}.",
         c_num(top),
     )
 
@@ -1149,7 +1159,7 @@ def g_prob(k: int) -> dict:
     value = sp.Rational(count, total)
     return item(
         f"A bag has {red} red, {blue} blue, and {green} green marbles. One marble is drawn at random. What is the probability that it is {name}?",
-        f"Qopda {red} qizil, {blue} ko'k va {green} yashil marmar bor. Tasodifan bitta olinadi. Uning {uz} bo'lish ehtimoli necha?",
+        f"Qopda {red} qizil, {blue} ko'k va {green} yashil shar bor. Tasodifan bitta olinadi. Uning {uz} bo'lish ehtimoli necha?",
         num(value),
         f"{count} favorable outcomes out of {total}. The probability is {count}/{total} = {num(value)}.",
         f"{total} ta holatdan {count} tasi qulay. Ehtimollik {count}/{total} = {num(value)}.",
@@ -1413,13 +1423,8 @@ def g_traps(k: int) -> dict:
 
 
 def staged(k: int, easy, mid, hard) -> dict:
-    if k < 40:
-        pool, offset = easy, 0
-    elif k < 80:
-        pool, offset = mid, 40
-    else:
-        pool, offset = hard, 80
-    step = k - offset
+    band, step = divmod(k, BAND)
+    pool, offset = ((easy, 0), (mid, 40), (hard, 80))[band]
     return pool[step % len(pool)](step // len(pool) + offset)
 
 
@@ -1604,7 +1609,7 @@ def f_cross(j: int) -> dict:
         f"({left})/{m1} = ({right})/{m2} tenglamasini yeching.",
         f"x = {num(x0)}",
         f"Cross-multiply: {m2}({left}) = {m1}({right}), so {poly(m2 * (p * X + b1))} = {poly(m1 * (q * X + b2))}. Collect x: x = {num(x0)}.",
-        f"Ko'ndalang ko'paytiring: {m2}({left}) = {m1}({right}), ya'ni {poly(m2 * (p * X + b1))} = {poly(m1 * (q * X + b2))}. x larni bir tomonga yig'ing: x = {num(x0)}.",
+        f"Ayqash ko'paytiring: {m2}({left}) = {m1}({right}), ya'ni {poly(m2 * (p * X + b1))} = {poly(m1 * (q * X + b2))}. x larni bir tomonga yig'ing: x = {num(x0)}.",
         c_num(x0),
     )
 
@@ -2503,7 +2508,7 @@ def v_binom(j: int) -> dict:
         f"({poly(X + b)})/{c} = {d}/{e} tenglamasini yeching.",
         f"x = {num(x0)}",
         f"Cross-multiply: {e}({poly(X + b)}) = {c * d}, so {poly(X + b)} = {t} and x = {num(x0)}.",
-        f"Ko'ndalang ko'paytiring: {e}({poly(X + b)}) = {c * d}, demak {poly(X + b)} = {t} va x = {num(x0)}.",
+        f"Ayqash ko'paytiring: {e}({poly(X + b)}) = {c * d}, demak {poly(X + b)} = {t} va x = {num(x0)}.",
         c_num(x0),
     )
 
@@ -2698,7 +2703,7 @@ def x_extr(j: int) -> dict:
         f"Square: {left} = ({right})², so {poly(sp.expand((X - b) ** 2 - X - a))} = 0 and x = {r} or x = {num(other)}. "
         f"Check: x = {num(other)} makes the right side {num(other - b)}, negative, so it is extraneous. Only x = {r} works.",
         f"Kvadratga ko'taring: {left} = ({right})², ya'ni {poly(sp.expand((X - b) ** 2 - X - a))} = 0, x = {r} yoki x = {num(other)}. "
-        f"Tekshiruv: x = {num(other)} da o'ng tomon {num(other - b)}, manfiy — begona ildiz. Faqat x = {r}.",
+        f"Tekshiruv: x = {num(other)} da o'ng tomon {num(other - b)}, manfiy — chet ildiz. Faqat x = {r}.",
         c_num(r),
     )
 
@@ -3156,9 +3161,9 @@ def eg_rate(j: int) -> dict:
     return item(
         f"A quantity of {start} {what} by {rate}% each year. What is it after {years} years?",
         f"{start} miqdor har yili {rate}% ga {nima}. {years} yildan keyin u necha bo'ladi?",
-        num(value),
-        f"Multiply by {dec(factor)} each year: {start} × {dec(factor)}² = {num(value)}.",
-        f"Har yili {dec(factor)} ga ko'paytiring: {start} × {dec(factor)}² = {num(value)}.",
+        dec(value),
+        f"Multiply by {dec(factor)} each year: {start} × {dec(factor)}² = {dec(value)}.",
+        f"Har yili {dec(factor)} ga ko'paytiring: {start} × {dec(factor)}² = {dec(value)}.",
         c_num(value),
     )
 
@@ -3298,7 +3303,7 @@ def pr_not(j: int) -> dict:
     value = sp.Rational(total - red, total)
     return item(
         f"A bag has {red} red, {blue} blue, and {green} green marbles. One marble is drawn at random. What is the probability that it is not red?",
-        f"Qopda {red} qizil, {blue} ko'k va {green} yashil marmar bor. Tasodifan bitta olinadi. Uning qizil bo'lmaslik ehtimoli necha?",
+        f"Qopda {red} qizil, {blue} ko'k va {green} yashil shar bor. Tasodifan bitta olinadi. Uning qizil bo'lmaslik ehtimoli necha?",
         num(value),
         f"Not red means blue or green: {blue + green} of {total}, so {blue + green}/{total} = {num(value)}. Or 1 {MINUS} {red}/{total}.",
         f"Qizil emas — ko'k yoki yashil: {total} tadan {blue + green} tasi, {blue + green}/{total} = {num(value)}. Yoki 1 {MINUS} {red}/{total}.",
@@ -3342,7 +3347,7 @@ def pr_two_draws(j: int) -> dict:
     value = sp.Rational(red * (red - 1), total * (total - 1))
     return item(
         f"A bag has {red} red and {blue} blue marbles. Two marbles are drawn at random without replacement. What is the probability that both are red?",
-        f"Qopda {red} qizil va {blue} ko'k marmar bor. Qaytarmasdan tasodifan ikkita olinadi. Ikkalasi ham qizil bo'lish ehtimoli necha?",
+        f"Qopda {red} qizil va {blue} ko'k shar bor. Qaytarmasdan tasodifan ikkita olinadi. Ikkalasi ham qizil bo'lish ehtimoli necha?",
         num(value),
         f"First red: {red}/{total}. Then one red is gone: {red - 1}/{total - 1}. Multiply: {num(value)}.",
         f"Birinchisi qizil: {red}/{total}. So'ng bitta qizil kamaydi: {red - 1}/{total - 1}. Ko'paytiring: {num(value)}.",
@@ -3588,7 +3593,7 @@ def tr_complement(j: int) -> dict:
 
 
 def b_trig(k: int) -> dict:
-    return staged(k, (g_trig,), (tr_cofunc, tr_side), (tr_tan, tr_complement))
+    return staged(k, (g_trig,), (tr_cofunc, tr_side, g_trig), (tr_tan, tr_complement))
 
 
 # 6.4 Traps and the error log ----------------------------------------------
@@ -5547,16 +5552,48 @@ def recheck_bank(bank: dict[str, list[dict]]) -> list[str]:
     return errors
 
 
+# Registers more question types and their recheck rules in BUILDERS and _RULES.
+from guide import bank_varied  # noqa: E402, F401
+
+
+def question_type(prompt: str) -> str:
+    """The prompt without its numbers and signs: two prompts of one type differ only in values."""
+    text = re.sub(r"\d+([.,]\d+)?", "N", prompt)
+    text = re.sub(r"[+−-]", "±", text)
+    text = re.sub(r"\bN(?=[a-z(√])", "", text)  # 3x and x are the same type
+    return re.sub(r"\s+", " ", text)
+
+
+MIN_TYPES = 6
+
+
+def check_variety(bank: dict[str, list[dict]]) -> list[str]:
+    """Every lesson needs several question types, and the SAT level needs its own."""
+    errors = []
+    for code, rows in bank.items():
+        types = {question_type(row["promptEn"]) for row in rows}
+        if len(types) < MIN_TYPES:
+            errors.append(f"bank {code}: only {len(types)} question types, need {MIN_TYPES}")
+        lower = {question_type(row["promptEn"]) for row in rows if row["level"] != "sat"}
+        for row in rows:
+            if row["level"] == "sat" and question_type(row["promptEn"]) in lower:
+                errors.append(f"bank {code} #{row['id']}: SAT item repeats an easier type: {row['promptEn']!r}")
+    return errors
+
+
 def build_bank() -> dict[str, list[dict]]:
     if set(BUILDERS) != set(CODES):
         raise RuntimeError(f"builder mismatch {set(CODES) ^ set(BUILDERS)}")
     bank = {code: take(builder) for code, builder in BUILDERS.items()}
-    errors = recheck_bank(bank)
+    errors = recheck_bank(bank) + check_variety(bank)
     if errors:
         raise RuntimeError(f"{len(errors)} bank item(s) failed the recheck:\n" + "\n".join(errors[:40]))
     return bank
 
 
 if __name__ == "__main__":
-    data = build_bank()
+    # bank_varied registers into guide.bank, not into this __main__ copy.
+    from guide.bank import build_bank as build
+
+    data = build()
     print(len(data), "lessons,", sum(len(rows) for rows in data.values()), "items, all rechecked")

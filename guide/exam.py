@@ -811,7 +811,7 @@ def g_rational_eq(rng: random.Random, level: int) -> Q:
                 break
         text = f"{a}/(x {eq_num(-p)}) = {b}/(x {eq_num(-r)})"
         sen = f"Cross-multiply: {a}(x {eq_num(-r)}) = {b}(x {eq_num(-p)}), so {poly((a - b) * X)} = {num(a * r - b * p)} and x = {num(x)}. It does not make a denominator zero."
-        suz = f"Ko'ndalang ko'paytiring: {a}(x {eq_num(-r)}) = {b}(x {eq_num(-p)}), demak {poly((a - b) * X)} = {num(a * r - b * p)} va x = {num(x)}. U maxrajni nolga aylantirmaydi."
+        suz = f"Ayqash ko'paytiring: {a}(x {eq_num(-r)}) = {b}(x {eq_num(-p)}), demak {poly((a - b) * X)} = {num(a * r - b * p)} va x = {num(x)}. U maxrajni nolga aylantirmaydi."
         wrong = [num(-x), num(sp.Rational(a * p - b * r, a - b)), num(p + r)]
         assert sp.solve(sp.Eq(sp.Rational(a) / (X - p), sp.Rational(b) / (X - r)), X) == [x]
     return q(

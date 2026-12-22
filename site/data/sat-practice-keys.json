@@ -1587,37 +1587,37 @@
   "correct": "A",
   "answer": "−36",
   "solutionEn": "Cross-multiply: 5(x + 4) = 4(x − 4), so x = −36 and x = −36. It does not make a denominator zero.",
-  "solutionUz": "Ko'ndalang ko'paytiring: 5(x + 4) = 4(x − 4), demak x = −36 va x = −36. U maxrajni nolga aylantirmaydi."
+  "solutionUz": "Ayqash ko'paytiring: 5(x + 4) = 4(x − 4), demak x = −36 va x = −36. U maxrajni nolga aylantirmaydi."
  },
  "rational_eq-32": {
   "correct": "A",
   "answer": "−1",
   "solutionEn": "Cross-multiply: 2(x − 1) = 4(x), so −2x = 2 and x = −1. It does not make a denominator zero.",
-  "solutionUz": "Ko'ndalang ko'paytiring: 2(x − 1) = 4(x), demak −2x = 2 va x = −1. U maxrajni nolga aylantirmaydi."
+  "solutionUz": "Ayqash ko'paytiring: 2(x − 1) = 4(x), demak −2x = 2 va x = −1. U maxrajni nolga aylantirmaydi."
  },
  "rational_eq-33": {
   "correct": "D",
   "answer": "2",
   "solutionEn": "Cross-multiply: 3(x − 4) = 6(x − 3), so −3x = −6 and x = 2. It does not make a denominator zero.",
-  "solutionUz": "Ko'ndalang ko'paytiring: 3(x − 4) = 6(x − 3), demak −3x = −6 va x = 2. U maxrajni nolga aylantirmaydi."
+  "solutionUz": "Ayqash ko'paytiring: 3(x − 4) = 6(x − 3), demak −3x = −6 va x = 2. U maxrajni nolga aylantirmaydi."
  },
  "rational_eq-34": {
   "correct": "C",
   "answer": "−9",
   "solutionEn": "Cross-multiply: 7(x + 4) = 5(x + 2), so 2x = −18 and x = −9. It does not make a denominator zero.",
-  "solutionUz": "Ko'ndalang ko'paytiring: 7(x + 4) = 5(x + 2), demak 2x = −18 va x = −9. U maxrajni nolga aylantirmaydi."
+  "solutionUz": "Ayqash ko'paytiring: 7(x + 4) = 5(x + 2), demak 2x = −18 va x = −9. U maxrajni nolga aylantirmaydi."
  },
  "rational_eq-35": {
   "correct": "A",
   "answer": "22",
   "solutionEn": "Cross-multiply: 6(x − 2) = 5(x + 2), so x = 22 and x = 22. It does not make a denominator zero.",
-  "solutionUz": "Ko'ndalang ko'paytiring: 6(x − 2) = 5(x + 2), demak x = 22 va x = 22. U maxrajni nolga aylantirmaydi."
+  "solutionUz": "Ayqash ko'paytiring: 6(x − 2) = 5(x + 2), demak x = 22 va x = 22. U maxrajni nolga aylantirmaydi."
  },
  "rational_eq-36": {
   "correct": "A",
   "answer": "10",
   "solutionEn": "Cross-multiply: 2(x + 4) = 4(x − 3), so −2x = −20 and x = 10. It does not make a denominator zero.",
-  "solutionUz": "Ko'ndalang ko'paytiring: 2(x + 4) = 4(x − 3), demak −2x = −20 va x = 10. U maxrajni nolga aylantirmaydi."
+  "solutionUz": "Ayqash ko'paytiring: 2(x + 4) = 4(x − 3), demak −2x = −20 va x = 10. U maxrajni nolga aylantirmaydi."
  },
  "radical_eq-11": {
   "correct": "D",

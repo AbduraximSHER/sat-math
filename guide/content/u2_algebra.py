@@ -88,7 +88,7 @@ L21 = Lesson(
             prompt_uz="5x + 3x ifodasini soddalashtiring.",
             answer="8x",
             solution_en="The variable parts match, so add the coefficients: 5x + 3x = 8x.",
-            solution_uz="Harf qismlari mos, demak koeffitsiyentlarni qo'shing: 5x + 3x = 8x.",
+            solution_uz="Harf qismlari mos, demak koeffitsientlarni qo'shing: 5x + 3x = 8x.",
             checks=eq("5*x+3*x", "8*x", "8x"),
         ),
         Practice(
@@ -156,7 +156,7 @@ L22 = Lesson(
         "2x + 5 dagi oxirgi amal '5 qo'shish' edi. Uni 5 ni ayirish bilan qaytaring: 2x = 12. Undan oldingi amal '2 ga ko'paytirish' edi. Uni 2 ga bo'lish bilan qaytaring: x = 6. 6 ni joyiga qo'yib tekshiring. 2(6) + 5 = 17, o'ng tomonga mos. Tekshiruv usulning qismi, bezak emas.",
         "Noma'lum ikki tomonda bo'lsa, har tomonni soddalashtiring va x li hadlarni bir tomonga yig'ing. 3(x − 2) = 2x + 4 tenglamasi 3x − 6 = 2x + 4 ga aylanadi. 2x ni ayiring: x − 6 = 4. 6 ni qo'shing: x = 10. Tekshiruv: 3(8) = 24 va 20 + 4 = 24.",
         "SAT buni 'x ning qiymati necha' yoki 'qaysi qiymat tenglamani qanoatlantiradi' deb yozadi. Qanoatlantiradi degani 'o'rniga qo'ysangiz, tenglama rost chiqadi.' Algebra qiyshayganda ham variantni qo'yib sinash mumkin. Avval qaytarishni o'rgating. O'rniga qo'yishni tekshiruv va imtihon kunidagi qutqaruv qilib ishlating.",
-        "Koeffitsiyent kasr bo'lsa, kasr hali ham qurol. Bu keyingi dars. Bugun koeffitsiyentlar butun, yangi g'oya — muvozanatning o'zi.",
+        "Koeffitsiyent kasr bo'lsa, kasr hali ham qurol. Bu keyingi dars. Bugun koeffitsientlar butun, yangi g'oya — muvozanatning o'zi.",
     ),
     examples=(
         Example(
@@ -260,12 +260,12 @@ L23 = Lesson(
     prereq_uz="O'quvchilar 2x + 5 = 17 ni yecha oladi hamda kasrlarni qo'sha va ko'paytira oladi.",
     teacher_en=(
         "Tell the class this is the hour their fraction work pays them back. Start with (2/3)x = 10, which is 'two thirds of a number is 10,' a sentence they have already translated. Then do a sum of two fractional terms.",
-        "SAY: Kasrli tenglama — kasrni yo'qotib, oddiy tenglamaga qaytish. Yo koeffitsiyentning teskarisiga ko'paytiramiz, yo butun tenglamani umumiy maxrajga ko'paytiramiz.",
+        "SAY: Kasrli tenglama — kasrni yo'qotib, oddiy tenglamaga qaytish. Yo koeffitsientning teskarisiga ko'paytiramiz, yo butun tenglamani umumiy maxrajga ko'paytiramiz.",
         "The SAT example adds x/2 and x/4. Have them name the common denominator, 4, before anyone touches x.",
     ),
     teacher_uz=(
         "Sinfga ayting: bu soat ularning kasr mehnati o'zini oqlaydi. (2/3)x = 10 dan boshlang. Bu 'sonning uchdan ikkisi 10' — ular allaqachon tarjima qilgan gap. So'ng ikkita kasr hadning yig'indisini yeching.",
-        "SAY: Kasrli tenglama — kasrni yo'qotib, oddiy tenglamaga qaytish. Yo koeffitsiyentning teskarisiga ko'paytiramiz, yo butun tenglamani umumiy maxrajga ko'paytiramiz.",
+        "SAY: Kasrli tenglama — kasrni yo'qotib, oddiy tenglamaga qaytish. Yo koeffitsientning teskarisiga ko'paytiramiz, yo butun tenglamani umumiy maxrajga ko'paytiramiz.",
         "SAT misoli x/2 va x/4 ni qo'shadi. Kimdir x ga tegishidan oldin umumiy maxraj 4 ni aytishsin.",
     ),
     explain_en=(
@@ -276,7 +276,7 @@ L23 = Lesson(
         "Check by substituting, and watch the denominators. A value that makes a denominator zero is not allowed, even if some algebra produced it. In these first equations the denominators are constants, so that danger is quiet. It returns when the denominator contains x. For now, the trap is clearing only one fraction, or adding the denominators the way a tired student adds 1/2 + 1/3.",
     ),
     explain_uz=(
-        "Kasr koeffitsiyent — sinf allaqachon qaytara oladigan ko'paytirish. (2/3)x = 10 degani x ning uchdan ikkisi 10. Ikki tomonni teskari kasr 3/2 ga ko'paytiring: x = 10 × 3/2 = 15. Bu ko'prik darsidagi 'sonning to'rtdan uchi 18' gapining o'zi. Yangi bo'lak faqat noma'lumning x deb yozilishi.",
+        "Kasr koeffitsient — sinf allaqachon qaytara oladigan ko'paytirish. (2/3)x = 10 degani x ning uchdan ikkisi 10. Ikki tomonni teskari kasr 3/2 ga ko'paytiring: x = 10 × 3/2 = 15. Bu ko'prik darsidagi 'sonning to'rtdan uchi 18' gapining o'zi. Yangi bo'lak faqat noma'lumning x deb yozilishi.",
         "Kasrlar qo'shilganda, ularni bitta amal bilan yo'qoting. Har bir hadni umumiy maxrajga ko'paytiring. x/3 + 1/6 = 1/2 da 3, 6 va 2 maxrajlarning umumiy karralisi 6. Tenglamani 6 ga ko'paytiring: 2x + 1 = 3. So'ng 2x = 2 va x = 1. Har bir hadni ko'paytirish shart. 1/6 ni qoldirib ketish muvozanatni buzadi.",
         "F: agar (a/b)x = c bo'lsa, x = c × (b/a)",
         "x/2 + x/4 = 9 — SAT ko'rinishi. Umumiy maxraj 4. Ko'paytiring: 2x + x = 36, demak 3x = 36 va x = 12. Yoki avval birlashtiring: (2/4)x + (1/4)x = (3/4)x = 9, so'ng x = 9 × 4/3 = 12. Ikki yo'l ham birinchi haftadagi kasr hisobini ishlatadi.",

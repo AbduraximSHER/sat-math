@@ -511,7 +511,7 @@ L45 = Lesson(
         "Do the conditional example slowly. The denominator changes. That is the whole idea.",
     ),
     teacher_uz=(
-        "Qop hikoyasini doskaga bo'shating: 3 qizil, 5 ko'k, 8 ta marmar. Formuladan oldin qizil ehtimolini so'rang. 3/8 kasri ta'rifdan emas, toshlardan kelishi kerak.",
+        "Qop hikoyasini doskaga bo'shating: 3 qizil, 5 ko'k, 8 ta shar. Formuladan oldin qizil ehtimolini so'rang. 3/8 kasri ta'rifdan emas, toshlardan kelishi kerak.",
         "SAY: Ehtimollik — kasr. Surat qulay holat, maxraj barcha teng ehtimolli holat. 'Emas' so'zi 1 dan ayirish. Sportchilar ichidan musiqa — maxraj endi butun sinf emas, faqat sportchilar.",
         "Shartli misolni sekin yeching. Maxraj o'zgaradi. G'oya shu.",
     ),
@@ -523,7 +523,7 @@ L45 = Lesson(
         "Simplify the fraction unless the question wants a decimal or a percent. 8/12 is 2/3. The traps are using the wrong total, forgetting that 'not A' is the complement, and counting a number greater than the total, which makes a probability bigger than 1. A probability lives from 0 to 1, inclusive.",
     ),
     explain_uz=(
-        "Holatlar teng ehtimolli bo'lsa, hodisaning ehtimoli — qulay holatlar sonini mumkin bo'lgan holatlar soniga bo'lish. 3 ta qizil va 5 ta ko'k marmarli qopda 8 ta marmar bor. Qizil ehtimoli 3/8. Ko'k ehtimoli 5/8. Ular 1 ga qo'shiladi, chunki faqat shu ranglar bor va ular ustma-ust tushmaydi.",
+        "Holatlar teng ehtimolli bo'lsa, hodisaning ehtimoli — qulay holatlar sonini mumkin bo'lgan holatlar soniga bo'lish. 3 ta qizil va 5 ta ko'k sharli qopda 8 ta shar bor. Qizil ehtimoli 3/8. Ko'k ehtimoli 5/8. Ular 1 ga qo'shiladi, chunki faqat shu ranglar bor va ular ustma-ust tushmaydi.",
         "Teskarisining, 'qizil emas' ning ehtimoli — 1 minus qizil ehtimoli. P(qizil) = 1/5 bo'lsa, P(qizil emas) = 4/5. Sanash ham mumkin: qulay bo'lmagan holatlar, o'sha jami ustida. Teng tangada P(gerb) = 1/2. Teng oltita yonli sharda P(juft) = 3/6 = 1/2, ya'ni 2, 4 va 6 yonlari.",
         "F: P(hodisa) = qulay / jami, holatlar teng ehtimolli bo'lganda",
         "Shartli ehtimollik jami ni kichraytiradi. 20 o'quvchili sinfda 12 tasi sport bilan shug'ullanadi va o'sha 12 tadan 8 tasi musiqa ham chaladi. Sportchilar orasidan o'quvchi tanlansa, u musiqa chalish ehtimoli 8/12 = 2/3. 20 endi maxraj emas. 'Berilgan bo'lsa' yoki 'shug'ullanadiganlar ichidan' iborasi yangi jami ni aytadi. SAT buni 'shartli ehtimollik' so'zidan ko'ra qisqa jadval bilan yozadi.",
@@ -533,11 +533,11 @@ L45 = Lesson(
         Example(
             kind="foundation",
             prompt_en="A bag has 3 red marbles and 5 blue marbles. One marble is drawn at random. What is the probability it is red?",
-            prompt_uz="Qopda 3 ta qizil va 5 ta ko'k marmar bor. Bittasi tasodifiy olinadi. U qizil bo'lish ehtimoli necha?",
+            prompt_uz="Qopda 3 ta qizil va 5 ta ko'k shar bor. Bittasi tasodifiy olinadi. U qizil bo'lish ehtimoli necha?",
             gloss="at random — tasodifiy; probability — ehtimollik; drawn — olinadi",
             steps=(
-                ("The total is 3 + 5 = 8 marbles, all equally likely.", "Jami 3 + 5 = 8 ta marmar, hammasi teng ehtimolli."),
-                ("Favorable outcomes are the 3 red marbles.", "Qulay holatlar — 3 ta qizil marmar."),
+                ("The total is 3 + 5 = 8 marbles, all equally likely.", "Jami 3 + 5 = 8 ta shar, hammasi teng ehtimolli."),
+                ("Favorable outcomes are the 3 red marbles.", "Qulay holatlar — 3 ta qizil shar."),
                 ("The probability is 3/8. It is already simplified.", "Ehtimollik 3/8. U allaqachon qisqargan."),
             ),
             answer="3/8",
@@ -580,7 +580,7 @@ L45 = Lesson(
     practice=(
         Practice(
             prompt_en="A bag has 2 green, 3 yellow, and 5 red marbles. What is the probability of drawing yellow?",
-            prompt_uz="Qopda 2 ta yashil, 3 ta sariq va 5 ta qizil marmar bor. Sariq chiqish ehtimoli necha?",
+            prompt_uz="Qopda 2 ta yashil, 3 ta sariq va 5 ta qizil shar bor. Sariq chiqish ehtimoli necha?",
             answer="3/10",
             solution_en="The total is 2 + 3 + 5 = 10. Yellow is 3 of them, so the probability is 3/10.",
             solution_uz="Jami 2 + 3 + 5 = 10. Sariq 3 ta, demak ehtimollik 3/10.",

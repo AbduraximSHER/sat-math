@@ -726,7 +726,7 @@
       "2-m2-hard-18": {
         "answer": "10",
         "solutionEn": "Cross-multiply: 4(x − 1) = 6(x − 4), so −2x = −20 and x = 10. It does not make a denominator zero.",
-        "solutionUz": "Ko'ndalang ko'paytiring: 4(x − 1) = 6(x − 4), demak −2x = −20 va x = 10. U maxrajni nolga aylantirmaydi.",
+        "solutionUz": "Ayqash ko'paytiring: 4(x − 1) = 6(x − 4), demak −2x = −20 va x = 10. U maxrajni nolga aylantirmaydi.",
         "correct": "C"
       },
       "2-m2-hard-19": {
@@ -885,7 +885,7 @@
       "2-m2-easy-20": {
         "answer": "20",
         "solutionEn": "Cross-multiply: 4(x) = 5(x − 4), so −x = −20 and x = 20. It does not make a denominator zero.",
-        "solutionUz": "Ko'ndalang ko'paytiring: 4(x) = 5(x − 4), demak −x = −20 va x = 20. U maxrajni nolga aylantirmaydi.",
+        "solutionUz": "Ayqash ko'paytiring: 4(x) = 5(x − 4), demak −x = −20 va x = 20. U maxrajni nolga aylantirmaydi.",
         "check": {
           "kind": "number",
           "value": "20"
@@ -1932,7 +1932,7 @@
       "5-m1-18": {
         "answer": "−5",
         "solutionEn": "Cross-multiply: 3(x + 2) = 1(x − 4), so 2x = −10 and x = −5. It does not make a denominator zero.",
-        "solutionUz": "Ko'ndalang ko'paytiring: 3(x + 2) = 1(x − 4), demak 2x = −10 va x = −5. U maxrajni nolga aylantirmaydi.",
+        "solutionUz": "Ayqash ko'paytiring: 3(x + 2) = 1(x − 4), demak 2x = −10 va x = −5. U maxrajni nolga aylantirmaydi.",
         "correct": "D"
       },
       "5-m1-19": {
@@ -2552,7 +2552,7 @@
       "6-m2-hard-21": {
         "answer": "−26",
         "solutionEn": "Cross-multiply: 5(x − 4) = 6(x + 1), so −x = 26 and x = −26. It does not make a denominator zero.",
-        "solutionUz": "Ko'ndalang ko'paytiring: 5(x − 4) = 6(x + 1), demak −x = 26 va x = −26. U maxrajni nolga aylantirmaydi.",
+        "solutionUz": "Ayqash ko'paytiring: 5(x − 4) = 6(x + 1), demak −x = 26 va x = −26. U maxrajni nolga aylantirmaydi.",
         "correct": "A"
       },
       "6-m2-hard-22": {
