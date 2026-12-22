@@ -277,7 +277,50 @@ type Detail = {
   lessons: SkillRow[];
   exams: { form: number; finishedAt: number; score: { point: number; low: number; high: number; raw: number }; route: string }[];
   messages: { id: number; text: string; created_at: number; read_at: number | null }[];
+  /** Time in the Android app (only while the app is open), by Tashkent day. */
+  app?: { today: number; week: number; month: number; goal: number; days: { day: string; sec: number }[] };
 };
+
+const minutes = (sec: number) => (sec >= 3600 ? `${Math.floor(sec / 3600)} soat ${Math.round((sec % 3600) / 60)} daq` : `${Math.round(sec / 60)} daq`);
+
+/** The last 14 days in the app, today last, as bars; green where the student met their minutes goal. */
+function AppTimeCard({ app }: { app: NonNullable<Detail["app"]> }) {
+  const bySec = Object.fromEntries(app.days.map((row) => [row.day, row.sec]));
+  const days = Array.from({ length: 14 }, (_, index) => {
+    const key = new Date(Date.now() + 5 * 3_600_000 - (13 - index) * 86_400_000).toISOString().slice(0, 10);
+    return { key, sec: bySec[key] ?? 0 };
+  });
+  const top = Math.max(60, app.goal * 60, ...days.map((row) => row.sec));
+  return (
+    <div>
+      <p className="text-sm font-semibold text-heading">Ilovada o&apos;qish vaqti</p>
+      <p className="text-xs text-ink-muted">Faqat SAT Math ilovasi ochiq turgan vaqt. Telefonning boshqa ilovalari hisoblanmaydi.</p>
+      <div className="mt-2 grid grid-cols-3 gap-2 text-center text-sm">
+        {[
+          ["Bugun", minutes(app.today)],
+          ["Bu hafta", minutes(app.week)],
+          ["30 kun", minutes(app.month)],
+        ].map(([label, value]) => (
+          <div key={label} className="rounded-lg bg-surface-2 p-2">
+            <p className="font-serif text-lg tabular-nums text-heading">{value}</p>
+            <p className="text-xs text-ink-muted">{label}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-2 flex h-16 items-end gap-1">
+        {days.map((row) => (
+          <div key={row.key} className="flex h-full flex-1 flex-col justify-end" title={`${row.key}: ${minutes(row.sec)}`}>
+            <div
+              className={`rounded-t ${app.goal && row.sec >= app.goal * 60 ? "bg-good" : row.sec ? "bg-brand/60" : "bg-hover"}`}
+              style={{ height: `${Math.max(4, (row.sec / top) * 100)}%` }}
+            />
+          </div>
+        ))}
+      </div>
+      {app.goal > 0 && <p className="mt-1 text-xs text-ink-muted">Kunlik maqsad: {app.goal} daqiqa</p>}
+    </div>
+  );
+}
 
 function StudentDrawer({ id, titles, act, onClose }: { id: number; titles: Record<string, string>; act: Act; onClose: () => void }) {
   const [detail, setDetail] = useState<Detail | null>(null);
@@ -350,6 +393,7 @@ function StudentDrawer({ id, titles, act, onClose }: { id: number; titles: Recor
                 ))}
               </div>
             </div>
+            {detail.app && detail.app.days.length > 0 && <AppTimeCard app={detail.app} />}
             <div>
               <p className="text-sm font-semibold text-heading">Testlar</p>
               {detail.exams.length ? (

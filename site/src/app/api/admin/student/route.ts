@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { NO_DB, isAdmin, json } from "@/lib/auth";
+import { appTimeFor } from "@/lib/app-time";
 import { summarize } from "@/lib/classroom";
 import { loadState, messagesFor, satSkill } from "@/lib/class-data";
 import { db } from "@/lib/db";
@@ -28,5 +29,6 @@ export async function GET(request: NextRequest) {
     exams: state.exams.map((row) => ({ form: row.form, finishedAt: row.finishedAt, score: row.score, route: row.route, m1Correct: row.m1Correct, m2Correct: row.m2Correct, domains: row.domains })),
     updatedAt: state.updated_at,
     messages: await messagesFor(database, id, 30),
+    app: await appTimeFor(database, id, Date.now()),
   });
 }

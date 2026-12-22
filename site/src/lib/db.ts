@@ -107,6 +107,14 @@ const SCHEMA = [
      link TEXT NOT NULL DEFAULT '',
      created_at INTEGER NOT NULL
    )`,
+  `CREATE TABLE IF NOT EXISTS app_time (
+     student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+     day TEXT NOT NULL,
+     sec INTEGER NOT NULL DEFAULT 0,
+     goal INTEGER NOT NULL DEFAULT 0,
+     updated_at INTEGER NOT NULL,
+     PRIMARY KEY (student_id, day)
+   )`,
   `CREATE INDEX IF NOT EXISTS students_class ON students(class_id)`,
   `CREATE INDEX IF NOT EXISTS messages_student ON messages(student_id)`,
   `CREATE INDEX IF NOT EXISTS assignments_class ON assignments(class_id)`,
