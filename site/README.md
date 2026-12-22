@@ -19,7 +19,7 @@ Lesson text comes from `data/guide.json` and answers from `data/keys.json`, both
 | --- | --- |
 | `src/app/dars/[code]` | Lesson page, prerendered; client islands in `src/components/lesson/` |
 | `src/app/mini` | Interactive 20-question mini-test |
-| `src/app/varaq` | Printable worksheet from a lesson's bank |
+| `src/app/varaq` | Worksheet from the bank of one or more lessons: print or Word (`lib/worksheet-docx.ts`) |
 | `src/app/api/check` | Grades a bank or mini-test answer without revealing it |
 | `src/app/api/keys` | Answer key, for an admin session or a teacher unlocked with `TEACHER_PIN` |
 | `src/app/api/teacher` | Key status; unlock with the PIN or the admin password (throttled); lock |

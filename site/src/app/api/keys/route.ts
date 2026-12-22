@@ -19,6 +19,18 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ mini: publicMiniKeys(keys.mini) }, { headers: NO_STORE });
   }
 
+  // Just the answers of several lessons, for a worksheet: ?codes=1.7,1.8
+  const codes = request.nextUrl.searchParams.get("codes");
+  if (codes) {
+    const answers = Object.fromEntries(
+      codes
+        .split(",")
+        .filter((item) => Object.hasOwn(keys.lessons, item))
+        .map((item) => [item, Object.fromEntries(keys.lessons[item].bank.map((row) => [row.id, row.answer]))]),
+    );
+    return NextResponse.json({ answers }, { headers: NO_STORE });
+  }
+
   if (!code) {
     return NextResponse.json({ error: "code required" }, { status: 400, headers: NO_STORE });
   }
