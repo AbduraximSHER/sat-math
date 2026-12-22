@@ -115,11 +115,11 @@ def _line_slope() -> None:
     ax.plot(xs, [2 * x + 1 for x in xs], color=NAVY, lw=2.2, zorder=2)
     ax.plot([0, 2, 2], [1, 1, 5], color=GOLD, lw=1.5, zorder=3)
     ax.scatter([0, 2], [1, 5], s=42, color=TEAL, zorder=4)
-    ax.annotate("(0, 1)", (0, 1), textcoords="offset points", xytext=(-28, -18), color=INK, fontsize=11)
-    ax.annotate("(2, 5)", (2, 5), textcoords="offset points", xytext=(8, 6), color=INK, fontsize=11)
-    ax.text(1, 0.72, "run 2", ha="center", va="top", color=GOLD, fontsize=11)
-    ax.text(2.12, 3, "rise 4", ha="left", va="center", color=GOLD, fontsize=11)
-    ax.text(2.55, 2 * 2.55 + 1.15, "y = 2x + 1", color=NAVY, fontsize=13)
+    ax.annotate("(0, 1)", (0, 1), textcoords="offset points", xytext=(-44, 4), color=INK, fontsize=11)
+    ax.annotate("(2, 5)", (2, 5), textcoords="offset points", xytext=(-44, 4), color=INK, fontsize=11)
+    ax.text(1, 0.72, "Δx = 2", ha="center", va="top", color=GOLD, fontsize=11)
+    ax.text(2.12, 3, "Δy = 4", ha="left", va="center", color=GOLD, fontsize=11)
+    ax.text(3.2, 6.4, "y = 2x + 1", color=NAVY, fontsize=13)
     ax.set_xlim(-1.4, 4.4)
     ax.set_ylim(-1.2, 8.2)
     ax.set_xlabel("x")
@@ -480,6 +480,59 @@ def _solids() -> None:
     _save(fig, "solids")
 
 
+def _fraction_bar() -> None:
+    fig, ax = _blank(7.6, 2.1)
+    groups = ((0, 4, LIGHT, "1/3"), (4, 7, CREAM, "1/4"), (7, 12, "white", "50"))
+    for start, end, color, label in groups:
+        for x in range(start, end):
+            ax.add_patch(plt.Rectangle((x, 0), 1, 1.3, facecolor=color, edgecolor=NAVY, lw=1.4))
+        ax.plot([start + 0.1, end - 0.1], [-0.28, -0.28], color=TEAL, lw=1.8)
+        ax.text((start + end) / 2, -0.45, label, ha="center", va="top", fontsize=16, color=NAVY)
+    ax.add_patch(plt.Rectangle((0, 0), 12, 1.3, fill=False, edgecolor=NAVY, lw=2.4))
+    ax.text(6, 1.45, "x", ha="center", va="bottom", fontsize=16, color=TEAL)
+    ax.set_xlim(-0.2, 12.2)
+    ax.set_ylim(-1.3, 2.2)
+    _save(fig, "fraction_bar")
+
+
+def _inequality_lines() -> None:
+    fig, ax = _blank(7.0, 3.9)
+    rows = ((3.4, "x > 4", 4, 6.6, False, None), (1.7, "x ≤ 2", 2, -4.6, True, None), (0, "−2 < x ≤ 4", -2, 4, False, True))
+    for y, label, start, end, closed, other in rows:
+        ax.annotate("", xy=(6.8, y), xytext=(-4.8, y), arrowprops=dict(arrowstyle="<->", color=NAVY, lw=1.3))
+        for x in range(-4, 7):
+            ax.plot([x, x], [y - 0.09, y + 0.09], color=NAVY, lw=1)
+            ax.text(x, y - 0.2, str(x).replace("-", "−"), ha="center", va="top", fontsize=11, color=INK)
+        ax.plot([start, end], [y, y], color=TEAL, lw=5, solid_capstyle="butt", zorder=2)
+        for x, filled in ((start, closed), (end, other)):
+            if filled is not None:
+                ax.scatter([x], [y], s=95, facecolor=TEAL if filled else "white", edgecolor=TEAL, lw=2.2, zorder=3)
+        ax.text(-4.8, y + 0.32, label, fontsize=14, color=NAVY, va="bottom")
+    ax.set_xlim(-5, 7)
+    ax.set_ylim(-0.8, 4.5)
+    _save(fig, "inequality_lines")
+
+
+def _system_lines() -> None:
+    fig, axes = plt.subplots(1, 3, figsize=(8.0, 3.0), sharey=True)
+    xs = [-0.6, 4.6]
+    cases = (((-1, 4), (1, 0)), ((1, 1.6), (1, -0.8)), ((0.5, 1), (0.5, 1)))
+    for ax, (one, two) in zip(axes, cases):
+        _plain_axes(ax)
+        ax.plot(xs, [one[0] * x + one[1] for x in xs], color=NAVY, lw=3.4 if one == two else 2.2)
+        ax.plot(xs, [two[0] * x + two[1] for x in xs], color=GOLD, lw=2.0, ls="--" if one == two else "-")
+        ax.set_xlim(-0.8, 4.8)
+        ax.set_ylim(-0.9, 4.8)
+        ax.set_xticks([])
+        ax.set_yticks([])
+    axes[0].scatter([2], [2], color=TEAL, s=60, zorder=4)
+    axes[0].annotate("(x, y)", (2, 2), textcoords="offset points", xytext=(12, -5), fontsize=12)
+    for ax in axes[1:]:
+        ax.set_ylabel("")
+    fig.tight_layout()
+    _save(fig, "system_lines")
+
+
 def make_figures() -> dict[str, Path]:
     _style()
     _number_line()
@@ -497,6 +550,9 @@ def make_figures() -> dict[str, Path]:
     _right_triangles()
     _area_heights()
     _solids()
+    _fraction_bar()
+    _inequality_lines()
+    _system_lines()
     names = (
         "number_line",
         "line_slope",
@@ -513,6 +569,9 @@ def make_figures() -> dict[str, Path]:
         "right_triangles",
         "area_heights",
         "solids",
+        "fraction_bar",
+        "inequality_lines",
+        "system_lines",
     )
     return {name: ASSET_DIR / f"{name}.png" for name in names}
 

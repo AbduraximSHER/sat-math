@@ -9513,7 +9513,7 @@
             },
             {
               "type": "say",
-              "text": "Expand fully before you combine. Students who combine first invent false like terms."
+              "text": "Ask the class to test each answer with x = 1. It takes ten seconds and catches a lost sign."
             }
           ],
           "teacherUz": [
@@ -9531,7 +9531,7 @@
             },
             {
               "type": "say",
-              "text": "Birlashtirishdan oldin to'liq oching. Avval birlashtiradigan o'quvchi soxta o'xshash had yasaydi."
+              "text": "Har bir javobni x = 1 bilan tekshirishni so'rang. Bu o'n soniya oladi va yo'qolgan ishorani topadi."
             }
           ],
           "explainEn": [
@@ -9557,21 +9557,25 @@
             },
             {
               "type": "p",
-              "text": "An expression is a noun, not a sentence. Distributing a negative sign flips every term inside the parentheses. Like terms share the exact same variable part, including exponents."
+              "text": "Open the brackets first, then collect. If a minus stands in front of a bracket, write the new signs at once: −2(x − 5) = −2x + 10. This one sign is the most common mistake in the lesson."
             },
             {
               "type": "p",
-              "text": "On the SAT, 'which expression is equivalent' often means distribute and collect, then match a choice. Work the algebra before you glance at the options."
+              "text": "The powers must match too. 3x² and 5x² are like terms, 3x² and 5x are not. So 4x² + 5x − x² + 7x = 3x² + 12x, and it stops there."
+            },
+            {
+              "type": "p",
+              "text": "If the question gives the value of one expression and asks for another, compare them first. When one is a multiple of the other, you do not need x at all."
             }
           ],
           "explainUz": [
             {
               "type": "p",
-              "text": "Ifoda — tenglik belgisiz retsept: 2x + 1 yoki 3(x + 2) − 2x. Tenglama ikki ifoda teng deb da'vo qiladi. Bugun yechadigan narsa yo'q. Soddalashtirish — o'sha qiymatni qisqaroq ko'rinishda yozish. Taqsimlash xossasi: qavs oldidagi son ichkaridagi har bir hadga ko'paytiriladi. 3(x + 2) = 3x + 6. Qavs oldidagi minus ichkaridagi har bir hadni −1 ga ko'paytiradi: −(x − 4) = −x + 4. Ikkinchi hadning ishorasi o'zgaradi."
+              "text": "Ifoda — tenglik belgisi bo'lmagan yozuv: 2x + 1 yoki 3(x + 2) − 2x. Tenglama ikki ifoda teng deb da'vo qiladi. Bugun yechadigan narsa yo'q. Soddalashtirish — o'sha qiymatni qisqaroq ko'rinishda yozish. Taqsimlash xossasi: qavs oldidagi son ichkaridagi har bir hadga ko'paytiriladi. 3(x + 2) = 3x + 6. Qavs oldidagi minus ichkaridagi har bir hadni −1 ga ko'paytiradi: −(x − 4) = −x + 4. Ikkinchi hadning ishorasi o'zgaradi."
             },
             {
               "type": "p",
-              "text": "O'xshash hadlarning harf qismi bir xil. 3x va −2x o'xshash, ular x beradi. 6 — o'zgarmas had, o'zicha qoladi. Turli hadlar, masalan x va 6, qo'shilmaydi. 3(x + 2) − 2x = 3x + 6 − 2x = x + 6. Bu yangi libosdagi kasr instinkti: faqat bir xil turdagi bo'laklarni qo'shasiz, sakkizdan birlarni sakkizdan birlar bilan qo'shganingizdek."
+              "text": "O'xshash hadlarning harf qismi bir xil. 3x va −2x o'xshash, ular x beradi. 6 — o'zgarmas had, o'zicha qoladi. Turli hadlar, masalan x va 6, qo'shilmaydi. 3(x + 2) − 2x = 3x + 6 − 2x = x + 6. Kasrlardagi kabi: faqat bir xil turdagi bo'laklar qo'shiladi, sakkizdan birlar sakkizdan birlar bilan qo'shilganidek."
             },
             {
               "type": "formula",
@@ -9587,11 +9591,15 @@
             },
             {
               "type": "p",
-              "text": "Ifoda — ot, gap emas. Minus ishorasini tarqatish qavs ichidagi har bir hadning ishorasini o'zgartiradi. O'xshash hadlar o'zgaruvchi qismi, jumladan darajasi, bir xil bo'lgan hadlar."
+              "text": "Avval qavslarni oching, keyin o'xshash hadlarni yig'ing. Qavs oldida minus bo'lsa, yangi ishoralarni darrov yozing: −2(x − 5) = −2x + 10. Bu darsda eng ko'p xato shu ishorada bo'ladi."
             },
             {
               "type": "p",
-              "text": "SAT da 'qaysi ifoda teng kuchli' ko'pincha ochish va yig'ish, so'ng variantga moslash demak. Variantlarga qaramasdan avval algebrani qiling."
+              "text": "Darajalar ham bir xil bo'lishi kerak. 3x² va 5x² — o'xshash hadlar, 3x² va 5x esa yo'q. Shuning uchun 4x² + 5x − x² + 7x = 3x² + 12x, bundan keyin qo'shilmaydi."
+            },
+            {
+              "type": "p",
+              "text": "Savolda bir ifodaning qiymati berilib, boshqasi so'ralsa, avval ularni solishtiring. Biri ikkinchisining karralisi bo'lsa, x ni topish shart emas."
             }
           ],
           "examples": [
@@ -9616,6 +9624,32 @@
                 }
               ],
               "answer": "x + 6"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Simplify 3(2x + 1) − 2(x − 5).",
+              "promptUz": "3(2x + 1) − 2(x − 5) ifodasini soddalashtiring.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Open the first bracket: 3(2x + 1) = 6x + 3.",
+                  "uz": "Birinchi qavsni oching: 3(2x + 1) = 6x + 3."
+                },
+                {
+                  "en": "Open the second one with its minus: −2(x − 5) = −2x + 10. The sign changes because (−2) × (−5) = +10.",
+                  "uz": "Ikkinchisini minusi bilan birga oching: −2(x − 5) = −2x + 10. Ishora o'zgaradi, chunki (−2) × (−5) = +10."
+                },
+                {
+                  "en": "Collect like terms: 6x − 2x = 4x and 3 + 10 = 13.",
+                  "uz": "O'xshash hadlarni yig'ing: 6x − 2x = 4x va 3 + 10 = 13."
+                },
+                {
+                  "en": "Test with x = 1: 3 × 3 − 2 × (−4) = 17 and 4 + 13 = 17.",
+                  "uz": "x = 1 bilan tekshiring: 3 × 3 − 2 × (−4) = 17 va 4 + 13 = 17."
+                }
+              ],
+              "answer": "4x + 13"
             },
             {
               "kind": "sat",
@@ -9659,6 +9693,100 @@
                 }
               ],
               "answer": "B. 6x − 6"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "If 5x − 3 = 4, what is the value of 15x − 9?",
+              "promptUz": "Agar 5x − 3 = 4 bo'lsa, 15x − 9 ning qiymati necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "7/5",
+                  "uz": "7/5"
+                },
+                {
+                  "letter": "B",
+                  "en": "4",
+                  "uz": "4"
+                },
+                {
+                  "letter": "C",
+                  "en": "12",
+                  "uz": "12"
+                },
+                {
+                  "letter": "D",
+                  "en": "21",
+                  "uz": "21"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Compare the two expressions before you solve: 15x − 9 = 3(5x − 3).",
+                  "uz": "Yechishdan oldin ikki ifodani solishtiring: 15x − 9 = 3(5x − 3)."
+                },
+                {
+                  "en": "The bracket equals 4, so the value is 3 × 4 = 12.",
+                  "uz": "Qavs ichi 4 ga teng, demak qiymat 3 × 4 = 12."
+                },
+                {
+                  "en": "Another way: solve for x. 5x = 7, x = 7/5, and 15 × 7/5 − 9 = 21 − 9 = 12.",
+                  "uz": "Boshqa usul: x ni toping. 5x = 7, x = 7/5 va 15 × 7/5 − 9 = 21 − 9 = 12."
+                },
+                {
+                  "en": "A is x. B repeats the number from the question. D is 15x and forgets the −9.",
+                  "uz": "A — x ning o'zi. B savoldagi sonni takrorlaydi. D — 15x, −9 unutilgan."
+                }
+              ],
+              "answer": "C. 12"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "A rectangle has length 2x + 5 and width x − 2. Which expression gives its perimeter?",
+              "promptUz": "To'g'ri to'rtburchakning uzunligi 2x + 5, eni x − 2. Qaysi ifoda uning perimetrini beradi?",
+              "gloss": "perimeter — perimetr",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "3x + 3",
+                  "uz": "3x + 3"
+                },
+                {
+                  "letter": "B",
+                  "en": "6x + 6",
+                  "uz": "6x + 6"
+                },
+                {
+                  "letter": "C",
+                  "en": "6x + 14",
+                  "uz": "6x + 14"
+                },
+                {
+                  "letter": "D",
+                  "en": "2x² + x − 10",
+                  "uz": "2x² + x − 10"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "The perimeter is twice the sum of the sides: 2((2x + 5) + (x − 2)).",
+                  "uz": "Perimetr — tomonlar yig'indisining ikki baravari: 2((2x + 5) + (x − 2))."
+                },
+                {
+                  "en": "Inside the bracket: 2x + x = 3x and 5 − 2 = 3, so it is 2(3x + 3).",
+                  "uz": "Qavs ichida: 2x + x = 3x va 5 − 2 = 3, demak 2(3x + 3)."
+                },
+                {
+                  "en": "Multiply both terms by 2: 6x + 6.",
+                  "uz": "Ikkala hadni ham 2 ga ko'paytiring: 6x + 6."
+                },
+                {
+                  "en": "A is only half of the perimeter. C loses the minus of −2. D is the area.",
+                  "uz": "A — perimetrning yarmi. C −2 ning minusini yo'qotadi. D — yuza."
+                }
+              ],
+              "answer": "B. 6x + 6"
             }
           ],
           "mistakes": [
@@ -10329,6 +10457,10 @@
             {
               "type": "p",
               "text": "Do the SAT example only after the class can say the undo out loud for 2x + 5 = 17."
+            },
+            {
+              "type": "say",
+              "text": "In example 4 let the class try k = 8 and say what happens to x. Then ask what the right side must be for infinitely many solutions."
             }
           ],
           "teacherUz": [
@@ -10343,6 +10475,10 @@
             {
               "type": "p",
               "text": "Sinf 2x + 5 = 17 uchun qaytarishni ovoz chiqarib aytolmaguncha SAT misoliga o'tmang."
+            },
+            {
+              "type": "say",
+              "text": "4-misolda sinf k = 8 ni qo'yib ko'rsin va x ga nima bo'lganini aytsin. Keyin so'rang: cheksiz ko'p yechim bo'lishi uchun o'ng tomonda qaysi son turishi kerak?"
             }
           ],
           "explainEn": [
@@ -10368,25 +10504,29 @@
             },
             {
               "type": "p",
-              "text": "A linear equation balances two expressions. Whatever you do to one side, do to the other — including dividing by a negative, which flips an inequality but not an equation."
-            },
-            {
-              "type": "p",
-              "text": "Clear parentheses first, then collect variable terms on one side and constants on the other. Checking by substitution is mandatory for classroom practice; the SAT will not catch you, but the error log will."
+              "text": "Use one order for every equation: open the brackets, bring the x terms to one side, bring the numbers to the other, divide. Then check in the original equation, not in a later line."
             },
             {
               "type": "formula",
-              "text": "ax + b = c  ⇒  x = (c − b)/a  (a ≠ 0)"
+              "text": "ax + b = cx + d"
+            },
+            {
+              "type": "p",
+              "text": "Such an equation has one solution when a ≠ c. If a = c and b ≠ d, the x terms cancel and a false statement is left, so there is no solution. If a = c and b = d, every number is a solution."
+            },
+            {
+              "type": "p",
+              "text": "In word problems with two changing amounts, write each as start + rate × time and set them equal. A loss has a negative rate."
             }
           ],
           "explainUz": [
             {
               "type": "p",
-              "text": "Tenglama ikki ifodaning qiymati bir xil deydi. 2x + 5 = 17 ni yechish — gapni rost qiladigan har bir x sonini topish. Bunday son bitta. Uni retseptni teskari tartibda qaytarib topasiz, oxirgi amal birinchi, va muvozanat saqlanishi uchun qaytarishni ikki tomonda ham qilasiz."
+              "text": "Tenglama ikki ifodaning qiymati bir xil deydi. 2x + 5 = 17 ni yechish — tenglikni to'g'ri qiladigan x ni topish. Bunday son bitta. Uni amallarni teskari tartibda bekor qilib topasiz: oxirgi amaldan boshlaysiz va tenglik buzilmasligi uchun har amalni ikki tomonda ham bajarasiz."
             },
             {
               "type": "p",
-              "text": "2x + 5 dagi oxirgi amal '5 qo'shish' edi. Uni 5 ni ayirish bilan qaytaring: 2x = 12. Undan oldingi amal '2 ga ko'paytirish' edi. Uni 2 ga bo'lish bilan qaytaring: x = 6. 6 ni joyiga qo'yib tekshiring. 2(6) + 5 = 17, o'ng tomonga mos. Tekshiruv usulning qismi, bezak emas."
+              "text": "2x + 5 dagi oxirgi amal '5 qo'shish' edi. Uni 5 ni ayirish bilan qaytaring: 2x = 12. Undan oldingi amal '2 ga ko'paytirish' edi. Uni 2 ga bo'lish bilan qaytaring: x = 6. 6 ni joyiga qo'yib tekshiring. 2(6) + 5 = 17, o'ng tomonga mos. Tekshirish — yechimning bir qismi."
             },
             {
               "type": "p",
@@ -10394,23 +10534,27 @@
             },
             {
               "type": "p",
-              "text": "SAT buni 'x ning qiymati necha' yoki 'qaysi qiymat tenglamani qanoatlantiradi' deb yozadi. Qanoatlantiradi degani 'o'rniga qo'ysangiz, tenglama rost chiqadi.' Algebra qiyshayganda ham variantni qo'yib sinash mumkin. Avval qaytarishni o'rgating. O'rniga qo'yishni tekshiruv va imtihon kunidagi qutqaruv qilib ishlating."
+              "text": "SAT buni 'x ning qiymati necha' yoki 'qaysi qiymat tenglamani qanoatlantiradi' deb yozadi. Qanoatlantiradi degani 'o'rniga qo'ysangiz, tenglama rost chiqadi.' Yechish qiyin bo'lsa, variantlarni o'rniga qo'yib sinash ham mumkin. Lekin avval yechishni o'rganing, o'rniga qo'yishni esa tekshirish uchun ishlating."
             },
             {
               "type": "p",
-              "text": "Koeffitsiyent kasr bo'lsa, kasr hali ham qurol. Bu keyingi dars. Bugun koeffitsientlar butun, yangi g'oya — muvozanatning o'zi."
+              "text": "Koeffitsientlar kasr bo'lgan tenglamalar keyingi darsda. Bugun koeffitsientlar butun, asosiy g'oya — ikki tomon doim teng qolishi."
             },
             {
               "type": "p",
-              "text": "Chiziqli tenglama ikki ifodani muvozanatlaydi. Bir tomonga qilganingizni ikkinchisiga ham qiling — manfiyga bo'lish tenglamada ishorani o'zgartirmaydi, tengsizlikda o'zgartiradi."
-            },
-            {
-              "type": "p",
-              "text": "Avval qavslarni oching, so'ng o'zgaruvchili hadlarni bir tomonga, sonlarni ikkinchisiga yig'ing. Sinash majburiy; SAT ushlamaydi, lekin xato daftari ushlaydi."
+              "text": "Har bir tenglamada bir xil tartibda ishlang: qavslarni oching, x li hadlarni bir tomonga, sonlarni ikkinchi tomonga yig'ing, keyin bo'ling. Tekshirishni oraliq qatorda emas, asl tenglamada qiling."
             },
             {
               "type": "formula",
-              "text": "ax + b = c  ⇒  x = (c − b)/a  (a ≠ 0)"
+              "text": "ax + b = cx + d"
+            },
+            {
+              "type": "p",
+              "text": "a ≠ c bo'lsa, bunday tenglamaning bitta yechimi bor. a = c va b ≠ d bo'lsa, x yo'qoladi va noto'g'ri tenglik qoladi, demak yechim yo'q. a = c va b = d bo'lsa, har qanday son yechim bo'ladi."
+            },
+            {
+              "type": "p",
+              "text": "Ikki miqdor o'zgarayotgan matnli masalada har birini boshlang'ich miqdor + tezlik × vaqt ko'rinishida yozing va tenglang. Miqdor kamaysa, tezlik manfiy."
             }
           ],
           "examples": [
@@ -10435,6 +10579,28 @@
                 }
               ],
               "answer": "x = 6"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Solve 5x + 3 = 2x − 9.",
+              "promptUz": "5x + 3 = 2x − 9 tenglamasini yeching.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Bring the x terms together. Subtract 2x from both sides: 3x + 3 = −9.",
+                  "uz": "x li hadlarni bir tomonga yig'ing. Ikki tomondan 2x ni ayiring: 3x + 3 = −9."
+                },
+                {
+                  "en": "Subtract 3 from both sides: 3x = −12.",
+                  "uz": "Ikki tomondan 3 ni ayiring: 3x = −12."
+                },
+                {
+                  "en": "Divide by 3: x = −4. Check: 5(−4) + 3 = −17 and 2(−4) − 9 = −17.",
+                  "uz": "3 ga bo'ling: x = −4. Tekshiruv: 5(−4) + 3 = −17 va 2(−4) − 9 = −17."
+                }
+              ],
+              "answer": "x = −4"
             },
             {
               "kind": "sat",
@@ -10473,11 +10639,105 @@
                   "uz": "Ikki tomondan 2x ni ayiring: x − 6 = 4. So'ng 6 ni qo'shing: x = 10."
                 },
                 {
-                  "en": "Check: 3(10 − 2) = 24 and 2(10) + 4 = 24. A is the number inside the original parentheses. B forgets to add the 6 back.",
-                  "uz": "Tekshiruv: 3(10 − 2) = 24 va 2(10) + 4 = 24. A — asl qavs ichidagi son. B 6 ni qayta qo'shishni unutadi."
+                  "en": "Check: 3(10 − 2) = 24 and 2(10) + 4 = 24. A is the number inside the original parentheses. B copies the 6 from the opened bracket.",
+                  "uz": "Tekshiruv: 3(10 − 2) = 24 va 2(10) + 4 = 24. A — asl qavs ichidagi son. B qavs ochilganda chiqqan 6 ni ko'chirib qo'yadi."
                 }
               ],
               "answer": "C. 10"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "For what value of k does the equation 4(2x + 1) = kx + 7 have no solution?",
+              "promptUz": "k ning qanday qiymatida 4(2x + 1) = kx + 7 tenglamasi yechimga ega emas?",
+              "gloss": "no solution — yechim yo'q",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "2",
+                  "uz": "2"
+                },
+                {
+                  "letter": "B",
+                  "en": "4",
+                  "uz": "4"
+                },
+                {
+                  "letter": "C",
+                  "en": "7",
+                  "uz": "7"
+                },
+                {
+                  "letter": "D",
+                  "en": "8",
+                  "uz": "8"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Expand the left side: 8x + 4 = kx + 7.",
+                  "uz": "Chap tomonda qavsni oching: 8x + 4 = kx + 7."
+                },
+                {
+                  "en": "There is no solution when the x terms cancel and the numbers left are different. For that, k must be 8.",
+                  "uz": "x li hadlar yo'qolib, qolgan sonlar har xil bo'lsa, yechim yo'q. Buning uchun k = 8 bo'lishi kerak."
+                },
+                {
+                  "en": "With k = 8 the equation becomes 4 = 7, which is never true.",
+                  "uz": "k = 8 bo'lganda tenglama 4 = 7 ga aylanadi, bu hech qachon to'g'ri emas."
+                },
+                {
+                  "en": "If the constants were also equal, every x would work: infinitely many solutions. A and B take only part of 4 × 2, and C copies the 7.",
+                  "uz": "O'zgarmas sonlar ham teng bo'lganda har qanday x to'g'ri kelardi: cheksiz ko'p yechim. A va B 4 × 2 ning faqat bir qismini oladi, C 7 ni ko'chirib qo'yadi."
+                }
+              ],
+              "answer": "D. 8"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "Tank A holds 200 liters and loses 6 liters per minute. Tank B holds 40 liters and gains 4 liters per minute. After how many minutes do the tanks hold the same amount?",
+              "promptUz": "A idishda 200 litr suv bor va u minutiga 6 litr kamayadi. B idishda 40 litr suv bor va u minutiga 4 litr ko'payadi. Necha minutdan keyin idishlardagi suv teng bo'ladi?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "16",
+                  "uz": "16"
+                },
+                {
+                  "letter": "B",
+                  "en": "24",
+                  "uz": "24"
+                },
+                {
+                  "letter": "C",
+                  "en": "80",
+                  "uz": "80"
+                },
+                {
+                  "letter": "D",
+                  "en": "104",
+                  "uz": "104"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "After t minutes tank A holds 200 − 6t and tank B holds 40 + 4t.",
+                  "uz": "t minutdan keyin A idishda 200 − 6t, B idishda 40 + 4t litr bo'ladi."
+                },
+                {
+                  "en": "Set them equal: 200 − 6t = 40 + 4t.",
+                  "uz": "Ularni tenglang: 200 − 6t = 40 + 4t."
+                },
+                {
+                  "en": "Add 6t and subtract 40: 160 = 10t, so t = 16.",
+                  "uz": "6t ni qo'shing va 40 ni ayiring: 160 = 10t, demak t = 16."
+                },
+                {
+                  "en": "Check: 200 − 96 = 104 and 40 + 64 = 104. D is that amount of water, not the time. B adds 40 to 200, and C uses 6 − 4 = 2 instead of 6 + 4.",
+                  "uz": "Tekshiruv: 200 − 96 = 104 va 40 + 64 = 104. D — vaqt emas, shu suv miqdori. B 40 ni 200 ga qo'shadi, C 6 + 4 o'rniga 6 − 4 = 2 ni oladi."
+                }
+              ],
+              "answer": "A. 16"
             }
           ],
           "mistakes": [
@@ -11151,7 +11411,7 @@
             },
             {
               "type": "say",
-              "text": "Write the LCD above the equation before you multiply. Students who skip that line drop a factor."
+              "text": "Ask what 'one fourth' is one fourth of. One fourth of the book and one fourth of the rest give different equations."
             }
           ],
           "teacherUz": [
@@ -11169,7 +11429,7 @@
             },
             {
               "type": "say",
-              "text": "Ko'paytirishdan oldin umumiy maxrajni tenglama ustiga yozing. Shu qatorni tashlagan o'quvchi omilni yo'qotadi."
+              "text": "'To'rtdan biri' nimaning to'rtdan biri ekanini so'rang. Kitobning to'rtdan biri va qolgan qismning to'rtdan biri har xil tenglama beradi."
             }
           ],
           "explainEn": [
@@ -11195,17 +11455,21 @@
             },
             {
               "type": "p",
-              "text": "Fraction equations clear by multiplying through by the LCD of every denominator, including those that hide inside the variable terms. Cancel after multiplying, not before, if a denominator contains the variable."
+              "text": "Write the common denominator above the equation, then multiply every term by it, including the terms without a fraction. In example 4 the 3 on the right becomes 30."
             },
             {
               "type": "p",
-              "text": "Always state the excluded value where a denominator would be zero. An algebraic solution that lands on an excluded value is not a solution."
+              "text": "A fraction bar works like a bracket. In −(x − 3)/5 the minus belongs to the whole numerator, so after multiplying by 10 write −2(x − 3), and only then open the bracket."
+            },
+            {
+              "type": "p",
+              "text": "When a part of an unknown number is described, call the whole x. One third of it is x/3. The parts together make x, as the bar in the figure shows."
             }
           ],
           "explainUz": [
             {
               "type": "p",
-              "text": "Kasr koeffitsient — sinf allaqachon qaytara oladigan ko'paytirish. (2/3)x = 10 degani x ning uchdan ikkisi 10. Ikki tomonni teskari kasr 3/2 ga ko'paytiring: x = 10 × 3/2 = 15. Bu ko'prik darsidagi 'sonning to'rtdan uchi 18' gapining o'zi. Yangi bo'lak faqat noma'lumning x deb yozilishi."
+              "text": "Kasr koeffitsient ham oddiy ko'paytirish, uni bekor qilish yo'li sizga tanish. (2/3)x = 10 degani x ning uchdan ikkisi 10. Ikki tomonni teskari kasr 3/2 ga ko'paytiring: x = 10 × 3/2 = 15. Bu ko'prik darsidagi 'sonning to'rtdan uchi 18' gapining o'zi. Yangi bo'lak faqat noma'lumning x deb yozilishi."
             },
             {
               "type": "p",
@@ -11221,15 +11485,19 @@
             },
             {
               "type": "p",
-              "text": "O'rniga qo'yib tekshiring va maxrajlarga qarang. Maxrajni nol qiladigan qiymat, algebra uni chiqargan bo'lsa ham, ruxsat etilmaydi. Bu birinchi tenglamalarda maxrajlar o'zgarmas, xavf tinch. U x maxrajda turganda qaytadi. Hozircha tuzoq — faqat bitta kasrni yo'qotish yoki charchagan o'quvchi 1/2 + 1/3 ni qo'shgandek maxrajlarni qo'shish."
+              "text": "O'rniga qo'yib tekshiring va maxrajlarga qarang. Maxrajni nol qiladigan qiymat, algebra uni chiqargan bo'lsa ham, ruxsat etilmaydi. Bu darsdagi ko'p tenglamalarda maxrajlar oddiy son, shuning uchun bunday xavf yo'q. U x maxrajda turganda paydo bo'ladi. Hozircha asosiy tuzoqlar — faqat bitta hadni umumiy maxrajga ko'paytirish va maxrajlarni bir-biriga qo'shib yuborish."
             },
             {
               "type": "p",
-              "text": "Kasrli tenglamalar har bir maxrajning, jumladan o'zgaruvchili maxrajlarning, eng kichik umumiy maxrajiga ko'paytirib tozalanadi. Maxrajda o'zgaruvchi bo'lsa, ko'paytirishdan oldin emas, keyin qisqartiring."
+              "text": "Umumiy maxrajni tenglama ustiga yozing va har bir hadni, kasr bo'lmaganini ham, unga ko'paytiring. 4-misolda o'ng tomondagi 3 soni 30 ga aylanadi."
             },
             {
               "type": "p",
-              "text": "Maxraj nol bo'ladigan qiymatni doim yozing. Shu qiymatga tushgan algebra yechimi — yechim emas."
+              "text": "Kasr chizig'i qavs vazifasini bajaradi. −(x − 3)/5 da minus butun suratga tegishli. Shuning uchun 10 ga ko'paytirgach, avval −2(x − 3) deb yozing, qavsni keyin oching."
+            },
+            {
+              "type": "p",
+              "text": "Noma'lum sonning qismi haqida gap ketsa, butunni x deb oling. Uning uchdan biri x/3. Qismlar birga x ni beradi, rasmdagi tasmada shu ko'rinadi."
             }
           ],
           "examples": [
@@ -11254,6 +11522,32 @@
                 }
               ],
               "answer": "x = 1"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Solve (2x − 1)/3 = (x + 4)/2.",
+              "promptUz": "(2x − 1)/3 = (x + 4)/2 tenglamasini yeching.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Multiply both sides by 6, the common denominator: 2(2x − 1) = 3(x + 4).",
+                  "uz": "Ikki tomonni umumiy maxraj 6 ga ko'paytiring: 2(2x − 1) = 3(x + 4)."
+                },
+                {
+                  "en": "Keep the brackets, then open them: 4x − 2 = 3x + 12.",
+                  "uz": "Qavslarni yozib qo'ying, keyin oching: 4x − 2 = 3x + 12."
+                },
+                {
+                  "en": "Subtract 3x and add 2: x = 14.",
+                  "uz": "3x ni ayiring va 2 ni qo'shing: x = 14."
+                },
+                {
+                  "en": "Check: 27/3 = 9 and 18/2 = 9. Cross-multiplying gives the same second line.",
+                  "uz": "Tekshiruv: 27/3 = 9 va 18/2 = 9. Ayqash ko'paytirish ham xuddi shu tenglamani beradi."
+                }
+              ],
+              "answer": "x = 14"
             },
             {
               "kind": "sat",
@@ -11297,6 +11591,100 @@
                 }
               ],
               "answer": "C. 12"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "What is the solution of x/2 − (x − 3)/5 = 3?",
+              "promptUz": "x/2 − (x − 3)/5 = 3 tenglamasining yechimi necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "−1",
+                  "uz": "−1"
+                },
+                {
+                  "letter": "B",
+                  "en": "8",
+                  "uz": "8"
+                },
+                {
+                  "letter": "C",
+                  "en": "10",
+                  "uz": "10"
+                },
+                {
+                  "letter": "D",
+                  "en": "12",
+                  "uz": "12"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Multiply every term by 10, the 3 as well: 5x − 2(x − 3) = 30.",
+                  "uz": "Har bir hadni, 3 ni ham, 10 ga ko'paytiring: 5x − 2(x − 3) = 30."
+                },
+                {
+                  "en": "The minus works on the whole numerator: 5x − 2x + 6 = 30.",
+                  "uz": "Minus butun suratga tegishli: 5x − 2x + 6 = 30."
+                },
+                {
+                  "en": "3x = 24, so x = 8. Check: 8/2 − 5/5 = 4 − 1 = 3.",
+                  "uz": "3x = 24, demak x = 8. Tekshiruv: 8/2 − 5/5 = 4 − 1 = 3."
+                },
+                {
+                  "en": "A does not multiply the 3 by 10. C loses the 6. D writes −6 instead of +6.",
+                  "uz": "A 3 ni 10 ga ko'paytirmaydi. C 6 ni yo'qotadi. D +6 o'rniga −6 yozadi."
+                }
+              ],
+              "answer": "B. 8"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "Nora read 1/3 of a book on Monday and 1/4 of the book on Tuesday. She still has 50 pages to read. How many pages does the book have?",
+              "promptUz": "Nora dushanba kuni kitobning 1/3 qismini, seshanba kuni kitobning 1/4 qismini o'qidi. Hali 50 bet qoldi. Kitob necha betdan iborat?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "70",
+                  "uz": "70"
+                },
+                {
+                  "letter": "B",
+                  "en": "100",
+                  "uz": "100"
+                },
+                {
+                  "letter": "C",
+                  "en": "120",
+                  "uz": "120"
+                },
+                {
+                  "letter": "D",
+                  "en": "600",
+                  "uz": "600"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Let the book have x pages. The two parts and the 50 pages make the whole book: x/3 + x/4 + 50 = x.",
+                  "uz": "Kitob x betdan iborat bo'lsin. Ikki qism va 50 bet birga butun kitobni beradi: x/3 + x/4 + 50 = x."
+                },
+                {
+                  "en": "Multiply every term by 12: 4x + 3x + 600 = 12x.",
+                  "uz": "Har bir hadni 12 ga ko'paytiring: 4x + 3x + 600 = 12x."
+                },
+                {
+                  "en": "600 = 5x, so x = 120. The figure shows it: 5 of the 12 equal parts are 50 pages, so one part is 10 pages.",
+                  "uz": "600 = 5x, demak x = 120. Rasmda ham ko'rinadi: 12 ta teng bo'lakdan 5 tasi 50 bet, demak bitta bo'lak 10 bet."
+                },
+                {
+                  "en": "A is the pages already read. B takes 1/4 of what was left after Monday. D stops at 50 × 12.",
+                  "uz": "A — o'qilgan betlar soni. B seshanba kuni qolgan qismning 1/4 ini oladi. D 50 × 12 da to'xtaydi."
+                }
+              ],
+              "answer": "C. 120"
             }
           ],
           "mistakes": [
@@ -11306,7 +11694,7 @@
             },
             {
               "en": "Adding denominators inside an equation. x/2 + x/4 is not x/6. It is 3x/4. Same-sized pieces combine. Different-sized pieces need a common denominator first.",
-              "uz": "Tenglama ichida maxrajlarni qo'shish. x/2 + x/4 bu x/6 emas. U 3x/4. Bir xil o'lchamdagi bo'laklar qo'shiladi. Turli o'lchamdagilar avval umumiy maxraj so'raydi."
+              "uz": "Tenglama ichida maxrajlarni qo'shish. x/2 + x/4 bu x/6 emas. U 3x/4. Faqat maxraji bir xil kasrlar qo'shiladi. Maxrajlar har xil bo'lsa, avval umumiy maxrajga keltiring."
             },
             {
               "en": "Dividing by a fraction instead of multiplying by the reciprocal, or doing both and moving twice. From (3/4)x = 9, one multiplication by 4/3 is the whole undo.",
@@ -11942,9 +12330,9 @@
               "promptUz": "Son 3 ga bo'linadi, so'ng natijaga 9 qo'shiladi. Natija 18. Son necha?"
             }
           ],
-          "figure": "",
-          "figureCaptionEn": "",
-          "figureCaptionUz": "",
+          "figure": "fraction_bar",
+          "figureCaptionEn": "Example 5: the book is 12 equal parts. Monday is 1/3 = 4/12, Tuesday is 1/4 = 3/12, and the 5 parts left are 50 pages.",
+          "figureCaptionUz": "5-misol: kitob 12 ta teng bo'lakka bo'lingan. Dushanba 1/3 = 4/12, seshanba 1/4 = 3/12, qolgan 5 bo'lak 50 bet.",
           "extras": []
         },
         {
@@ -11962,7 +12350,7 @@
             },
             {
               "type": "say",
-              "text": "Tengsizlik — tenglama, faqat javob bitta nuqta emas, bir tomon. Manfiy songa ko'paytirsangiz yoki bo'lsangiz, belgi almashtiriladi. Musbat son belgini tegmaydi."
+              "text": "Tengsizlik — tenglama, faqat javob bitta nuqta emas, bir tomon. Manfiy songa ko'paytirsangiz yoki bo'lsangiz, belgi almashtiriladi. Musbat son belgini o'zgartirmaydi."
             },
             {
               "type": "p",
@@ -11970,7 +12358,7 @@
             },
             {
               "type": "say",
-              "text": "When you flip the sign, say 'because I divided by a negative' out loud. Ritual prevents silent flips that never happened."
+              "text": "When a student flips the sign, ask them to finish the sentence 'I flipped it because...'. The only correct ending is multiplying or dividing by a negative number."
             }
           ],
           "teacherUz": [
@@ -11980,7 +12368,7 @@
             },
             {
               "type": "say",
-              "text": "Tengsizlik — tenglama, faqat javob bitta nuqta emas, bir tomon. Manfiy songa ko'paytirsangiz yoki bo'lsangiz, belgi almashtiriladi. Musbat son belgini tegmaydi."
+              "text": "Tengsizlik — tenglama, faqat javob bitta nuqta emas, bir tomon. Manfiy songa ko'paytirsangiz yoki bo'lsangiz, belgi almashtiriladi. Musbat son belgini o'zgartirmaydi."
             },
             {
               "type": "p",
@@ -11988,7 +12376,7 @@
             },
             {
               "type": "say",
-              "text": "Belgini ag'darganda 'chunki manfiyga bo'ldim' deb ayting. Marosim jim ag'darishni to'sadi."
+              "text": "O'quvchi belgini almashtirsa, 'Men almashtirdim, chunki...' gapini tugatishni so'rang. Yagona to'g'ri davomi: manfiy songa ko'paytirdim yoki bo'ldim."
             }
           ],
           "explainEn": [
@@ -12014,11 +12402,19 @@
             },
             {
               "type": "p",
-              "text": "Inequalities keep the balance idea of equations, with one extra rule: multiplying or dividing by a negative reverses the inequality sign. Graph the solution on a number line when the stem asks for a graph or a compound description."
+              "text": "If you do not want to flip the sign, move the x terms to the side where the coefficient stays positive. The answer is the same."
             },
             {
               "type": "p",
-              "text": "Compound inequalities 'and' take the intersection; 'or' takes the union. Shade carefully — the endpoint open or closed is part of the answer."
+              "text": "In a double inequality do the same step to all three parts: −3 < 2x + 1 ≤ 9 becomes −4 < 2x ≤ 8 and then −2 < x ≤ 4. Each end keeps its own sign, so check each end separately."
+            },
+            {
+              "type": "formula",
+              "text": "at least → ≥,   at most → ≤,   more than → >,   fewer than → <"
+            },
+            {
+              "type": "p",
+              "text": "When the question asks for whole weeks, people or items, think after you divide. 'At least' usually rounds up and 'at most' rounds down. Then test the number and its neighbor."
             }
           ],
           "explainUz": [
@@ -12032,7 +12428,7 @@
             },
             {
               "type": "p",
-              "text": "Manfiy songa ko'paytirish yoki bo'lish belgini teskari qiladi. Sabab — son o'qi: −1 ga ko'paytirish o'qni aks ettiradi, chap va o'ng joy almashadi. −3x + 6 ≥ 0 tenglamasi −3x ≥ −6 ga aylanadi. −3 ga bo'ling va belgini almashtiring: x ≤ 2. 2 ning ikki tomonini tekshiring. x = 0 da −0 + 6 ≥ 0 rost, va 0 soni 2 dan kichik. x = 3 da −9 + 6 = −3, bu ≥ 0 emas."
+              "text": "Manfiy songa ko'paytirish yoki bo'lish belgini teskari qiladi. Sabab — son o'qi: −1 ga ko'paytirish o'qni aks ettiradi, chap va o'ng joy almashadi. −3x + 6 ≥ 0 tengsizligi −3x ≥ −6 ga aylanadi. −3 ga bo'ling va belgini almashtiring: x ≤ 2. 2 ning ikki tomonini tekshiring. x = 0 da −0 + 6 ≥ 0 rost, va 0 soni 2 dan kichik. x = 3 da −9 + 6 = −3, bu ≥ 0 emas."
             },
             {
               "type": "formula",
@@ -12044,11 +12440,19 @@
             },
             {
               "type": "p",
-              "text": "Tengsizlik tenglama muvozanatini saqlaydi, bitta qo'shimcha qoida bilan: manfiyga ko'paytirish yoki bo'lish belgini ag'daradi. Savol grafik yoki qo'shma tavsif so'rasa, yechimni son o'qida chizing."
+              "text": "Belgini almashtirishni xohlamasangiz, x li hadlarni koeffitsient musbat qoladigan tomonga o'tkazing. Javob o'zgarmaydi."
             },
             {
               "type": "p",
-              "text": "Qo'shma tengsizlikda 'va' — kesishma; 'yoki' — birlashma. Uch ochiq yoki yopiqligi javobning qismi."
+              "text": "Qo'sh tengsizlikda uchala qismga bir xil amalni bajaring: −3 < 2x + 1 ≤ 9 dan −4 < 2x ≤ 8, keyin −2 < x ≤ 4. Har bir chegaraning o'z belgisi bor, shuning uchun ularni alohida tekshiring."
+            },
+            {
+              "type": "formula",
+              "text": "kamida → ≥,   ko'pi bilan → ≤,   dan ko'p → >,   dan kam → <"
+            },
+            {
+              "type": "p",
+              "text": "Savol to'liq hafta, odam yoki buyum sonini so'rasa, bo'lgandan keyin o'ylab ko'ring. 'Kamida' da odatda katta tomonga, 'ko'pi bilan' da kichik tomonga yaxlitlanadi. Keyin topilgan sonni va qo'shnisini tekshiring."
             }
           ],
           "examples": [
@@ -12073,6 +12477,32 @@
                 }
               ],
               "answer": "x > 4"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Solve 4 − 5x ≤ 2x + 18.",
+              "promptUz": "4 − 5x ≤ 2x + 18 tengsizligini yeching.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Subtract 2x and subtract 4 on both sides: −7x ≤ 14.",
+                  "uz": "Ikki tomondan 2x ni va 4 ni ayiring: −7x ≤ 14."
+                },
+                {
+                  "en": "Divide by −7 and flip the sign: x ≥ −2.",
+                  "uz": "−7 ga bo'ling va belgini almashtiring: x ≥ −2."
+                },
+                {
+                  "en": "Another way, without a flip: add 5x and subtract 18. Then −14 ≤ 7x, so −2 ≤ x, the same answer.",
+                  "uz": "Boshqa usul, belgini almashtirmasdan: 5x ni qo'shing va 18 ni ayiring. Unda −14 ≤ 7x, ya'ni −2 ≤ x, javob o'sha."
+                },
+                {
+                  "en": "Check x = 0: 4 ≤ 18 is true, and 0 is greater than −2.",
+                  "uz": "x = 0 ni tekshiring: 4 ≤ 18 to'g'ri va 0 soni −2 dan katta."
+                }
+              ],
+              "answer": "x ≥ −2"
             },
             {
               "kind": "sat",
@@ -12116,12 +12546,106 @@
                 }
               ],
               "answer": "B. x ≤ 2"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "How many integers x satisfy −3 < 2x + 1 ≤ 9?",
+              "promptUz": "Nechta butun x soni −3 < 2x + 1 ≤ 9 tengsizligini qanoatlantiradi?",
+              "gloss": "integer — butun son",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "5",
+                  "uz": "5"
+                },
+                {
+                  "letter": "B",
+                  "en": "6",
+                  "uz": "6"
+                },
+                {
+                  "letter": "C",
+                  "en": "7",
+                  "uz": "7"
+                },
+                {
+                  "letter": "D",
+                  "en": "8",
+                  "uz": "8"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Do the same step to all three parts. Subtract 1: −4 < 2x ≤ 8.",
+                  "uz": "Uchala qismga bir xil amalni bajaring. 1 ni ayiring: −4 < 2x ≤ 8."
+                },
+                {
+                  "en": "Divide by 2, which is positive: −2 < x ≤ 4.",
+                  "uz": "Musbat 2 ga bo'ling: −2 < x ≤ 4."
+                },
+                {
+                  "en": "−2 is not included and 4 is. The integers are −1, 0, 1, 2, 3, 4, so there are 6.",
+                  "uz": "−2 kirmaydi, 4 kiradi. Butun sonlar: −1, 0, 1, 2, 3, 4, ya'ni 6 ta."
+                },
+                {
+                  "en": "A leaves out 4. C includes −2. D keeps −3 as the end and counts from −3 to 4.",
+                  "uz": "A 4 ni tashlab ketadi. C −2 ni ham sanaydi. D chegarani −3 da qoldirib, −3 dan 4 gacha sanaydi."
+                }
+              ],
+              "answer": "B. 6"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "Aziza has $45 and saves $12 every week. What is the least number of whole weeks after which she will have at least $200?",
+              "promptUz": "Azizada 45 dollar bor va u har hafta 12 dollar yig'adi. Kamida 200 dollari bo'lishi uchun eng kami bilan necha to'liq hafta kerak?",
+              "gloss": "at least — kamida",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "12",
+                  "uz": "12"
+                },
+                {
+                  "letter": "B",
+                  "en": "13",
+                  "uz": "13"
+                },
+                {
+                  "letter": "C",
+                  "en": "17",
+                  "uz": "17"
+                },
+                {
+                  "letter": "D",
+                  "en": "21",
+                  "uz": "21"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "'At least 200' means 200 or more: 45 + 12w ≥ 200.",
+                  "uz": "'Kamida 200' — 200 yoki undan ko'p degani: 45 + 12w ≥ 200."
+                },
+                {
+                  "en": "Subtract 45 and divide by 12: 12w ≥ 155, so w ≥ 155/12, about 12.9.",
+                  "uz": "45 ni ayiring va 12 ga bo'ling: 12w ≥ 155, demak w ≥ 155/12, taxminan 12.9."
+                },
+                {
+                  "en": "w is a whole number, so the least one is 13. After 12 weeks she has 189, after 13 weeks 201.",
+                  "uz": "w butun son, demak eng kichigi 13. 12 haftadan keyin 189, 13 haftadan keyin 201 dollar bo'ladi."
+                },
+                {
+                  "en": "A rounds down and falls short. C forgets the first $45. D adds 45 instead of subtracting it.",
+                  "uz": "A kichik tomonga yaxlitlaydi va pul yetmaydi. C boshidagi 45 dollarni unutadi. D 45 ni ayirish o'rniga qo'shadi."
+                }
+              ],
+              "answer": "B. 13"
             }
           ],
           "mistakes": [
             {
               "en": "Forgetting to flip when dividing by a negative. −2x > 6 divided by −2 is x < −3, not x > −3. One test point on each side of −3 shows which ray is alive.",
-              "uz": "Manfiyga bo'lganda belgini almashtirishni unutish. −2x > 6 ni −2 ga bo'lish x < −3 beradi, x > −3 emas. −3 ning ikki tomonidan bitta sinov nuqta qaysi nur tirikligini ko'rsatadi."
+              "uz": "Manfiyga bo'lganda belgini almashtirishni unutish. −2x > 6 ni −2 ga bo'lish x < −3 beradi, x > −3 emas. −3 ning ikki tomonidan bitta sinov nuqta qaysi nur to'g'ri ekanini ko'rsatadi."
             },
             {
               "en": "Flipping when you subtract a positive, or when you divide by a positive. The flip belongs only to multiplication or division by a negative. Adding 5 does not flip anything.",
@@ -12761,9 +13285,9 @@
               "promptUz": "7x + 5 < 39 tengsizligini qanoatlantiradigan eng katta butun x necha?"
             }
           ],
-          "figure": "",
-          "figureCaptionEn": "",
-          "figureCaptionUz": "",
+          "figure": "inequality_lines",
+          "figureCaptionEn": "An open circle means the end is not included, a filled one means it is: x > 4, x ≤ 2, and −2 < x ≤ 4.",
+          "figureCaptionUz": "Bo'sh doiracha — chegara kirmaydi, to'la doiracha — kiradi: x > 4, x ≤ 2 va −2 < x ≤ 4.",
           "extras": []
         },
         {
@@ -12789,7 +13313,7 @@
             },
             {
               "type": "say",
-              "text": "Underline the quantity the question wants. Circle the quantity you will name x. They are not always the same."
+              "text": "Before solving, have students write 'x = ...' in words. If they cannot finish the sentence, the equation will not make sense either."
             }
           ],
           "teacherUz": [
@@ -12807,7 +13331,7 @@
             },
             {
               "type": "say",
-              "text": "Savol so'rayotgan miqdorni chizing. x deb ataydigan miqdorni aylana qiling. Ular har doim bir xil emas."
+              "text": "Yechishdan oldin o'quvchilar 'x = ...' ni so'z bilan yozsin. Bu gapni tugata olmasa, tenglama ham to'g'ri chiqmaydi."
             }
           ],
           "explainEn": [
@@ -12829,17 +13353,25 @@
             },
             {
               "type": "p",
-              "text": "Translate every English noun into a variable or an expression before you build the equation. 'Is' becomes equals; 'of' often becomes multiplication; 'less than' reverses the order of subtraction."
+              "text": "Work in four steps. Write what the letter means, with its unit. Turn the sentence into an equation. Solve it. Read the question again and answer exactly what it asks."
+            },
+            {
+              "type": "formula",
+              "text": "5 less than 3x → 3x − 5,   5 more than 3x → 3x + 5,   twice the sum → 2(x + 5)"
             },
             {
               "type": "p",
-              "text": "Read the last noun in the question twice. Many SAT items solve for x correctly and then ask for 2x + 3. The algebra was fine; the target was wrong."
+              "text": "Consecutive integers are n, n + 1, n + 2. Consecutive even or odd integers are n, n + 2, n + 4. The middle one of three is always the average."
+            },
+            {
+              "type": "p",
+              "text": "Look for a different first price. '$25 for the first hour and $15 for each additional hour' gives 25 + 15(h − 1), because one hour is already paid."
             }
           ],
           "explainUz": [
             {
               "type": "p",
-              "text": "So'zli masala — tenglama bo'lishni xohlagan gap. Ingliz tilidagi bunday iboralar ko'p emas. 'Is' yoki 'equals' tenglikka aylanadi. 'More than' va 'increased by' qo'shishga aylanadi. 'Less than' tartibni ag'daradi: sondan 4 kam — bu x − 4, 4 − x emas. 'Of' — ko'paytirish, foizdagi o'sha 'of'. 'Per' — tezlik, shuning uchun 3 dollar va har milga 2 dollar oladigan taksi 3 + 2m turadi."
+              "text": "Matnli masala — tenglamaga aylantirish kerak bo'lgan gap. Ingliz tilidagi bunday iboralar ko'p emas. 'Is' yoki 'equals' tenglikka aylanadi. 'More than' va 'increased by' qo'shishga aylanadi. 'Less than' tartibni ag'daradi: sondan 4 kam — bu x − 4, 4 − x emas. 'Of' — ko'paytirish, foizdagi o'sha 'of'. 'Per' — tezlik, shuning uchun 3 dollar va har milga 2 dollar oladigan taksi 3 + 2m turadi."
             },
             {
               "type": "p",
@@ -12851,15 +13383,23 @@
             },
             {
               "type": "p",
-              "text": "SAT mukofoti tarjima uchun, qiyinroq tenglama uchun emas. Algebra odatda ikki qadam. O'quvchilar boshqa miqdorga javob berib ochko yo'qotadi: mil o'rniga haq, kichik son o'rniga katta, en o'rniga uzunlik. Oxirgi otni aylana qiling. Nima kerak bo'lsa hisoblang, ramkaga faqat o'sha otni oling."
+              "text": "SAT bu yerda qiyin tenglamani emas, gapni to'g'ri tarjima qilishni tekshiradi. Tenglamaning o'zi odatda ikki qadam. O'quvchilar boshqa miqdorga javob berib ochko yo'qotadi: mil o'rniga haq, kichik son o'rniga katta, en o'rniga uzunlik. Savolda nima so'ralganini doiraga oling va javobga faqat shuni yozing."
             },
             {
               "type": "p",
-              "text": "Tenglama qurishdan oldin har bir inglizcha otni o'zgaruvchi yoki ifodaga aylantiring. 'Is' — tenglik; 'of' ko'pincha ko'paytirish; 'less than' ayirish tartibini ag'daradi."
+              "text": "To'rt qadamda ishlang. Harf nimani bildirishini birligi bilan yozing. Gapni tenglamaga aylantiring. Yeching. Savolni qayta o'qing va aynan so'ralgan narsaga javob bering."
+            },
+            {
+              "type": "formula",
+              "text": "3x dan 5 ta kam → 3x − 5,   3x dan 5 ta ko'p → 3x + 5,   yig'indining ikki baravari → 2(x + 5)"
             },
             {
               "type": "p",
-              "text": "Savolning oxirgi otini ikki marta o'qing. Ko'p SAT savollari x ni to'g'ri topadi, lekin 2x + 3 ni so'raydi. Algebra yaxshi; nishon noto'g'ri."
+              "text": "Ketma-ket butun sonlar: n, n + 1, n + 2. Ketma-ket juft yoki toq sonlar: n, n + 2, n + 4. Uchtasining o'rtanchasi doim ularning o'rtachasiga teng."
+            },
+            {
+              "type": "p",
+              "text": "Birinchi birlikning narxi boshqacha bo'lishi mumkin. 'Birinchi soat 25, har bir keyingi soat 15 dollar' — bu 25 + 15(h − 1), chunki bir soatning puli to'langan."
             }
           ],
           "examples": [
@@ -12884,6 +13424,28 @@
                 }
               ],
               "answer": "12"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Five less than three times a number is 16. What is the number?",
+              "promptUz": "Bir sonning uch baravaridan 5 ta kami 16 ga teng. Son nechaga teng?",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Name the number x. Three times it is 3x.",
+                  "uz": "Sonni x deb belgilang. Uning uch baravari 3x bo'ladi."
+                },
+                {
+                  "en": "'Five less than 3x' is 3x − 5, not 5 − 3x. So 3x − 5 = 16.",
+                  "uz": "'3x dan 5 ta kam' — bu 3x − 5, 5 − 3x emas. Demak 3x − 5 = 16."
+                },
+                {
+                  "en": "3x = 21, so x = 7. Check the sentence: three times 7 is 21, and 5 less is 16.",
+                  "uz": "3x = 21, demak x = 7. Gapni tekshiring: 7 ning uch baravari 21, undan 5 ta kami 16."
+                }
+              ],
+              "answer": "7"
             },
             {
               "kind": "sat",
@@ -12922,11 +13484,105 @@
                   "uz": "3 ni ayiring: 2m = 16. 2 ga bo'ling: m = 8."
                 },
                 {
-                  "en": "Check: 3 + 2(8) = 19. B is what you get if you forget to subtract the $3 before dividing 19 by something. C is the dollars left after the fee, not the miles. D is the total cost.",
-                  "uz": "Tekshiruv: 3 + 2(8) = 19. B — 19 ni biror songa bo'lishdan oldin 3 dollarni ayirishni unutish. C — haqdan keyin qolgan dollar, mil emas. D — umumiy narx."
+                  "en": "Check: 3 + 2(8) = 19. B adds the $3 instead of subtracting it: 22/2. C is the dollars left after the fee, not the miles. D is the total cost.",
+                  "uz": "Tekshiruv: 3 + 2(8) = 19. B 3 dollarni ayirish o'rniga qo'shadi: 22/2. C — haqdan keyin qolgan dollar, mil emas. D — umumiy narx."
                 }
               ],
               "answer": "A. 8"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "The sum of three consecutive even integers is 78. What is the greatest of the three?",
+              "promptUz": "Ketma-ket uchta juft sonning yig'indisi 78. Ularning eng kattasi necha?",
+              "gloss": "consecutive — ketma-ket; even — juft",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "24",
+                  "uz": "24"
+                },
+                {
+                  "letter": "B",
+                  "en": "26",
+                  "uz": "26"
+                },
+                {
+                  "letter": "C",
+                  "en": "27",
+                  "uz": "27"
+                },
+                {
+                  "letter": "D",
+                  "en": "28",
+                  "uz": "28"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Even integers are 2 apart: n, n + 2, n + 4.",
+                  "uz": "Juft sonlar bir-biridan 2 ga farq qiladi: n, n + 2, n + 4."
+                },
+                {
+                  "en": "Add them: 3n + 6 = 78, so 3n = 72 and n = 24.",
+                  "uz": "Ularni qo'shing: 3n + 6 = 78, demak 3n = 72 va n = 24."
+                },
+                {
+                  "en": "The greatest is n + 4 = 28. Check: 24 + 26 + 28 = 78.",
+                  "uz": "Eng kattasi n + 4 = 28. Tekshiruv: 24 + 26 + 28 = 78."
+                },
+                {
+                  "en": "Another way: the middle one is the average, 78/3 = 26, and the next even number is 28. A and B are the other two. C uses n, n + 1, n + 2.",
+                  "uz": "Boshqa usul: o'rtanchasi — o'rtacha qiymat, 78/3 = 26, keyingi juft son 28. A va B — qolgan ikkitasi. C n, n + 1, n + 2 ni oladi."
+                }
+              ],
+              "answer": "D. 28"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "A repair shop charges $25 for the first hour and $15 for each additional hour. A repair cost $100. How many hours did it take?",
+              "promptUz": "Ustaxona birinchi soat uchun 25 dollar, har bir keyingi soat uchun 15 dollar oladi. Ta'mirlash 100 dollar turdi. U necha soat davom etgan?",
+              "gloss": "additional — qo'shimcha",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "4",
+                  "uz": "4"
+                },
+                {
+                  "letter": "B",
+                  "en": "5",
+                  "uz": "5"
+                },
+                {
+                  "letter": "C",
+                  "en": "6",
+                  "uz": "6"
+                },
+                {
+                  "letter": "D",
+                  "en": "7",
+                  "uz": "7"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Let h be the total hours. The first hour has its own price, so h − 1 hours cost $15 each.",
+                  "uz": "h — jami soatlar soni bo'lsin. Birinchi soatning narxi alohida, demak h − 1 soat 15 dollardan."
+                },
+                {
+                  "en": "The equation is 25 + 15(h − 1) = 100.",
+                  "uz": "Tenglama: 25 + 15(h − 1) = 100 bo'ladi."
+                },
+                {
+                  "en": "15(h − 1) = 75, so h − 1 = 5 and h = 6.",
+                  "uz": "15(h − 1) = 75, demak h − 1 = 5 va h = 6."
+                },
+                {
+                  "en": "A divides 100 by 25. B counts only the additional hours. D adds one hour too many.",
+                  "uz": "A 100 ni 25 ga bo'ladi. B faqat keyingi soatlarni sanaydi. D bitta ortiqcha soat qo'shadi."
+                }
+              ],
+              "answer": "C. 6"
             }
           ],
           "mistakes": [
@@ -13597,6 +14253,10 @@
             {
               "type": "p",
               "text": "Then change the slope to −1/2 and find the intercept from a point that is not on the y-axis. That is the SAT move."
+            },
+            {
+              "type": "say",
+              "text": "In example 5 ask for the unit of the slope. 'Centimeters per hour' tells the class what to do next."
             }
           ],
           "teacherUz": [
@@ -13611,6 +14271,10 @@
             {
               "type": "p",
               "text": "So'ng burchak koeffitsientini −1/2 qiling va y o'qida yotmagan nuqtadan kesishishni toping. Bu SAT da tez-tez uchraydigan usul."
+            },
+            {
+              "type": "say",
+              "text": "5-misolda burchak koeffitsientining birligini so'rang. 'Soatiga santimetr' degan javob keyingi qadamni ko'rsatadi."
             }
           ],
           "explainEn": [
@@ -13640,15 +14304,19 @@
             },
             {
               "type": "p",
-              "text": "Slope is rise over run between two points on the same line: m = (y₂ − y₁)/(x₂ − x₁). A vertical line has undefined slope; a horizontal line has slope 0. Those two sentences are separate traps."
+              "text": "If the equation is not in the form y = mx + b, solve it for y first. In 3x + 4y = 24 the slope is not 3. It is −3/4."
             },
             {
               "type": "formula",
-              "text": "y − y₁ = m(x − x₁) ·  y = mx + b"
+              "text": "parallel: m₁ = m₂,   perpendicular: m₁ × m₂ = −1"
             },
             {
               "type": "p",
-              "text": "Parallel lines share slope; perpendicular lines have slopes that multiply to −1 (unless one is vertical). Read the stem for which relationship it wants before you compute."
+              "text": "For a perpendicular line turn the fraction over and change the sign: from −2 to 1/2, from 3/4 to −4/3. Doing only one of the two is the usual mistake."
+            },
+            {
+              "type": "p",
+              "text": "In a story the slope is the change per hour, per item or per kilometer, and the y-intercept is the value at the start. To find the start, go back from a known point."
             }
           ],
           "explainUz": [
@@ -13678,15 +14346,19 @@
             },
             {
               "type": "p",
-              "text": "Burchak koeffitsienti — bir chiziqdagi ikki nuqta orasida y o'zgarishining x o'zgarishiga nisbati: m = (y₂ − y₁)/(x₂ − x₁). Vertikal chiziqda burchak koeffitsienti aniqlanmagan; gorizontalda 0. Bu ikki gap alohida tuzoq."
+              "text": "Tenglama y = mx + b ko'rinishida bo'lmasa, avval y ni toping. 3x + 4y = 24 da burchak koeffitsienti 3 emas, −3/4."
             },
             {
               "type": "formula",
-              "text": "y − y₁ = m(x − x₁) ·  y = mx + b"
+              "text": "parallel: m₁ = m₂,   perpendikulyar: m₁ × m₂ = −1"
             },
             {
               "type": "p",
-              "text": "Parallel chiziqlarning burchak koeffitsientlari teng; perpendikulyar chiziqlar burchak koeffitsientlarining ko'paytmasi −1 ga teng (agar ulardan biri vertikal bo'lmasa). Hisoblashdan oldin savol qaysi munosabatni so'rashini o'qing."
+              "text": "Perpendikulyar chiziq uchun kasrni teskari qiling va ishorasini almashtiring: −2 dan 1/2, 3/4 dan −4/3. Odatiy xato — ikkisidan faqat bittasini bajarish."
+            },
+            {
+              "type": "p",
+              "text": "Matnli masalada burchak koeffitsienti — bir soatdagi, bir buyumga yoki bir kilometrga to'g'ri keladigan o'zgarish, y o'qi bilan kesishish esa boshlang'ich qiymat. Boshlang'ich qiymatni topish uchun ma'lum nuqtadan orqaga qayting."
             }
           ],
           "examples": [
@@ -13711,6 +14383,32 @@
                 }
               ],
               "answer": "2"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Write 3x + 4y = 24 in the form y = mx + b.",
+              "promptUz": "3x + 4y = 24 ni y = mx + b ko'rinishida yozing.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Leave the y term alone: 4y = −3x + 24.",
+                  "uz": "y li hadni yolg'iz qoldiring: 4y = −3x + 24."
+                },
+                {
+                  "en": "Divide every term by 4: y = −(3/4)x + 6.",
+                  "uz": "Har bir hadni 4 ga bo'ling: y = −(3/4)x + 6."
+                },
+                {
+                  "en": "Now read it: the slope is −3/4 and the y-intercept is 6.",
+                  "uz": "Endi o'qing: burchak koeffitsienti −3/4, y o'qini 6 da kesadi."
+                },
+                {
+                  "en": "Check with x = 0: 4y = 24 gives y = 6.",
+                  "uz": "x = 0 bilan tekshiring: 4y = 24 dan y = 6."
+                }
+              ],
+              "answer": "y = −(3/4)x + 6"
             },
             {
               "kind": "sat",
@@ -13754,6 +14452,100 @@
                 }
               ],
               "answer": "B. 5"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "Line p passes through (6, 1) and is perpendicular to the line y = −2x + 3. What is the y-intercept of line p?",
+              "promptUz": "p to'g'ri chiziq (6, 1) nuqtadan o'tadi va y = −2x + 3 chiziqqa perpendikulyar. p chiziq y o'qini qaysi qiymatda kesadi?",
+              "gloss": "perpendicular — perpendikulyar",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "−11",
+                  "uz": "−11"
+                },
+                {
+                  "letter": "B",
+                  "en": "−2",
+                  "uz": "−2"
+                },
+                {
+                  "letter": "C",
+                  "en": "4",
+                  "uz": "4"
+                },
+                {
+                  "letter": "D",
+                  "en": "13",
+                  "uz": "13"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "The slopes of perpendicular lines multiply to −1. So −2 × m = −1 and m = 1/2.",
+                  "uz": "Perpendikulyar chiziqlar burchak koeffitsientlarining ko'paytmasi −1. Demak −2 × m = −1 va m = 1/2."
+                },
+                {
+                  "en": "Use the point: 1 = (1/2)(6) + b, so 1 = 3 + b.",
+                  "uz": "Nuqtani qo'ying: 1 = (1/2)(6) + b, demak 1 = 3 + b."
+                },
+                {
+                  "en": "b = −2. Line p is y = (1/2)x − 2.",
+                  "uz": "b = −2. p chiziq tenglamasi: y = (1/2)x − 2."
+                },
+                {
+                  "en": "C uses −1/2 and forgets to change the sign. D uses −2, which is a parallel line. A uses 2 and forgets the reciprocal.",
+                  "uz": "C −1/2 ni oladi, ishorani almashtirmaydi. D −2 ni oladi, bu parallel chiziq. A 2 ni oladi, teskari sonni unutadi."
+                }
+              ],
+              "answer": "B. −2"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "A candle burns at a constant rate. After 2 hours it is 17 cm tall, and after 6 hours it is 11 cm tall. How tall was the candle, in centimeters, before it was lit?",
+              "promptUz": "Sham bir xil tezlikda yonadi. 2 soatdan keyin uning balandligi 17 sm, 6 soatdan keyin 11 sm. Yoqilishidan oldin sham necha santimetr bo'lgan?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "14",
+                  "uz": "14"
+                },
+                {
+                  "letter": "B",
+                  "en": "18.5",
+                  "uz": "18.5"
+                },
+                {
+                  "letter": "C",
+                  "en": "20",
+                  "uz": "20"
+                },
+                {
+                  "letter": "D",
+                  "en": "23",
+                  "uz": "23"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Use the points (2, 17) and (6, 11). The slope is (11 − 17)/(6 − 2) = −6/4 = −1.5 cm per hour.",
+                  "uz": "(2, 17) va (6, 11) nuqtalarni oling. Burchak koeffitsienti (11 − 17)/(6 − 2) = −6/4 = −1.5, ya'ni soatiga 1.5 sm kamayadi."
+                },
+                {
+                  "en": "The question asks for the height at time 0, which is the y-intercept.",
+                  "uz": "Savol 0-soatdagi balandlikni so'rayapti, bu — y o'qi bilan kesishish."
+                },
+                {
+                  "en": "Go back 2 hours from 17 cm: 17 + 2 × 1.5 = 20.",
+                  "uz": "17 sm dan 2 soat orqaga qayting: 17 + 2 × 1.5 = 20."
+                },
+                {
+                  "en": "A goes forward instead of back. B goes back only one hour. D adds the whole change of 6 cm.",
+                  "uz": "A orqaga emas, oldinga yuradi. B faqat bir soat orqaga qaytadi. D 6 sm o'zgarishning hammasini qo'shadi."
+                }
+              ],
+              "answer": "C. 20"
             }
           ],
           "mistakes": [
@@ -14427,7 +15219,7 @@
             },
             {
               "type": "say",
-              "text": "Before substituting, decide which equation isolates more cleanly. The cleaner isolation prevents fraction storms."
+              "text": "Multiply every term of the equation, the right side too. Then check the pair in the equation that was not used in the last step."
             }
           ],
           "teacherUz": [
@@ -14445,7 +15237,7 @@
             },
             {
               "type": "say",
-              "text": "O'rniga qo'yishdan oldin qaysi tenglama tozaroq ajratishini tanlang. Toza ajratish kasr bo'ronini oldini oladi."
+              "text": "Tenglamaning har bir hadini, o'ng tomonini ham ko'paytiring. Keyin juftni oxirgi qadamda ishlatilmagan tenglamada tekshiring."
             }
           ],
           "explainEn": [
@@ -14467,11 +15259,15 @@
             },
             {
               "type": "p",
-              "text": "A 2×2 linear system is two lines. Elimination and substitution both work; pick the one that cancels a variable with the least fractions. No solution means parallel distinct lines; infinitely many means the same line twice."
+              "text": "Choose the method by looking at the system. If one equation already has x = or y =, substitute. If not, eliminate: multiply so that one letter has opposite coefficients, then add."
             },
             {
               "type": "p",
-              "text": "On the SAT, a contextual system often asks for one variable only. Solve the system, then answer the noun in the question."
+              "text": "Compare the coefficients to count solutions. Same ratio for x and y but a different ratio for the constants: parallel lines, no solution. The same ratio everywhere: one line, infinitely many solutions. Otherwise there is exactly one solution. The figure shows the three cases."
+            },
+            {
+              "type": "p",
+              "text": "Sometimes the question asks for x + y. Add or subtract the equations first, because the answer may appear at once."
             }
           ],
           "explainUz": [
@@ -14493,11 +15289,15 @@
             },
             {
               "type": "p",
-              "text": "2×2 chiziqli sistema — ikki chiziq. Eliminatsiya va o'rniga qo'yish ikkalasi ishlaydi; eng kam kasr bilan o'zgaruvchini yo'qotadiganini tanlang. Yechim yo'q — parallel turli chiziqlar; cheksiz — bir chiziq ikki marta."
+              "text": "Usulni sistemaning ko'rinishiga qarab tanlang. Tenglamalardan birida x = yoki y = tayyor bo'lsa, o'rniga qo'ying. Bo'lmasa, qo'shish usuli: bir harf oldidagi sonlar qarama-qarshi bo'ladigan qilib ko'paytiring va qo'shing."
             },
             {
               "type": "p",
-              "text": "SAT da kontekstli sistema ko'pincha faqat bitta o'zgaruvchini so'raydi. Sistemani yeching, so'ng savoldagi otga javob bering."
+              "text": "Yechimlar sonini bilish uchun koeffitsientlarni solishtiring. x va y uchun nisbat bir xil, o'ng tomonda boshqa: chiziqlar parallel, yechim yo'q. Hamma joyda nisbat bir xil: bitta chiziq, cheksiz ko'p yechim. Qolgan hollarda yechim bitta. Rasmda shu uch holat ko'rsatilgan."
+            },
+            {
+              "type": "p",
+              "text": "Ba'zan savol x + y ni so'raydi. Avval tenglamalarni qo'shib yoki ayirib ko'ring, javob darrov chiqishi mumkin."
             }
           ],
           "examples": [
@@ -14522,6 +15322,32 @@
                 }
               ],
               "answer": "x = 6, y = 4"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Solve the system 4x − 3y = 10 and 3x + 2y = 16.",
+              "promptUz": "4x − 3y = 10 va 3x + 2y = 16 sistemasini yeching.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Make the y coefficients opposite. Multiply the first equation by 2 and the second by 3: 8x − 6y = 20 and 9x + 6y = 48.",
+                  "uz": "y oldidagi sonlarni qarama-qarshi qiling. Birinchi tenglamani 2 ga, ikkinchisini 3 ga ko'paytiring: 8x − 6y = 20 va 9x + 6y = 48."
+                },
+                {
+                  "en": "Add them: 17x = 68, so x = 4.",
+                  "uz": "Ularni qo'shing: 17x = 68, demak x = 4."
+                },
+                {
+                  "en": "Put x = 4 into the second equation: 12 + 2y = 16, so y = 2.",
+                  "uz": "x = 4 ni ikkinchi tenglamaga qo'ying: 12 + 2y = 16, demak y = 2."
+                },
+                {
+                  "en": "Check the first equation: 16 − 6 = 10.",
+                  "uz": "Birinchi tenglamani tekshiring: 16 − 6 = 10, to'g'ri."
+                }
+              ],
+              "answer": "x = 4, y = 2"
             },
             {
               "kind": "sat",
@@ -14565,6 +15391,100 @@
                 }
               ],
               "answer": "B. (3, 2)"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "For what value of k does the system 2x + 3y = 4 and kx + 6y = 10 have no solution?",
+              "promptUz": "k ning qanday qiymatida 2x + 3y = 4 va kx + 6y = 10 sistemasi yechimga ega emas?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "1",
+                  "uz": "1"
+                },
+                {
+                  "letter": "B",
+                  "en": "2",
+                  "uz": "2"
+                },
+                {
+                  "letter": "C",
+                  "en": "4",
+                  "uz": "4"
+                },
+                {
+                  "letter": "D",
+                  "en": "6",
+                  "uz": "6"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "No solution means parallel lines: the x and y coefficients grow by the same factor, but the constants do not.",
+                  "uz": "Yechim yo'q — chiziqlar parallel degani: x va y oldidagi sonlar bir xil songa ko'payadi, o'ng tomondagi sonlar esa yo'q."
+                },
+                {
+                  "en": "From 3y to 6y the factor is 2, so k = 2 × 2 = 4.",
+                  "uz": "3y dan 6y ga o'tishda ko'paytuvchi 2, demak k = 2 × 2 = 4."
+                },
+                {
+                  "en": "Check: the first equation doubled is 4x + 6y = 8, but the second says 4x + 6y = 10. Both cannot be true.",
+                  "uz": "Tekshiruv: birinchi tenglama 2 ga ko'paytirilsa, 4x + 6y = 8, ikkinchisi esa 4x + 6y = 10. Ikkalasi birga to'g'ri bo'lmaydi."
+                },
+                {
+                  "en": "A divides by 2 instead of multiplying. B copies the 2 and D copies the 6.",
+                  "uz": "A ko'paytirish o'rniga 2 ga bo'ladi. B 2 ni, D 6 ni ko'chirib qo'yadi."
+                }
+              ],
+              "answer": "C. 4"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "Two notebooks and three pens cost $13. Four notebooks and one pen cost $16. What is the cost of one pen, in dollars?",
+              "promptUz": "Ikkita daftar va uchta ruchka 13 dollar. To'rtta daftar va bitta ruchka 16 dollar. Bitta ruchka necha dollar turadi?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "2",
+                  "uz": "2"
+                },
+                {
+                  "letter": "B",
+                  "en": "3.5",
+                  "uz": "3.5"
+                },
+                {
+                  "letter": "C",
+                  "en": "5.5",
+                  "uz": "5.5"
+                },
+                {
+                  "letter": "D",
+                  "en": "10",
+                  "uz": "10"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Let n be the price of a notebook and p the price of a pen: 2n + 3p = 13 and 4n + p = 16.",
+                  "uz": "n — daftar narxi, p — ruchka narxi bo'lsin: 2n + 3p = 13 va 4n + p = 16."
+                },
+                {
+                  "en": "Double the first equation: 4n + 6p = 26.",
+                  "uz": "Birinchi tenglamani 2 ga ko'paytiring: 4n + 6p = 26."
+                },
+                {
+                  "en": "Subtract the second one: 5p = 10, so p = 2.",
+                  "uz": "Undan ikkinchisini ayiring: 5p = 10, demak p = 2."
+                },
+                {
+                  "en": "Then 4n = 14 and n = 3.5. B is the notebook. C is one notebook and one pen together. D stops at 5p.",
+                  "uz": "Unda 4n = 14 va n = 3.5. B — daftar narxi. C — bitta daftar va bitta ruchka birga. D 5p da to'xtaydi."
+                }
+              ],
+              "answer": "A. 2"
             }
           ],
           "mistakes": [
@@ -15210,9 +16130,9 @@
               "promptUz": "Maktab 100 ta chipta sotdi. O'quvchi chiptasi 7 dollar, kattalar chiptasi 11 dollar. Jami 872 dollar tushdi. Nechta o'quvchi chiptasi sotilgan?"
             }
           ],
-          "figure": "",
-          "figureCaptionEn": "",
-          "figureCaptionUz": "",
+          "figure": "system_lines",
+          "figureCaptionEn": "Left: the lines cross, one solution. Middle: parallel lines, no solution. Right: the same line twice, infinitely many solutions.",
+          "figureCaptionUz": "Chapda: chiziqlar kesishadi, bitta yechim. O'rtada: parallel chiziqlar, yechim yo'q. O'ngda: bitta chiziq ikki marta, cheksiz ko'p yechim.",
           "extras": []
         },
         {
@@ -15238,7 +16158,7 @@
             },
             {
               "type": "say",
-              "text": "Write 'replace x with …' as a spoken step the first week. The notation stops being magic when the replacement is audible."
+              "text": "Say f(4) as 'f of 4' and ask: is 4 the input or the output? In f(x) = 4 it is the other one."
             }
           ],
           "teacherUz": [
@@ -15256,7 +16176,7 @@
             },
             {
               "type": "say",
-              "text": "Birinchi hafta 'x ni … bilan almashtir' ni baland ayting. Almashtirish eshitilganda belgi sehr bo'lishdan toxtaydi."
+              "text": "f(4) ni ko'rsatib so'rang: 4 — kirishmi yoki chiqishmi? f(x) = 4 da esa aksincha."
             }
           ],
           "explainEn": [
@@ -15282,11 +16202,19 @@
             },
             {
               "type": "p",
-              "text": "f(x) is a machine: input x, output the expression. f(3) means replace every x with 3. f(a + 1) means replace every x with the whole bundle a + 1 — use parentheses."
+              "text": "Put the input in brackets every time. For g(x) = 3x + 2, g(a + 1) = 3(a + 1) + 2. For g(x) = x² − x, g(−3) = (−3)² − (−3) = 12."
             },
             {
               "type": "p",
-              "text": "A linear function has constant rate of change. If a table's successive differences in y over differences in x stay constant, the function is linear on that domain."
+              "text": "Work from the inside out in f(g(2)): first find g(2), then put that number into f."
+            },
+            {
+              "type": "p",
+              "text": "Two values of a linear function are two points of a line. f(2) = 1 and f(6) = 13 are the points (2, 1) and (6, 13), so the slope is 3. Equal steps in x give equal steps in f(x)."
+            },
+            {
+              "type": "p",
+              "text": "In a model such as W(t) = 250 − 15t, the number alone is the starting value and the number next to t is the change for each unit of t. The minus says the amount goes down."
             }
           ],
           "explainUz": [
@@ -15312,11 +16240,19 @@
             },
             {
               "type": "p",
-              "text": "f(x) — mashina: kirish x, chiqish ifoda. f(3) har bir x ni 3 bilan almashtirish. f(a + 1) har bir x ni butun a + 1 bog'lami bilan almashtirish — qavs ishlating."
+              "text": "Qiymatni har safar qavs ichida qo'ying. g(x) = 3x + 2 uchun g(a + 1) = 3(a + 1) + 2. g(x) = x² − x uchun g(−3) = (−3)² − (−3) = 12."
             },
             {
               "type": "p",
-              "text": "Chiziqli funksiyaning o'zgarish tezligi doimiy. Jadvalda y ning ketma-ket ayirmalari x ayirmalariga bo'linganda doimiy qolsa, shu sohada funksiya chiziqli."
+              "text": "f(g(2)) da ichkaridan boshlang: avval g(2) ni toping, keyin chiqqan sonni f ga qo'ying."
+            },
+            {
+              "type": "p",
+              "text": "Chiziqli funksiyaning ikki qiymati — chiziqning ikki nuqtasi. f(2) = 1 va f(6) = 13 — (2, 1) va (6, 13) nuqtalar, demak burchak koeffitsienti 3. x teng qadamlar bilan o'zgarsa, f(x) ham teng qadamlar bilan o'zgaradi."
+            },
+            {
+              "type": "p",
+              "text": "W(t) = 250 − 15t kabi modelda yolg'iz turgan son — boshlang'ich qiymat, t oldidagi son — t ning har bir birligidagi o'zgarish. Minus miqdor kamayishini bildiradi."
             }
           ],
           "examples": [
@@ -15341,6 +16277,32 @@
                 }
               ],
               "answer": "5"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "If g(x) = 3x + 2, write g(a + 1) in simplest form.",
+              "promptUz": "Agar g(x) = 3x + 2 bo'lsa, g(a + 1) ni eng sodda ko'rinishda yozing.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Replace x with the whole expression a + 1, in brackets: g(a + 1) = 3(a + 1) + 2.",
+                  "uz": "x o'rniga butun a + 1 ifodasini qavs bilan qo'ying: g(a + 1) = 3(a + 1) + 2."
+                },
+                {
+                  "en": "Open the bracket: 3a + 3 + 2 = 3a + 5.",
+                  "uz": "Qavsni oching: 3a + 3 + 2 = 3a + 5."
+                },
+                {
+                  "en": "Without the brackets you would get 3a + 1 + 2 = 3a + 3, which is wrong.",
+                  "uz": "Qavssiz yozilsa, 3a + 1 + 2 = 3a + 3 chiqadi, bu xato."
+                },
+                {
+                  "en": "Test with a = 1: g(2) = 8 and 3 × 1 + 5 = 8.",
+                  "uz": "a = 1 bilan tekshiring: g(2) = 8 va 3 × 1 + 5 = 8."
+                }
+              ],
+              "answer": "3a + 5"
             },
             {
               "kind": "sat",
@@ -15379,11 +16341,105 @@
                   "uz": "f(6) = 2(6) + 5 = 12 + 5 = 17."
                 },
                 {
-                  "en": "A is the notebook cost without the fee. C multiplies 6 by the fee. D adds an extra 2. The fee is added once.",
-                  "uz": "A — haqsiz daftar narxi. C 6 ni haqqa ko'paytiradi. D ortiqcha 2 qo'shadi. Haq bir marta qo'shiladi."
+                  "en": "A is the notebook cost without the fee. C multiplies 6 by the fee. D swaps the 2 and the 5: 5 × 6 + 2. The fee is added once.",
+                  "uz": "A — haqsiz daftar narxi. C 6 ni haqqa ko'paytiradi. D 2 va 5 ning o'rnini almashtiradi: 5 × 6 + 2. Haq bir marta qo'shiladi."
                 }
               ],
               "answer": "B. 17"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "f is a linear function with f(2) = 1 and f(6) = 13. What is the value of f(10)?",
+              "promptUz": "f — chiziqli funksiya, f(2) = 1 va f(6) = 13. f(10) ning qiymati necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "3",
+                  "uz": "3"
+                },
+                {
+                  "letter": "B",
+                  "en": "17",
+                  "uz": "17"
+                },
+                {
+                  "letter": "C",
+                  "en": "25",
+                  "uz": "25"
+                },
+                {
+                  "letter": "D",
+                  "en": "26",
+                  "uz": "26"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Find the slope from the two points: (13 − 1)/(6 − 2) = 12/4 = 3.",
+                  "uz": "Ikki nuqtadan burchak koeffitsientini toping: (13 − 1)/(6 − 2) = 12/4 = 3."
+                },
+                {
+                  "en": "From 6 to 10 is 4 steps, so f(10) = 13 + 4 × 3 = 25.",
+                  "uz": "6 dan 10 gacha 4 qadam, demak f(10) = 13 + 4 × 3 = 25."
+                },
+                {
+                  "en": "Another way: 2, 6, 10 are equally spaced, so the values are too: 1, 13, 25.",
+                  "uz": "Boshqa usul: 2, 6, 10 orasidagi masofa teng, demak qiymatlar orasidagi farq ham teng: 1, 13, 25."
+                },
+                {
+                  "en": "A is the slope. B adds 4 to 13 without the slope. D doubles 13.",
+                  "uz": "A — burchak koeffitsienti. B 13 ga koeffitsientsiz 4 ni qo'shadi. D 13 ni ikkiga ko'paytiradi."
+                }
+              ],
+              "answer": "C. 25"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "The function W(t) = 250 − 15t gives the number of liters of water in a tank after t minutes. What does the number 15 mean?",
+              "promptUz": "W(t) = 250 − 15t funksiyasi t minutdan keyin idishda necha litr suv borligini beradi. 15 soni nimani bildiradi?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "The tank starts with 15 liters.",
+                  "uz": "Boshida idishda 15 litr suv bor."
+                },
+                {
+                  "letter": "B",
+                  "en": "The tank loses 15 liters each minute.",
+                  "uz": "Idishdagi suv har minutda 15 litr kamayadi."
+                },
+                {
+                  "letter": "C",
+                  "en": "After 1 minute 15 liters are left.",
+                  "uz": "1 minutdan keyin 15 litr suv qoladi."
+                },
+                {
+                  "letter": "D",
+                  "en": "The tank is empty after 15 minutes.",
+                  "uz": "15 minutdan keyin idish bo'shaydi."
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Compare one minute with the next: W(0) = 250, W(1) = 235, W(2) = 220.",
+                  "uz": "Bir minutni keyingisi bilan solishtiring: W(0) = 250, W(1) = 235, W(2) = 220."
+                },
+                {
+                  "en": "Each minute the amount drops by 15, so 15 is the change per minute.",
+                  "uz": "Har minutda suv 15 litr kamayadi, demak 15 — bir minutdagi o'zgarish."
+                },
+                {
+                  "en": "The number next to the variable is always a rate. The number alone, 250, is the starting amount.",
+                  "uz": "O'zgaruvchi oldidagi son — o'zgarish tezligi. Yolg'iz turgan 250 — boshlang'ich miqdor."
+                },
+                {
+                  "en": "A describes 250. C describes 235. D would be 250/15, about 16.7 minutes.",
+                  "uz": "A 250 ga tegishli. C 235 ga tegishli. D esa 250/15, taxminan 16.7 minut bo'lardi."
+                }
+              ],
+              "answer": "B. The tank loses 15 liters each minute. / Idishdagi suv har minutda 15 litr kamayadi."
             }
           ],
           "mistakes": [
