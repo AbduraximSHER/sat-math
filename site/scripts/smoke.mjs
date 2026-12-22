@@ -58,6 +58,7 @@ await expectPage("/test/9", 404);
 await expectPage("/lugat", 200, "Atamalar");
 await expectPage("/formulalar", 200, "Formula varaqasi");
 await expectPage("/varaq?dars=3.2&soni=5&variant=7", 200, "Dars 3.2");
+await expectPage("/varaq?dars=1.7&gacha=1.10&daraja=oson,orta&soni=40", 200, "Darslar 1.7–1.10");
 await expectPage("/search-index.json", 200, "\"kind\"");
 await expectPage("/sitemap.xml", 200, "/dars/5.7");
 await expectPage("/manifest.webmanifest", 200, "SAT Math");
@@ -97,6 +98,9 @@ await expectJson("bank: prompts without answers", { path: "/api/bank?code=1.9" }
 );
 await expectJson("check: mini-test", { path: "/api/check", method: "POST", body: { mini: true, answers: { 1: "11/10", 19: "48π" } } }, (r, d) =>
   r.ok && d?.results?.["1"]?.result === "correct" && d?.results?.["19"]?.result === "correct" ? null : `got ${r.status}`,
+);
+await expectJson("keys: worksheet answers are the teacher's", { path: "/api/keys?codes=1.7,1.8" }, (r, d) =>
+  r.status === 401 && !d?.answers ? null : `got ${r.status}`,
 );
 await expectJson("keys: no grading specs leak", { path: "/api/keys?code=2.6" }, (r, d) => {
   if (r.status === 401) return null; // a TEACHER_PIN is set on this worker

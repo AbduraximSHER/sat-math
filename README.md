@@ -41,7 +41,7 @@ Sayt `site/` papkasida (Next.js, Cloudflare Workers).
 - **Kalit.** Kalit yopiq bo'lsa, javoblar brauzerga umuman yuborilmaydi. Ochilganda `/api/keys` orqali keladi.
 - **Kalitni kim ochadi.** Kalit faqat o'qituvchiga ochiladi: «Kalit» tugmasi admin parolini (yoki `TEACHER_PIN` qo'yilgan bo'lsa, PIN'ni) so'raydi. `/admin` ga kirgan qurilmada kalit so'ramasdan ochiladi. PIN'ni qurilma 30 kun eslab qoladi. 8 marta noto'g'ri urinishdan keyin shu manzil 15 daqiqaga bloklanadi (admin kirishi uchun ham shunday).
 - **PIN (ixtiyoriy).** Admin parolini sinfda yozishni istamasangiz, Cloudflare'da `TEACHER_PIN` sirini qo'shing: kalit uni ham qabul qiladi.
-- **Mashq varag'i** (`/varaq`): istalgan darsning 100 ta savolidan daraja va son tanlab varaq tuziladi. «Yangi variant» aralashtiradi, havola o'sha variantni eslab qoladi. Kalit ochiq bo'lsa, javoblar alohida sahifaga chop etiladi.
+- **Mashq varag'i** (`/varaq`): bir yoki bir nechta darsdan daraja va son (200 tagacha) tanlab varaq tuziladi, Word fayl qilib yuklab olinadi yoki chop etiladi. «Yangi variant» aralashtiradi, havola o'sha variantni eslab qoladi. Kalit ochiq bo'lsa, javoblar alohida sahifada chiqadi (chop etishda ham, Word faylda ham).
 - **Ekran rejimi** (`F`): yon panel yashirinadi, matn kengayadi. Shrift hajmi `+` va `−` bilan, mavzu yorug' yoki qorong'i.
 - **Qidiruv** (`/` yoki `Ctrl K`): dars, atama va sahifalar, ikki tilda.
 - **Tezkor tugmalar:** `←` `→` darslar orasida, `K` kalit, `L` til, `?` hammasi.
