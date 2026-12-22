@@ -327,6 +327,13 @@ def _lesson_shape(lesson: Lesson, errors: list[str]) -> None:
         if len(example.prompt_en) < 12 or len(example.prompt_uz) < 12:
             errors.append(f"{item}: prompt is short")
         check_item(example.answer, example.checks, item, errors)
+        if example.choices:
+            letters = {letter: (en, uz) for letter, en, uz in example.choices}
+            letter, _, shown = example.answer.partition(". ")
+            if letter not in letters or not shown.startswith(letters[letter][0]):
+                errors.append(f"{item}: answer {example.answer!r} is not the text of its choice")
+            if len({en for en, _ in letters.values()}) != len(example.choices):
+                errors.append(f"{item}: two choices are the same")
     for index, mistake in enumerate(lesson.mistakes, start=1):
         if len(mistake.en) < 50 or len(mistake.uz) < 50:
             errors.append(f"{where} mistake {index} is short")
@@ -447,7 +454,7 @@ def _spot_recompute(lessons: list[Lesson], mini: tuple[MiniItem, ...], errors: l
         errors.append("spot radical root 3 failed")
     if sp.simplify(radical.subs(x, -1)) == 0:
         errors.append("spot radical root -1 should be extraneous")
-    need("3.7", "example", 1, "3", "checked radical root")
+    need("3.7", "example", 2, "3", "checked radical root")
 
     # Mini-test items 2, 8, and 19: 25% of 64, the system, the cylinder.
     by_number = {item.number: item for item in mini}

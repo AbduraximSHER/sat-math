@@ -62,8 +62,8 @@ export default function HomePage() {
             <p className="mt-2 font-serif text-2xl text-ink-muted">O&apos;qituvchi va o&apos;quvchi uchun</p>
             <p className="prose-text mt-6 max-w-2xl">
               Kasrlarni qo&apos;shish, ayirish, ko&apos;paytirish va bo&apos;lishni biladigan sinf uchun. {totalLessons} dars raqamli
-              SAT Math bo&apos;limining qolganini tartib bilan o&apos;tadi. Har bir dars ikki tilda: chuqur tushuntirish, ikki yechilgan
-              misol, beshta sinf mashqi va o&apos;zini o&apos;zi tekshiradigan 100 ta bank savoli.
+              SAT Math bo&apos;limining qolganini tartib bilan o&apos;tadi. Har bir dars ikki tilda: chuqur tushuntirish, yechilgan
+              misollar, beshta sinf mashqi va o&apos;zini o&apos;zi tekshiradigan 100 ta bank savoli.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <ContinueButton titles={titles} order={order} />

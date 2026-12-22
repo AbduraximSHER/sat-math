@@ -706,8 +706,8 @@ L110 = Lesson(
                 ("Move the point from after the last zero to after the 4: three places left. The exponent is 3, and the coefficient is 4.5.", "Nuqtani oxirgi noldan keyin turgan joydan 4 dan keyingi joyga suring: uch o'rin chapga. Daraja 3, koeffitsient 4.5."),
                 ("A stops one place early. C is numerically 45,000 and the coefficient is not between 1 and 10. D sends the point the wrong way and makes a small number.", "A bir o'rin erta to'xtaydi. C son jihatdan 45,000 va koeffitsient 1 bilan 10 orasida emas. D nuqtani noto'g'ri tomonga yuboradi va kichik son qiladi."),
             ),
-            answer="B. 4.5 × 10^3",
-            checks=eq("4500", "(45/10)*10**3", "4.5 × 10^3"),
+            answer="B. 4.5 × 10³",
+            checks=eq("4500", "(45/10)*10**3", "4.5 × 10³"),
         ),
     ),
     mistakes=(

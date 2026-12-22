@@ -20557,7 +20557,7 @@
         {
           "answer": "x² + 7x + 10",
           "solutionEn": "Each term meets each term: x² + 5x + 2x + 10. Combine the middle to get x² + 7x + 10.",
-          "solutionUz": "Har bir had har bir had bilan uchrashadi: x² + 5x + 2x + 10. O'rtani birlashtirib x² + 7x + 10 oling."
+          "solutionUz": "Har bir had har bir hadga ko'paytiriladi: x² + 5x + 2x + 10. O'rtani birlashtirib x² + 7x + 10 oling."
         },
         {
           "answer": "2x² + 5x − 3",
@@ -21748,7 +21748,7 @@
         {
           "answer": "(x − 3)(x + 3)",
           "solutionEn": "This is a difference of squares: x² − 3² = (x − 3)(x + 3). Multiplying the factors returns x² − 9.",
-          "solutionUz": "Bu ayirmalar kvadrati: x² − 3² = (x − 3)(x + 3). Ko'paytuvchilarni ko'paytirish x² − 9 ni qaytaradi."
+          "solutionUz": "Bu kvadratlar ayirmasi: x² − 3² = (x − 3)(x + 3). Ko'paytuvchilarni ko'paytirish x² − 9 ni qaytaradi."
         },
         {
           "answer": "(x − 2)(x − 3)",

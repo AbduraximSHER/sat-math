@@ -8820,7 +8820,7 @@
                   "uz": "A bir o'rin erta to'xtaydi. C son jihatdan 45,000 va koeffitsient 1 bilan 10 orasida emas. D nuqtani noto'g'ri tomonga yuboradi va kichik son qiladi."
                 }
               ],
-              "answer": "B. 4.5 × 10^3"
+              "answer": "B. 4.5 × 10³"
             }
           ],
           "mistakes": [
@@ -16058,7 +16058,7 @@
           "titleEn": "Polynomials",
           "titleUz": "Ko'phadlar",
           "goalEn": "Add, subtract, and multiply polynomials, and use a difference of squares when it saves the expansion.",
-          "goalUz": "Ko'phadlarni qo'shish, ayirish va ko'paytirish hamda ayirmalar kvadrati yoyishni qisqartirsa, undan foydalanish.",
+          "goalUz": "Ko'phadlarni qo'shish, ayirish va ko'paytirish hamda kvadratlar ayirmasi yoyishni qisqartirsa, undan foydalanish.",
           "prereqEn": "Students can distribute, combine like terms, and multiply binomials one term at a time.",
           "prereqUz": "O'quvchilar qavsni ocha oladi, o'xshash hadlarni birlashtira oladi va ikkihadlarni hadma-had ko'paytira oladi.",
           "teacherEn": [
@@ -16076,7 +16076,7 @@
             },
             {
               "type": "say",
-              "text": "Degree and leading coefficient are two different labels. Students conflate them when the leading term is not written first."
+              "text": "Examples 1 and 2 are quiet work. Do example 4 on the board: circle only the pairs that make x². Example 5 is the exit question."
             }
           ],
           "teacherUz": [
@@ -16090,11 +16090,11 @@
             },
             {
               "type": "p",
-              "text": "SAT misoli niqoblangan ayirmalar kvadrati. Uzun yoyilma va qisqa naqshni yonma-yon ko'rsating."
+              "text": "SAT misoli niqoblangan kvadratlar ayirmasi. Uzun yoyilma va qisqa naqshni yonma-yon ko'rsating."
             },
             {
               "type": "say",
-              "text": "Daraja va yetakchi koeffitsient — ikki xil yorliq. Yetakchi had birinchi yozilmasa, o'quvchilar ularni aralashtiradi."
+              "text": "1- va 2-misollarni o'quvchilar o'zi ishlaydi. 4-misolni doskada yeching: faqat x² beradigan juftlarni doiraga oling. 5-misol — darsdan chiqish savoli."
             }
           ],
           "explainEn": [
@@ -16120,11 +16120,11 @@
             },
             {
               "type": "p",
-              "text": "A polynomial is a sum of terms aₙxⁿ with non-negative integer powers. Degree is the highest power with a non-zero coefficient. Adding polynomials merges like terms; multiplying uses distribution or a rectangle."
+              "text": "The square of a sum has three terms, not two: (a + b)² = a² + 2ab + b² and (a − b)² = a² − 2ab + b². The middle term is twice the product. In the figure for (x + 2)(x + 5) it is the two smaller rectangles, 5x and 2x."
             },
             {
               "type": "p",
-              "text": "On the SAT, 'what is the degree of the product' is often answerable without expanding: deg(fg) = deg(f) + deg(g) when both are non-zero."
+              "text": "The degree is the highest power of x. When two polynomials are multiplied, their degrees add: a degree 2 polynomial times a degree 3 polynomial has degree 5. The SAT often asks for one coefficient only. Then find just the pairs that give that power and skip the rest."
             }
           ],
           "explainUz": [
@@ -16134,7 +16134,7 @@
             },
             {
               "type": "p",
-              "text": "Ko'paytirish — taqsimlash, ikki marta. (x + 2)(x + 5) = x² + 5x + 2x + 10 = x² + 7x + 10. (2x − 1)(x + 3) = 2x² + 6x − x − 3 = 2x² + 5x − 3. Birinchi ko'paytuvchidagi har bir had ikkinchisidagi har bir had bilan uchrashadi. Uchrashtirmaslik — odatiy xato."
+              "text": "Ko'paytirish — taqsimlash, ikki marta. (x + 2)(x + 5) = x² + 5x + 2x + 10 = x² + 7x + 10. (2x − 1)(x + 3) = 2x² + 6x − x − 3 = 2x² + 5x − 3. Birinchi qavsdagi har bir had ikkinchi qavsdagi har bir hadga ko'paytiriladi. Bitta juftni tashlab ketish — eng ko'p uchraydigan xato."
             },
             {
               "type": "formula",
@@ -16142,7 +16142,7 @@
             },
             {
               "type": "p",
-              "text": "Ayirmalar kvadrati o'rtani tashlab ketadi. (x + 3)² − (x − 1)² da a = x + 3 va b = x − 1. Unda a − b = 4 va a + b = 2x + 2, demak (a − b)(a + b) = 4(2x + 2) = 8x + 8. Ikkala kvadratni yoyib ayirish ham 8x + 8 beradi. Naqsh tezroq va bir marta uzun yo'l bilan mos kelganini ko'rgandan keyin ishonish osonroq."
+              "text": "Kvadratlar ayirmasi o'rtani tashlab ketadi. (x + 3)² − (x − 1)² da a = x + 3 va b = x − 1. Unda a − b = 4 va a + b = 2x + 2, demak (a − b)(a + b) = 4(2x + 2) = 8x + 8. Ikkala kvadratni yoyib ayirish ham 8x + 8 beradi. Naqsh tezroq va bir marta uzun yo'l bilan mos kelganini ko'rgandan keyin ishonish osonroq."
             },
             {
               "type": "p",
@@ -16150,11 +16150,11 @@
             },
             {
               "type": "p",
-              "text": "Ko'phad — manfiy bo'lmagan butun darajali aₙxⁿ hadlar yig'indisi. Daraja — noli bo'lmagan koeffitsientli eng yuqori kuch. Qo'shish o'xshash hadlarni birlashtiradi; ko'paytirish tarqatish yoki to'rtburchak."
+              "text": "Yig'indining kvadratida ikkita emas, uchta had bor: (a + b)² = a² + 2ab + b² va (a − b)² = a² − 2ab + b². O'rta had — ikkilangan ko'paytma. (x + 2)(x + 5) rasmida bu ikki kichik to'rtburchak: 5x va 2x."
             },
             {
               "type": "p",
-              "text": "SAT da 'ko'paytmaning darajasi nima' ko'pincha ochmasdan javob beriladi: ikkalasi nol emas bo'lsa deg(fg) = deg(f) + deg(g)."
+              "text": "Ko'phadning darajasi — x ning eng katta darajasi. Ko'phadlar ko'paytirilganda darajalari qo'shiladi: 2-darajali va 3-darajali ko'phadlarning ko'paytmasi 5-darajali. SAT ko'pincha faqat bitta koeffitsientni so'raydi. Unda o'sha darajani beradigan juftlarnigina toping, qolganini hisoblamang."
             }
           ],
           "examples": [
@@ -16179,6 +16179,32 @@
                 }
               ],
               "answer": "3x − 2"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Expand (3x − 2)².",
+              "promptUz": "(3x − 2)² ifodasini qavssiz yozing.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "A square is the bracket times itself: (3x − 2)(3x − 2).",
+                  "uz": "Kvadrat — qavsni o'ziga ko'paytirish: (3x − 2)(3x − 2)."
+                },
+                {
+                  "en": "Multiply every pair: 9x² − 6x − 6x + 4. The last term is +4, because (−2) × (−2) = 4.",
+                  "uz": "Har bir juftni ko'paytiring: 9x² − 6x − 6x + 4. Oxirgi had +4, chunki (−2) × (−2) = 4."
+                },
+                {
+                  "en": "Combine the middle: 9x² − 12x + 4.",
+                  "uz": "O'rta hadlarni birlashtiring: 9x² − 12x + 4."
+                },
+                {
+                  "en": "Another way: (a − b)² = a² − 2ab + b² with a = 3x and b = 2 gives 9x² − 12x + 4 at once.",
+                  "uz": "Boshqa usul: (a − b)² = a² − 2ab + b² formulasida a = 3x, b = 2. Darrov 9x² − 12x + 4 chiqadi."
+                }
+              ],
+              "answer": "9x² − 12x + 4"
             },
             {
               "kind": "sat",
@@ -16210,7 +16236,7 @@
               "steps": [
                 {
                   "en": "This is a difference of squares with a = x + 3 and b = x − 1.",
-                  "uz": "Bu a = x + 3 va b = x − 1 bo'lgan ayirmalar kvadrati."
+                  "uz": "Bu a = x + 3 va b = x − 1 bo'lgan kvadratlar ayirmasi."
                 },
                 {
                   "en": "a − b = 4 and a + b = 2x + 2. Their product is 4(2x + 2) = 8x + 8.",
@@ -16222,6 +16248,100 @@
                 }
               ],
               "answer": "A. 8x + 8"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "When (x + 2)(x² − 3x + 4) is expanded, what is the coefficient of x²?",
+              "promptUz": "(x + 2)(x² − 3x + 4) qavssiz yozilganda x² ning koeffitsienti necha bo'ladi?",
+              "gloss": "coefficient — koeffitsient, ya'ni harf oldidagi son",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "−3",
+                  "uz": "−3"
+                },
+                {
+                  "letter": "B",
+                  "en": "−1",
+                  "uz": "−1"
+                },
+                {
+                  "letter": "C",
+                  "en": "2",
+                  "uz": "2"
+                },
+                {
+                  "letter": "D",
+                  "en": "5",
+                  "uz": "5"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Only x² terms matter, so look for the pairs whose product has x². There are two of them.",
+                  "uz": "Faqat x² li hadlar kerak. Ko'paytmasi x² beradigan juftlarni qidiring, ular ikkita."
+                },
+                {
+                  "en": "x × (−3x) = −3x² and 2 × x² = 2x².",
+                  "uz": "x × (−3x) = −3x² va 2 × x² = 2x²."
+                },
+                {
+                  "en": "Add the coefficients: −3 + 2 = −1. The full expansion x³ − x² − 2x + 8 confirms it.",
+                  "uz": "Koeffitsientlarni qo'shing: −3 + 2 = −1. To'liq yoyilma x³ − x² − 2x + 8 buni tasdiqlaydi."
+                },
+                {
+                  "en": "A and C each use only one of the two pairs. D loses the minus sign and adds 3 + 2.",
+                  "uz": "A va C ikki juftdan faqat bittasini oladi. D minusni yo'qotib, 3 + 2 ni qo'shadi."
+                }
+              ],
+              "answer": "B. −1"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "If x² − y² = 48 and x − y = 6, what is the value of x + y?",
+              "promptUz": "Agar x² − y² = 48 va x − y = 6 bo'lsa, x + y ning qiymati necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "8",
+                  "uz": "8"
+                },
+                {
+                  "letter": "B",
+                  "en": "42",
+                  "uz": "42"
+                },
+                {
+                  "letter": "C",
+                  "en": "54",
+                  "uz": "54"
+                },
+                {
+                  "letter": "D",
+                  "en": "288",
+                  "uz": "288"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "The left side is a difference of squares: x² − y² = (x − y)(x + y).",
+                  "uz": "Chap tomon — kvadratlar ayirmasi: x² − y² = (x − y)(x + y)."
+                },
+                {
+                  "en": "Put in the known values: 48 = 6(x + y).",
+                  "uz": "Ma'lum qiymatlarni qo'ying: 48 = 6(x + y)."
+                },
+                {
+                  "en": "Divide by 6: x + y = 8. You never need x and y separately.",
+                  "uz": "6 ga bo'ling: x + y = 8. x va y ni alohida topish shart emas."
+                },
+                {
+                  "en": "B subtracts 6 instead of dividing. C adds and D multiplies.",
+                  "uz": "B bo'lish o'rniga 6 ni ayiradi. C qo'shadi, D esa ko'paytiradi."
+                }
+              ],
+              "answer": "A. 8"
             }
           ],
           "mistakes": [
@@ -16867,9 +16987,9 @@
               "promptUz": "Agar x² − y² = 63 va x − y = 7 bo'lsa, x + y ning qiymati necha?"
             }
           ],
-          "figure": "",
-          "figureCaptionEn": "",
-          "figureCaptionUz": "",
+          "figure": "area_model",
+          "figureCaptionEn": "The rectangle is x + 2 by x + 5. Its four parts add to x² + 7x + 10.",
+          "figureCaptionUz": "To'g'ri to'rtburchakning tomonlari x + 2 va x + 5. To'rt bo'lagining yig'indisi x² + 7x + 10.",
           "extras": []
         },
         {
@@ -16877,7 +16997,7 @@
           "titleEn": "Factoring",
           "titleUz": "Ko'paytuvchilarga ajratish",
           "goalEn": "Factor out a common monomial, factor a quadratic trinomial, and factor a difference of squares.",
-          "goalUz": "Umumiy birhadni tashqariga chiqarish, kvadrat uchhadni ajratish va ayirmalar kvadratini ajratish.",
+          "goalUz": "Umumiy birhadni tashqariga chiqarish, kvadrat uchhadni ajratish va kvadratlar ayirmasini ajratish.",
           "prereqEn": "Students can multiply two binomials and can list factor pairs of a whole number.",
           "prereqUz": "O'quvchilar ikkita ikkihadni ko'paytira oladi va butun sonning ko'paytuvchi juftlarini sana oladi.",
           "teacherEn": [
@@ -16895,7 +17015,7 @@
             },
             {
               "type": "say",
-              "text": "After factoring, multiply back once. The thirty seconds of checking catch the sign errors that cost the point."
+              "text": "After factoring, multiply back once. Show example 4 both ways, by substitution and by the pair 4 and 5, and let the class choose."
             }
           ],
           "teacherUz": [
@@ -16913,7 +17033,7 @@
             },
             {
               "type": "say",
-              "text": "Ajratgach, bir marta qayta ko'paytiring. O'ttiz soniyalik tekshiruv ochkoni olib ketadigan ishora xatolarini tutadi."
+              "text": "Ajratgach, bir marta qayta ko'paytirib tekshiring. 4-misolni ikki usulda ko'rsating: o'rniga qo'yib va 4 bilan 5 juftidan. Sinf o'ziga qulayini tanlasin."
             }
           ],
           "explainEn": [
@@ -16939,11 +17059,15 @@
             },
             {
               "type": "p",
-              "text": "Factoring undoes expanding. Always pull the greatest common factor first. Then look for difference of squares, trinomials, or grouping. Factoring completely means no factor of degree ≥ 1 still factors over the integers."
+              "text": "Use the same order every time. First, take out the common factor. Second, if two terms are left, try a difference of squares. Third, if three terms are left, look for two numbers. After each step look inside the brackets again, because 2(x² − 4) still factors."
             },
             {
-              "type": "formula",
-              "text": "x² − y² = (x − y)(x + y)"
+              "type": "p",
+              "text": "When the leading coefficient is not 1, multiply a by c. For 3x² − 10x + 8 that is 24. Find two numbers with product 24 and sum −10: −6 and −4. Split the middle term with them and group."
+            },
+            {
+              "type": "p",
+              "text": "Factors and zeros say the same thing. If x − 4 is a factor, the expression is 0 at x = 4. The SAT uses this to hide a letter: substitute 4 and solve for the letter."
             }
           ],
           "explainUz": [
@@ -16961,7 +17085,7 @@
             },
             {
               "type": "p",
-              "text": "Ayirmalar kvadratiga o'rta had kerak emas. x² − 9 = (x − 3)(x + 3). Yetakchi koeffitsient 1 bo'lmasa va sonlar kichik bo'lsa, sinash hali ishlaydi. 2x² + 7x + 3 = (2x + 1)(x + 3), chunki 2x × x = 2x², tashqi va ichki 6x + x = 7x beradi va 1 × 3 = 3. Ishonishdan oldin qayta ko'paytiring."
+              "text": "Kvadratlar ayirmasiga o'rta had kerak emas. x² − 9 = (x − 3)(x + 3). Yetakchi koeffitsient 1 bo'lmasa va sonlar kichik bo'lsa, sinash hali ishlaydi. 2x² + 7x + 3 = (2x + 1)(x + 3), chunki 2x × x = 2x², tashqi va ichki 6x + x = 7x beradi va 1 × 3 = 3. Ishonishdan oldin qayta ko'paytiring."
             },
             {
               "type": "p",
@@ -16969,11 +17093,15 @@
             },
             {
               "type": "p",
-              "text": "Ajratish — ochishning teskari ishi. Avval eng katta umumiy ko'paytuvchini chiqaring. So'ng kvadratlar ayirmasi, uchhad yoki guruhlashni qidiring. To'liq ajratish — butun sonlar ustida darajasi ≥ 1 bo'lgan omil endi ajralmasligi."
+              "text": "Har safar bir xil tartibda ishlang. Birinchi: umumiy ko'paytuvchini chiqaring. Ikkinchi: ikkita had qolsa, kvadratlar ayirmasini sinang. Uchinchi: uchta had qolsa, ikki sonni qidiring. Har qadamdan keyin qavs ichiga yana qarang, chunki 2(x² − 4) yana ajraladi."
             },
             {
-              "type": "formula",
-              "text": "x² − y² = (x − y)(x + y)"
+              "type": "p",
+              "text": "Bosh koeffitsient 1 bo'lmasa, a ni c ga ko'paytiring. 3x² − 10x + 8 uchun bu 24. Ko'paytmasi 24, yig'indisi −10 bo'lgan sonlar: −6 va −4. O'rta hadni shular bilan ajratib, guruhlang."
+            },
+            {
+              "type": "p",
+              "text": "Ko'paytuvchi va nol bitta narsani aytadi. x − 4 ko'paytuvchi bo'lsa, ifoda x = 4 da nolga teng. SAT shu orqali harfni yashiradi: 4 ni o'rniga qo'ying va harfni toping."
             }
           ],
           "examples": [
@@ -16998,6 +17126,32 @@
                 }
               ],
               "answer": "(x + 2)(x + 3)"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Factor 2x² − 8 completely.",
+              "promptUz": "2x² − 8 ni to'liq ko'paytuvchilarga ajrating.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Take out the common factor first: 2x² − 8 = 2(x² − 4).",
+                  "uz": "Avval umumiy ko'paytuvchini chiqaring: 2x² − 8 = 2(x² − 4)."
+                },
+                {
+                  "en": "Look inside again. x² − 4 = x² − 2² is a difference of squares.",
+                  "uz": "Qavs ichiga yana qarang. x² − 4 = x² − 2² — kvadratlar ayirmasi."
+                },
+                {
+                  "en": "So x² − 4 = (x − 2)(x + 2), and the answer is 2(x − 2)(x + 2).",
+                  "uz": "Demak x² − 4 = (x − 2)(x + 2), javob esa 2(x − 2)(x + 2)."
+                },
+                {
+                  "en": "Stopping at 2(x² − 4) is not complete, because x² − 4 still factors.",
+                  "uz": "2(x² − 4) da to'xtash to'liq emas, chunki x² − 4 yana ajraladi."
+                }
+              ],
+              "answer": "2(x − 2)(x + 2)"
             },
             {
               "kind": "sat",
@@ -17041,6 +17195,100 @@
                 }
               ],
               "answer": "B. (2x + 1)(x + 3)"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "If x − 4 is a factor of x² + kx − 20, what is the value of k?",
+              "promptUz": "Agar x − 4 ifodasi x² + kx − 20 ning ko'paytuvchisi bo'lsa, k ning qiymati necha?",
+              "gloss": "factor — ko'paytuvchi",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "−9",
+                  "uz": "−9"
+                },
+                {
+                  "letter": "B",
+                  "en": "−1",
+                  "uz": "−1"
+                },
+                {
+                  "letter": "C",
+                  "en": "1",
+                  "uz": "1"
+                },
+                {
+                  "letter": "D",
+                  "en": "9",
+                  "uz": "9"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "If x − 4 is a factor, the expression is 0 when x = 4.",
+                  "uz": "x − 4 ko'paytuvchi bo'lsa, x = 4 da ifodaning qiymati 0 bo'ladi."
+                },
+                {
+                  "en": "Substitute x = 4: 16 + 4k − 20 = 0, so 4k = 4 and k = 1.",
+                  "uz": "x = 4 ni qo'ying: 16 + 4k − 20 = 0, demak 4k = 4 va k = 1."
+                },
+                {
+                  "en": "Another way: the constants multiply to −20, so the other factor is x + 5. Then k = −4 + 5 = 1.",
+                  "uz": "Boshqa usul: ozod hadlar ko'paytmasi −20, demak ikkinchi ko'paytuvchi x + 5. Unda k = −4 + 5 = 1."
+                },
+                {
+                  "en": "B has the wrong sign. A and D add 4 and 5 as if both had the same sign.",
+                  "uz": "B da ishora teskari. A va D 4 bilan 5 ni bir xil ishorali deb qo'shadi."
+                }
+              ],
+              "answer": "C. 1"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "The expression 3x² − 10x + 8 is equal to (3x − a)(x − b), where a and b are positive integers. What is a + b?",
+              "promptUz": "3x² − 10x + 8 ifodasi (3x − a)(x − b) ga teng, bunda a va b — musbat butun sonlar. a + b necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "6",
+                  "uz": "6"
+                },
+                {
+                  "letter": "B",
+                  "en": "8",
+                  "uz": "8"
+                },
+                {
+                  "letter": "C",
+                  "en": "9",
+                  "uz": "9"
+                },
+                {
+                  "letter": "D",
+                  "en": "10",
+                  "uz": "10"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Multiply 3 by 8 to get 24. Find two numbers with product 24 and sum −10: they are −6 and −4.",
+                  "uz": "3 ni 8 ga ko'paytiring: 24. Ko'paytmasi 24, yig'indisi −10 bo'lgan sonlar: −6 va −4."
+                },
+                {
+                  "en": "Split the middle term and group: 3x² − 6x − 4x + 8 = 3x(x − 2) − 4(x − 2).",
+                  "uz": "O'rta hadni ajratib, guruhlang: 3x² − 6x − 4x + 8 = 3x(x − 2) − 4(x − 2)."
+                },
+                {
+                  "en": "This is (3x − 4)(x − 2), so a = 4, b = 2 and a + b = 6.",
+                  "uz": "Bu (3x − 4)(x − 2), demak a = 4, b = 2 va a + b = 6."
+                },
+                {
+                  "en": "B is the product ab. C comes from the pair 8 and 1, which gives the middle term −11x. D is the middle coefficient without its sign.",
+                  "uz": "B — ko'paytma ab. C 8 va 1 juftidan chiqadi, lekin u juft −11x o'rta hadni beradi. D — o'rta koeffitsientning ishorasiz qiymati."
+                }
+              ],
+              "answer": "A. 6"
             }
           ],
           "mistakes": [
@@ -17054,7 +17302,7 @@
             },
             {
               "en": "Factoring a sum of squares as if it were a difference. x² + 9 does not factor over the integers as (x + 3)(x − 3). That product is x² − 9.",
-              "uz": "Kvadratlar yig'indisini ayirma kabi ajratish. x² + 9 butun sonlar ustida (x + 3)(x − 3) bo'lib ajralmaydi. O'sha ko'paytma x² − 9."
+              "uz": "Kvadratlar yig'indisini ayirma kabi ajratish. x² + 9 butun koeffitsientli (x + 3)(x − 3) ko'paytmaga ajralmaydi. O'sha ko'paytma x² − 9."
             }
           ],
           "practice": [
@@ -17711,6 +17959,10 @@
             {
               "type": "p",
               "text": "Do one formula example with a discriminant that is not a perfect square, so the answer stays in radical form."
+            },
+            {
+              "type": "say",
+              "text": "Before solving, ask which method and why. Example 5 is the exit question: a student who starts the full formula has missed the shortcut."
             }
           ],
           "teacherUz": [
@@ -17725,6 +17977,10 @@
             {
               "type": "p",
               "text": "Diskriminanti to'la kvadrat bo'lmagan bitta formula misolini yeching, javob ildizli ko'rinishda qolsin."
+            },
+            {
+              "type": "say",
+              "text": "Yechishdan oldin so'rang: qaysi usul va nega? 5-misol — darsdan chiqish savoli: to'liq formulani boshlagan o'quvchi qisqa yo'lni ko'rmagan bo'ladi."
             }
           ],
           "explainEn": [
@@ -17750,15 +18006,23 @@
             },
             {
               "type": "p",
-              "text": "A quadratic equation ax² + bx + c = 0 yields zero, one, or two real roots. Factoring, completing the square, and the quadratic formula are three doors to the same room; pick the door the coefficients invite."
+              "text": "Choose the method by looking at the equation. If it is a square equal to a number, take the root: (x − 3)² = 16. If there is no constant term, take out x: x² + 8x = 0 gives x(x + 8) = 0. If small numbers fit, factor. In every other case use the formula."
             },
             {
               "type": "formula",
-              "text": "x = (−b ± √(b² − 4ac))/(2a)"
+              "text": "D = b² − 4ac"
             },
             {
               "type": "p",
-              "text": "The discriminant b² − 4ac tells the story before you finish: positive two reals, zero one real (double), negative no real roots. On the SAT, 'how many real solutions' is often a discriminant question in disguise."
+              "text": "The figure shows what the discriminant D means. When D > 0 the parabola crosses the x-axis twice, when D = 0 it touches it once, and when D < 0 it never reaches it. So 'exactly one real solution' means D = 0, and 'no real solution' means D < 0."
+            },
+            {
+              "type": "formula",
+              "text": "x₁ + x₂ = −b/a,   x₁ × x₂ = c/a"
+            },
+            {
+              "type": "p",
+              "text": "These two facts are Vieta's theorem. If the question asks only for the sum or the product of the solutions, do not solve the equation."
             }
           ],
           "explainUz": [
@@ -17784,15 +18048,23 @@
             },
             {
               "type": "p",
-              "text": "Kvadrat tenglama ax² + bx + c = 0 nol, bir yoki ikki haqiqiy ildiz beradi. Ajratish, to'liq kvadrat va kvadrat formula — bir xonaga uch eshik; koeffitsientlar chorlaydiganini tanlang."
+              "text": "Usulni tenglamaning ko'rinishiga qarab tanlang. Kvadrat songa teng bo'lsa, ildiz oling: (x − 3)² = 16. Ozod had bo'lmasa, x ni qavsdan chiqaring: x² + 8x = 0 dan x(x + 8) = 0. Kichik sonlar mos kelsa, ko'paytuvchilarga ajrating. Qolgan hollarda formuladan foydalaning."
             },
             {
               "type": "formula",
-              "text": "x = (−b ± √(b² − 4ac))/(2a)"
+              "text": "D = b² − 4ac"
             },
             {
               "type": "p",
-              "text": "Diskriminant b² − 4ac yakunlashdan oldin hikoyani aytadi: musbat — ikki haqiqiy, nol — bitta (qo'shaloq), manfiy — haqiqiy ildiz yo'q. SAT da 'nechta haqiqiy yechim' ko'pincha yashirin diskriminant savoli."
+              "text": "Diskriminant D ning ma'nosi rasmda ko'rinadi. D > 0 bo'lsa, parabola x o'qini ikki marta kesadi, D = 0 bo'lsa, bir marta tegadi, D < 0 bo'lsa, yetib bormaydi. Demak 'roppa-rosa bitta haqiqiy yechim' degani D = 0, 'haqiqiy yechim yo'q' degani D < 0."
+            },
+            {
+              "type": "formula",
+              "text": "x₁ + x₂ = −b/a,   x₁ × x₂ = c/a"
+            },
+            {
+              "type": "p",
+              "text": "Bu ikki tenglik — Viyet teoremasi. Savol faqat yechimlar yig'indisi yoki ko'paytmasini so'rasa, tenglamani yechib o'tirmang."
             }
           ],
           "examples": [
@@ -17817,6 +18089,32 @@
                 }
               ],
               "answer": "x = 2 or x = 3"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Solve (x − 3)² = 16.",
+              "promptUz": "(x − 3)² = 16 tenglamasini yeching.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "The left side is already a square, so take the square root of both sides and keep both signs.",
+                  "uz": "Chap tomon tayyor kvadrat. Ikki tomondan ildiz oling va ikkala ishorani saqlang."
+                },
+                {
+                  "en": "x − 3 = 4 or x − 3 = −4.",
+                  "uz": "x − 3 = 4 yoki x − 3 = −4 bo'ladi."
+                },
+                {
+                  "en": "So x = 7 or x = −1. Check: 4² = 16 and (−4)² = 16.",
+                  "uz": "Demak x = 7 yoki x = −1. Tekshiruv: 4² = 16 va (−4)² = 16."
+                },
+                {
+                  "en": "Expanding to x² − 6x − 7 = 0 also works, but it takes longer.",
+                  "uz": "Qavsni ochib x² − 6x − 7 = 0 ni yechsa ham bo'ladi, lekin bu uzunroq yo'l."
+                }
+              ],
+              "answer": "x = 7 or x = −1"
             },
             {
               "kind": "sat",
@@ -17860,6 +18158,100 @@
                 }
               ],
               "answer": "A. −3 ± √5"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "The equation 2x² − 12x + k = 0 has exactly one real solution. What is the value of k?",
+              "promptUz": "2x² − 12x + k = 0 tenglamasi roppa-rosa bitta haqiqiy yechimga ega. k ning qiymati necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "6",
+                  "uz": "6"
+                },
+                {
+                  "letter": "B",
+                  "en": "18",
+                  "uz": "18"
+                },
+                {
+                  "letter": "C",
+                  "en": "36",
+                  "uz": "36"
+                },
+                {
+                  "letter": "D",
+                  "en": "72",
+                  "uz": "72"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Exactly one real solution means the discriminant b² − 4ac is 0.",
+                  "uz": "Bitta haqiqiy yechim — diskriminant b² − 4ac nolga teng degani."
+                },
+                {
+                  "en": "Here a = 2, b = −12, c = k: 144 − 4 × 2 × k = 0, so 144 = 8k.",
+                  "uz": "Bu yerda a = 2, b = −12, c = k: 144 − 4 × 2 × k = 0, demak 144 = 8k."
+                },
+                {
+                  "en": "k = 18. Check: 2x² − 12x + 18 = 2(x − 3)², which is 0 only at x = 3.",
+                  "uz": "k = 18. Tekshiruv: 2x² − 12x + 18 = 2(x − 3)², u faqat x = 3 da nol bo'ladi."
+                },
+                {
+                  "en": "C forgets a = 2 and solves 144 = 4k. A is half of 12. D is half of 144.",
+                  "uz": "C a = 2 ni unutib, 144 = 4k ni yechadi. A — 12 ning yarmi. D — 144 ning yarmi."
+                }
+              ],
+              "answer": "B. 18"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "What is the sum of the solutions of 3x² − 15x + 7 = 0?",
+              "promptUz": "3x² − 15x + 7 = 0 tenglamasi yechimlarining yig'indisi necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "−5",
+                  "uz": "−5"
+                },
+                {
+                  "letter": "B",
+                  "en": "7/3",
+                  "uz": "7/3"
+                },
+                {
+                  "letter": "C",
+                  "en": "5",
+                  "uz": "5"
+                },
+                {
+                  "letter": "D",
+                  "en": "15",
+                  "uz": "15"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "The equation does not factor nicely, but the question asks only for the sum.",
+                  "uz": "Tenglama chiroyli ajralmaydi, lekin savol faqat yig'indini so'rayapti."
+                },
+                {
+                  "en": "For ax² + bx + c = 0 the sum of the solutions is −b/a. This is Vieta's theorem.",
+                  "uz": "ax² + bx + c = 0 uchun yechimlar yig'indisi −b/a ga teng. Bu — Viyet teoremasi."
+                },
+                {
+                  "en": "−(−15)/3 = 5. The discriminant 225 − 84 = 141 is positive, so there really are two solutions.",
+                  "uz": "−(−15)/3 = 5. Diskriminant 225 − 84 = 141 musbat, demak ikkita yechim bor."
+                },
+                {
+                  "en": "A loses a sign. B is c/a, the product of the solutions. D forgets to divide by 3.",
+                  "uz": "A da ishora xato. B — c/a, ya'ni yechimlar ko'paytmasi. D 3 ga bo'lishni unutadi."
+                }
+              ],
+              "answer": "C. 5"
             }
           ],
           "mistakes": [
@@ -18505,9 +18897,9 @@
               "promptUz": "To'g'ri to'rtburchakning bo'yi enidan 6 ga ortiq, yuzi 40. Eni necha?"
             }
           ],
-          "figure": "",
-          "figureCaptionEn": "",
-          "figureCaptionUz": "",
+          "figure": "discriminant",
+          "figureCaptionEn": "The number of x-intercepts is the number of real solutions: two when D > 0, one when D = 0, none when D < 0. D is the discriminant b² − 4ac.",
+          "figureCaptionUz": "Grafik x o'qini necha marta kessa, tenglamaning shuncha haqiqiy yechimi bor: D > 0 da ikkita, D = 0 da bitta, D < 0 da yo'q. D — diskriminant b² − 4ac.",
           "extras": []
         },
         {
@@ -18533,7 +18925,7 @@
             },
             {
               "type": "say",
-              "text": "Sketch a tiny parabola and mark the vertex before computing. The picture catches sign errors in −b/(2a)."
+              "text": "Sketch a small parabola and mark the vertex before computing. In example 4 ask two questions, when and how high, so the class hears the difference."
             }
           ],
           "teacherUz": [
@@ -18551,7 +18943,7 @@
             },
             {
               "type": "say",
-              "text": "Hisoblashdan oldin kichik parabola chizib uchni belgilang. Rasm −b/(2a) dagi ishora xatolarini tutadi."
+              "text": "Hisoblashdan oldin kichik parabola chizib, uchini belgilang. 4-misolda ikki savol bering: qachon va qancha. Sinf farqini eshitsin."
             }
           ],
           "explainEn": [
@@ -18577,11 +18969,15 @@
             },
             {
               "type": "p",
-              "text": "A parabola y = ax² + bx + c opens up when a > 0 and down when a < 0. The vertex is the turning point; its x-coordinate is −b/(2a). Axis of symmetry is the vertical line through the vertex."
+              "text": "Each form of the equation shows something at once. Standard form y = ax² + bx + c shows the y-intercept c. Factored form y = a(x − p)(x − q) shows the zeros p and q. Vertex form y = a(x − h)² + k shows the vertex (h, k). Choose the form that shows what the question asks for."
             },
             {
               "type": "p",
-              "text": "Vertex form y = a(x − h)² + k makes the vertex (h, k) obvious. Completing the square converts standard form into vertex form."
+              "text": "To get vertex form, complete the square: take half of b, square it, and split the constant. x² − 6x + 11 = (x² − 6x + 9) + 2 = (x − 3)² + 2."
+            },
+            {
+              "type": "p",
+              "text": "In a word problem the x-coordinate of the vertex is when, and the y-coordinate is how much. 'When is the ball highest?' asks for the time. 'How high does it go?' asks for the height."
             }
           ],
           "explainUz": [
@@ -18607,11 +19003,15 @@
             },
             {
               "type": "p",
-              "text": "Parabola y = ax² + bx + c a > 0 da yuqoriga, a < 0 da pastga ochiladi. Uch — burilish nuqtasi; uning x koordinatasi −b/(2a). Simmetriya o'qi — uchdan o'tuvchi vertikal chiziq."
+              "text": "Tenglamaning har bir ko'rinishi biror narsani darrov ko'rsatadi. y = ax² + bx + c — y o'qini kesish nuqtasi c ni. y = a(x − p)(x − q) — nollar p va q ni. y = a(x − h)² + k — uch (h, k) ni. Savol nimani so'rasa, shuni ko'rsatadigan ko'rinishni tanlang."
             },
             {
               "type": "p",
-              "text": "Uch shakli y = a(x − h)² + k uchni (h, k) qilib ko'rsatadi. To'liq kvadrat standart shaklni uch shakliga aylantiradi."
+              "text": "Uchni ko'rsatadigan ko'rinishga o'tish uchun to'la kvadrat ajrating: b ning yarmini oling, kvadratga ko'taring va ozod hadni bo'ling. x² − 6x + 11 = (x² − 6x + 9) + 2 = (x − 3)² + 2."
+            },
+            {
+              "type": "p",
+              "text": "Matnli masalada uchning x-koordinatasi — qachon, y-koordinatasi — qancha. 'To'p qachon eng baland bo'ladi?' vaqtni so'raydi. 'Qancha balandlikka chiqadi?' balandlikni so'raydi."
             }
           ],
           "examples": [
@@ -18636,6 +19036,32 @@
                 }
               ],
               "answer": "roots x = 1 and x = 3; vertex (2, -1)"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Write y = x² − 6x + 11 in the form y = (x − h)² + k.",
+              "promptUz": "y = x² − 6x + 11 ni y = (x − h)² + k ko'rinishida yozing.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Take half of the x coefficient: −6 ÷ 2 = −3. Its square is 9.",
+                  "uz": "x oldidagi koeffitsientning yarmini oling: −6 ÷ 2 = −3. Uning kvadrati 9."
+                },
+                {
+                  "en": "Split 11 into 9 + 2: y = (x² − 6x + 9) + 2.",
+                  "uz": "11 ni 9 + 2 deb yozing: y = (x² − 6x + 9) + 2."
+                },
+                {
+                  "en": "The bracket is a perfect square: y = (x − 3)² + 2. The vertex is (3, 2).",
+                  "uz": "Qavs ichi to'la kvadrat: y = (x − 3)² + 2. Parabolaning uchi (3, 2)."
+                },
+                {
+                  "en": "Check with the formula: −b/(2a) = 6/2 = 3, and 9 − 18 + 11 = 2.",
+                  "uz": "Formula bilan tekshiring: −b/(2a) = 6/2 = 3 va 9 − 18 + 11 = 2."
+                }
+              ],
+              "answer": "y = (x − 3)² + 2"
             },
             {
               "kind": "sat",
@@ -18679,6 +19105,100 @@
                 }
               ],
               "answer": "B. 4"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "A ball's height in meters after t seconds is h(t) = −5t² + 20t + 2. What is the greatest height of the ball, in meters?",
+              "promptUz": "To'pning t sekunddan keyingi balandligi (metrda) h(t) = −5t² + 20t + 2. To'pning eng katta balandligi necha metr?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "2",
+                  "uz": "2"
+                },
+                {
+                  "letter": "B",
+                  "en": "20",
+                  "uz": "20"
+                },
+                {
+                  "letter": "C",
+                  "en": "22",
+                  "uz": "22"
+                },
+                {
+                  "letter": "D",
+                  "en": "42",
+                  "uz": "42"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "The coefficient of t² is negative, so the parabola opens down and its vertex is the highest point.",
+                  "uz": "t² oldidagi son manfiy, demak parabola pastga ochiladi va uchi eng baland nuqta."
+                },
+                {
+                  "en": "The time at the vertex is t = −20/(2 × (−5)) = 2 seconds.",
+                  "uz": "Uchdagi vaqt: t = −20/(2 × (−5)) = 2 sekund."
+                },
+                {
+                  "en": "The height there is h(2) = −5 × 4 + 40 + 2 = 22 meters.",
+                  "uz": "O'sha paytdagi balandlik: h(2) = −5 × 4 + 40 + 2 = 22 metr."
+                },
+                {
+                  "en": "A is the time (and also the starting height), not the greatest height. B forgets the + 2. D forgets −5t².",
+                  "uz": "A — vaqt (boshlang'ich balandlik ham 2), eng katta balandlik emas. B + 2 ni unutadi. D −5t² ni unutadi."
+                }
+              ],
+              "answer": "C. 22"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "A parabola crosses the x-axis at x = −2 and x = 6 and passes through (0, −24). What is the y-coordinate of its vertex?",
+              "promptUz": "Parabola x o'qini x = −2 va x = 6 da kesadi va (0, −24) nuqtadan o'tadi. Uchining y-koordinatasi necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "−32",
+                  "uz": "−32"
+                },
+                {
+                  "letter": "B",
+                  "en": "−24",
+                  "uz": "−24"
+                },
+                {
+                  "letter": "C",
+                  "en": "−16",
+                  "uz": "−16"
+                },
+                {
+                  "letter": "D",
+                  "en": "2",
+                  "uz": "2"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "The zeros give the factored form y = a(x + 2)(x − 6).",
+                  "uz": "Nollari ma'lum, demak y = a(x + 2)(x − 6)."
+                },
+                {
+                  "en": "Use (0, −24): −24 = a × 2 × (−6) = −12a, so a = 2.",
+                  "uz": "(0, −24) nuqtani qo'ying: −24 = a × 2 × (−6) = −12a, demak a = 2."
+                },
+                {
+                  "en": "The vertex is halfway between the zeros: x = (−2 + 6)/2 = 2.",
+                  "uz": "Uch nollarning o'rtasida turadi: x = (−2 + 6)/2 = 2."
+                },
+                {
+                  "en": "y = 2 × (2 + 2) × (2 − 6) = 2 × 4 × (−4) = −32. C forgets a = 2. B is the y-intercept and D is the x-coordinate.",
+                  "uz": "y = 2 × (2 + 2) × (2 − 6) = 2 × 4 × (−4) = −32. C a = 2 ni unutadi. B — y o'qini kesish nuqtasi, D — uchning x-koordinatasi."
+                }
+              ],
+              "answer": "A. −32"
             }
           ],
           "mistakes": [
@@ -19352,7 +19872,7 @@
             },
             {
               "type": "say",
-              "text": "State the domain whenever you cancel. The SAT loves choices that match except at the hole you canceled."
+              "text": "State the excluded value whenever you cancel. In example 5 let one half of the class add the fractions and the other half test x = 0, then compare."
             }
           ],
           "teacherUz": [
@@ -19370,7 +19890,7 @@
             },
             {
               "type": "say",
-              "text": "Qisqartirganda sohani yozing. SAT siz qisqartirgan teshikdan boshqa joyda mos keladigan variantlarni yaxshi ko'radi."
+              "text": "Qisqartirganda mumkin bo'lmagan qiymatni aytib o'ting. 5-misolda sinfning yarmi kasrlarni qo'shsin, yarmi x = 0 ni qo'yib ko'rsin, keyin solishtiring."
             }
           ],
           "explainEn": [
@@ -19396,11 +19916,15 @@
             },
             {
               "type": "p",
-              "text": "Equivalent expressions agree for every allowed input. Expanding, factoring, and canceling common factors (with domain notes) are the main moves. An identity that fails at one point is not an identity."
+              "text": "'True for all values of x' means the two sides are the same polynomial. Then the coefficients of x match and the constants match. This turns one line with a letter k into a short equation for k."
             },
             {
               "type": "p",
-              "text": "When choices look different, pick a safe test value (not 0, 1, or a root of a denominator) and evaluate. Matching values do not prove equivalence, but mismatching values kill a choice fast."
+              "text": "To add fractions with letters, do what you do with numbers: common denominator, multiply each numerator, add. Keep each numerator in parentheses, because 2(x − 1) is 2x − 2, not 2x − 1."
+            },
+            {
+              "type": "p",
+              "text": "If the choices look different, put a simple number such as x = 2 into the question and into every choice. A choice with a different value is wrong. A choice with the same value is only possible, so if two are left, try another number."
             }
           ],
           "explainUz": [
@@ -19410,7 +19934,7 @@
             },
             {
               "type": "p",
-              "text": "Qayta yozish sinf allaqachon bilgan amallarni ishlatadi: qavsni ochish, o'xshash hadlarni birlashtirish, ajratish va kasrdagi umumiy ko'paytuvchini qisqartirish. 4(x + 2) − x = 4x + 8 − x = 3x + 8. (x + 2)² − 4 = x² + 4x + 4 − 4 = x² + 4x = x(x + 4). Ajratilgan ko'rinish va yoyilgan ko'rinish — turli kiyimdagi bitta ifoda."
+              "text": "Qayta yozish sinf allaqachon bilgan amallarni ishlatadi: qavsni ochish, o'xshash hadlarni birlashtirish, ajratish va kasrdagi umumiy ko'paytuvchini qisqartirish. 4(x + 2) − x = 4x + 8 − x = 3x + 8. (x + 2)² − 4 = x² + 4x + 4 − 4 = x² + 4x = x(x + 4). Ajratilgan va yoyilgan ko'rinish — bitta ifodaning ikki xil yozilishi."
             },
             {
               "type": "formula",
@@ -19418,19 +19942,23 @@
             },
             {
               "type": "p",
-              "text": "Qisqartirishning atrofida panjara bor. (x² − 9)/(x − 3) = (x − 3)(x + 3)/(x − 3). x − 3 ko'paytuvchisi faqat nol bo'lmaganda qisqaradi. Demak sodda ifoda x + 3 asl ifo bilan 3 dan boshqa har bir x da mos. x = 3 da asl ifoda aniqsiz, chunki maxraj nol. SAT buni yaxshi ko'radi. Variant x + 3 desa va istisno yozmasa, savol 'ifoda aniqlangan hamma x uchun' desa, istisno javobning qismi."
+              "text": "Qisqartirishning sharti bor. (x² − 9)/(x − 3) = (x − 3)(x + 3)/(x − 3). x − 3 ko'paytuvchisi faqat nol bo'lmaganda qisqaradi. Demak sodda ifoda x + 3 asl ifoda bilan 3 dan boshqa har bir x da mos. x = 3 da asl ifoda aniqsiz, chunki maxraj nol. SAT buni yaxshi ko'radi. Variant x + 3 desa va istisno yozmasa, savol 'ifoda aniqlangan hamma x uchun' desa, istisno javobning qismi."
             },
             {
               "type": "p",
-              "text": "Boshqa tuzoqlar: minusni faqat bitta hadga tarqatish, ko'paytuvchi emas, qo'shilgan hadni qisqartirish va x/2 + x/3 ni x/5 qilib qo'shish. x/2 + x/3 = 3x/6 + 2x/6 = 5x/6. Harflar kelganda kasr qoidalari nafaqaga chiqmadi."
+              "text": "Boshqa tuzoqlar: minusni faqat bitta hadga tarqatish, ko'paytuvchi emas, qo'shilgan hadni qisqartirish va x/2 + x/3 ni x/5 qilib qo'shish. x/2 + x/3 = 3x/6 + 2x/6 = 5x/6. Harflar qatnashsa ham, kasr qoidalari o'zgarmaydi."
             },
             {
               "type": "p",
-              "text": "Teng kuchli ifodalar ruxsat etilgan har bir kirishda mos keladi. Ochish, ajratish va umumiy omillarni qisqartirish (soha eslatmasi bilan) asosiy harakatlar. Bitta nuqtada yiqilgan ayniyat — ayniyat emas."
+              "text": "'x ning barcha qiymatlarida to'g'ri' degani ikki tomon bitta ko'phad ekanini bildiradi. Unda x oldidagi koeffitsientlar ham, o'zgarmas hadlar ham teng. Shunda k harfli uzun tenglikdan k uchun qisqa tenglama chiqadi."
             },
             {
               "type": "p",
-              "text": "Variantlar turlicha ko'rinsa, xavfsiz sinov qiymati tanlang (0, 1 yoki maxraj ildizi emas) va hisoblang. Mos qiymatlar tenglikni isbotlamaydi, lekin nomoslik variantni tez o'ldiradi."
+              "text": "Harfli kasrlarni qo'shishda sonlardagi kabi ishlang: umumiy maxraj, har bir suratni ko'paytirish, qo'shish. Suratni qavsda saqlang, chunki 2(x − 1) = 2x − 2, 2x − 1 emas."
+            },
+            {
+              "type": "p",
+              "text": "Variantlar har xil ko'rinsa, savolga ham, har bir variantga ham oddiy son qo'ying, masalan x = 2. Qiymati boshqa chiqqan variant noto'g'ri. Qiymati bir xil chiqqani esa faqat ehtimol, shuning uchun ikkitasi qolsa, yana bir son sinang."
             }
           ],
           "examples": [
@@ -19455,6 +19983,32 @@
                 }
               ],
               "answer": "3x + 8"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Simplify (x² + 5x + 6)/(x + 2) for x ≠ −2.",
+              "promptUz": "x ≠ −2 bo'lganda (x² + 5x + 6)/(x + 2) ni soddalashtiring.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Factor the numerator: x² + 5x + 6 = (x + 2)(x + 3).",
+                  "uz": "Suratni ko'paytuvchilarga ajrating: x² + 5x + 6 = (x + 2)(x + 3)."
+                },
+                {
+                  "en": "Now x + 2 is a factor of both the top and the bottom, so it cancels.",
+                  "uz": "Endi x + 2 suratda ham, maxrajda ham ko'paytuvchi, shuning uchun qisqaradi."
+                },
+                {
+                  "en": "The result is x + 3. Test with x = 1: 12/3 = 4 and 1 + 3 = 4.",
+                  "uz": "Natija x + 3. x = 1 bilan tekshiring: 12/3 = 4 va 1 + 3 = 4."
+                },
+                {
+                  "en": "You may not cancel the x in x² with the x in x + 2, because those are terms, not factors.",
+                  "uz": "x² dagi x ni x + 2 dagi x bilan qisqartirib bo'lmaydi: ular ko'paytuvchi emas, qo'shiluvchi."
+                }
+              ],
+              "answer": "x + 3"
             },
             {
               "kind": "sat",
@@ -19498,6 +20052,100 @@
                 }
               ],
               "answer": "B. x(x + 4)"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "The equation 3(2x − k) + 4x = 10x − 12 is true for all values of x. What is the value of k?",
+              "promptUz": "3(2x − k) + 4x = 10x − 12 tengligi x ning barcha qiymatlarida to'g'ri. k ning qiymati necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "−4",
+                  "uz": "−4"
+                },
+                {
+                  "letter": "B",
+                  "en": "4",
+                  "uz": "4"
+                },
+                {
+                  "letter": "C",
+                  "en": "12",
+                  "uz": "12"
+                },
+                {
+                  "letter": "D",
+                  "en": "36",
+                  "uz": "36"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Expand the left side: 6x − 3k + 4x = 10x − 3k.",
+                  "uz": "Chap tomonda qavsni oching: 6x − 3k + 4x = 10x − 3k."
+                },
+                {
+                  "en": "The x terms already match. For the two sides to be equal for every x, the constants must match too.",
+                  "uz": "x li hadlar allaqachon teng. Tenglik har qanday x da to'g'ri bo'lishi uchun o'zgarmas hadlar ham teng bo'lishi kerak."
+                },
+                {
+                  "en": "−3k = −12, which gives k = 4.",
+                  "uz": "−3k = −12, demak k = 4 bo'ladi."
+                },
+                {
+                  "en": "A loses the sign. C forgets to divide by 3. D multiplies by 3 instead.",
+                  "uz": "A da ishora xato. C 3 ga bo'lishni unutadi. D bo'lish o'rniga 3 ga ko'paytiradi."
+                }
+              ],
+              "answer": "B. 4"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "Which expression is equivalent to 2/(x + 1) + 3/(x − 1), for x ≠ 1 and x ≠ −1?",
+              "promptUz": "x ≠ 1 va x ≠ −1 bo'lganda qaysi ifoda 2/(x + 1) + 3/(x − 1) ga teng kuchli?",
+              "gloss": "equivalent — teng kuchli",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "5/(2x)",
+                  "uz": "5/(2x)"
+                },
+                {
+                  "letter": "B",
+                  "en": "5/(x² − 1)",
+                  "uz": "5/(x² − 1)"
+                },
+                {
+                  "letter": "C",
+                  "en": "(5x + 1)/(x² − 1)",
+                  "uz": "(5x + 1)/(x² − 1)"
+                },
+                {
+                  "letter": "D",
+                  "en": "(5x + 5)/(x² − 1)",
+                  "uz": "(5x + 5)/(x² − 1)"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "The common denominator is (x + 1)(x − 1) = x² − 1.",
+                  "uz": "Umumiy maxraj: (x + 1)(x − 1) = x² − 1."
+                },
+                {
+                  "en": "Rewrite each numerator: 2(x − 1) = 2x − 2 and 3(x + 1) = 3x + 3.",
+                  "uz": "Har bir suratni ko'paytiring: 2(x − 1) = 2x − 2 va 3(x + 1) = 3x + 3."
+                },
+                {
+                  "en": "Add them: 5x + 1. The sum is (5x + 1)/(x² − 1).",
+                  "uz": "Ularni qo'shing: 5x + 1. Yig'indi (5x + 1)/(x² − 1)."
+                },
+                {
+                  "en": "Quick test at x = 0: 2 − 3 = −1, and C gives 1/(−1) = −1. B gives −5 and D gives −5. A is not even defined at 0.",
+                  "uz": "Tez tekshiruv, x = 0: 2 − 3 = −1, C ham 1/(−1) = −1 beradi. B va D −5 beradi. A esa 0 da ma'noga ega emas."
+                }
+              ],
+              "answer": "C. (5x + 1)/(x² − 1)"
             }
           ],
           "mistakes": [
@@ -20171,7 +20819,7 @@
             },
             {
               "type": "say",
-              "text": "Factor every denominator before you name the LCD. Unfactored denominators hide the common pieces."
+              "text": "Factor every denominator before naming the common one. In example 4 let the class find x = 2 first, then ask them to substitute it."
             }
           ],
           "teacherUz": [
@@ -20189,7 +20837,7 @@
             },
             {
               "type": "say",
-              "text": "UM ni aytishdan oldin har bir maxrajni ajrating. Ajratilmagan maxrajlar umumiy bo'laklarni yashiradi."
+              "text": "Umumiy maxrajni aytishdan oldin har bir maxrajni ko'paytuvchilarga ajrating. 4-misolda sinf avval x = 2 ni topsin, keyin uni o'rniga qo'yib ko'rishni so'rang."
             }
           ],
           "explainEn": [
@@ -20215,11 +20863,15 @@
             },
             {
               "type": "p",
-              "text": "A rational expression is a ratio of polynomials. Simplify by factoring and canceling common polynomial factors, never by canceling terms across a plus sign."
+              "text": "Work in four steps. Write the excluded values. Multiply every term by the common denominator. Solve the equation you get. Cross out any solution that is excluded. Sometimes nothing is left, and then the answer is 'no solution'."
             },
             {
               "type": "p",
-              "text": "A rational equation is cleared by multiplying by the LCD of the factored denominators, then checking every candidate against the excluded values."
+              "text": "When one fraction equals one fraction, cross-multiply: 5/(x + 1) = 3/(x − 1) gives 5(x − 1) = 3(x + 1). If there is a third term, cross-multiplying does not work. Multiply every term by the common denominator instead."
+            },
+            {
+              "type": "p",
+              "text": "In work problems add rates, not hours. A pipe that needs 10 hours fills 1/10 of the tank in one hour. Together: 1/10 + 1/x = 1/6. The time together is always shorter than each time alone, which is a fast check of the answer."
             }
           ],
           "explainUz": [
@@ -20241,15 +20893,19 @@
             },
             {
               "type": "p",
-              "text": "SAT sodda ifodani, istisno qiymatni yoki yechimni so'raydi. Tuzoqlar — hadni qisqartirish, istisnoni yo'qotish va tekshirishni unutish. Sinf qo'sha oladigan kasr hali ham dvigatel. Harflar umumiy maxraj qadamini o'zgartirmadi."
+              "text": "SAT sodda ifodani, istisno qiymatni yoki yechimni so'raydi. Tuzoqlar — hadni qisqartirish, istisnoni yo'qotish va tekshirishni unutish. Oddiy kasrlarni qo'shish qoidasi bu yerda ham ishlaydi: harflar umumiy maxraj qadamini o'zgartirmaydi."
             },
             {
               "type": "p",
-              "text": "Ratsional ifoda — ko'phadlar nisbati. Soddalashtirish omillarga ajratib umumiy ko'phad omillarini qisqartirish bilan bo'ladi, qo'shimdagi hadlarni o'chirish bilan emas."
+              "text": "To'rt qadamda ishlang. Mumkin bo'lmagan qiymatlarni yozing. Har bir hadni umumiy maxrajga ko'paytiring. Chiqqan tenglamani yeching. Mumkin bo'lmagan yechimni o'chiring. Ba'zan hech narsa qolmaydi, unda javob — 'yechim yo'q'."
             },
             {
               "type": "p",
-              "text": "Ratsional tenglama ajratilgan maxrajlarning UM si bilan ko'paytirib tozalanadi, so'ng har bir nomzod taqiqlangan qiymatlarga qarshi tekshiriladi."
+              "text": "Bir kasr bir kasrga teng bo'lsa, ayqash ko'paytiring: 5/(x + 1) = 3/(x − 1) dan 5(x − 1) = 3(x + 1). Uchinchi had bo'lsa, ayqash ko'paytirish ishlamaydi. Unda har bir hadni umumiy maxrajga ko'paytiring."
+            },
+            {
+              "type": "p",
+              "text": "Birga ishlash masalalarida soatlarni emas, bir soatdagi ishni qo'shing. 10 soatda to'ldiradigan quvur bir soatda idishning 1/10 qismini to'ldiradi. Birga: 1/10 + 1/x = 1/6. Birgalikdagi vaqt har birining vaqtidan doim kichik — javobni shu bilan tez tekshiring."
             }
           ],
           "examples": [
@@ -20274,6 +20930,32 @@
                 }
               ],
               "answer": "x = 3"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Solve 5/(x + 1) = 3/(x − 1).",
+              "promptUz": "5/(x + 1) = 3/(x − 1) tenglamasini yeching.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "The excluded values are x = −1 and x = 1, because they make a denominator zero.",
+                  "uz": "x = −1 va x = 1 mumkin emas, chunki ular maxrajni nolga aylantiradi."
+                },
+                {
+                  "en": "Cross-multiply and keep the parentheses: 5(x − 1) = 3(x + 1).",
+                  "uz": "Ayqash ko'paytiring va qavslarni saqlang: 5(x − 1) = 3(x + 1)."
+                },
+                {
+                  "en": "5x − 5 = 3x + 3, so 2x = 8 and x = 4.",
+                  "uz": "5x − 5 = 3x + 3, demak 2x = 8 va x = 4."
+                },
+                {
+                  "en": "4 is allowed. Check: 5/5 = 1 and 3/3 = 1.",
+                  "uz": "4 mumkin bo'lgan qiymat. Tekshiruv: 5/5 = 1 va 3/3 = 1."
+                }
+              ],
+              "answer": "x = 4"
             },
             {
               "kind": "sat",
@@ -20317,6 +20999,100 @@
                 }
               ],
               "answer": "B. 3/2"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "What are all the solutions of x/(x − 2) = 2/(x − 2) + 3?",
+              "promptUz": "x/(x − 2) = 2/(x − 2) + 3 tenglamasining barcha yechimlari qaysi?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "2",
+                  "uz": "2"
+                },
+                {
+                  "letter": "B",
+                  "en": "4",
+                  "uz": "4"
+                },
+                {
+                  "letter": "C",
+                  "en": "2 and 4",
+                  "uz": "2 va 4"
+                },
+                {
+                  "letter": "D",
+                  "en": "no solution",
+                  "uz": "yechim yo'q"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "The denominator is x − 2, so x = 2 is excluded. Write that down first.",
+                  "uz": "Maxraj x − 2, demak x = 2 mumkin emas. Buni birinchi bo'lib yozib qo'ying."
+                },
+                {
+                  "en": "Multiply every term by x − 2: x = 2 + 3(x − 2), so x = 3x − 4 and x = 2.",
+                  "uz": "Har bir hadni x − 2 ga ko'paytiring: x = 2 + 3(x − 2), demak x = 3x − 4 va x = 2."
+                },
+                {
+                  "en": "But 2 is the excluded value, so it is not a solution. The equation has no solution.",
+                  "uz": "Lekin 2 mumkin bo'lmagan qiymat, demak u yechim emas. Tenglamaning yechimi yo'q."
+                },
+                {
+                  "en": "Another way: move 2/(x − 2) to the left. (x − 2)/(x − 2) = 1, and 1 = 3 is never true.",
+                  "uz": "Boshqa usul: 2/(x − 2) ni chapga o'tkazing. (x − 2)/(x − 2) = 1, 1 = 3 esa hech qachon to'g'ri emas."
+                }
+              ],
+              "answer": "D. no solution / yechim yo'q"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "Pipe A fills a tank alone in 10 hours. Pipes A and B together fill it in 6 hours. How many hours does pipe B need alone?",
+              "promptUz": "A quvur idishni yolg'iz 10 soatda to'ldiradi. A va B quvurlar birga 6 soatda to'ldiradi. B quvurning yolg'iz o'ziga necha soat kerak?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "4",
+                  "uz": "4"
+                },
+                {
+                  "letter": "B",
+                  "en": "8",
+                  "uz": "8"
+                },
+                {
+                  "letter": "C",
+                  "en": "15",
+                  "uz": "15"
+                },
+                {
+                  "letter": "D",
+                  "en": "16",
+                  "uz": "16"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Work with the part filled in one hour: A fills 1/10, B fills 1/x, and together they fill 1/6.",
+                  "uz": "Bir soatda to'ladigan qismni oling: A 1/10 ni, B 1/x ni, birga esa 1/6 ni to'ldiradi."
+                },
+                {
+                  "en": "Set up the equation: 1/10 + 1/x = 1/6.",
+                  "uz": "Tenglama tuzing: 1/10 + 1/x = 1/6 bo'ladi."
+                },
+                {
+                  "en": "1/x = 1/6 − 1/10 = 5/30 − 3/30 = 2/30 = 1/15, so x = 15.",
+                  "uz": "1/x = 1/6 − 1/10 = 5/30 − 3/30 = 2/30 = 1/15, demak x = 15."
+                },
+                {
+                  "en": "Hours cannot be added, subtracted or averaged. A is 10 − 6, B is the average and D is the sum.",
+                  "uz": "Soatlarni qo'shib, ayirib yoki o'rtachasini olib bo'lmaydi. A — 10 − 6, B — o'rtacha, D — yig'indi."
+                }
+              ],
+              "answer": "C. 15"
             }
           ],
           "mistakes": [
@@ -20972,7 +21748,7 @@
           "titleEn": "Radical equations and rational exponents",
           "titleUz": "Ildizli tenglama va ratsional daraja",
           "goalEn": "Solve a simple radical equation, reject an extraneous root, and read a rational exponent as a root and a power.",
-          "goalUz": "Oddiy ildizli tenglamani yechish, ortiqcha ildizni tashlash va ratsional darajani ildiz hamda daraja deb o'qish.",
+          "goalUz": "Oddiy ildizli tenglamani yechish, chet ildizni tashlash va ratsional darajani ildiz hamda daraja deb o'qish.",
           "prereqEn": "Students can square a binomial's result carefully and can simplify a square root.",
           "prereqUz": "O'quvchilar natijani ehtiyot bilan kvadratga oshira oladi va kvadrat ildizni soddalashtira oladi.",
           "teacherEn": [
@@ -20982,7 +21758,7 @@
             },
             {
               "type": "say",
-              "text": "Ildizning o'zi manfiy bo'lmaydi. Tenglamani kvadratga ko'targandan keyin chiqqan har bir sonni asl tenglamaga qo'yib ko'ramiz. Mos kelmasa, u yechim emas. U ortiqcha ildiz."
+              "text": "Ildizning o'zi manfiy bo'lmaydi. Tenglamani kvadratga ko'targandan keyin chiqqan har bir sonni asl tenglamaga qo'yib ko'ramiz. Mos kelmasa, u yechim emas. U chet ildiz."
             },
             {
               "type": "p",
@@ -20990,7 +21766,7 @@
             },
             {
               "type": "say",
-              "text": "After raising both sides, write 'check in original' as its own line. Skipping the check is the most common full-credit miss."
+              "text": "After squaring, write 'check in the original' as its own line. In example 4 ask who kept −3 and let that student do the check on the board."
             }
           ],
           "teacherUz": [
@@ -21000,15 +21776,15 @@
             },
             {
               "type": "say",
-              "text": "Ildizning o'zi manfiy bo'lmaydi. Tenglamani kvadratga ko'targandan keyin chiqqan har bir sonni asl tenglamaga qo'yib ko'ramiz. Mos kelmasa, u yechim emas. U ortiqcha ildiz."
+              "text": "Ildizning o'zi manfiy bo'lmaydi. Tenglamani kvadratga ko'targandan keyin chiqqan har bir sonni asl tenglamaga qo'yib ko'ramiz. Mos kelmasa, u yechim emas. U chet ildiz."
             },
             {
               "type": "p",
-              "text": "Ortiqcha ildiz misolini doskada o'zingiz yeching. O'quvchilar −1 ning yiqilishini ko'rishi kerak."
+              "text": "Chet ildiz misolini doskada o'zingiz yeching. O'quvchilar −1 ning yiqilishini ko'rishi kerak."
             },
             {
               "type": "say",
-              "text": "Ikkala tomonni ko'targach, 'aslda tekshir' ni alohida qator qilib yozing. Tekshiruvni tashlash — eng ko'p to'liq ochko yo'qotish."
+              "text": "Kvadratga ko'targach, 'asl tenglamada tekshirish' ni alohida qator qilib yozing. 4-misolda −3 ni kim qoldirganini so'rang va tekshiruvni doskada o'sha o'quvchi bajarsin."
             }
           ],
           "explainEn": [
@@ -21034,11 +21810,15 @@
             },
             {
               "type": "p",
-              "text": "Radical equations isolate the radical, then raise both sides to the matching power. Extraneous roots appear because squaring is not reversible on all reals — check every candidate in the original equation."
+              "text": "Isolate the root before squaring. In √(x + 7) − 1 = x first write √(x + 7) = x + 1. If you square with the −1 still on the left, a root stays in the middle term and the equation gets harder."
             },
             {
               "type": "p",
-              "text": "Rational exponents rewrite roots: a^(m/n) = (ⁿ√a)^m. The denominator of the exponent is the root index; the numerator is the power."
+              "text": "The figure shows where the extra root comes from. Squaring joins y = √(2x + 3) and y = −√(2x + 3) into one curve. The line y = x meets the upper part at x = 3 and the lower part at x = −1. Only the upper part belongs to our equation."
+            },
+            {
+              "type": "p",
+              "text": "Read a rational exponent in parts: the denominator is the root, the numerator is the power, and a minus means the reciprocal. Once every root is written as a power, the usual exponent rules work: multiplying adds exponents, dividing subtracts them."
             }
           ],
           "explainUz": [
@@ -21048,7 +21828,7 @@
             },
             {
               "type": "p",
-              "text": "Kvadratga ko'tarish ortiqcha yechim tug'dirishi mumkin. √(2x + 3) = x. Kvadrat: 2x + 3 = x², demak x² − 2x − 3 = 0, (x − 3)(x + 1) = 0 va x = 3 yoki x = −1. x = 3 ni tekshiring: √9 = 3, rost. x = −1 ni tekshiring: √1 = 1, o'ng tomon −1. 1 soni −1 ga teng emas. −1 ni tashlang. U ortiqcha. Yagona yechim x = 3."
+              "text": "Kvadratga ko'tarish chet ildiz tug'dirishi mumkin. √(2x + 3) = x. Kvadrat: 2x + 3 = x², demak x² − 2x − 3 = 0, (x − 3)(x + 1) = 0 va x = 3 yoki x = −1. x = 3 ni tekshiring: √9 = 3, rost. x = −1 ni tekshiring: √1 = 1, o'ng tomon −1. 1 soni −1 ga teng emas. −1 ni tashlang. U chet ildiz. Yagona yechim x = 3."
             },
             {
               "type": "formula",
@@ -21060,15 +21840,19 @@
             },
             {
               "type": "p",
-              "text": "SAT ortiqcha ildizni ataylab variantlarga qo'yadi. Tekshiruvdan oldin to'xtagan algebra uni tanlaydi. Soha ham kuzatilsin: kvadratga ko'tarishdan oldin ham ildiz ichi manfiy bo'lmasligi kerak. 2x + 3 ≥ 0 degani x ≥ −3/2, va −1 bu sinovdan o'tadi, lekin asl tenglamada yiqiladi. Ikkala filtr ham kerak."
+              "text": "SAT chet ildizni ataylab variantlarga qo'yadi. Tekshiruvdan oldin to'xtagan algebra uni tanlaydi. Soha ham kuzatilsin: kvadratga ko'tarishdan oldin ham ildiz ichi manfiy bo'lmasligi kerak. 2x + 3 ≥ 0 degani x ≥ −3/2, va −1 bu sinovdan o'tadi, lekin asl tenglamada yiqiladi. Ikkala filtr ham kerak."
             },
             {
               "type": "p",
-              "text": "Ildizli tenglamalar ildizni ajratadi, so'ng ikkala tomonni mos darajaga ko'taradi. Yot ildizlar paydo bo'ladi, chunki kvadratlash barcha haqiqiy sonlarda teskari emas — har bir nomzodni asl tenglamada tekshiring."
+              "text": "Kvadratga ko'tarishdan oldin ildizni yolg'iz qoldiring. √(x + 7) − 1 = x da avval √(x + 7) = x + 1 deb yozing. −1 chapda turgan holda kvadratga ko'tarsangiz, o'rta hadda ildiz qoladi va tenglama qiyinlashadi."
             },
             {
               "type": "p",
-              "text": "Ratsional daraja ildizni qayta yozadi: a^(m/n) = (ⁿ√a)^m. Daraja maxraji — ildiz indeksi; surati — daraja."
+              "text": "Chet ildiz qayerdan chiqishi rasmda ko'rinadi. Kvadratga ko'tarish y = √(2x + 3) va y = −√(2x + 3) ni bitta egri chiziqqa birlashtiradi. y = x chizig'i yuqori qismni x = 3 da, pastki qismni x = −1 da kesadi. Bizning tenglamamizga faqat yuqori qism tegishli."
+            },
+            {
+              "type": "p",
+              "text": "Kasr darajani qismlab o'qing: maxraj — ildiz, surat — daraja, minus — teskari son. Hamma ildizlar daraja qilib yozilgach, odatdagi qoidalar ishlaydi: ko'paytirishda ko'rsatkichlar qo'shiladi, bo'lishda ayiriladi."
             }
           ],
           "examples": [
@@ -21093,6 +21877,32 @@
                 }
               ],
               "answer": "x = 24"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Find the value of 8^(−2/3).",
+              "promptUz": "8^(−2/3) ning qiymatini toping.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Read the exponent in three parts: minus means reciprocal, 3 means cube root, 2 means square.",
+                  "uz": "Darajani uch qismga ajrating: minus — teskari son, 3 — kub ildiz, 2 — kvadrat."
+                },
+                {
+                  "en": "The cube root of 8 is 2, and 2² = 4, so 8^(2/3) = 4.",
+                  "uz": "8 ning kub ildizi 2, 2² = 4, demak 8^(2/3) = 4."
+                },
+                {
+                  "en": "The minus takes the reciprocal: 8^(−2/3) = 1/4.",
+                  "uz": "Minus teskari sonni beradi: 8^(−2/3) = 1/4."
+                },
+                {
+                  "en": "The answer is positive. A negative exponent never makes the number negative.",
+                  "uz": "Javob musbat. Manfiy daraja sonni manfiy qilmaydi, faqat teskarisiga aylantiradi."
+                }
+              ],
+              "answer": "1/4"
             },
             {
               "kind": "sat",
@@ -21132,16 +21942,110 @@
                 },
                 {
                   "en": "Check x = −1: √1 = 1, and the right side is −1. They are not equal, so −1 is extraneous. The only solution is x = 3.",
-                  "uz": "x = −1 ni tekshiring: √1 = 1, o'ng tomon −1. Ular teng emas, demak −1 ortiqcha. Yagona yechim x = 3."
+                  "uz": "x = −1 ni tekshiring: √1 = 1, o'ng tomon −1. Ular teng emas, demak −1 chet ildiz. Yagona yechim x = 3."
                 }
               ],
               "answer": "B. 3"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "What are all the solutions of √(x + 7) − 1 = x?",
+              "promptUz": "√(x + 7) − 1 = x tenglamasining barcha yechimlari qaysi?",
+              "gloss": "extraneous — chet ildiz",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "−3",
+                  "uz": "−3"
+                },
+                {
+                  "letter": "B",
+                  "en": "2",
+                  "uz": "2"
+                },
+                {
+                  "letter": "C",
+                  "en": "−3 and 2",
+                  "uz": "−3 va 2"
+                },
+                {
+                  "letter": "D",
+                  "en": "3",
+                  "uz": "3"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Isolate the root before you square: √(x + 7) = x + 1.",
+                  "uz": "Kvadratga ko'tarishdan oldin ildizni yolg'iz qoldiring: √(x + 7) = x + 1."
+                },
+                {
+                  "en": "Square both sides: x + 7 = x² + 2x + 1, so x² + x − 6 = 0 and (x + 3)(x − 2) = 0.",
+                  "uz": "Ikki tomonni kvadratga ko'taring: x + 7 = x² + 2x + 1, demak x² + x − 6 = 0 va (x + 3)(x − 2) = 0."
+                },
+                {
+                  "en": "Check x = 2: √9 − 1 = 2, which is true.",
+                  "uz": "x = 2 ni tekshiring: √9 − 1 = 2, to'g'ri."
+                },
+                {
+                  "en": "Check x = −3: √4 − 1 = 1, not −3, so −3 is extraneous. Only x = 2 is left. C skips this check.",
+                  "uz": "x = −3 ni tekshiring: √4 − 1 = 1, −3 emas. Demak −3 chet ildiz, faqat x = 2 qoladi. C shu tekshiruvni tashlab ketadi."
+                }
+              ],
+              "answer": "B. 2"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "For x > 0, which expression is equivalent to ⁴√(x³) × √x?",
+              "promptUz": "x > 0 bo'lganda qaysi ifoda ⁴√(x³) × √x ga teng kuchli?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "x^(3/8)",
+                  "uz": "x^(3/8)"
+                },
+                {
+                  "letter": "B",
+                  "en": "x^(2/3)",
+                  "uz": "x^(2/3)"
+                },
+                {
+                  "letter": "C",
+                  "en": "x^(5/4)",
+                  "uz": "x^(5/4)"
+                },
+                {
+                  "letter": "D",
+                  "en": "x^(11/6)",
+                  "uz": "x^(11/6)"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Write each root as a power: ⁴√(x³) = x^(3/4) and √x = x^(1/2).",
+                  "uz": "Har bir ildizni daraja qilib yozing: ⁴√(x³) = x^(3/4) va √x = x^(1/2)."
+                },
+                {
+                  "en": "The bases are the same and the powers are multiplied, so add the exponents.",
+                  "uz": "Asoslar bir xil, darajalar ko'paytirilyapti, demak ko'rsatkichlarni qo'shing."
+                },
+                {
+                  "en": "3/4 + 1/2 = 3/4 + 2/4 = 5/4. The answer is x^(5/4).",
+                  "uz": "3/4 + 1/2 = 3/4 + 2/4 = 5/4. Javob x^(5/4)."
+                },
+                {
+                  "en": "A multiplies the exponents. B adds tops and bottoms. D reads the first root upside down, as 4/3.",
+                  "uz": "A ko'rsatkichlarni ko'paytiradi. B surat bilan suratni, maxraj bilan maxrajni qo'shadi. D birinchi ildizni teskari, 4/3 deb o'qiydi."
+                }
+              ],
+              "answer": "C. x^(5/4)"
             }
           ],
           "mistakes": [
             {
               "en": "Keeping the extraneous root. After squaring √(2x + 3) = x, both 3 and −1 appear. Only 3 satisfies the original equation. The check is not optional.",
-              "uz": "Ortiqcha ildizni saqlab qolish. √(2x + 3) = x ni kvadratga ko'targandan keyin 3 ham, −1 ham chiqadi. Asl tenglamani faqat 3 qanoatlantiradi. Tekshiruv ixtiyoriy emas."
+              "uz": "Chet ildizni saqlab qolish. √(2x + 3) = x ni kvadratga ko'targandan keyin 3 ham, −1 ham chiqadi. Asl tenglamani faqat 3 qanoatlantiradi. Tekshiruv ixtiyoriy emas."
             },
             {
               "en": "Letting a square root equal a negative. √(x + 1) = −5 has no solution. Squaring would produce x = 24, and that value gives +5, not −5.",
@@ -21781,9 +22685,9 @@
               "promptUz": "Agar √x = 6√2 bo'lsa, x ning qiymati necha?"
             }
           ],
-          "figure": "",
-          "figureCaptionEn": "",
-          "figureCaptionUz": "",
+          "figure": "extraneous_root",
+          "figureCaptionEn": "The curve y = √(2x + 3) meets the line y = x only at (3, 3). The point (−1, −1) lies on the dashed curve y = −√(2x + 3), so x = −1 is extraneous.",
+          "figureCaptionUz": "y = √(2x + 3) chizig'i y = x bilan faqat (3, 3) da kesishadi. (−1, −1) nuqta punktirli y = −√(2x + 3) chizig'ida yotadi, demak x = −1 — chet ildiz.",
           "extras": []
         },
         {
@@ -21809,7 +22713,7 @@
             },
             {
               "type": "say",
-              "text": "Name the growth factor before you plug in t. If the student says 'plus 5%' instead of 'times 1.05', stop and rebuild the model."
+              "text": "Name the yearly factor before writing the function. If a student says 'minus 15%', ask how many percent are left."
             }
           ],
           "teacherUz": [
@@ -21827,7 +22731,7 @@
             },
             {
               "type": "say",
-              "text": "t ni qo'yishdan oldin o'sish koeffitsientini nomlang. O'quvchi '1.05 ga ko'paytirish' o'rniga '5% qo'shish' desa, to'xtating va modelni qayta quring."
+              "text": "Funksiyani yozishdan oldin yillik ko'paytuvchini ayting. O'quvchi '15% minus' desa, necha foiz qolganini so'rang."
             }
           ],
           "explainEn": [
@@ -21849,11 +22753,19 @@
             },
             {
               "type": "p",
-              "text": "Exponential change multiplies by a constant factor each period: A = A₀ · rᵗ. Linear change adds a constant. Reading which one the stem describes is half the item."
+              "text": "Ask one question first: does the amount change by the same number or by the same percent? The same number each time is linear: 100, 200, 300, 400. The same factor each time is exponential: 100, 200, 400, 800. The left graph in the figure shows both."
             },
             {
               "type": "p",
-              "text": "A nonlinear system pairing a line and a parabola (or exponential) can have zero, one, or two solutions. Graphing in Desmos is legal and fast; still know the algebra so you can trust the picture."
+              "text": "Turn a percent into a factor. Growth of 5% multiplies by 1.05, a loss of 15% multiplies by 0.85. The factor is what stays, not what is lost."
+            },
+            {
+              "type": "formula",
+              "text": "y = a × (1 + r)^t   (growth),   y = a × (1 − r)^t   (decrease)"
+            },
+            {
+              "type": "p",
+              "text": "A line and a parabola can meet at two points, at one point, or not at all. Set the two expressions equal and solve the quadratic. Then read the question again: it may ask for x, for y, or only for the number of points. In Desmos you can draw both graphs and click the point."
             }
           ],
           "explainUz": [
@@ -21871,15 +22783,23 @@
             },
             {
               "type": "p",
-              "text": "SAT o'sish qadamlaridan keyingi qiymatni, eksponentni yoki kesishish koordinatalarini so'raydi. Tuzoqlar — eksponentni ko'paytuvchilar soni o'rniga oddiy ko'paytma qilib olish va kvadratning ikki ildizi bo'lganda faqat bitta kesishishni yozish. Uzunlik faqat musbat bo'lishi mumkin. Koordinataning bunaqa uzri yo'q."
+              "text": "SAT o'sish qadamlaridan keyingi qiymatni, eksponentni yoki kesishish koordinatalarini so'raydi. Tuzoqlar — eksponentni ko'paytuvchilar soni o'rniga oddiy ko'paytma qilib olish va kvadratning ikki ildizi bo'lganda faqat bitta kesishishni yozish. Uzunlik faqat musbat bo'lishi mumkin. Koordinata esa manfiy ham bo'la oladi."
             },
             {
               "type": "p",
-              "text": "Eksponensial o'zgarish har davrda doimiy koeffitsientga ko'paytiriladi: A = A₀ · rᵗ. Chiziqli o'zgarish doimiy qo'shadi. Savol qaysi birini tasvirlashini o'qish — savolning yarmi."
+              "text": "Avval bitta savol bering: miqdor har safar bir xil songa o'zgaryaptimi yoki bir xil foizga? Bir xil songa — chiziqli: 100, 200, 300, 400. Bir xil songa ko'paytirilsa — eksponensial: 100, 200, 400, 800. Rasmning chap tomonida ikkalasi ham bor."
             },
             {
               "type": "p",
-              "text": "Chiziq va parabola (yoki eksponensial) juftlashgan nochiziqli sistemada nol, bir yoki ikki yechim bo'lishi mumkin. Desmosda chizish qonuniy va tez; baribir algebrani biling — rasmga ishonish uchun."
+              "text": "Foizni ko'paytuvchiga aylantiring. 5% o'sish 1.05 ga ko'paytiradi, 15% kamayish 0.85 ga ko'paytiradi. Ko'paytuvchi — yo'qolgan qism emas, qolgan qism."
+            },
+            {
+              "type": "formula",
+              "text": "y = a × (1 + r)^t   (o'sish),   y = a × (1 − r)^t   (kamayish)"
+            },
+            {
+              "type": "p",
+              "text": "To'g'ri chiziq va parabola ikki nuqtada, bitta nuqtada kesishishi yoki umuman kesishmasligi mumkin. Ikki ifodani tenglang va kvadrat tenglamani yeching. Keyin savolni qayta o'qing: u x ni, y ni yoki faqat nuqtalar sonini so'rashi mumkin. Desmos'da ikkala grafikni chizib, nuqtani bosish ham mumkin."
             }
           ],
           "examples": [
@@ -21904,6 +22824,32 @@
                 }
               ],
               "answer": "800"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "Solve 8^x = 32.",
+              "promptUz": "8^x = 32 tenglamasini yeching.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "32 is not a whole power of 8, but both numbers are powers of 2: 8 = 2³ and 32 = 2⁵.",
+                  "uz": "32 soni 8 ning butun darajasi emas, lekin ikkalasi ham 2 ning darajasi: 8 = 2³ va 32 = 2⁵."
+                },
+                {
+                  "en": "Rewrite the equation: (2³)^x = 2⁵, so 2^(3x) = 2⁵.",
+                  "uz": "Tenglamani qayta yozing: (2³)^x = 2⁵, demak 2^(3x) = 2⁵."
+                },
+                {
+                  "en": "The bases are equal, so the exponents are equal: 3x = 5 and x = 5/3.",
+                  "uz": "Asoslar teng, demak ko'rsatkichlar ham teng: 3x = 5 va x = 5/3."
+                },
+                {
+                  "en": "Dividing 32 by 8 to get 4 is wrong. The exponent does not multiply the base.",
+                  "uz": "32 ni 8 ga bo'lib 4 deyish xato. Daraja asosga ko'paytirilmaydi."
+                }
+              ],
+              "answer": "x = 5/3"
             },
             {
               "kind": "sat",
@@ -21947,6 +22893,100 @@
                 }
               ],
               "answer": "A. 2"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "A car costs $20,000 and loses 15% of its value each year. Which function gives its value after t years?",
+              "promptUz": "Mashina 20 000 dollar turadi va har yili qiymatining 15 foizini yo'qotadi. Qaysi funksiya t yildan keyingi qiymatni beradi?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "20000(0.15)^t",
+                  "uz": "20000(0.15)^t"
+                },
+                {
+                  "letter": "B",
+                  "en": "20000(0.85)^t",
+                  "uz": "20000(0.85)^t"
+                },
+                {
+                  "letter": "C",
+                  "en": "20000(1.15)^t",
+                  "uz": "20000(1.15)^t"
+                },
+                {
+                  "letter": "D",
+                  "en": "20000 − 0.15t",
+                  "uz": "20000 − 0.15t"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "If 15% is lost, 85% stays. Each year the value is multiplied by 1 − 0.15 = 0.85.",
+                  "uz": "15% yo'qolsa, 85% qoladi. Qiymat har yili 1 − 0.15 = 0.85 ga ko'paytiriladi."
+                },
+                {
+                  "en": "After t years this happens t times, so the factor is (0.85)^t.",
+                  "uz": "t yilda bu t marta takrorlanadi, demak ko'paytuvchi (0.85)^t."
+                },
+                {
+                  "en": "The value is 20000(0.85)^t. After one year it is 17,000, which is 3,000 less.",
+                  "uz": "Qiymat 20000(0.85)^t. Bir yildan keyin u 17 000 dollar, ya'ni 3 000 dollar kam."
+                },
+                {
+                  "en": "A keeps only 15%. C grows by 15%. D takes away 15 cents a year, not 15 percent.",
+                  "uz": "A faqat 15% ni qoldiradi. C 15% ga o'sadi. D yiliga 15 foiz emas, 15 sent ayiradi."
+                }
+              ],
+              "answer": "B. 20000(0.85)^t"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "The graphs of y = x² − 2x − 1 and y = 2x + 4 meet at the point (a, b), where a > 0. What is the value of b?",
+              "promptUz": "y = x² − 2x − 1 va y = 2x + 4 grafiklari (a, b) nuqtada kesishadi, bunda a > 0. b ning qiymati necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "−1",
+                  "uz": "−1"
+                },
+                {
+                  "letter": "B",
+                  "en": "2",
+                  "uz": "2"
+                },
+                {
+                  "letter": "C",
+                  "en": "5",
+                  "uz": "5"
+                },
+                {
+                  "letter": "D",
+                  "en": "14",
+                  "uz": "14"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "At a common point the y values are equal: x² − 2x − 1 = 2x + 4.",
+                  "uz": "Umumiy nuqtada y lar teng: x² − 2x − 1 = 2x + 4."
+                },
+                {
+                  "en": "Move everything to one side: x² − 4x − 5 = 0, so (x − 5)(x + 1) = 0 and x = 5 or x = −1.",
+                  "uz": "Hammasini bir tomonga o'tkazing: x² − 4x − 5 = 0, demak (x − 5)(x + 1) = 0 va x = 5 yoki x = −1."
+                },
+                {
+                  "en": "a > 0, so a = 5. The line gives b = 2 × 5 + 4 = 14.",
+                  "uz": "a > 0, demak a = 5. To'g'ri chiziqdan b = 2 × 5 + 4 = 14."
+                },
+                {
+                  "en": "The question asks for b, not a. C is a. A and B belong to the other point, (−1, 2).",
+                  "uz": "Savol a ni emas, b ni so'rayapti. C — a ning qiymati. A va B ikkinchi nuqtaniki: (−1, 2)."
+                }
+              ],
+              "answer": "D. 14"
             }
           ],
           "mistakes": [
@@ -22592,9 +23632,9 @@
               "promptUz": "y = x² + 6 va y = 2 − x grafiklari nechta nuqtada kesishadi?"
             }
           ],
-          "figure": "",
-          "figureCaptionEn": "",
-          "figureCaptionUz": "",
+          "figure": "nonlinear",
+          "figureCaptionEn": "Left: adding 100 each step makes a line; doubling makes a curve that soon runs ahead. Right: the line and the parabola meet at (−1, 2) and (5, 14).",
+          "figureCaptionUz": "Chapda: har qadamda 100 qo'shilsa, to'g'ri chiziq chiqadi; ikki baravar ko'paysa, egri chiziq tez o'zib ketadi. O'ngda: to'g'ri chiziq va parabola (−1, 2) va (5, 14) da kesishadi.",
           "extras": []
         }
       ]
@@ -25225,7 +26265,7 @@
                   "uz": "Manfiy ishora nuqta chiziqdan pastda ekanini aytadi. D — bashorat. C — haqiqiy qiymat. B ayirishni teskari qiladi."
                 }
               ],
-              "answer": "A. -1"
+              "answer": "A. −1"
             }
           ],
           "mistakes": [
@@ -26871,7 +27911,7 @@
                   "uz": "A 70 ni talab qiladi, u tashqarida. C taxminni aniq deb oladi. D oraliqning teskarisi."
                 }
               ],
-              "answer": "B. greater than 50; the interval starts at 58"
+              "answer": "B. The percent is greater than 50. / Foiz 50 dan katta. (58% – 66%)"
             }
           ],
           "mistakes": [
@@ -35926,7 +36966,7 @@
                   "uz": "B yangi narxga bo'ladi. A — foiz emas, xom o'zgarish. To'g'ri foiz 60."
                 }
               ],
-              "answer": "C. 60"
+              "answer": "C. 60%"
             }
           ],
           "mistakes": [
