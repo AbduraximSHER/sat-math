@@ -28604,7 +28604,7 @@
             },
             {
               "type": "say",
-              "text": "Mark the parallel arrows on the diagram before you chase angles. Unmarked parallels are not parallels."
+              "text": "Mark the parallel lines with arrows first. If the question does not say the lines are parallel, the equal angles are not given. Example 5 is the exit question."
             }
           ],
           "teacherUz": [
@@ -28618,11 +28618,11 @@
             },
             {
               "type": "p",
-              "text": "SAT misoli — mos burchaklar juftida yashiringan tenglama. Yechishdan oldin 'corresponding' ni 'ikkinchi parallelning o'sha ishi' deb tarjima qiling."
+              "text": "SAT misoli — mos burchaklar juftida yashiringan tenglama. Yechishdan oldin 'corresponding' ni 'mos burchaklar — ikkinchi parallel chiziqda xuddi shu joyda turgan burchaklar' deb tushuntiring."
             },
             {
               "type": "say",
-              "text": "Burchak quvguncha diagrammada parallel strelkalarni belgilang. Belgilanmagan parallellar — parallel emas."
+              "text": "Avval parallel chiziqlarni strelka bilan belgilang. Savolda chiziqlar parallel deyilmagan bo'lsa, burchaklar teng deb bo'lmaydi. 5-misol — darsdan chiqish savoli."
             }
           ],
           "explainEn": [
@@ -28648,11 +28648,15 @@
             },
             {
               "type": "p",
-              "text": "Vertical angles are equal; adjacent angles on a straight line sum to 180°. When a transversal crosses parallel lines, corresponding and alternate interior angles match; consecutive interior angles are supplementary."
+              "text": "Name the relation before you write a number. Equal: vertical, corresponding, alternate interior angles. Sum of 180°: neighbors on a line, interior angles on the same side of the transversal, the three angles of a triangle. In the figure every angle is either 60° or 120°."
+            },
+            {
+              "type": "formula",
+              "text": "sum of the interior angles of an n-gon = (n − 2) × 180°"
             },
             {
               "type": "p",
-              "text": "On the SAT, a missing angle is often one equation away once you label every angle you know. Write the relation before you solve for the number."
+              "text": "The exterior angles of any polygon add to 360°. For a regular polygon this is the faster way: 360/n is one exterior angle, and 180 minus it is the interior angle."
             }
           ],
           "explainUz": [
@@ -28662,7 +28666,7 @@
             },
             {
               "type": "p",
-              "text": "Kesuvchi ikki parallel chiziqni kessa, mos burchaklar teng. Ular har bir kesishmada bir xil joyda turadi, masalan ikkalasi ham parallelning ustida va kesuvchining o'ngida. Ichki almashinuvchi burchaklar, parallellarning ichida va kesuvchining qarama-qarshi tomonida, ham teng. Ichki bir tomonlama burchaklar, ichida va bir tomonda, 180° ga to'ldiradi."
+              "text": "Kesuvchi ikki parallel chiziqni kesib o'tsa, mos burchaklar teng. Ular har bir kesishmada bir xil joyda turadi, masalan ikkalasi ham parallelning ustida va kesuvchining o'ngida. Ichki almashinuvchi burchaklar, parallellarning ichida va kesuvchining qarama-qarshi tomonida, ham teng. Ichki bir tomonlama burchaklar, ichida va bir tomonda, 180° ga to'ldiradi."
             },
             {
               "type": "formula",
@@ -28674,15 +28678,19 @@
             },
             {
               "type": "p",
-              "text": "Shakl har doim masshtabda chizilmaydi. Tenglama bor ekan, ko'z bilan o'lchamang. Tuzoqlar — burchaklar to'g'ri chiziqda turganda 90 dan ayirish va ichki bir tomonlama burchaklarni to'ldiruvchi o'rniga teng deb olish."
+              "text": "Shakl har doim masshtabda chizilmaydi. Tenglama bor ekan, ko'z bilan o'lchamang. Tuzoqlar — burchaklar to'g'ri chiziqda turganda 90 dan ayirish va ichki bir tomonlama burchaklarni teng deb olish (ularning yig'indisi 180°)."
             },
             {
               "type": "p",
-              "text": "Vertikal burchaklar teng; to'g'ri chiziqdagi qo'shni burchaklar yig'indisi 180°. Kesuvchi parallel chiziqlarni kesganda mos va almashinuvchi ichki burchaklar teng; ketma-ket ichki burchaklar qo'shimcha."
+              "text": "Son yozishdan oldin burchaklar qanday bog'langanini ayting. Teng bo'ladiganlari: vertikal, mos va ichki almashinuvchi burchaklar. Yig'indisi 180° bo'ladiganlari: to'g'ri chiziqdagi qo'shni burchaklar, ichki bir tomonlama burchaklar, uchburchakning uch burchagi. Rasmda har bir burchak yo 60°, yo 120°."
+            },
+            {
+              "type": "formula",
+              "text": "n burchakli ko'pburchakning ichki burchaklari yig'indisi = (n − 2) × 180°"
             },
             {
               "type": "p",
-              "text": "SAT da yetishmayotgan burchak ko'pincha bilgan burchaklaringizni yozgach bitta tenglama uzoqlikda. Sonni topishdan oldin munosabatni yozing."
+              "text": "Har qanday qavariq ko'pburchakning tashqi burchaklari yig'indisi 360°. Muntazam ko'pburchakda shu yo'l tezroq: 360/n — bitta tashqi burchak, 180 dan uni ayirsangiz, ichki burchak chiqadi."
             }
           ],
           "examples": [
@@ -28707,6 +28715,28 @@
                 }
               ],
               "answer": "140"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "What is the measure of each interior angle of a regular hexagon, in degrees?",
+              "promptUz": "Muntazam oltiburchakning har bir ichki burchagi necha gradus?",
+              "gloss": "regular — muntazam; interior angle — ichki burchak",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "From one vertex a hexagon splits into 6 − 2 = 4 triangles, so its angles add to 4 × 180 = 720.",
+                  "uz": "Bitta uchidan chizilgan diagonallar oltiburchakni 6 − 2 = 4 ta uchburchakka bo'ladi, demak burchaklar yig'indisi 4 × 180 = 720."
+                },
+                {
+                  "en": "Regular means all six angles are equal: 720/6 = 120.",
+                  "uz": "Muntazam degani oltala burchak teng: 720/6 = 120."
+                },
+                {
+                  "en": "Another way: the exterior angles add to 360, so each is 360/6 = 60, and 180 − 60 = 120.",
+                  "uz": "Boshqa usul: tashqi burchaklar yig'indisi 360, har biri 360/6 = 60, demak ichki burchak 180 − 60 = 120."
+                }
+              ],
+              "answer": "120"
             },
             {
               "kind": "sat",
@@ -28750,6 +28780,100 @@
                 }
               ],
               "answer": "C. 60"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "Two parallel lines are cut by a transversal. Two interior angles on the same side of the transversal measure (2x + 10)° and (3x + 20)°. What is the value of x?",
+              "promptUz": "Ikki parallel chiziqni kesuvchi kesib o'tadi. Kesuvchining bir tomonidagi ikki ichki burchak (2x + 10)° va (3x + 20)°. x ning qiymati necha?",
+              "gloss": "transversal — kesuvchi",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "12",
+                  "uz": "12"
+                },
+                {
+                  "letter": "B",
+                  "en": "30",
+                  "uz": "30"
+                },
+                {
+                  "letter": "C",
+                  "en": "70",
+                  "uz": "70"
+                },
+                {
+                  "letter": "D",
+                  "en": "110",
+                  "uz": "110"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Interior angles on the same side add to 180: (2x + 10) + (3x + 20) = 180.",
+                  "uz": "Ichki bir tomonlama burchaklar yig'indisi 180: (2x + 10) + (3x + 20) = 180."
+                },
+                {
+                  "en": "5x + 30 = 180, so 5x = 150 and x = 30.",
+                  "uz": "5x + 30 = 180, demak 5x = 150 va x = 30."
+                },
+                {
+                  "en": "Check: the angles are 70° and 110°, and 70 + 110 = 180.",
+                  "uz": "Tekshiruv: burchaklar 70° va 110°, 70 + 110 = 180."
+                },
+                {
+                  "en": "A uses 90 instead of 180. C and D are the angles, but the question asks for x.",
+                  "uz": "A 180 o'rniga 90 ni oladi. C va D — burchaklarning o'zi, savol esa x ni so'rayapti."
+                }
+              ],
+              "answer": "B. 30"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "In triangle ABC, angle A measures 50°. Side BC is extended past C, and the exterior angle at C measures 120°. What is the measure of angle B, in degrees?",
+              "promptUz": "ABC uchburchakda A burchak 50°. BC tomon C dan nariga davom ettirilgan va C dagi tashqi burchak 120°. B burchak necha gradus?",
+              "gloss": "exterior angle — tashqi burchak",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "60",
+                  "uz": "60"
+                },
+                {
+                  "letter": "B",
+                  "en": "70",
+                  "uz": "70"
+                },
+                {
+                  "letter": "C",
+                  "en": "130",
+                  "uz": "130"
+                },
+                {
+                  "letter": "D",
+                  "en": "170",
+                  "uz": "170"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "The interior angle at C sits on a line with the exterior one: 180 − 120 = 60.",
+                  "uz": "C dagi ichki burchak tashqisi bilan to'g'ri chiziqda turadi: 180 − 120 = 60."
+                },
+                {
+                  "en": "The three angles of the triangle add to 180: B = 180 − 50 − 60 = 70.",
+                  "uz": "Uchburchakning uch burchagi yig'indisi 180: B = 180 − 50 − 60 = 70."
+                },
+                {
+                  "en": "Another way: an exterior angle equals the sum of the two far interior angles. 120 = 50 + B, so B = 70.",
+                  "uz": "Boshqa usul: tashqi burchak unga qo'shni bo'lmagan ikki ichki burchak yig'indisiga teng. 120 = 50 + B, demak B = 70."
+                },
+                {
+                  "en": "A is the interior angle at C. C is 180 − 50. D adds 50 and 120.",
+                  "uz": "A — C dagi ichki burchak. C varianti 180 − 50. D 50 bilan 120 ni qo'shadi."
+                }
+              ],
+              "answer": "B. 70"
             }
           ],
           "mistakes": [
@@ -29395,9 +29519,9 @@
               "promptUz": "Ikki to'ldiruvchi (yig'indisi 90°) burchak (2x)° va (x + 51)°. x ning qiymati necha?"
             }
           ],
-          "figure": "",
-          "figureCaptionEn": "",
-          "figureCaptionUz": "",
+          "figure": "parallel_lines",
+          "figureCaptionEn": "Lines m and n are parallel. The transversal makes only two different angles: 60° and 120°. Angles in the same position are equal.",
+          "figureCaptionUz": "m va n parallel. Kesuvchi faqat ikki xil burchak hosil qiladi: 60° va 120°. Bir xil joyda turgan burchaklar teng.",
           "extras": []
         },
         {
@@ -29423,7 +29547,7 @@
             },
             {
               "type": "say",
-              "text": "Trace the two triangles with different colors or hatch marks. Correspondence becomes visible when the shapes are marked."
+              "text": "Draw the small triangle again next to the big one. Most mistakes in example 2 come from using DB = 2 as a side."
             }
           ],
           "teacherUz": [
@@ -29441,7 +29565,7 @@
             },
             {
               "type": "say",
-              "text": "Ikki uchburchakni turli rang yoki chiziqlar bilan belgilang. Shakllar belgilanganda muvofiqlik ko'rinadi."
+              "text": "Kichik uchburchakni kattasining yoniga alohida qayta chizing. 2-misoldagi xatolarning ko'pi DB = 2 ni tomon deb olishdan chiqadi."
             }
           ],
           "explainEn": [
@@ -29451,7 +29575,7 @@
             },
             {
               "type": "p",
-              "text": "Similar figures have the same shape and possibly a different size. Corresponding angles are equal. Corresponding sides are proportional, multiplied by one scale factor. A 3-4-5 triangle and a 6-8-10 triangle are similar with scale factor 2. The perimeter scales by the same factor: 12 becomes 24. Area would scale by the square of the factor, which is a later caution, not today's question unless the stem says area."
+              "text": "Similar figures have the same shape and possibly a different size. Corresponding angles are equal. Corresponding sides are proportional, multiplied by one scale factor. A 3-4-5 triangle and a 6-8-10 triangle are similar with scale factor 2. The perimeter scales by the same factor: 12 becomes 24. Area scales by the square of the factor: legs 3 and 4 give area 6, legs 6 and 8 give area 24, four times as much."
             },
             {
               "type": "formula",
@@ -29467,11 +29591,15 @@
             },
             {
               "type": "p",
-              "text": "Similar triangles have equal corresponding angles and proportional corresponding sides. AA is enough to prove similarity. The scale factor multiplies lengths; its square multiplies areas."
+              "text": "Two equal angles are enough: if two angles of one triangle equal two angles of another, the triangles are similar. This happens most often with a line parallel to one side, as in the figure, and with shadows."
             },
             {
               "type": "p",
-              "text": "Write the correspondence of vertices in order: △ABC ~ △DEF means A↔D, B↔E, C↔F. A wrong correspondence silently swaps sides."
+              "text": "Write the vertices in matching order. Triangle ADE ~ triangle ABC means A with A, D with B, E with C. Then AD goes with AB, not with DB."
+            },
+            {
+              "type": "formula",
+              "text": "lengths × k,   areas × k²"
             }
           ],
           "explainUz": [
@@ -29481,7 +29609,7 @@
             },
             {
               "type": "p",
-              "text": "O'xshash shakllarning shakli bir xil, o'lchami boshqa bo'lishi mumkin. Mos burchaklar teng. Mos tomonlar proporsional, bitta masshtab ko'paytuvchisiga ko'paytiriladi. 3-4-5 va 6-8-10 uchburchaklari masshtab 2 bilan o'xshash. Perimetr ham o'sha ko'paytuvchiga o'sadi: 12 dan 24 ga. Yuza ko'paytuvchining kvadratiga o'sardi, bu keyingi ehtiyot, savol yuza demasa bugungi savol emas."
+              "text": "O'xshash shakllarning shakli bir xil, o'lchami boshqa bo'lishi mumkin. Mos burchaklar teng. Mos tomonlar proporsional, bitta masshtab ko'paytuvchisiga ko'paytiriladi. 3-4-5 va 6-8-10 uchburchaklari masshtab 2 bilan o'xshash. Perimetr ham o'sha ko'paytuvchiga o'sadi: 12 dan 24 ga. Yuza esa ko'paytuvchining kvadratiga o'sadi: katetlari 3 va 4 bo'lganda yuza 6, katetlari 6 va 8 bo'lganda 24, ya'ni to'rt baravar ko'p."
             },
             {
               "type": "formula",
@@ -29497,11 +29625,15 @@
             },
             {
               "type": "p",
-              "text": "O'xshash uchburchaklarning mos burchaklari teng, mos tomonlari proporsional. AA o'xshashlikni isbotlashga yetadi. Masshtab koeffitsienti uzunliklarni ko'paytiradi; uning kvadrati yuzalarni ko'paytiradi."
+              "text": "Ikki burchakning tengligi yetarli: bir uchburchakning ikki burchagi ikkinchisining ikki burchagiga teng bo'lsa, uchburchaklar o'xshash. Bu ko'pincha rasmdagidek bir tomonga parallel chiziq o'tkazilganda va soya masalalarida uchraydi."
             },
             {
               "type": "p",
-              "text": "Uchlar muvofiqligini tartibda yozing: △ABC ~ △DEF demak A↔D, B↔E, C↔F. Noto'g'ri muvofiqlik tomonlarni jim almashtiradi."
+              "text": "Uchlarni mos tartibda yozing. ADE ~ ABC degani A ga A, D ga B, E ga C mos. Unda AD ga DB emas, AB mos keladi."
+            },
+            {
+              "type": "formula",
+              "text": "uzunlik × k,   yuza × k²"
             }
           ],
           "examples": [
@@ -29526,6 +29658,32 @@
                 }
               ],
               "answer": "70"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "In triangle ABC, point D is on AB and point E is on AC, and DE is parallel to BC. AD = 4, DB = 2, and DE = 6. What is the length of BC?",
+              "promptUz": "ABC uchburchakda D nuqta AB da, E nuqta AC da yotadi va DE parallel BC. AD = 4, DB = 2, DE = 6. BC ning uzunligi necha?",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "DE is parallel to BC, so the angles match and triangle ADE is similar to triangle ABC.",
+                  "uz": "DE parallel BC, demak mos burchaklar teng va ADE uchburchak ABC uchburchakka o'xshash."
+                },
+                {
+                  "en": "Match whole sides: AD goes with AB, and AB = 4 + 2 = 6. The scale factor is 6/4 = 3/2.",
+                  "uz": "Butun tomonlarni juftlang: AD ga AB mos, AB = 4 + 2 = 6. O'xshashlik koeffitsienti 6/4 = 3/2."
+                },
+                {
+                  "en": "BC = 6 × 3/2 = 9. The figure shows this triangle.",
+                  "uz": "BC = 6 × 3/2 = 9. Bu uchburchak rasmda ko'rsatilgan."
+                },
+                {
+                  "en": "Do not use DB = 2 in the ratio. DB is only a piece of AB, not a side of either triangle.",
+                  "uz": "Nisbatga DB = 2 ni qo'ymang. DB — AB ning bir bo'lagi, u hech bir uchburchakning tomoni emas."
+                }
+              ],
+              "answer": "9"
             },
             {
               "kind": "sat",
@@ -29569,6 +29727,100 @@
                 }
               ],
               "answer": "B. 15"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "Two similar triangles have perimeters of 12 and 30. The area of the smaller triangle is 8. What is the area of the larger triangle?",
+              "promptUz": "Ikki o'xshash uchburchakning perimetrlari 12 va 30. Kichik uchburchakning yuzi 8. Katta uchburchakning yuzi necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "20",
+                  "uz": "20"
+                },
+                {
+                  "letter": "B",
+                  "en": "26",
+                  "uz": "26"
+                },
+                {
+                  "letter": "C",
+                  "en": "50",
+                  "uz": "50"
+                },
+                {
+                  "letter": "D",
+                  "en": "125",
+                  "uz": "125"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Perimeters are lengths, so they give the scale factor: 30/12 = 5/2.",
+                  "uz": "Perimetr — uzunlik, u o'xshashlik koeffitsientini beradi: 30/12 = 5/2."
+                },
+                {
+                  "en": "Areas grow by the square of that factor: (5/2)² = 25/4.",
+                  "uz": "Yuza shu koeffitsientning kvadratiga ko'payadi: (5/2)² = 25/4."
+                },
+                {
+                  "en": "The larger area is 8 × 25/4 = 50.",
+                  "uz": "Katta uchburchakning yuzi: 8 × 25/4 = 50."
+                },
+                {
+                  "en": "A multiplies by 5/2 only once. B adds the difference of the perimeters. D uses the cube of the factor.",
+                  "uz": "A 5/2 ga faqat bir marta ko'paytiradi. B perimetrlar ayirmasini qo'shadi. D koeffitsientning kubini oladi."
+                }
+              ],
+              "answer": "C. 50"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "A person 6 feet tall casts a shadow 4 feet long. At the same time a tree casts a shadow 18 feet long. How tall is the tree, in feet?",
+              "promptUz": "Bo'yi 6 fut bo'lgan odamning soyasi 4 fut. Xuddi shu paytda daraxtning soyasi 18 fut. Daraxtning balandligi necha fut?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "12",
+                  "uz": "12"
+                },
+                {
+                  "letter": "B",
+                  "en": "20",
+                  "uz": "20"
+                },
+                {
+                  "letter": "C",
+                  "en": "27",
+                  "uz": "27"
+                },
+                {
+                  "letter": "D",
+                  "en": "108",
+                  "uz": "108"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "The sun's rays make the same angle for both, and both stand at a right angle to the ground, so the triangles are similar.",
+                  "uz": "Quyosh nuri ikkalasiga bir xil burchakda tushadi va ikkalasi yerga tik turadi, demak uchburchaklar o'xshash."
+                },
+                {
+                  "en": "Height over shadow is the same: h/18 = 6/4.",
+                  "uz": "Balandlikning soyaga nisbati bir xil: h/18 = 6/4."
+                },
+                {
+                  "en": "h = 18 × 6/4 = 27. The tree is taller than its shadow, just as the person is.",
+                  "uz": "h = 18 × 6/4 = 27. Odam kabi daraxt ham o'z soyasidan baland."
+                },
+                {
+                  "en": "A turns the ratio upside down. B adds the difference 2. D multiplies 6 by 18 and forgets to divide by 4.",
+                  "uz": "A nisbatni teskari oladi. B ayirma 2 ni qo'shadi. D 6 ni 18 ga ko'paytirib, 4 ga bo'lishni unutadi."
+                }
+              ],
+              "answer": "C. 27"
             }
           ],
           "mistakes": [
@@ -30214,9 +30466,9 @@
               "promptUz": "P uchburchakning tomonlari 3, 4 va 5. Q uchburchak P ga o'xshash va eng uzun tomoni 25. Q ning perimetri necha?"
             }
           ],
-          "figure": "",
-          "figureCaptionEn": "",
-          "figureCaptionUz": "",
+          "figure": "similar_triangles",
+          "figureCaptionEn": "DE is parallel to BC, so triangles ADE and ABC are similar. AB = 4 + 2 = 6, the scale factor is 6/4 = 3/2, and BC = 6 × 3/2 = 9.",
+          "figureCaptionUz": "DE parallel BC, demak ADE va ABC uchburchaklar o'xshash. AB = 4 + 2 = 6, o'xshashlik koeffitsienti 6/4 = 3/2 va BC = 6 × 3/2 = 9.",
           "extras": []
         },
         {
@@ -30242,13 +30494,13 @@
             },
             {
               "type": "say",
-              "text": "Identify the right angle first, then the hypotenuse. Students who square the wrong side invent a false Pythagorean triple."
+              "text": "Ask for the hypotenuse before any calculation. If the answer for a leg is longer than the hypotenuse, something is wrong."
             }
           ],
           "teacherUz": [
             {
               "type": "p",
-              "text": "Rasmdagi 3-4-5 uchburchagini doskaga qo'ying va teoremani yozishdan oldin 3² + 4² = 5² ni tekshiring. Rasm formula ni o'zi isbotlashi kerak."
+              "text": "Rasmdagi 3-4-5 uchburchagini doskaga qo'ying va teoremani yozishdan oldin 3² + 4² = 5² ni tekshiring. Formula rasmdan kelib chiqsin."
             },
             {
               "type": "say",
@@ -30260,7 +30512,7 @@
             },
             {
               "type": "say",
-              "text": "Avval to'g'ri burchakni, so'ng gipotenuzani toping. Noto'g'ri tomonni kvadratga olgan o'quvchi soxta Pifagor uchligini yasaydi."
+              "text": "Hisoblashdan oldin gipotenuza qaysi tomon ekanini so'rang. Katet gipotenuzadan uzun chiqsa, demak xato bor."
             }
           ],
           "explainEn": [
@@ -30286,11 +30538,15 @@
             },
             {
               "type": "p",
-              "text": "In a right triangle, a² + b² = c² with c the hypotenuse. The 45-45-90 and 30-60-90 patterns are on the reference sheet — memorize the shape of the ratios so you recognize them without re-deriving."
+              "text": "Choose the tool by what is given. Two sides: use a² + b² = c². One side and an angle of 30°, 45° or 60°: use the special triangle. Both triangles are on the reference sheet, so do not memorize decimals."
             },
             {
-              "type": "formula",
-              "text": "45-45-90 → x : x : x√2 ·  30-60-90 → x : x√3 : 2x"
+              "type": "p",
+              "text": "In a 30-60-90 triangle first find the short leg x, opposite 30°. If the hypotenuse is given, halve it. If the long leg is given, divide by √3. Everything else follows from x."
+            },
+            {
+              "type": "p",
+              "text": "Right triangles hide in other questions: the distance between two points, the height of an equilateral triangle, the diagonal of a rectangle, a ladder against a wall. Draw the right angle and mark the hypotenuse."
             }
           ],
           "explainUz": [
@@ -30312,15 +30568,19 @@
             },
             {
               "type": "p",
-              "text": "Har bir uchlik to'g'ri burchakli emas. 7, 8 va 11 uchun 7² + 8² = 49 + 64 = 113, va 11² = 121. Ular teng emas, demak uchburchak to'g'ri burchakli emas. SAT yetishmayotgan tomonni, qaysi tomon gipotenuza ekanini yoki maxsus uchburchak uzunligini eng sodda ildiz ko'rinishida so'raydi. Tuzoqlar — katetlarni kvadrat o'rniga qo'shish, katetni formula dagi c tomoniga qo'yish va 30-60-90 tomonlarini almashtirish."
+              "text": "Har bir uchlik to'g'ri burchakli emas. 7, 8 va 11 uchun 7² + 8² = 49 + 64 = 113, va 11² = 121. Ular teng emas, demak uchburchak to'g'ri burchakli emas. SAT yetishmayotgan tomonni, qaysi tomon gipotenuza ekanini yoki maxsus uchburchak uzunligini eng sodda ildiz ko'rinishida so'raydi. Tuzoqlar — katetlarni kvadrat o'rniga qo'shish, katetni formuladagi c o'rniga qo'yish va 30-60-90 tomonlarini almashtirish."
             },
             {
               "type": "p",
-              "text": "To'g'ri burchakli uchburchakda a² + b² = c², c gipotenuza. 45-45-90 va 30-60-90 qoliplari varaqada — nisbatlar shaklini yodlang, qayta chiqarmasdan taniysiz."
+              "text": "Usulni berilganiga qarab tanlang. Ikki tomon berilsa, a² + b² = c². Bitta tomon va 30°, 45° yoki 60° burchak berilsa, maxsus uchburchak. Ikkala uchburchak ham formulalar varag'ida bor, o'nli kasrlarni yodlash shart emas."
             },
             {
-              "type": "formula",
-              "text": "45-45-90 → x : x : x√2 ·  30-60-90 → x : x√3 : 2x"
+              "type": "p",
+              "text": "30-60-90 uchburchakda avval 30° qarshisidagi qisqa katet x ni toping. Gipotenuza berilsa, ikkiga bo'ling. Uzun katet berilsa, √3 ga bo'ling. Qolgani x dan chiqadi."
+            },
+            {
+              "type": "p",
+              "text": "To'g'ri burchakli uchburchak boshqa savollarda yashiringan bo'ladi: ikki nuqta orasidagi masofa, teng tomonli uchburchakning balandligi, to'rtburchakning diagonali, devorga suyangan narvon. To'g'ri burchakni chizib, gipotenuzani belgilang."
             }
           ],
           "examples": [
@@ -30342,6 +30602,28 @@
                 {
                   "en": "c = 10, the positive length. This is a 3-4-5 triangle with every side doubled.",
                   "uz": "c = 10, musbat uzunlik. Bu har tomoni ikki baravar 3-4-5 uchburchagi."
+                }
+              ],
+              "answer": "10"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "What is the distance between the points (1, 2) and (7, 10)?",
+              "promptUz": "(1, 2) va (7, 10) nuqtalar orasidagi masofa necha?",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Draw a right triangle: the horizontal leg is 7 − 1 = 6 and the vertical leg is 10 − 2 = 8.",
+                  "uz": "To'g'ri burchakli uchburchak chizing: gorizontal katet 7 − 1 = 6, vertikal katet 10 − 2 = 8."
+                },
+                {
+                  "en": "The distance is the hypotenuse: d² = 6² + 8² = 36 + 64 = 100.",
+                  "uz": "Masofa — gipotenuza: d² = 6² + 8² = 36 + 64 = 100."
+                },
+                {
+                  "en": "d = 10. The distance formula is the Pythagorean theorem on the coordinate plane.",
+                  "uz": "d = 10. Masofa formulasi — Pifagor teoremasining koordinata tekisligidagi ko'rinishi."
                 }
               ],
               "answer": "10"
@@ -30388,6 +30670,100 @@
                 }
               ],
               "answer": "B. 5√2"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "In a 30-60-90 triangle, the side opposite the 60° angle has length 9. What is the length of the hypotenuse?",
+              "promptUz": "30-60-90 uchburchakda 60° burchak qarshisidagi tomon 9 ga teng. Gipotenuzaning uzunligi necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "3√3",
+                  "uz": "3√3"
+                },
+                {
+                  "letter": "B",
+                  "en": "6√3",
+                  "uz": "6√3"
+                },
+                {
+                  "letter": "C",
+                  "en": "9√3",
+                  "uz": "9√3"
+                },
+                {
+                  "letter": "D",
+                  "en": "18",
+                  "uz": "18"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "The sides are x, x√3 and 2x. The side opposite 60° is x√3, so x√3 = 9.",
+                  "uz": "Tomonlar x, x√3 va 2x. 60° qarshisidagi tomon x√3, demak x√3 = 9."
+                },
+                {
+                  "en": "x = 9/√3 = 9√3/3 = 3√3. This is the short leg.",
+                  "uz": "x = 9/√3 = 9√3/3 = 3√3. Bu — qisqa katet."
+                },
+                {
+                  "en": "The hypotenuse is 2x = 6√3, about 10.4. It is longer than 9, as it must be.",
+                  "uz": "Gipotenuza 2x = 6√3, taxminan 10.4. U 9 dan uzun, shunday bo'lishi ham kerak."
+                },
+                {
+                  "en": "A stops at the short leg. C multiplies 9 by √3. D doubles 9, as if 9 were the short leg.",
+                  "uz": "A qisqa katetda to'xtaydi. C 9 ni √3 ga ko'paytiradi. D 9 ni qisqa katet deb, ikkiga ko'paytiradi."
+                }
+              ],
+              "answer": "B. 6√3"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "An equilateral triangle has sides of length 8. What is its height?",
+              "promptUz": "Teng tomonli uchburchakning tomoni 8. Uning balandligi necha?",
+              "gloss": "equilateral — teng tomonli",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "4",
+                  "uz": "4"
+                },
+                {
+                  "letter": "B",
+                  "en": "4√3",
+                  "uz": "4√3"
+                },
+                {
+                  "letter": "C",
+                  "en": "4√5",
+                  "uz": "4√5"
+                },
+                {
+                  "letter": "D",
+                  "en": "8√3",
+                  "uz": "8√3"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "The height cuts the base in half, so you get a right triangle with leg 4 and hypotenuse 8.",
+                  "uz": "Balandlik asosni teng ikkiga bo'ladi. Kateti 4 va gipotenuzasi 8 bo'lgan to'g'ri burchakli uchburchak chiqadi."
+                },
+                {
+                  "en": "h² = 8² − 4² = 64 − 16 = 48, so h = √48 = 4√3.",
+                  "uz": "h² = 8² − 4² = 64 − 16 = 48, demak h = √48 = 4√3."
+                },
+                {
+                  "en": "Another way: it is a 30-60-90 triangle with short leg 4, so the long leg is 4√3.",
+                  "uz": "Boshqa usul: bu qisqa kateti 4 bo'lgan 30-60-90 uchburchak, demak uzun kateti 4√3."
+                },
+                {
+                  "en": "A is half of the base. C adds the squares instead of subtracting. D uses 8 as the short leg.",
+                  "uz": "A — asosning yarmi. C kvadratlarni ayirish o'rniga qo'shadi. D 8 ni qisqa katet deb oladi."
+                }
+              ],
+              "answer": "B. 4√3"
             }
           ],
           "mistakes": [
@@ -31033,9 +31409,9 @@
               "promptUz": "(2, 0) va (22, 21) nuqtalar orasidagi masofa necha?"
             }
           ],
-          "figure": "triangle",
-          "figureCaptionEn": "A 3-4-5 right triangle. The right angle sits between the sides of length 3 and 4. The hypotenuse is 5.",
-          "figureCaptionUz": "3-4-5 to'g'ri burchakli uchburchak. To'g'ri burchak uzunligi 3 va 4 bo'lgan tomonlar orasida. Gipotenuza 5.",
+          "figure": "right_triangles",
+          "figureCaptionEn": "Left: a 3-4-5 right triangle with hypotenuse 5. Middle: 45-45-90, sides x, x, x√2. Right: 30-60-90, sides x, x√3, 2x.",
+          "figureCaptionUz": "Chapda: 3-4-5 to'g'ri burchakli uchburchak, gipotenuzasi 5. O'rtada: 45-45-90, tomonlari x, x, x√2. O'ngda: 30-60-90, tomonlari x, x√3, 2x.",
           "extras": []
         },
         {
@@ -31053,7 +31429,7 @@
             },
             {
               "type": "say",
-              "text": "Sinus — qarama-qarshi katet bo'lingan gipotenuza. Kosinus — yondosh katet bo'lingan gipotenuza. Tangens — qarama-qarshi bo'lingan yondosh. Uchala si ham kasr. Burchak o'zgarsa, qarama-qarshi va yondosh joy almashadi."
+              "text": "Sinus — qarama-qarshi katetning gipotenuzaga nisbati. Kosinus — yondosh katetning gipotenuzaga nisbati. Tangens — qarama-qarshi katetning yondosh katetga nisbati. Uchalasi ham kasr. Burchak o'zgarsa, qarama-qarshi va yondosh joy almashadi."
             },
             {
               "type": "p",
@@ -31061,7 +31437,7 @@
             },
             {
               "type": "say",
-              "text": "Draw a tiny altitude mark on the opposite side before writing the ratio. The picture locks the definition."
+              "text": "Put a finger on the angle, then name opposite, adjacent and hypotenuse. If the student moves to the other acute angle, opposite and adjacent change places."
             }
           ],
           "teacherUz": [
@@ -31071,7 +31447,7 @@
             },
             {
               "type": "say",
-              "text": "Sinus — qarama-qarshi katet bo'lingan gipotenuza. Kosinus — yondosh katet bo'lingan gipotenuza. Tangens — qarama-qarshi bo'lingan yondosh. Uchala si ham kasr. Burchak o'zgarsa, qarama-qarshi va yondosh joy almashadi."
+              "text": "Sinus — qarama-qarshi katetning gipotenuzaga nisbati. Kosinus — yondosh katetning gipotenuzaga nisbati. Tangens — qarama-qarshi katetning yondosh katetga nisbati. Uchalasi ham kasr. Burchak o'zgarsa, qarama-qarshi va yondosh joy almashadi."
             },
             {
               "type": "p",
@@ -31079,7 +31455,7 @@
             },
             {
               "type": "say",
-              "text": "Nisbat yozishdan oldin qarama-qarshi tomonga kichik balandlik belgisini qo'ying. Rasm ta'rifni mahkamlaydi."
+              "text": "Barmog'ingizni burchakka qo'ying, keyin qarama-qarshi, yondosh va gipotenuzani ayting. Ikkinchi o'tkir burchakka o'tilsa, qarama-qarshi va yondosh katetlar o'rin almashadi."
             }
           ],
           "explainEn": [
@@ -31121,11 +31497,15 @@
             },
             {
               "type": "p",
-              "text": "In a right triangle, sine is opposite/hypotenuse, cosine adjacent/hypotenuse, tangent opposite/adjacent. SOH-CAH-TOA is a memory hook, not a substitute for labeling the sides relative to the angle in play."
+              "text": "If one ratio is given, draw the triangle and find the third side with the Pythagorean theorem. Then every other ratio can be read from the picture. For tan A = 8/15 the sides are 8, 15 and 17."
             },
             {
               "type": "p",
-              "text": "The angle matters: switching which acute angle you stand at swaps opposite and adjacent. Complementary angles swap sine and cosine."
+              "text": "The ratios do not depend on the size of the triangle. sin A = 5/13 is true for 5 and 13, for 10 and 26, and for every similar triangle. So similar triangles have the same sine, cosine and tangent."
+            },
+            {
+              "type": "p",
+              "text": "A quick check: sine and cosine of an acute angle are always between 0 and 1. Tangent can be larger than 1."
             }
           ],
           "explainUz": [
@@ -31151,7 +31531,7 @@
             },
             {
               "type": "p",
-              "text": "3 metr ko'tarilib, gorizontal 4 metr yoyilgan pandus yer bilan shunday burchak yasaydiki, uning tangensi 3/4. O'sha pandusning gipotenuzasi 5, demak burchakning sinusi 3/5. Uchlik ma'lum bo'lsa, kalkulyatordan o'nli kasr kerak emas. cos = 5/13 va burchak o'tkir bo'lsa, yondosh tomon 5 va gipotenuza 13, demak qarama-qarshi tomon 5-12-13 bo'yicha 12 va sin = 12/13. sin² + cos² = 1 ayniyati — kasr kiyimidagi Pifagor teoremasi."
+              "text": "3 metr ko'tarilib, gorizontal 4 metr yoyilgan pandus yer bilan shunday burchak yasaydiki, uning tangensi 3/4. O'sha pandusning gipotenuzasi 5, demak burchakning sinusi 3/5. Uchlik ma'lum bo'lsa, kalkulyatordan o'nli kasr kerak emas. cos = 5/13 va burchak o'tkir bo'lsa, yondosh tomon 5 va gipotenuza 13, demak qarama-qarshi tomon 5-12-13 bo'yicha 12 va sin = 12/13. sin² + cos² = 1 ayniyati — Pifagor teoremasining kasrlar bilan yozilishi."
             },
             {
               "type": "p",
@@ -31167,11 +31547,15 @@
             },
             {
               "type": "p",
-              "text": "To'g'ri burchakli uchburchakda sinus — qarama-qarshi/gipotenuza, kosinus — yondosh/gipotenuza, tangens — qarama-qarshi/yondosh. SOH-CAH-TOA — yodlash ilgagi, ishlatilayotgan burchakka nisbatan tomonlarni belgilashning o'rnini bosmaydi."
+              "text": "Bitta nisbat berilsa, uchburchak chizing va uchinchi tomonni Pifagor teoremasi bilan toping. Shundan keyin qolgan nisbatlarni rasmdan o'qiysiz. tan A = 8/15 uchun tomonlar 8, 15 va 17."
             },
             {
               "type": "p",
-              "text": "Burchak muhim: qaysi o'tmas burchakda turishingizni almashtirish qarama-qarshi va yondoshni almashtiradi. Komplementar burchaklar sinus va kosinusni almashtiradi."
+              "text": "Nisbat uchburchakning o'lchamiga bog'liq emas. sin A = 5/13 tengligi 5 va 13 uchun ham, 10 va 26 uchun ham, har bir o'xshash uchburchak uchun ham to'g'ri. Demak o'xshash uchburchaklarda sinus, kosinus va tangens bir xil."
+            },
+            {
+              "type": "p",
+              "text": "Tez tekshiruv: o'tkir burchakning sinusi va kosinusi doim 0 bilan 1 orasida. Tangens esa 1 dan katta ham bo'la oladi."
             }
           ],
           "examples": [
@@ -31188,7 +31572,7 @@
                 },
                 {
                   "en": "Sine is opposite over hypotenuse.",
-                  "uz": "Sinus — qarama-qarshi bo'lingan gipotenuza."
+                  "uz": "Sinus — qarama-qarshi katetning gipotenuzaga nisbati."
                 },
                 {
                   "en": "So the sine of that angle is the fraction 3/5.",
@@ -31196,6 +31580,28 @@
                 }
               ],
               "answer": "3/5"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "In right triangle ABC the right angle is at C. The hypotenuse AB is 26 and sin A = 5/13. What is the length of BC?",
+              "promptUz": "To'g'ri burchakli ABC uchburchakda to'g'ri burchak C da. Gipotenuza AB = 26 va sin A = 5/13. BC ning uzunligi necha?",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "BC is across from angle A, so it is the opposite side: sin A = BC/AB.",
+                  "uz": "BC tomon A burchak qarshisida, demak sin A = BC/AB."
+                },
+                {
+                  "en": "Put in the values: 5/13 = BC/26.",
+                  "uz": "Qiymatlarni qo'ying: 5/13 = BC/26 bo'ladi."
+                },
+                {
+                  "en": "BC = 26 × 5/13 = 10. The leg is shorter than the hypotenuse, as it should be.",
+                  "uz": "BC = 26 × 5/13 = 10. Katet gipotenuzadan qisqa, shunday bo'lishi kerak."
+                }
+              ],
+              "answer": "10"
             },
             {
               "kind": "sat",
@@ -31231,7 +31637,7 @@
                 },
                 {
                   "en": "Tangent is opposite over adjacent, so tan = 3/4.",
-                  "uz": "Tangens — qarama-qarshi bo'lingan yondosh, demak tan = 3/4."
+                  "uz": "Tangens — qarama-qarshi katetning yondosh katetga nisbati, demak tan = 3/4."
                 },
                 {
                   "en": "A is the sine, using the hypotenuse 5. B is the cosine. D swaps opposite and adjacent.",
@@ -31239,6 +31645,100 @@
                 }
               ],
               "answer": "C. 3/4"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "Two acute angles measure (3x)° and (2x + 40)°, and cos(3x)° = sin(2x + 40)°. What is the value of x?",
+              "promptUz": "Ikki o'tkir burchak (3x)° va (2x + 40)° ga teng hamda cos(3x)° = sin(2x + 40)°. x ning qiymati necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "10",
+                  "uz": "10"
+                },
+                {
+                  "letter": "B",
+                  "en": "28",
+                  "uz": "28"
+                },
+                {
+                  "letter": "C",
+                  "en": "30",
+                  "uz": "30"
+                },
+                {
+                  "letter": "D",
+                  "en": "40",
+                  "uz": "40"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "For acute angles, a sine equals a cosine when the two angles add to 90°.",
+                  "uz": "O'tkir burchaklarda birining sinusi ikkinchisining kosinusiga teng bo'lsa, burchaklar yig'indisi 90°."
+                },
+                {
+                  "en": "3x + 2x + 40 = 90, so 5x = 50 and x = 10.",
+                  "uz": "3x + 2x + 40 = 90, demak 5x = 50 va x = 10."
+                },
+                {
+                  "en": "Check: cos 30° = sin 60°, because 30 + 60 = 90.",
+                  "uz": "Tekshiruv: cos 30° = sin 60°, chunki 30 + 60 = 90."
+                },
+                {
+                  "en": "B sets the sum to 180. C is the angle 3x. D sets the two angles equal.",
+                  "uz": "B yig'indini 180 ga tenglaydi. C — 3x burchakning o'zi. D ikki burchakni bir-biriga tenglaydi."
+                }
+              ],
+              "answer": "A. 10"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "Angle A is acute and tan A = 8/15. What is the value of sin A?",
+              "promptUz": "A — o'tkir burchak va tan A = 8/15. sin A ning qiymati necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "8/17",
+                  "uz": "8/17"
+                },
+                {
+                  "letter": "B",
+                  "en": "15/17",
+                  "uz": "15/17"
+                },
+                {
+                  "letter": "C",
+                  "en": "8/15",
+                  "uz": "8/15"
+                },
+                {
+                  "letter": "D",
+                  "en": "17/8",
+                  "uz": "17/8"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Draw a right triangle with opposite side 8 and adjacent side 15.",
+                  "uz": "Qarama-qarshi kateti 8, yondosh kateti 15 bo'lgan to'g'ri burchakli uchburchak chizing."
+                },
+                {
+                  "en": "The hypotenuse is √(8² + 15²) = √289 = 17.",
+                  "uz": "Gipotenuza: √(8² + 15²) = √289 = 17."
+                },
+                {
+                  "en": "sin A = opposite/hypotenuse = 8/17.",
+                  "uz": "sin A = qarama-qarshi/gipotenuza = 8/17."
+                },
+                {
+                  "en": "B is the cosine. C repeats the tangent. D is upside down, and a sine is never greater than 1.",
+                  "uz": "B — kosinus. C tangensni takrorlaydi. D teskari yozilgan, sinus esa hech qachon 1 dan katta bo'lmaydi."
+                }
+              ],
+              "answer": "A. 8/17"
             }
           ],
           "mistakes": [
@@ -31252,7 +31752,7 @@
             },
             {
               "en": "Writing tan = opposite / hypotenuse. That fraction is sine. Tangent does not use the hypotenuse. It is opposite over adjacent.",
-              "uz": "tan = qarama-qarshi / gipotenuza deb yozish. O'sha kasr — sinus. Tangens gipotenuzani ishlatmaydi. U qarama-qarshi bo'lingan yondosh."
+              "uz": "tan = qarama-qarshi / gipotenuza deb yozish. O'sha kasr — sinus. Tangens gipotenuzani ishlatmaydi. U — qarama-qarshi katetning yondosh katetga nisbati."
             }
           ],
           "practice": [
@@ -31894,7 +32394,7 @@
           "titleEn": "Area",
           "titleUz": "Yuza",
           "goalEn": "Choose the area formula that matches the figure, including a triangle, a circle, and a trapezoid.",
-          "goalUz": "Shaklga mos yuza formulasini tanlash: uchburchak, aylana va trapetsiya, balandlikni qiyshiq tomondan ajratgan holda.",
+          "goalUz": "Shaklga mos yuza formulasini tanlash: uchburchak, doira va trapetsiya, balandlikni qiyshiq tomondan ajratgan holda.",
           "prereqEn": "Students can multiply fractions, including 1/2, and can use π as a symbol rather than a rounded decimal.",
           "prereqUz": "O'quvchilar 1/2 ni ham qo'shib kasrlarni ko'paytira oladi va π ni yaxlitlangan o'nli kasr o'rniga belgi sifatida ishlata oladi.",
           "teacherEn": [
@@ -31904,7 +32404,7 @@
             },
             {
               "type": "say",
-              "text": "Yuza — tekislikdagi joy. Uchburchak — asos marta balandlikning yarmi. Aylana — π marta radius kvadrati. Diametrni radius deb ishlatmang. Balandlik tomonga perpendikulyar, qiyshiq tomonning o'zi emas."
+              "text": "Yuza — tekislikdagi joy. Uchburchak — asos marta balandlikning yarmi. Doira — π marta radius kvadrati. Diametrni radius deb ishlatmang. Balandlik tomonga perpendikulyar, qiyshiq tomonning o'zi emas."
             },
             {
               "type": "p",
@@ -31912,7 +32412,7 @@
             },
             {
               "type": "say",
-              "text": "Write the name of the formula you will use before the numbers. Naming the tool prevents grabbing the wrong one."
+              "text": "Say the name of the formula before using numbers. In example 4 ask first: what is the radius? The number 10 is the side of the square, not the radius."
             }
           ],
           "teacherUz": [
@@ -31922,7 +32422,7 @@
             },
             {
               "type": "say",
-              "text": "Yuza — tekislikdagi joy. Uchburchak — asos marta balandlikning yarmi. Aylana — π marta radius kvadrati. Diametrni radius deb ishlatmang. Balandlik tomonga perpendikulyar, qiyshiq tomonning o'zi emas."
+              "text": "Yuza — tekislikdagi joy. Uchburchak — asos marta balandlikning yarmi. Doira — π marta radius kvadrati. Diametrni radius deb ishlatmang. Balandlik tomonga perpendikulyar, qiyshiq tomonning o'zi emas."
             },
             {
               "type": "p",
@@ -31930,7 +32430,7 @@
             },
             {
               "type": "say",
-              "text": "Sonlardan oldin ishlatadigan formula nomini yozing. Asbobni nomlash noto'g'risini olishni to'sadi."
+              "text": "Sonlarni qo'yishdan oldin formulaning nomini ayting. 4-misolda avval so'rang: radius necha? 10 — kvadratning tomoni, radius emas."
             }
           ],
           "explainEn": [
@@ -31956,11 +32456,15 @@
             },
             {
               "type": "p",
-              "text": "Area formulas live on the reference sheet, but the diagram decides which length is the base and which is the height. Height is perpendicular to the base you chose — not just 'the tall side.'"
+              "text": "Any side of a triangle can be the base, but then the height must be the one drawn to that side. In the figure h is drawn as a dashed line, because it is often not a side of the shape at all."
             },
             {
               "type": "p",
-              "text": "Composite shapes split into rectangles, triangles, and circles you already know. Draw the split lines; do not invent a new formula for an L-shape."
+              "text": "For an unusual shape there are two ways: split it into simple parts and add, or take a larger simple shape and subtract. Do it both ways once, as in example 2, and see that the answers agree."
+            },
+            {
+              "type": "p",
+              "text": "If all lengths are multiplied by k, the area is multiplied by k². If only the length of a rectangle is doubled, the area only doubles."
             }
           ],
           "explainUz": [
@@ -31970,15 +32474,15 @@
             },
             {
               "type": "p",
-              "text": "Trapetsiyaning bir juft tomoni parallel, ikki asos. Yuzi — asoslar o'rtachasi marta balandlik: ((b1 + b2)/2) × h. Asoslar 4 va 10, balandlik 3: (14/2) × 3 = 21. Radiusi r bo'lgan aylananing yuzi πr² va uzunligi 2πr. Radius 3 yuza 9π beradi. Diametr berilsa, kvadratga olishdan oldin yarmiga bo'ling. Diametr 10 degani radius 5 va yuza 25π, 100π emas."
+              "text": "Trapetsiyaning bir juft tomoni parallel, ikki asos. Yuzi — asoslar o'rtachasi marta balandlik: ((b1 + b2)/2) × h. Asoslar 4 va 10, balandlik 3: (14/2) × 3 = 21. Radiusi r bo'lgan doiraning yuzi πr², aylana uzunligi 2πr. Radius 3 yuza 9π beradi. Diametr berilsa, kvadratga olishdan oldin yarmiga bo'ling. Diametr 10 degani radius 5 va yuza 25π, 100π emas."
             },
             {
               "type": "formula",
-              "text": "uchburchak (1/2)bh,   aylana πr²,   trapetsiya ((b1 + b2)/2)h"
+              "text": "uchburchak (1/2)bh,   doira πr²,   trapetsiya ((b1 + b2)/2)h"
             },
             {
               "type": "p",
-              "text": "Bu formulalar varaqada. Savol — qaysi uzunlik balandlik. Balandlik asosga perpendikulyar. Qiyshiq tomon balandlik emas, rasm perpendikulyar desa. SAT yuzani yoki katta shakldan kichigi ayirilgan bo'yalgan joyni so'raydi. Ikkala yuzani hisoblang va ayiring. π bor bo'lsa, javobda qoldiring."
+              "text": "Bu formulalar varaqada. Savol — qaysi uzunlik balandlik. Balandlik asosga perpendikulyar. Rasmda perpendikulyar deb ko'rsatilmagan bo'lsa, qiyshiq tomon balandlik emas. SAT yuzani yoki bo'yalgan qismning yuzini so'raydi: katta shakl yuzidan kichigini ayirasiz. Ikkala yuzani hisoblang va ayiring. π bor bo'lsa, javobda qoldiring."
             },
             {
               "type": "p",
@@ -31986,11 +32490,15 @@
             },
             {
               "type": "p",
-              "text": "Yuza formulalari varaqada, lekin diagramma qaysi uzunlik asos va qaysi balandlik ekanini hal qiladi. Balandlik tanlagan asosga perpendikulyar — shunchaki 'uzun tomon' emas."
+              "text": "Uchburchakning istalgan tomoni asos bo'la oladi, lekin balandlik aynan shu tomonga tushirilgan bo'lishi kerak. Rasmda h punktir bilan chizilgan, chunki u ko'pincha shaklning tomoni emas."
             },
             {
               "type": "p",
-              "text": "Murakkab shakllar allaqachon bilgan to'rtburchak, uchburchak va aylanalarga bo'linadi. Bo'lish chiziqlarini chizing; L-shakl uchun yangi formula o'ylab topmang."
+              "text": "Murakkab shakl uchun ikki yo'l bor: oddiy bo'laklarga ajratib qo'shish yoki kattaroq oddiy shakldan ayirish. 2-misoldagi kabi bir marta ikkala yo'lda ham hisoblab, javoblar bir xil chiqishini ko'ring."
+            },
+            {
+              "type": "p",
+              "text": "Hamma uzunliklar k ga ko'paytirilsa, yuza k² ga ko'paytiriladi. To'g'ri to'rtburchakning faqat uzunligi ikki baravar oshirilsa, yuzasi ham faqat ikki baravar oshadi."
             }
           ],
           "examples": [
@@ -32015,6 +32523,28 @@
                 }
               ],
               "answer": "30"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "A rectangle is 10 by 6. A 4 by 2 rectangle is cut from one corner. What is the area of the shape that is left?",
+              "promptUz": "To'g'ri to'rtburchakning tomonlari 10 va 6. Bir burchagidan 4 ga 2 to'g'ri to'rtburchak qirqib olingan. Qolgan shaklning yuzi necha?",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "Take the big rectangle and subtract the missing piece: 10 × 6 = 60 and 4 × 2 = 8.",
+                  "uz": "Katta to'rtburchakdan qirqilgan bo'lakni ayiring: 10 × 6 = 60 va 4 × 2 = 8."
+                },
+                {
+                  "en": "60 − 8 = 52 square units are left.",
+                  "uz": "60 − 8 = 52 kvadrat birlik qoladi."
+                },
+                {
+                  "en": "Another way: cut the shape into 10 × 4 = 40 and 6 × 2 = 12. The sum is again 52.",
+                  "uz": "Boshqa usul: shaklni ikki bo'lakka ajrating: 10 × 4 = 40 va 6 × 2 = 12. Yig'indi yana 52."
+                }
+              ],
+              "answer": "52"
             },
             {
               "kind": "sat",
@@ -32058,6 +32588,100 @@
                 }
               ],
               "answer": "A. 24"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "A circle is inscribed in a square with sides of length 10. What is the area of the region inside the square but outside the circle?",
+              "promptUz": "Tomoni 10 bo'lgan kvadratga aylana ichki chizilgan. Kvadratning doiradan tashqaridagi qismining yuzi necha?",
+              "gloss": "inscribed — ichki chizilgan",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "25π",
+                  "uz": "25π"
+                },
+                {
+                  "letter": "B",
+                  "en": "100 − 10π",
+                  "uz": "100 − 10π"
+                },
+                {
+                  "letter": "C",
+                  "en": "100 − 25π",
+                  "uz": "100 − 25π"
+                },
+                {
+                  "letter": "D",
+                  "en": "100 − 100π",
+                  "uz": "100 − 100π"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "The circle touches all four sides, so its diameter is 10 and its radius is 5.",
+                  "uz": "Aylana to'rtala tomonga tegadi, demak diametri 10, radiusi 5."
+                },
+                {
+                  "en": "The square has area 10² = 100 and the circle has area π × 5² = 25π.",
+                  "uz": "Kvadratning yuzi 10² = 100, doiraning yuzi π × 5² = 25π."
+                },
+                {
+                  "en": "Subtract: 100 − 25π, about 21.5. The answer must be positive and less than 100.",
+                  "uz": "Ayiring: 100 − 25π, taxminan 21.5. Javob musbat va 100 dan kichik bo'lishi kerak."
+                },
+                {
+                  "en": "A is the circle itself. B uses the circumference. D uses the diameter as the radius and is negative.",
+                  "uz": "A — doiraning o'zi. B aylana uzunligini ayiradi. D diametrni radius deb oladi va manfiy chiqadi."
+                }
+              ],
+              "answer": "C. 100 − 25π"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "The length of a rectangle is 3 more than its width. The area of the rectangle is 40. What is its perimeter?",
+              "promptUz": "To'g'ri to'rtburchakning uzunligi enidan 3 ga ortiq. Yuzi 40. Perimetri necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "13",
+                  "uz": "13"
+                },
+                {
+                  "letter": "B",
+                  "en": "16",
+                  "uz": "16"
+                },
+                {
+                  "letter": "C",
+                  "en": "26",
+                  "uz": "26"
+                },
+                {
+                  "letter": "D",
+                  "en": "40",
+                  "uz": "40"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Let the width be w. Then the length is w + 3 and w(w + 3) = 40.",
+                  "uz": "Eni w bo'lsin. Unda uzunligi w + 3 va w(w + 3) = 40."
+                },
+                {
+                  "en": "w² + 3w − 40 = 0, so (w + 8)(w − 5) = 0. A length is positive, so w = 5.",
+                  "uz": "w² + 3w − 40 = 0, demak (w + 8)(w − 5) = 0. Uzunlik musbat, shuning uchun w = 5."
+                },
+                {
+                  "en": "The sides are 5 and 8. The perimeter is 2 × (5 + 8) = 26.",
+                  "uz": "Tomonlar 5 va 8. Perimetr 2 × (5 + 8) = 26."
+                },
+                {
+                  "en": "A adds only two sides. B counts only the two long sides. D is the area.",
+                  "uz": "A faqat ikki tomonni qo'shadi. B faqat ikki uzun tomonni oladi. D — yuza."
+                }
+              ],
+              "answer": "C. 26"
             }
           ],
           "mistakes": [
@@ -32703,9 +33327,9 @@
               "promptUz": "To'g'ri to'rtburchakning yuzi 54, bo'yi 9. Uning perimetri necha?"
             }
           ],
-          "figure": "",
-          "figureCaptionEn": "",
-          "figureCaptionUz": "",
+          "figure": "area_heights",
+          "figureCaptionEn": "The dashed segment h is the height. It meets the base at a right angle, and it is shorter than the slanted side.",
+          "figureCaptionUz": "Punktir chiziq h — balandlik. U asosga to'g'ri burchak ostida tushadi va qiyshiq tomondan qisqa.",
           "extras": []
         },
         {
@@ -32715,7 +33339,7 @@
           "goalEn": "Use the volume formulas for a box, a cylinder, a cone, and a sphere, and compare a cone with a cylinder of the same base and height.",
           "goalUz": "Quti, silindr, konus va shar hajmi formulalaridan foydalanish va konusni xuddi shu asos va balandlikdagi silindr bilan solishtirish.",
           "prereqEn": "Students can find the area of a circle and can multiply by a height, including the factor 1/3.",
-          "prereqUz": "O'quvchilar aylana yuzini topa oladi va balandlikka, 1/3 ko'paytuvchini ham qo'shib, ko'paytira oladi.",
+          "prereqUz": "O'quvchilar doira yuzini topa oladi va balandlikka, 1/3 ko'paytuvchini ham qo'shib, ko'paytira oladi.",
           "teacherEn": [
             {
               "type": "p",
@@ -32731,13 +33355,13 @@
             },
             {
               "type": "say",
-              "text": "Circle whether the solid is prism-like or pyramid-like before you reach for 1/3. That binary choice is most of the item."
+              "text": "Ask two questions before the formula: does it have a point, and is this number a radius or a diameter? Units must match too: change meters to centimeters before you cube."
             }
           ],
           "teacherUz": [
             {
               "type": "p",
-              "text": "Formuladan oldin 3 ga 4 ga 5 qutini so'z bilan quring: nechta birlik kub. So'ng ayting: silindr — aylanalar to'plami, demak hajm aylana yuzi marta balandlik."
+              "text": "Formuladan oldin 3 ga 4 ga 5 qutini so'z bilan quring: nechta birlik kub. So'ng ayting: silindr — ustma-ust qo'yilgan doiralar, demak hajm doira yuzi marta balandlik."
             },
             {
               "type": "say",
@@ -32749,7 +33373,7 @@
             },
             {
               "type": "say",
-              "text": "1/3 ga qo'l uzatishdan oldin jism prisma tipimi yoki piramida tipimi aylana qiling. Shu ikkilik tanlov — savolning ko'p qismi."
+              "text": "Formuladan oldin ikki savol bering: jismning uchi bormi va bu son radiusmi yoki diametrmi? Birliklar ham bir xil bo'lsin: kubga ko'tarishdan oldin metrni santimetrga aylantiring."
             }
           ],
           "explainEn": [
@@ -32775,11 +33399,15 @@
             },
             {
               "type": "p",
-              "text": "Volume formulas also sit on the sheet. Prisms and cylinders are base area times height; pyramids and cones take one-third of that. Spheres use (4/3)πr³ — radius, not diameter, unless you convert."
+              "text": "First decide which kind of solid it is. Same shape from bottom to top, such as a box, prism or cylinder: base area times height. A solid with a point, such as a cone or pyramid: one third of that."
             },
             {
               "type": "p",
-              "text": "Units of volume are cubed. A stem that mixes cm and m needs a conversion before you cube a length."
+              "text": "In 'by what number is the volume multiplied' questions no lengths are needed. The radius of a cylinder or cone counts twice, because it is squared. The height counts once. In a sphere the radius counts three times."
+            },
+            {
+              "type": "p",
+              "text": "When something is melted, poured or filled, the volume stays the same. Write 'first volume = second volume' and solve for the missing length. π usually cancels."
             }
           ],
           "explainUz": [
@@ -32789,7 +33417,7 @@
             },
             {
               "type": "p",
-              "text": "Silindr — teng aylanlar to'plami. Hajmi asos yuzi marta balandlik, πr²h. Radius 2 va balandlik 5 hajm 20π beradi. Xuddi shu radius va balandlikdagi konusning hajmi uning uchdan biri, (1/3)πr²h. Radius 3 va balandlik 10 silindrni 90π, konusni 30π qiladi. Shar — (4/3)πr³. Radius 3 hajm (4/3)π × 27 = 36π beradi. Piramida — xuddi shu asos yuzi va balandlikdagi qutining uchdan biri."
+              "text": "Silindr — ustma-ust qo'yilgan teng doiralar. Hajmi asos yuzi marta balandlik, πr²h. Radius 2 va balandlik 5 hajm 20π beradi. Xuddi shu radius va balandlikdagi konusning hajmi uning uchdan biri, (1/3)πr²h. Radius 3 va balandlik 10 silindrni 90π, konusni 30π qiladi. Shar — (4/3)πr³. Radius 3 hajm (4/3)π × 27 = 36π beradi. Piramida — xuddi shu asos yuzi va balandlikdagi qutining uchdan biri."
             },
             {
               "type": "formula",
@@ -32797,19 +33425,23 @@
             },
             {
               "type": "p",
-              "text": "Bular varaqada. Imtihon — jism uchiga kelganda konusning 1/3 ini olishingiz va balandlikka ko'paytirishdan oldin radiusni kvadratga olishingiz. Yarim shar — sharning yarmi, demak (4/3)πr³ ning yarmi, ya'ni (2/3)πr³. 'Hemisphere' chiqsa, o'qing."
+              "text": "Bular varaqada. Imtihon ikki narsani tekshiradi: uchli jismda 1/3 ni olishingiz va balandlikka ko'paytirishdan oldin radiusni kvadratga olishingiz. Yarim shar — sharning yarmi, demak (4/3)πr³ ning yarmi, ya'ni (2/3)πr³. 'Hemisphere' chiqsa, o'qing."
             },
             {
               "type": "p",
-              "text": "Tuzoqlar — 1/3 ni unutish, diametrni ishlatish va π ning aniq karralisi bor ekan, sonli yaqinlashish berish. 30π — javob. 94.2 — aylanma yo'l. Jism uchiga kelsa, ko'paytirishdan oldin uchdan birni qidiring."
+              "text": "Tuzoqlar — 1/3 ni unutish, diametrni ishlatish va π ning aniq karralisi bor ekan, sonli yaqinlashish berish. 30π — javob. 94.2 — aylanma yo'l. Jismning uchi bo'lsa, avval 1/3 ni yozib qo'ying."
             },
             {
               "type": "p",
-              "text": "Hajm formulalari ham varaqada. Prisma va silindr — asos yuzasi × balandlik; piramida va konus — shuning uchdan biri. Sfera — (4/3)πr³; diametr emas, radius (aylantirmasangiz)."
+              "text": "Avval jism qaysi turdan ekanini aniqlang. Pastdan tepagacha bir xil bo'lsa (quti, prizma, silindr): asos yuzi marta balandlik. Uchi bo'lsa (konus, piramida): shuning uchdan biri."
             },
             {
               "type": "p",
-              "text": "Hajm birliklari kubda. sm va m aralashgan savolda uzunlikni kubga olishdan oldin aylantirish kerak."
+              "text": "'Hajm qaysi songa ko'paytiriladi' degan savolda uzunliklar kerak emas. Silindr va konusda radius ikki marta hisobga olinadi, chunki u kvadratda. Balandlik bir marta. Sharda esa radius uch marta."
+            },
+            {
+              "type": "p",
+              "text": "Biror narsa eritilsa, quyilsa yoki to'ldirilsa, hajm o'zgarmaydi. 'Birinchi hajm = ikkinchi hajm' deb yozing va noma'lum uzunlikni toping. π ko'pincha qisqarib ketadi."
             }
           ],
           "examples": [
@@ -32834,6 +33466,28 @@
                 }
               ],
               "answer": "60"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "A cylinder has a diameter of 6 and a height of 7. What is its volume?",
+              "promptUz": "Silindrning diametri 6 va balandligi 7. Hajmi necha?",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "The formula needs the radius. Halve the diameter first: r = 6/2 = 3.",
+                  "uz": "Formulaga radius kerak. Avval diametrni ikkiga bo'ling: r = 6/2 = 3."
+                },
+                {
+                  "en": "The base area is π × 3² = 9π.",
+                  "uz": "Asosining yuzi: π × 3² = 9π bo'ladi."
+                },
+                {
+                  "en": "Multiply by the height: 9π × 7 = 63π. With 6 in place of the radius you would get 252π, four times too much.",
+                  "uz": "Balandlikka ko'paytiring: 9π × 7 = 63π. Radius o'rniga 6 qo'yilsa, 252π chiqadi, bu to'rt baravar ko'p."
+                }
+              ],
+              "answer": "63π"
             },
             {
               "kind": "sat",
@@ -32877,6 +33531,100 @@
                 }
               ],
               "answer": "A. 30π"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "The radius of a cone is multiplied by 3 and its height is divided by 2. By what number is the volume of the cone multiplied?",
+              "promptUz": "Konusning radiusi 3 baravar oshirildi, balandligi esa 2 baravar kamaytirildi. Konusning hajmi qaysi songa ko'paytiriladi?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "3/2",
+                  "uz": "3/2"
+                },
+                {
+                  "letter": "B",
+                  "en": "9/2",
+                  "uz": "9/2"
+                },
+                {
+                  "letter": "C",
+                  "en": "9",
+                  "uz": "9"
+                },
+                {
+                  "letter": "D",
+                  "en": "27/2",
+                  "uz": "27/2"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "In (1/3)πr²h the radius is squared, so multiplying r by 3 multiplies the volume by 3² = 9.",
+                  "uz": "(1/3)πr²h da radius kvadratda, shuning uchun r 3 ga ko'paytirilsa, hajm 3² = 9 ga ko'paytiriladi."
+                },
+                {
+                  "en": "The height is not squared, so half the height gives half the volume.",
+                  "uz": "Balandlik kvadratda emas, demak balandlik yarmi bo'lsa, hajm ham yarmi bo'ladi."
+                },
+                {
+                  "en": "Together: 9 × 1/2 = 9/2. The numbers 1/3 and π do not change.",
+                  "uz": "Birgalikda: 9 × 1/2 = 9/2. 1/3 va π o'zgarmaydi."
+                },
+                {
+                  "en": "A does not square the 3. C forgets the height. D cubes the 3.",
+                  "uz": "A 3 ni kvadratga ko'tarmaydi. C balandlikni unutadi. D 3 ni kubga ko'taradi."
+                }
+              ],
+              "answer": "B. 9/2"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "A solid metal ball of radius 3 is melted and made into a cylinder of radius 2. What is the height of the cylinder?",
+              "promptUz": "Radiusi 3 bo'lgan metall shar eritilib, radiusi 2 bo'lgan silindr quyildi. Silindrning balandligi necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "27/4",
+                  "uz": "27/4"
+                },
+                {
+                  "letter": "B",
+                  "en": "9",
+                  "uz": "9"
+                },
+                {
+                  "letter": "C",
+                  "en": "18",
+                  "uz": "18"
+                },
+                {
+                  "letter": "D",
+                  "en": "36",
+                  "uz": "36"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "The amount of metal does not change, so the two volumes are equal.",
+                  "uz": "Metall miqdori o'zgarmaydi, demak ikki jismning hajmi teng."
+                },
+                {
+                  "en": "The ball has volume (4/3)π × 3³ = 36π. The cylinder has volume π × 2² × h = 4πh.",
+                  "uz": "Sharning hajmi (4/3)π × 3³ = 36π. Silindrning hajmi π × 2² × h = 4πh."
+                },
+                {
+                  "en": "4πh = 36π, so the height is h = 9.",
+                  "uz": "4πh = 36π, demak balandlik h = 9."
+                },
+                {
+                  "en": "A forgets the 4/3. C divides by 2 instead of 2². D forgets to divide by the base area.",
+                  "uz": "A 4/3 ni unutadi. C 2² o'rniga 2 ga bo'ladi. D asos yuziga bo'lishni unutadi."
+                }
+              ],
+              "answer": "B. 9"
             }
           ],
           "mistakes": [
@@ -33522,9 +34270,9 @@
               "promptUz": "Silindrning radiusi 4 marta, balandligi 3 marta oshirildi. Hajmi necha marta oshadi?"
             }
           ],
-          "figure": "",
-          "figureCaptionEn": "",
-          "figureCaptionUz": "",
+          "figure": "solids",
+          "figureCaptionEn": "A cylinder and a cone with the same radius and height: the cone fills one third of the cylinder. A sphere needs only the radius.",
+          "figureCaptionUz": "Radiusi va balandligi bir xil silindr va konus: konus silindrning uchdan bir qismini egallaydi. Shar uchun faqat radius kerak.",
           "extras": []
         },
         {
@@ -33542,7 +34290,7 @@
             },
             {
               "type": "say",
-              "text": "Markaziy burchak — butunning kasri, burchak bo'lingan 360. Yoy — o'sha kasr marta aylana uzunligi. Sektor — o'sha kasr marta yuza. Tenglamada markaz (h, k), radius esa kvadrat ildiz."
+              "text": "Markaziy burchak aylananing qaysi qismi ekanini bilish uchun uni 360 ga bo'ling. Yoy — o'sha kasr marta aylana uzunligi. Sektor — o'sha kasr marta yuza. Tenglamada markaz (h, k), radius esa kvadrat ildiz."
             },
             {
               "type": "p",
@@ -33550,17 +34298,17 @@
             },
             {
               "type": "say",
-              "text": "Convert the angle to a fraction of the circle before multiplying. Students who multiply by the angle in degrees invent nonsense units."
+              "text": "Ask what fraction of the circle it is before any formula. In example 4 let the class add 16 and 25 on both sides aloud."
             }
           ],
           "teacherUz": [
             {
               "type": "p",
-              "text": "Rasmdagi aylanani chizing: markaz O, ikki radius, 72° lik bo'lak. Formuladan oldin 72° aylananing qanday kasri ekanini so'rang. 72/360 = 1/5. So'ng yoy aylana uzunligining beshdan biri va sektor yuza ning beshdan biri."
+              "text": "Rasmdagi aylanani chizing: markaz O, ikki radius, 72° lik bo'lak. Formuladan oldin 72° aylananing qanday kasri ekanini so'rang. 72/360 = 1/5. So'ng yoy aylana uzunligining beshdan biri va sektor doira yuzining beshdan biri."
             },
             {
               "type": "say",
-              "text": "Markaziy burchak — butunning kasri, burchak bo'lingan 360. Yoy — o'sha kasr marta aylana uzunligi. Sektor — o'sha kasr marta yuza. Tenglamada markaz (h, k), radius esa kvadrat ildiz."
+              "text": "Markaziy burchak aylananing qaysi qismi ekanini bilish uchun uni 360 ga bo'ling. Yoy — o'sha kasr marta aylana uzunligi. Sektor — o'sha kasr marta yuza. Tenglamada markaz (h, k), radius esa kvadrat ildiz."
             },
             {
               "type": "p",
@@ -33568,7 +34316,7 @@
             },
             {
               "type": "say",
-              "text": "Ko'paytirishdan oldin burchakni aylana kasriga aylantiring. Gradusdagi burchakka to'g'ridan-to'g'ri ko'paytirgan o'quvchi bema'ni birlik yasaydi."
+              "text": "Formuladan oldin bu aylananing qaysi qismi ekanini so'rang. 4-misolda sinf ikki tomonga 16 va 25 qo'shilishini ovoz chiqarib aytsin."
             }
           ],
           "explainEn": [
@@ -33594,15 +34342,19 @@
             },
             {
               "type": "p",
-              "text": "Circle equations (x − h)² + (y − k)² = r² center at (h, k) with radius r. Arc length and sector area are fractions of the full circle given by the central angle over 360° (or 2π radians)."
+              "text": "An arc, a sector and a central angle are the same fraction of the circle. Write this once and use it for every question of this kind."
             },
             {
               "type": "formula",
-              "text": "arc = (θ/360)·2πr ·  sector = (θ/360)·πr²"
+              "text": "angle/360° = arc/(2πr) = sector/(πr²)"
             },
             {
               "type": "p",
-              "text": "When the stem gives a diameter, halve it before any area or arc formula. Using the diameter as if it were r doubles lengths and quadruples areas."
+              "text": "In radians the full turn is 2π, and the arc is simply r × θ. For radius 9 and angle 2π/3 it is 6π."
+            },
+            {
+              "type": "p",
+              "text": "If the circle equation is written without brackets, complete the square for x and for y. Whatever you add on the left, add on the right too. Only then read the center and take the root for the radius."
             }
           ],
           "explainUz": [
@@ -33628,15 +34380,19 @@
             },
             {
               "type": "p",
-              "text": "Aylana tenglamasi (x − h)² + (y − k)² = r² markaz (h, k), radius r. Yoy uzunligi va sektor yuzasi to'liq aylananing markaziy burchak / 360° (yoki 2π radian) kasridir."
+              "text": "Yoy, sektor va markaziy burchak — aylananing bir xil qismi. Shuni bir marta yozing va bunday savollarning hammasida ishlating."
             },
             {
               "type": "formula",
-              "text": "yoy = (θ/360)·2πr ·  sektor = (θ/360)·πr²"
+              "text": "burchak/360° = yoy/(2πr) = sektor/(πr²)"
             },
             {
               "type": "p",
-              "text": "Savol diametr bersa, yuza yoki yoy formulasidan oldin uni ikkiga bo'ling. Diametrni r o'rniga ishlatish uzunlikni ikki, yuzani to'rt baravar qiladi."
+              "text": "Radianda to'liq aylanish 2π, yoy uzunligi esa r × θ. Radius 9 va burchak 2π/3 bo'lsa, yoy 6π."
+            },
+            {
+              "type": "p",
+              "text": "Aylana tenglamasi qavssiz berilsa, x uchun ham, y uchun ham to'la kvadrat ajrating. Chap tomonga nima qo'shsangiz, o'ng tomonga ham shuni qo'shing. Shundan keyingina markazni o'qing va radius uchun ildiz oling."
             }
           ],
           "examples": [
@@ -33661,6 +34417,28 @@
                 }
               ],
               "answer": "2π"
+            },
+            {
+              "kind": "foundation",
+              "promptEn": "A circle has center (3, −2) and passes through the point (6, 2). What is the equation of the circle?",
+              "promptUz": "Aylananing markazi (3, −2) va u (6, 2) nuqtadan o'tadi. Aylananing tenglamasini yozing.",
+              "gloss": "",
+              "choices": [],
+              "steps": [
+                {
+                  "en": "The radius squared is the squared distance from the center to the point: (6 − 3)² + (2 + 2)² = 9 + 16 = 25.",
+                  "uz": "Radius kvadrati — markazdan nuqtagacha masofaning kvadrati: (6 − 3)² + (2 + 2)² = 9 + 16 = 25."
+                },
+                {
+                  "en": "The center has x = 3 and y = −2, so the brackets are (x − 3) and (y + 2).",
+                  "uz": "Markazda x = 3, y = −2, demak qavslar (x − 3) va (y + 2)."
+                },
+                {
+                  "en": "The equation is (x − 3)² + (y + 2)² = 25. The right side is r² = 25, not r = 5.",
+                  "uz": "Tenglama: (x − 3)² + (y + 2)² = 25. O'ng tomonda r = 5 emas, r² = 25 turadi."
+                }
+              ],
+              "answer": "(x − 3)² + (y + 2)² = 25"
             },
             {
               "kind": "sat",
@@ -33704,6 +34482,100 @@
                 }
               ],
               "answer": "A. 9π"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "What is the radius of the circle x² + y² + 8x − 10y + 5 = 0?",
+              "promptUz": "x² + y² + 8x − 10y + 5 = 0 aylanasining radiusi necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "√5",
+                  "uz": "√5"
+                },
+                {
+                  "letter": "B",
+                  "en": "6",
+                  "uz": "6"
+                },
+                {
+                  "letter": "C",
+                  "en": "√46",
+                  "uz": "√46"
+                },
+                {
+                  "letter": "D",
+                  "en": "36",
+                  "uz": "36"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "Group the terms and move 5 to the right: (x² + 8x) + (y² − 10y) = −5.",
+                  "uz": "Hadlarni guruhlang va 5 ni o'ngga o'tkazing: (x² + 8x) + (y² − 10y) = −5."
+                },
+                {
+                  "en": "Complete both squares. Half of 8 is 4 and half of −10 is −5, so add 16 and 25 to both sides.",
+                  "uz": "Ikkala to'la kvadratni ajrating. 8 ning yarmi 4, −10 ning yarmi −5, demak ikki tomonga 16 va 25 ni qo'shing."
+                },
+                {
+                  "en": "(x + 4)² + (y − 5)² = −5 + 16 + 25 = 36, so r = √36 = 6.",
+                  "uz": "(x + 4)² + (y − 5)² = −5 + 16 + 25 = 36, demak r = √36 = 6."
+                },
+                {
+                  "en": "A takes the root of the 5 in the equation. C adds 5 instead of subtracting it. D is r², not r.",
+                  "uz": "A tenglamadagi 5 ning ildizini oladi. C 5 ni ayirish o'rniga qo'shadi. D — r emas, r²."
+                }
+              ],
+              "answer": "B. 6"
+            },
+            {
+              "kind": "sat",
+              "promptEn": "In a circle of radius 9, a central angle measures 2π/3 radians. What is the length of its arc?",
+              "promptUz": "Radiusi 9 bo'lgan aylanada markaziy burchak 2π/3 radian. Shu burchakka tegishli yoyning uzunligi necha?",
+              "gloss": "",
+              "choices": [
+                {
+                  "letter": "A",
+                  "en": "3π",
+                  "uz": "3π"
+                },
+                {
+                  "letter": "B",
+                  "en": "6π",
+                  "uz": "6π"
+                },
+                {
+                  "letter": "C",
+                  "en": "18π",
+                  "uz": "18π"
+                },
+                {
+                  "letter": "D",
+                  "en": "27π",
+                  "uz": "27π"
+                }
+              ],
+              "steps": [
+                {
+                  "en": "In radians the arc is simply radius times angle: 9 × 2π/3 = 6π.",
+                  "uz": "Radianda yoy uzunligi radius va burchak ko'paytmasiga teng: 9 × 2π/3 = 6π."
+                },
+                {
+                  "en": "Another way: 2π/3 radians is 120°, which is 120/360 = 1/3 of the circle.",
+                  "uz": "Boshqa usul: 2π/3 radian — 120°, bu aylananing 120/360 = 1/3 qismi."
+                },
+                {
+                  "en": "The circumference is 2π × 9 = 18π, and one third of it is 6π.",
+                  "uz": "Aylana uzunligi 2π × 9 = 18π, uning uchdan biri 6π."
+                },
+                {
+                  "en": "A uses π × 9 as the circumference. C is the whole circumference. D is the area of the sector.",
+                  "uz": "A aylana uzunligini π × 9 deb oladi. C — butun aylana uzunligi. D — sektor yuzi."
+                }
+              ],
+              "answer": "B. 6π"
             }
           ],
           "mistakes": [

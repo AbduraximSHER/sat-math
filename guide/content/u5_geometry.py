@@ -1,6 +1,6 @@
 """Geometry and trigonometry lessons 5.1–5.7."""
 
-from guide.model import Example, Lesson, Mistake, Practice, eq, value
+from guide.model import Example, Lesson, Mistake, Practice, eq, solve, value
 
 L51 = Lesson(
     code="5.1",
@@ -18,7 +18,7 @@ L51 = Lesson(
     teacher_uz=(
         "Bitta to'g'ri chiziq va undan chiqqan nur chizing. Bitta burchakni 40° deb belgilang va qo'shnisini so'rang. Kimdir 140 demaguncha 'qo'shni' so'zini atamang. So'ng ikki parallel va bitta kesuvchi chizing.",
         "SAY: To'g'ri chiziqdagi qo'shni burchaklar 180 ga to'ldiradi. Vertikal burchaklar teng. Parallel chiziqlarda mos burchaklar teng, ichki bir tomonlama burchaklar 180 ga to'ldiradi.",
-        "SAT misoli — mos burchaklar juftida yashiringan tenglama. Yechishdan oldin 'corresponding' ni 'ikkinchi parallelning o'sha ishi' deb tarjima qiling.",
+        "SAT misoli — mos burchaklar juftida yashiringan tenglama. Yechishdan oldin 'corresponding' ni 'mos burchaklar — ikkinchi parallel chiziqda xuddi shu joyda turgan burchaklar' deb tushuntiring.",
     ),
     explain_en=(
         "Angles on a straight line add to 180°. If one is 40°, the adjacent one is 140°. Angles that form a right angle add to 90°. If one is 28°, the complement is 62°. Vertical angles, the opposite angles made by two crossing lines, are equal. If one is 130°, the vertical angle is 130°, and the neighbors are 50°.",
@@ -29,11 +29,15 @@ L51 = Lesson(
     ),
     explain_uz=(
         "To'g'ri chiziqdagi burchaklar yig'indisi 180°. Bittasi 40° bo'lsa, qo'shnisi 140°. To'g'ri burchak hosil qilgan burchaklar yig'indisi 90°. Bittasi 28° bo'lsa, to'ldiruvchisi 62°. Vertikal burchaklar, ikki kesishgan chiziq yasagan qarama-qarshi burchaklar, teng. Bittasi 130° bo'lsa, vertikal burchak 130°, qo'shnilari 50°.",
-        "Kesuvchi ikki parallel chiziqni kessa, mos burchaklar teng. Ular har bir kesishmada bir xil joyda turadi, masalan ikkalasi ham parallelning ustida va kesuvchining o'ngida. Ichki almashinuvchi burchaklar, parallellarning ichida va kesuvchining qarama-qarshi tomonida, ham teng. Ichki bir tomonlama burchaklar, ichida va bir tomonda, 180° ga to'ldiradi.",
+        "Kesuvchi ikki parallel chiziqni kesib o'tsa, mos burchaklar teng. Ular har bir kesishmada bir xil joyda turadi, masalan ikkalasi ham parallelning ustida va kesuvchining o'ngida. Ichki almashinuvchi burchaklar, parallellarning ichida va kesuvchining qarama-qarshi tomonida, ham teng. Ichki bir tomonlama burchaklar, ichida va bir tomonda, 180° ga to'ldiradi.",
         "F: to'g'ri chiziq 180°, to'g'ri burchak 90°, parallel chiziqlar burchakni nusxalaydi",
         "SAT burchaklarni ko'pincha ifoda qilib beradi. Mos juft 3x va 2x + 20 bo'lsa, 3x = 2x + 20, demak x = 20 va burchak 60°. Siz rasmni ko'z bilan taxmin qilmayapsiz. Parallel chiziqlar va'da qilgan tenglikni yozasiz, so'ng 2.2-darsdagi tenglamani yechasiz.",
-        "Shakl har doim masshtabda chizilmaydi. Tenglama bor ekan, ko'z bilan o'lchamang. Tuzoqlar — burchaklar to'g'ri chiziqda turganda 90 dan ayirish va ichki bir tomonlama burchaklarni to'ldiruvchi o'rniga teng deb olish.",
+        "Shakl har doim masshtabda chizilmaydi. Tenglama bor ekan, ko'z bilan o'lchamang. Tuzoqlar — burchaklar to'g'ri chiziqda turganda 90 dan ayirish va ichki bir tomonlama burchaklarni teng deb olish (ularning yig'indisi 180°).",
     ),
+    figure="parallel_lines",
+    figure_caption_en="Lines m and n are parallel. The transversal makes only two different angles: 60° and 120°. Angles in the same position are equal.",
+    figure_caption_uz="m va n parallel. Kesuvchi faqat ikki xil burchak hosil qiladi: 60° va 120°. Bir xil joyda turgan burchaklar teng.",
+    figure_width_cm=12.0,
     examples=(
         Example(
             kind="foundation",
@@ -47,6 +51,19 @@ L51 = Lesson(
             ),
             answer="140",
             checks=value("180-40", "140"),
+        ),
+        Example(
+            kind="foundation",
+            prompt_en="What is the measure of each interior angle of a regular hexagon, in degrees?",
+            prompt_uz="Muntazam oltiburchakning har bir ichki burchagi necha gradus?",
+            gloss="regular — muntazam; interior angle — ichki burchak",
+            steps=(
+                ("From one vertex a hexagon splits into 6 − 2 = 4 triangles, so its angles add to 4 × 180 = 720.", "Bitta uchidan chizilgan diagonallar oltiburchakni 6 − 2 = 4 ta uchburchakka bo'ladi, demak burchaklar yig'indisi 4 × 180 = 720."),
+                ("Regular means all six angles are equal: 720/6 = 120.", "Muntazam degani oltala burchak teng: 720/6 = 120."),
+                ("Another way: the exterior angles add to 360, so each is 360/6 = 60, and 180 − 60 = 120.", "Boshqa usul: tashqi burchaklar yig'indisi 360, har biri 360/6 = 60, demak ichki burchak 180 − 60 = 120."),
+            ),
+            answer="120",
+            checks=value("(6-2)*180/6", "120"),
         ),
         Example(
             kind="sat",
@@ -66,6 +83,46 @@ L51 = Lesson(
             ),
             answer="C. 60",
             checks=value("3*20", "60"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="Two parallel lines are cut by a transversal. Two interior angles on the same side of the transversal measure (2x + 10)° and (3x + 20)°. What is the value of x?",
+            prompt_uz="Ikki parallel chiziqni kesuvchi kesib o'tadi. Kesuvchining bir tomonidagi ikki ichki burchak (2x + 10)° va (3x + 20)°. x ning qiymati necha?",
+            gloss="transversal — kesuvchi",
+            choices=(
+                ("A", "12", "12"),
+                ("B", "30", "30"),
+                ("C", "70", "70"),
+                ("D", "110", "110"),
+            ),
+            steps=(
+                ("Interior angles on the same side add to 180: (2x + 10) + (3x + 20) = 180.", "Ichki bir tomonlama burchaklar yig'indisi 180: (2x + 10) + (3x + 20) = 180."),
+                ("5x + 30 = 180, so 5x = 150 and x = 30.", "5x + 30 = 180, demak 5x = 150 va x = 30."),
+                ("Check: the angles are 70° and 110°, and 70 + 110 = 180.", "Tekshiruv: burchaklar 70° va 110°, 70 + 110 = 180."),
+                ("A uses 90 instead of 180. C and D are the angles, but the question asks for x.", "A 180 o'rniga 90 ni oladi. C va D — burchaklarning o'zi, savol esa x ni so'rayapti."),
+            ),
+            answer="B. 30",
+            checks=solve("2*x+10+3*x+20-180", "30"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="In triangle ABC, angle A measures 50°. Side BC is extended past C, and the exterior angle at C measures 120°. What is the measure of angle B, in degrees?",
+            prompt_uz="ABC uchburchakda A burchak 50°. BC tomon C dan nariga davom ettirilgan va C dagi tashqi burchak 120°. B burchak necha gradus?",
+            gloss="exterior angle — tashqi burchak",
+            choices=(
+                ("A", "60", "60"),
+                ("B", "70", "70"),
+                ("C", "130", "130"),
+                ("D", "170", "170"),
+            ),
+            steps=(
+                ("The interior angle at C sits on a line with the exterior one: 180 − 120 = 60.", "C dagi ichki burchak tashqisi bilan to'g'ri chiziqda turadi: 180 − 120 = 60."),
+                ("The three angles of the triangle add to 180: B = 180 − 50 − 60 = 70.", "Uchburchakning uch burchagi yig'indisi 180: B = 180 − 50 − 60 = 70."),
+                ("Another way: an exterior angle equals the sum of the two far interior angles. 120 = 50 + B, so B = 70.", "Boshqa usul: tashqi burchak unga qo'shni bo'lmagan ikki ichki burchak yig'indisiga teng. 120 = 50 + B, demak B = 70."),
+                ("A is the interior angle at C. C is 180 − 50. D adds 50 and 120.", "A — C dagi ichki burchak. C varianti 180 − 50. D 50 bilan 120 ni qo'shadi."),
+            ),
+            answer="B. 70",
+            checks=value("120-50", "70"),
         ),
     ),
     mistakes=(
@@ -146,18 +203,22 @@ L52 = Lesson(
     ),
     explain_en=(
         "The interior angles of a triangle add to 180°. If two angles are 50° and 60°, the third is 180 − 50 − 60 = 70°. An isosceles triangle has two equal sides and the base angles opposite those sides are equal. If the vertex angle is 40°, the two base angles share the remaining 140°, so each is 70°.",
-        "Similar figures have the same shape and possibly a different size. Corresponding angles are equal. Corresponding sides are proportional, multiplied by one scale factor. A 3-4-5 triangle and a 6-8-10 triangle are similar with scale factor 2. The perimeter scales by the same factor: 12 becomes 24. Area would scale by the square of the factor, which is a later caution, not today's question unless the stem says area.",
+        "Similar figures have the same shape and possibly a different size. Corresponding angles are equal. Corresponding sides are proportional, multiplied by one scale factor. A 3-4-5 triangle and a 6-8-10 triangle are similar with scale factor 2. The perimeter scales by the same factor: 12 becomes 24. Area scales by the square of the factor: legs 3 and 4 give area 6, legs 6 and 8 give area 24, four times as much.",
         "F: third angle = 180° − the other two",
         "If a side of 4 on the small triangle corresponds to a side of 10 on the large one, the scale factor is 10/4 = 5/2. A side of 6 on the small triangle corresponds to 6 × 5/2 = 15 on the large one. The SAT gives two similar triangles and one missing side. Match the sides by the angles they sit between, or by the order the problem states, then use one ratio.",
         "The traps are adding the angles to something other than 180, using different scale factors for different sides, and scaling the perimeter by the square of the factor. Perimeter is a length. It scales once.",
     ),
     explain_uz=(
         "Uchburchakning ichki burchaklari yig'indisi 180°. Ikki burchak 50° va 60° bo'lsa, uchinchisi 180 − 50 − 60 = 70°. Teng yonli uchburchakning ikki tomoni teng va o'sha tomonlar qarshisidagi asos burchaklari teng. Uch burchak 40° bo'lsa, ikki asos burchagi qolgan 140° ni bo'lishadi, har biri 70°.",
-        "O'xshash shakllarning shakli bir xil, o'lchami boshqa bo'lishi mumkin. Mos burchaklar teng. Mos tomonlar proporsional, bitta masshtab ko'paytuvchisiga ko'paytiriladi. 3-4-5 va 6-8-10 uchburchaklari masshtab 2 bilan o'xshash. Perimetr ham o'sha ko'paytuvchiga o'sadi: 12 dan 24 ga. Yuza ko'paytuvchining kvadratiga o'sardi, bu keyingi ehtiyot, savol yuza demasa bugungi savol emas.",
+        "O'xshash shakllarning shakli bir xil, o'lchami boshqa bo'lishi mumkin. Mos burchaklar teng. Mos tomonlar proporsional, bitta masshtab ko'paytuvchisiga ko'paytiriladi. 3-4-5 va 6-8-10 uchburchaklari masshtab 2 bilan o'xshash. Perimetr ham o'sha ko'paytuvchiga o'sadi: 12 dan 24 ga. Yuza esa ko'paytuvchining kvadratiga o'sadi: katetlari 3 va 4 bo'lganda yuza 6, katetlari 6 va 8 bo'lganda 24, ya'ni to'rt baravar ko'p.",
         "F: uchinchi burchak = 180° − qolgan ikkisi",
         "Kichik uchburchakdagi 4 tomon kattadagi 10 tomonga mos bo'lsa, masshtab 10/4 = 5/2. Kichikdagi 6 tomon kattada 6 × 5/2 = 15 ga mos. SAT ikkita o'xshash uchburchak va bitta yetishmayotgan tomon beradi. Tomonlarni ular orasidagi burchaklar yoki masala aytgan tartib bilan juftlang, so'ng bitta nisbatni ishlating.",
         "Tuzoqlar — burchaklarni 180 dan boshqa songa qo'shish, turli tomonlarga turli masshtab ishlatish va perimetrni ko'paytuvchining kvadratiga o'stirish. Perimetr — uzunlik. U bir marta masshtablanadi.",
     ),
+    figure="similar_triangles",
+    figure_caption_en="DE is parallel to BC, so triangles ADE and ABC are similar. AB = 4 + 2 = 6, the scale factor is 6/4 = 3/2, and BC = 6 × 3/2 = 9.",
+    figure_caption_uz="DE parallel BC, demak ADE va ABC uchburchaklar o'xshash. AB = 4 + 2 = 6, o'xshashlik koeffitsienti 6/4 = 3/2 va BC = 6 × 3/2 = 9.",
+    figure_width_cm=11.5,
     examples=(
         Example(
             kind="foundation",
@@ -170,6 +231,19 @@ L52 = Lesson(
             ),
             answer="70",
             checks=value("180-50-60", "70"),
+        ),
+        Example(
+            kind="foundation",
+            prompt_en="In triangle ABC, point D is on AB and point E is on AC, and DE is parallel to BC. AD = 4, DB = 2, and DE = 6. What is the length of BC?",
+            prompt_uz="ABC uchburchakda D nuqta AB da, E nuqta AC da yotadi va DE parallel BC. AD = 4, DB = 2, DE = 6. BC ning uzunligi necha?",
+            steps=(
+                ("DE is parallel to BC, so the angles match and triangle ADE is similar to triangle ABC.", "DE parallel BC, demak mos burchaklar teng va ADE uchburchak ABC uchburchakka o'xshash."),
+                ("Match whole sides: AD goes with AB, and AB = 4 + 2 = 6. The scale factor is 6/4 = 3/2.", "Butun tomonlarni juftlang: AD ga AB mos, AB = 4 + 2 = 6. O'xshashlik koeffitsienti 6/4 = 3/2."),
+                ("BC = 6 × 3/2 = 9. The figure shows this triangle.", "BC = 6 × 3/2 = 9. Bu uchburchak rasmda ko'rsatilgan."),
+                ("Do not use DB = 2 in the ratio. DB is only a piece of AB, not a side of either triangle.", "Nisbatga DB = 2 ni qo'ymang. DB — AB ning bir bo'lagi, u hech bir uchburchakning tomoni emas."),
+            ),
+            answer="9",
+            checks=value("6*(4+2)/4", "9"),
         ),
         Example(
             kind="sat",
@@ -189,6 +263,44 @@ L52 = Lesson(
             ),
             answer="B. 15",
             checks=value("6*(10/4)", "15"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="Two similar triangles have perimeters of 12 and 30. The area of the smaller triangle is 8. What is the area of the larger triangle?",
+            prompt_uz="Ikki o'xshash uchburchakning perimetrlari 12 va 30. Kichik uchburchakning yuzi 8. Katta uchburchakning yuzi necha?",
+            choices=(
+                ("A", "20", "20"),
+                ("B", "26", "26"),
+                ("C", "50", "50"),
+                ("D", "125", "125"),
+            ),
+            steps=(
+                ("Perimeters are lengths, so they give the scale factor: 30/12 = 5/2.", "Perimetr — uzunlik, u o'xshashlik koeffitsientini beradi: 30/12 = 5/2."),
+                ("Areas grow by the square of that factor: (5/2)² = 25/4.", "Yuza shu koeffitsientning kvadratiga ko'payadi: (5/2)² = 25/4."),
+                ("The larger area is 8 × 25/4 = 50.", "Katta uchburchakning yuzi: 8 × 25/4 = 50."),
+                ("A multiplies by 5/2 only once. B adds the difference of the perimeters. D uses the cube of the factor.", "A 5/2 ga faqat bir marta ko'paytiradi. B perimetrlar ayirmasini qo'shadi. D koeffitsientning kubini oladi."),
+            ),
+            answer="C. 50",
+            checks=value("8*(5/2)**2", "50"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="A person 6 feet tall casts a shadow 4 feet long. At the same time a tree casts a shadow 18 feet long. How tall is the tree, in feet?",
+            prompt_uz="Bo'yi 6 fut bo'lgan odamning soyasi 4 fut. Xuddi shu paytda daraxtning soyasi 18 fut. Daraxtning balandligi necha fut?",
+            choices=(
+                ("A", "12", "12"),
+                ("B", "20", "20"),
+                ("C", "27", "27"),
+                ("D", "108", "108"),
+            ),
+            steps=(
+                ("The sun's rays make the same angle for both, and both stand at a right angle to the ground, so the triangles are similar.", "Quyosh nuri ikkalasiga bir xil burchakda tushadi va ikkalasi yerga tik turadi, demak uchburchaklar o'xshash."),
+                ("Height over shadow is the same: h/18 = 6/4.", "Balandlikning soyaga nisbati bir xil: h/18 = 6/4."),
+                ("h = 18 × 6/4 = 27. The tree is taller than its shadow, just as the person is.", "h = 18 × 6/4 = 27. Odam kabi daraxt ham o'z soyasidan baland."),
+                ("A turns the ratio upside down. B adds the difference 2. D multiplies 6 by 18 and forgets to divide by 4.", "A nisbatni teskari oladi. B ayirma 2 ni qo'shadi. D 6 ni 18 ga ko'paytirib, 4 ga bo'lishni unutadi."),
+            ),
+            answer="C. 27",
+            checks=value("18*6/4", "27"),
         ),
     ),
     mistakes=(
@@ -263,7 +375,7 @@ L53 = Lesson(
         "Tell them these two special triangles are on the reference sheet. The skill is recognizing which one the picture is.",
     ),
     teacher_uz=(
-        "Rasmdagi 3-4-5 uchburchagini doskaga qo'ying va teoremani yozishdan oldin 3² + 4² = 5² ni tekshiring. Rasm formula ni o'zi isbotlashi kerak.",
+        "Rasmdagi 3-4-5 uchburchagini doskaga qo'ying va teoremani yozishdan oldin 3² + 4² = 5² ni tekshiring. Formula rasmdan kelib chiqsin.",
         "SAY: To'g'ri burchakning ikki kateti kvadratlari qo'shilsa, gipotenuza kvadrati chiqadi. Gipotenuza — eng uzun tomon, to'g'ri burchakning qarshisida. 45-45-90 da tomonlar x, x, x√2. 30-60-90 da x, x√3, 2x.",
         "Ayting: bu ikki maxsus uchburchak varaqada bor. Mahorat — rasm qaysi biri ekanini tanish.",
     ),
@@ -279,12 +391,12 @@ L53 = Lesson(
         "45-45-90 uchburchagi teng yonli. Katetlar teng. Har bir katet x bo'lsa, gipotenuza x√2. Gipotenuza 10 bo'lsa, har bir katet 10/√2 = 5√2. 30-60-90 uchburchagining tomonlari x, x√3 va 2x, shu tartibda: 30° qarshisidagi tomon qisqa katet x, 60° qarshisidagi x√3, 90° qarshisidagi 2x. Gipotenuza 12 bo'lsa, qisqa katet 6 va uzun katet 6√3.",
         "F: a² + b² = c², c — gipotenuza",
         "F: 45-45-90 bu x, x, x√2.  30-60-90 bu x, x√3, 2x.",
-        "Har bir uchlik to'g'ri burchakli emas. 7, 8 va 11 uchun 7² + 8² = 49 + 64 = 113, va 11² = 121. Ular teng emas, demak uchburchak to'g'ri burchakli emas. SAT yetishmayotgan tomonni, qaysi tomon gipotenuza ekanini yoki maxsus uchburchak uzunligini eng sodda ildiz ko'rinishida so'raydi. Tuzoqlar — katetlarni kvadrat o'rniga qo'shish, katetni formula dagi c tomoniga qo'yish va 30-60-90 tomonlarini almashtirish.",
+        "Har bir uchlik to'g'ri burchakli emas. 7, 8 va 11 uchun 7² + 8² = 49 + 64 = 113, va 11² = 121. Ular teng emas, demak uchburchak to'g'ri burchakli emas. SAT yetishmayotgan tomonni, qaysi tomon gipotenuza ekanini yoki maxsus uchburchak uzunligini eng sodda ildiz ko'rinishida so'raydi. Tuzoqlar — katetlarni kvadrat o'rniga qo'shish, katetni formuladagi c o'rniga qo'yish va 30-60-90 tomonlarini almashtirish.",
     ),
-    figure="triangle",
-    figure_caption_en="A 3-4-5 right triangle. The right angle sits between the sides of length 3 and 4. The hypotenuse is 5.",
-    figure_caption_uz="3-4-5 to'g'ri burchakli uchburchak. To'g'ri burchak uzunligi 3 va 4 bo'lgan tomonlar orasida. Gipotenuza 5.",
-    figure_width_cm=12.2,
+    figure="right_triangles",
+    figure_caption_en="Left: a 3-4-5 right triangle with hypotenuse 5. Middle: 45-45-90, sides x, x, x√2. Right: 30-60-90, sides x, x√3, 2x.",
+    figure_caption_uz="Chapda: 3-4-5 to'g'ri burchakli uchburchak, gipotenuzasi 5. O'rtada: 45-45-90, tomonlari x, x, x√2. O'ngda: 30-60-90, tomonlari x, x√3, 2x.",
+    figure_width_cm=15.4,
     examples=(
         Example(
             kind="foundation",
@@ -298,6 +410,18 @@ L53 = Lesson(
             ),
             answer="10",
             checks=value("sqrt(6**2+8**2)", "10"),
+        ),
+        Example(
+            kind="foundation",
+            prompt_en="What is the distance between the points (1, 2) and (7, 10)?",
+            prompt_uz="(1, 2) va (7, 10) nuqtalar orasidagi masofa necha?",
+            steps=(
+                ("Draw a right triangle: the horizontal leg is 7 − 1 = 6 and the vertical leg is 10 − 2 = 8.", "To'g'ri burchakli uchburchak chizing: gorizontal katet 7 − 1 = 6, vertikal katet 10 − 2 = 8."),
+                ("The distance is the hypotenuse: d² = 6² + 8² = 36 + 64 = 100.", "Masofa — gipotenuza: d² = 6² + 8² = 36 + 64 = 100."),
+                ("d = 10. The distance formula is the Pythagorean theorem on the coordinate plane.", "d = 10. Masofa formulasi — Pifagor teoremasining koordinata tekisligidagi ko'rinishi."),
+            ),
+            answer="10",
+            checks=value("sqrt((7-1)**2+(10-2)**2)", "10"),
         ),
         Example(
             kind="sat",
@@ -317,6 +441,45 @@ L53 = Lesson(
             ),
             answer="B. 5√2",
             checks=eq("10/sqrt(2)", "5*sqrt(2)", "5√2"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="In a 30-60-90 triangle, the side opposite the 60° angle has length 9. What is the length of the hypotenuse?",
+            prompt_uz="30-60-90 uchburchakda 60° burchak qarshisidagi tomon 9 ga teng. Gipotenuzaning uzunligi necha?",
+            choices=(
+                ("A", "3√3", "3√3"),
+                ("B", "6√3", "6√3"),
+                ("C", "9√3", "9√3"),
+                ("D", "18", "18"),
+            ),
+            steps=(
+                ("The sides are x, x√3 and 2x. The side opposite 60° is x√3, so x√3 = 9.", "Tomonlar x, x√3 va 2x. 60° qarshisidagi tomon x√3, demak x√3 = 9."),
+                ("x = 9/√3 = 9√3/3 = 3√3. This is the short leg.", "x = 9/√3 = 9√3/3 = 3√3. Bu — qisqa katet."),
+                ("The hypotenuse is 2x = 6√3, about 10.4. It is longer than 9, as it must be.", "Gipotenuza 2x = 6√3, taxminan 10.4. U 9 dan uzun, shunday bo'lishi ham kerak."),
+                ("A stops at the short leg. C multiplies 9 by √3. D doubles 9, as if 9 were the short leg.", "A qisqa katetda to'xtaydi. C 9 ni √3 ga ko'paytiradi. D 9 ni qisqa katet deb, ikkiga ko'paytiradi."),
+            ),
+            answer="B. 6√3",
+            checks=eq("2*9/sqrt(3)", "6*sqrt(3)", "6√3"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="An equilateral triangle has sides of length 8. What is its height?",
+            prompt_uz="Teng tomonli uchburchakning tomoni 8. Uning balandligi necha?",
+            gloss="equilateral — teng tomonli",
+            choices=(
+                ("A", "4", "4"),
+                ("B", "4√3", "4√3"),
+                ("C", "4√5", "4√5"),
+                ("D", "8√3", "8√3"),
+            ),
+            steps=(
+                ("The height cuts the base in half, so you get a right triangle with leg 4 and hypotenuse 8.", "Balandlik asosni teng ikkiga bo'ladi. Kateti 4 va gipotenuzasi 8 bo'lgan to'g'ri burchakli uchburchak chiqadi."),
+                ("h² = 8² − 4² = 64 − 16 = 48, so h = √48 = 4√3.", "h² = 8² − 4² = 64 − 16 = 48, demak h = √48 = 4√3."),
+                ("Another way: it is a 30-60-90 triangle with short leg 4, so the long leg is 4√3.", "Boshqa usul: bu qisqa kateti 4 bo'lgan 30-60-90 uchburchak, demak uzun kateti 4√3."),
+                ("A is half of the base. C adds the squares instead of subtracting. D uses 8 as the short leg.", "A — asosning yarmi. C kvadratlarni ayirish o'rniga qo'shadi. D 8 ni qisqa katet deb oladi."),
+            ),
+            answer="B. 4√3",
+            checks=eq("sqrt(8**2-4**2)", "4*sqrt(3)", "4√3"),
         ),
     ),
     mistakes=(
@@ -387,12 +550,12 @@ L54 = Lesson(
     prereq_uz="O'quvchilar gipotenuza va katetlarni ayta oladi hamda 6/8 kabi kasrni qisqartira oladi.",
     teacher_en=(
         "Stand at the angle opposite the side of length 3 in the 3-4-5 figure. Have the class point to opposite, adjacent, and hypotenuse before any abbreviation. Then write the three fractions.",
-        "SAY: Sinus — qarama-qarshi katet bo'lingan gipotenuza. Kosinus — yondosh katet bo'lingan gipotenuza. Tangens — qarama-qarshi bo'lingan yondosh. Uchala si ham kasr. Burchak o'zgarsa, qarama-qarshi va yondosh joy almashadi.",
+        "SAY: Sinus — qarama-qarshi katetning gipotenuzaga nisbati. Kosinus — yondosh katetning gipotenuzaga nisbati. Tangens — qarama-qarshi katetning yondosh katetga nisbati. Uchalasi ham kasr. Burchak o'zgarsa, qarama-qarshi va yondosh joy almashadi.",
         "A ramp is the SAT picture: rise over run is tangent. Say that out loud.",
     ),
     teacher_uz=(
         "3-4-5 rasmidagi uzunligi 3 bo'lgan tomon qarshisidagi burchakda turing. Qisqartmadan oldin sinf qarama-qarshi, yondosh va gipotenuzani ko'rsatsin. So'ng uchta kasrni yozing.",
-        "SAY: Sinus — qarama-qarshi katet bo'lingan gipotenuza. Kosinus — yondosh katet bo'lingan gipotenuza. Tangens — qarama-qarshi bo'lingan yondosh. Uchala si ham kasr. Burchak o'zgarsa, qarama-qarshi va yondosh joy almashadi.",
+        "SAY: Sinus — qarama-qarshi katetning gipotenuzaga nisbati. Kosinus — yondosh katetning gipotenuzaga nisbati. Tangens — qarama-qarshi katetning yondosh katetga nisbati. Uchalasi ham kasr. Burchak o'zgarsa, qarama-qarshi va yondosh joy almashadi.",
         "Pandus — SAT dagi tipik rasm: balandlikni gorizontal masofaga bo'lsangiz, tangens chiqadi. Buni ovoz chiqarib ayting.",
     ),
     explain_en=(
@@ -412,7 +575,7 @@ L54 = Lesson(
         "F: cos = yondosh / gipotenuza",
         "F: tan = qarama-qarshi / yondosh",
         "3-4-5 uchburchakda uzunligi 3 bo'lgan tomon qarshisidagi burchak uchun sin = 3/5, cos = 4/5 va tan = 3/4. Ikkinchi o'tkir burchakka o'tsangiz, qarama-qarshi va yondosh almashadi: sin 4/5 bo'ladi, cos 3/5. Tangens 4/3 bo'ladi. Nomlar siz tanlagan burchakka nisbatan.",
-        "3 metr ko'tarilib, gorizontal 4 metr yoyilgan pandus yer bilan shunday burchak yasaydiki, uning tangensi 3/4. O'sha pandusning gipotenuzasi 5, demak burchakning sinusi 3/5. Uchlik ma'lum bo'lsa, kalkulyatordan o'nli kasr kerak emas. cos = 5/13 va burchak o'tkir bo'lsa, yondosh tomon 5 va gipotenuza 13, demak qarama-qarshi tomon 5-12-13 bo'yicha 12 va sin = 12/13. sin² + cos² = 1 ayniyati — kasr kiyimidagi Pifagor teoremasi.",
+        "3 metr ko'tarilib, gorizontal 4 metr yoyilgan pandus yer bilan shunday burchak yasaydiki, uning tangensi 3/4. O'sha pandusning gipotenuzasi 5, demak burchakning sinusi 3/5. Uchlik ma'lum bo'lsa, kalkulyatordan o'nli kasr kerak emas. cos = 5/13 va burchak o'tkir bo'lsa, yondosh tomon 5 va gipotenuza 13, demak qarama-qarshi tomon 5-12-13 bo'yicha 12 va sin = 12/13. sin² + cos² = 1 ayniyati — Pifagor teoremasining kasrlar bilan yozilishi.",
         "SAT uchta nisbatdan bittasini yoki nisbat berilganda tomonni so'raydi. Tuzoqlar — qarama-qarshi va yondoshni almashtirish, sinusning maxrajiga katet qo'yish va aniq kasr bor ekan, yaxlitlangan kalkulyator o'nli kasridan foydalanish.",
         "To'g'ri burchakli uchburchakning ikki o'tkir burchagi yig'indisi 90°, va biri qarshisidagi tomon ikkinchisiga yondosh tomon. Shuning uchun bir o'tkir burchakning sinusi ikkinchisining kosinusiga teng: sin x° = cos(90 − x)°. sin A = 3/5 bo'lsa, cos B = 3/5. SAT sin(2k + 10)° = cos(3k − 5)° deb yozsa, ikki burchak yig'indisini 90 ga tenglang: 5k + 5 = 90, demak k = 17.",
         "Burchak radianda ham o'lchanadi. Yarim aylanish 180°, u π radian ham. Gradusdan radianga o'tish uchun π/180 ga ko'paytiring, orqaga qaytish uchun π o'rniga 180° qo'ying. 90° = π/2, 60° = π/3, 45° = π/4, 3π/4 = 135°. Desmos'da gradus va radian rejimi bor; sinusga ishonishdan oldin qaysi rejimdaligini tekshiring.",
@@ -429,11 +592,23 @@ L54 = Lesson(
             gloss="sine — sinus; opposite — qarama-qarshi",
             steps=(
                 ("Opposite that angle, the side is 3. The hypotenuse is 5.", "O'sha burchakning qarshisida tomon 3. Gipotenuza 5."),
-                ("Sine is opposite over hypotenuse.", "Sinus — qarama-qarshi bo'lingan gipotenuza."),
+                ("Sine is opposite over hypotenuse.", "Sinus — qarama-qarshi katetning gipotenuzaga nisbati."),
                 ("So the sine of that angle is the fraction 3/5.", "Demak o'sha burchakning sinusi 3/5 kasri."),
             ),
             answer="3/5",
             checks=value("3/5", "3/5"),
+        ),
+        Example(
+            kind="foundation",
+            prompt_en="In right triangle ABC the right angle is at C. The hypotenuse AB is 26 and sin A = 5/13. What is the length of BC?",
+            prompt_uz="To'g'ri burchakli ABC uchburchakda to'g'ri burchak C da. Gipotenuza AB = 26 va sin A = 5/13. BC ning uzunligi necha?",
+            steps=(
+                ("BC is across from angle A, so it is the opposite side: sin A = BC/AB.", "BC tomon A burchak qarshisida, demak sin A = BC/AB."),
+                ("Put in the values: 5/13 = BC/26.", "Qiymatlarni qo'ying: 5/13 = BC/26 bo'ladi."),
+                ("BC = 26 × 5/13 = 10. The leg is shorter than the hypotenuse, as it should be.", "BC = 26 × 5/13 = 10. Katet gipotenuzadan qisqa, shunday bo'lishi kerak."),
+            ),
+            answer="10",
+            checks=value("26*5/13", "10"),
         ),
         Example(
             kind="sat",
@@ -448,11 +623,49 @@ L54 = Lesson(
             ),
             steps=(
                 ("The rise, 3, is opposite the angle with the ground. The horizontal 4 is adjacent.", "Ko'tarilish 3 — yer bilan burchakning qarama-qarshisi. Gorizontal 4 — yondosh."),
-                ("Tangent is opposite over adjacent, so tan = 3/4.", "Tangens — qarama-qarshi bo'lingan yondosh, demak tan = 3/4."),
+                ("Tangent is opposite over adjacent, so tan = 3/4.", "Tangens — qarama-qarshi katetning yondosh katetga nisbati, demak tan = 3/4."),
                 ("A is the sine, using the hypotenuse 5. B is the cosine. D swaps opposite and adjacent.", "A — sinus, gipotenuza 5 ishlatilgan. B — kosinus. D qarama-qarshi va yondoshni almashtiradi."),
             ),
             answer="C. 3/4",
             checks=value("3/4", "3/4"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="Two acute angles measure (3x)° and (2x + 40)°, and cos(3x)° = sin(2x + 40)°. What is the value of x?",
+            prompt_uz="Ikki o'tkir burchak (3x)° va (2x + 40)° ga teng hamda cos(3x)° = sin(2x + 40)°. x ning qiymati necha?",
+            choices=(
+                ("A", "10", "10"),
+                ("B", "28", "28"),
+                ("C", "30", "30"),
+                ("D", "40", "40"),
+            ),
+            steps=(
+                ("For acute angles, a sine equals a cosine when the two angles add to 90°.", "O'tkir burchaklarda birining sinusi ikkinchisining kosinusiga teng bo'lsa, burchaklar yig'indisi 90°."),
+                ("3x + 2x + 40 = 90, so 5x = 50 and x = 10.", "3x + 2x + 40 = 90, demak 5x = 50 va x = 10."),
+                ("Check: cos 30° = sin 60°, because 30 + 60 = 90.", "Tekshiruv: cos 30° = sin 60°, chunki 30 + 60 = 90."),
+                ("B sets the sum to 180. C is the angle 3x. D sets the two angles equal.", "B yig'indini 180 ga tenglaydi. C — 3x burchakning o'zi. D ikki burchakni bir-biriga tenglaydi."),
+            ),
+            answer="A. 10",
+            checks=solve("3*x+2*x+40-90", "10"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="Angle A is acute and tan A = 8/15. What is the value of sin A?",
+            prompt_uz="A — o'tkir burchak va tan A = 8/15. sin A ning qiymati necha?",
+            choices=(
+                ("A", "8/17", "8/17"),
+                ("B", "15/17", "15/17"),
+                ("C", "8/15", "8/15"),
+                ("D", "17/8", "17/8"),
+            ),
+            steps=(
+                ("Draw a right triangle with opposite side 8 and adjacent side 15.", "Qarama-qarshi kateti 8, yondosh kateti 15 bo'lgan to'g'ri burchakli uchburchak chizing."),
+                ("The hypotenuse is √(8² + 15²) = √289 = 17.", "Gipotenuza: √(8² + 15²) = √289 = 17."),
+                ("sin A = opposite/hypotenuse = 8/17.", "sin A = qarama-qarshi/gipotenuza = 8/17."),
+                ("B is the cosine. C repeats the tangent. D is upside down, and a sine is never greater than 1.", "B — kosinus. C tangensni takrorlaydi. D teskari yozilgan, sinus esa hech qachon 1 dan katta bo'lmaydi."),
+            ),
+            answer="A. 8/17",
+            checks=value("8/sqrt(8**2+15**2)", "8/17"),
         ),
     ),
     mistakes=(
@@ -466,7 +679,7 @@ L54 = Lesson(
         ),
         Mistake(
             en="Writing tan = opposite / hypotenuse. That fraction is sine. Tangent does not use the hypotenuse. It is opposite over adjacent.",
-            uz="tan = qarama-qarshi / gipotenuza deb yozish. O'sha kasr — sinus. Tangens gipotenuzani ishlatmaydi. U qarama-qarshi bo'lingan yondosh.",
+            uz="tan = qarama-qarshi / gipotenuza deb yozish. O'sha kasr — sinus. Tangens gipotenuzani ishlatmaydi. U — qarama-qarshi katetning yondosh katetga nisbati.",
         ),
     ),
     practice=(
@@ -475,7 +688,7 @@ L54 = Lesson(
             prompt_uz="To'g'ri burchakli uchburchakning tomonlari 8, 15 va 17, 17 — gipotenuza. Uzunligi 8 bo'lgan tomon qarshisidagi burchakning sinusi necha?",
             answer="8/17",
             solution_en="Sine is opposite over hypotenuse: 8/17.",
-            solution_uz="Sinus — qarama-qarshi bo'lingan gipotenuza: 8/17.",
+            solution_uz="Sinus — qarama-qarshi katetning gipotenuzaga nisbati: 8/17.",
             checks=value("8/17", "8/17"),
         ),
         Practice(
@@ -518,17 +731,17 @@ L55 = Lesson(
     title_en="Area",
     title_uz="Yuza",
     goal_en="Choose the area formula that matches the figure, including a triangle, a circle, and a trapezoid.",
-    goal_uz="Shaklga mos yuza formulasini tanlash: uchburchak, aylana va trapetsiya, balandlikni qiyshiq tomondan ajratgan holda.",
+    goal_uz="Shaklga mos yuza formulasini tanlash: uchburchak, doira va trapetsiya, balandlikni qiyshiq tomondan ajratgan holda.",
     prereq_en="Students can multiply fractions, including 1/2, and can use π as a symbol rather than a rounded decimal.",
     prereq_uz="O'quvchilar 1/2 ni ham qo'shib kasrlarni ko'paytira oladi va π ni yaxlitlangan o'nli kasr o'rniga belgi sifatida ishlata oladi.",
     teacher_en=(
         "Give the triangle formula as half a rectangle. Draw the rectangle around a triangle of base 10 and height 6, and cut it in half to see 30. Then do one circle so π stays in the answer.",
-        "SAY: Yuza — tekislikdagi joy. Uchburchak — asos marta balandlikning yarmi. Aylana — π marta radius kvadrati. Diametrni radius deb ishlatmang. Balandlik tomonga perpendikulyar, qiyshiq tomonning o'zi emas.",
+        "SAY: Yuza — tekislikdagi joy. Uchburchak — asos marta balandlikning yarmi. Doira — π marta radius kvadrati. Diametrni radius deb ishlatmang. Balandlik tomonga perpendikulyar, qiyshiq tomonning o'zi emas.",
         "Leave answers in terms of π when the question does. 9π is finished. 28.26 is a different and usually worse answer.",
     ),
     teacher_uz=(
         "Uchburchak formulasini to'rtburchakning yarmi deb bering. Asosi 10, balandligi 6 bo'lgan uchburchak atrofida to'rtburchak chizing va 30 ni ko'rish uchun yarmiga bo'ling. So'ng bitta aylana qiling, π javobda qolsin.",
-        "SAY: Yuza — tekislikdagi joy. Uchburchak — asos marta balandlikning yarmi. Aylana — π marta radius kvadrati. Diametrni radius deb ishlatmang. Balandlik tomonga perpendikulyar, qiyshiq tomonning o'zi emas.",
+        "SAY: Yuza — tekislikdagi joy. Uchburchak — asos marta balandlikning yarmi. Doira — π marta radius kvadrati. Diametrni radius deb ishlatmang. Balandlik tomonga perpendikulyar, qiyshiq tomonning o'zi emas.",
         "Savol shunday desa, javobni π orqali qoldiring. 9π tugagan. 28.26 odatda yomonroq boshqa javob.",
     ),
     explain_en=(
@@ -540,11 +753,15 @@ L55 = Lesson(
     ),
     explain_uz=(
         "Yuza tekis shakl qoplagan joyni o'lchaydi. To'g'ri to'rtburchak — uzunlik marta en. Parallelogramm — asos marta perpendikulyar balandlik, qiyshiq tomonga emas. Uchburchak uning yarmi: (1/2) × asos × balandlik. Asos 10 va balandlik 6 yuza 30 beradi. Katetlari 6 va 8 bo'lgan to'g'ri burchakli uchburchakning yuzi (1/2) × 6 × 8 = 24. Yuza uchun gipotenuza kerak emas.",
-        "Trapetsiyaning bir juft tomoni parallel, ikki asos. Yuzi — asoslar o'rtachasi marta balandlik: ((b1 + b2)/2) × h. Asoslar 4 va 10, balandlik 3: (14/2) × 3 = 21. Radiusi r bo'lgan aylananing yuzi πr² va uzunligi 2πr. Radius 3 yuza 9π beradi. Diametr berilsa, kvadratga olishdan oldin yarmiga bo'ling. Diametr 10 degani radius 5 va yuza 25π, 100π emas.",
-        "F: uchburchak (1/2)bh,   aylana πr²,   trapetsiya ((b1 + b2)/2)h",
-        "Bu formulalar varaqada. Savol — qaysi uzunlik balandlik. Balandlik asosga perpendikulyar. Qiyshiq tomon balandlik emas, rasm perpendikulyar desa. SAT yuzani yoki katta shakldan kichigi ayirilgan bo'yalgan joyni so'raydi. Ikkala yuzani hisoblang va ayiring. π bor bo'lsa, javobda qoldiring.",
+        "Trapetsiyaning bir juft tomoni parallel, ikki asos. Yuzi — asoslar o'rtachasi marta balandlik: ((b1 + b2)/2) × h. Asoslar 4 va 10, balandlik 3: (14/2) × 3 = 21. Radiusi r bo'lgan doiraning yuzi πr², aylana uzunligi 2πr. Radius 3 yuza 9π beradi. Diametr berilsa, kvadratga olishdan oldin yarmiga bo'ling. Diametr 10 degani radius 5 va yuza 25π, 100π emas.",
+        "F: uchburchak (1/2)bh,   doira πr²,   trapetsiya ((b1 + b2)/2)h",
+        "Bu formulalar varaqada. Savol — qaysi uzunlik balandlik. Balandlik asosga perpendikulyar. Rasmda perpendikulyar deb ko'rsatilmagan bo'lsa, qiyshiq tomon balandlik emas. SAT yuzani yoki bo'yalgan qismning yuzini so'raydi: katta shakl yuzidan kichigini ayirasiz. Ikkala yuzani hisoblang va ayiring. π bor bo'lsa, javobda qoldiring.",
         "Tuzoqlar — uchburchakda 1/2 ni unutish, diametrni radius qilib olish va balandlik o'rniga qiyshiq tomonni ko'paytirish. Yuza birligi kvadrat birlik. Uzunliklar santimetrda bo'lsa, yuza kvadrat santimetrda.",
     ),
+    figure="area_heights",
+    figure_caption_en="The dashed segment h is the height. It meets the base at a right angle, and it is shorter than the slanted side.",
+    figure_caption_uz="Punktir chiziq h — balandlik. U asosga to'g'ri burchak ostida tushadi va qiyshiq tomondan qisqa.",
+    figure_width_cm=15.4,
     examples=(
         Example(
             kind="foundation",
@@ -558,6 +775,18 @@ L55 = Lesson(
             ),
             answer="30",
             checks=value("(1/2)*10*6", "30"),
+        ),
+        Example(
+            kind="foundation",
+            prompt_en="A rectangle is 10 by 6. A 4 by 2 rectangle is cut from one corner. What is the area of the shape that is left?",
+            prompt_uz="To'g'ri to'rtburchakning tomonlari 10 va 6. Bir burchagidan 4 ga 2 to'g'ri to'rtburchak qirqib olingan. Qolgan shaklning yuzi necha?",
+            steps=(
+                ("Take the big rectangle and subtract the missing piece: 10 × 6 = 60 and 4 × 2 = 8.", "Katta to'rtburchakdan qirqilgan bo'lakni ayiring: 10 × 6 = 60 va 4 × 2 = 8."),
+                ("60 − 8 = 52 square units are left.", "60 − 8 = 52 kvadrat birlik qoladi."),
+                ("Another way: cut the shape into 10 × 4 = 40 and 6 × 2 = 12. The sum is again 52.", "Boshqa usul: shaklni ikki bo'lakka ajrating: 10 × 4 = 40 va 6 × 2 = 12. Yig'indi yana 52."),
+            ),
+            answer="52",
+            checks=(value("10*6-4*2", "52"), value("10*4+6*2", "52")),
         ),
         Example(
             kind="sat",
@@ -577,6 +806,45 @@ L55 = Lesson(
             ),
             answer="A. 24",
             checks=value("(1/2)*6*8", "24"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="A circle is inscribed in a square with sides of length 10. What is the area of the region inside the square but outside the circle?",
+            prompt_uz="Tomoni 10 bo'lgan kvadratga aylana ichki chizilgan. Kvadratning doiradan tashqaridagi qismining yuzi necha?",
+            gloss="inscribed — ichki chizilgan",
+            choices=(
+                ("A", "25π", "25π"),
+                ("B", "100 − 10π", "100 − 10π"),
+                ("C", "100 − 25π", "100 − 25π"),
+                ("D", "100 − 100π", "100 − 100π"),
+            ),
+            steps=(
+                ("The circle touches all four sides, so its diameter is 10 and its radius is 5.", "Aylana to'rtala tomonga tegadi, demak diametri 10, radiusi 5."),
+                ("The square has area 10² = 100 and the circle has area π × 5² = 25π.", "Kvadratning yuzi 10² = 100, doiraning yuzi π × 5² = 25π."),
+                ("Subtract: 100 − 25π, about 21.5. The answer must be positive and less than 100.", "Ayiring: 100 − 25π, taxminan 21.5. Javob musbat va 100 dan kichik bo'lishi kerak."),
+                ("A is the circle itself. B uses the circumference. D uses the diameter as the radius and is negative.", "A — doiraning o'zi. B aylana uzunligini ayiradi. D diametrni radius deb oladi va manfiy chiqadi."),
+            ),
+            answer="C. 100 − 25π",
+            checks=eq("10**2-pi*5**2", "100-25*pi", "100 − 25π"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="The length of a rectangle is 3 more than its width. The area of the rectangle is 40. What is its perimeter?",
+            prompt_uz="To'g'ri to'rtburchakning uzunligi enidan 3 ga ortiq. Yuzi 40. Perimetri necha?",
+            choices=(
+                ("A", "13", "13"),
+                ("B", "16", "16"),
+                ("C", "26", "26"),
+                ("D", "40", "40"),
+            ),
+            steps=(
+                ("Let the width be w. Then the length is w + 3 and w(w + 3) = 40.", "Eni w bo'lsin. Unda uzunligi w + 3 va w(w + 3) = 40."),
+                ("w² + 3w − 40 = 0, so (w + 8)(w − 5) = 0. A length is positive, so w = 5.", "w² + 3w − 40 = 0, demak (w + 8)(w − 5) = 0. Uzunlik musbat, shuning uchun w = 5."),
+                ("The sides are 5 and 8. The perimeter is 2 × (5 + 8) = 26.", "Tomonlar 5 va 8. Perimetr 2 × (5 + 8) = 26."),
+                ("A adds only two sides. B counts only the two long sides. D is the area.", "A faqat ikki tomonni qo'shadi. B faqat ikki uzun tomonni oladi. D — yuza."),
+            ),
+            answer="C. 26",
+            checks=(eq("w*(w+3)-40", "(w+8)*(w-5)", "26"), value("2*(5+8)", "26")),
         ),
     ),
     mistakes=(
@@ -644,14 +912,14 @@ L56 = Lesson(
     goal_en="Use the volume formulas for a box, a cylinder, a cone, and a sphere, and compare a cone with a cylinder of the same base and height.",
     goal_uz="Quti, silindr, konus va shar hajmi formulalaridan foydalanish va konusni xuddi shu asos va balandlikdagi silindr bilan solishtirish.",
     prereq_en="Students can find the area of a circle and can multiply by a height, including the factor 1/3.",
-    prereq_uz="O'quvchilar aylana yuzini topa oladi va balandlikka, 1/3 ko'paytuvchini ham qo'shib, ko'paytira oladi.",
+    prereq_uz="O'quvchilar doira yuzini topa oladi va balandlikka, 1/3 ko'paytuvchini ham qo'shib, ko'paytira oladi.",
     teacher_en=(
         "Build a box of 3 by 4 by 5 with words before formulas: how many unit cubes. Then say a cylinder is a stack of circles, so the volume is the circle's area times the height.",
         "SAY: Hajm — jism egallagan joy. Quti — uzunlik marta en marta balandlik. Silindr — asos yuzi marta balandlik. Konus — xuddi shu silindrning uchdan biri. Shar — (4/3)πr³. Varaqada bor. Qaysi shakl ekanini tanlang.",
         "The comparison cone versus cylinder is the SAT move. Same radius, same height, the cone is one third.",
     ),
     teacher_uz=(
-        "Formuladan oldin 3 ga 4 ga 5 qutini so'z bilan quring: nechta birlik kub. So'ng ayting: silindr — aylanalar to'plami, demak hajm aylana yuzi marta balandlik.",
+        "Formuladan oldin 3 ga 4 ga 5 qutini so'z bilan quring: nechta birlik kub. So'ng ayting: silindr — ustma-ust qo'yilgan doiralar, demak hajm doira yuzi marta balandlik.",
         "SAY: Hajm — jism egallagan joy. Quti — uzunlik marta en marta balandlik. Silindr — asos yuzi marta balandlik. Konus — xuddi shu silindrning uchdan biri. Shar — (4/3)πr³. Varaqada bor. Qaysi shakl ekanini tanlang.",
         "Konusni silindr bilan solishtirish — SAT da tez-tez uchraydigan usul. Radius bir xil, balandlik bir xil, konus uchdan bir.",
     ),
@@ -664,11 +932,15 @@ L56 = Lesson(
     ),
     explain_uz=(
         "Hajm jism to'ldirgan joyni o'lchaydi. To'g'ri burchakli quti — uzunlik × en × balandlik. 3 ga 4 ga 5 qutining hajmi 60. Tomoni 4 bo'lgan kubning hajmi 4³ = 64. Birlik kub: qirralar santimetr bo'lsa, kub santimetr.",
-        "Silindr — teng aylanlar to'plami. Hajmi asos yuzi marta balandlik, πr²h. Radius 2 va balandlik 5 hajm 20π beradi. Xuddi shu radius va balandlikdagi konusning hajmi uning uchdan biri, (1/3)πr²h. Radius 3 va balandlik 10 silindrni 90π, konusni 30π qiladi. Shar — (4/3)πr³. Radius 3 hajm (4/3)π × 27 = 36π beradi. Piramida — xuddi shu asos yuzi va balandlikdagi qutining uchdan biri.",
+        "Silindr — ustma-ust qo'yilgan teng doiralar. Hajmi asos yuzi marta balandlik, πr²h. Radius 2 va balandlik 5 hajm 20π beradi. Xuddi shu radius va balandlikdagi konusning hajmi uning uchdan biri, (1/3)πr²h. Radius 3 va balandlik 10 silindrni 90π, konusni 30π qiladi. Shar — (4/3)πr³. Radius 3 hajm (4/3)π × 27 = 36π beradi. Piramida — xuddi shu asos yuzi va balandlikdagi qutining uchdan biri.",
         "F: quti ℓwh,  silindr πr²h,  konus (1/3)πr²h,  shar (4/3)πr³",
-        "Bular varaqada. Imtihon — jism uchiga kelganda konusning 1/3 ini olishingiz va balandlikka ko'paytirishdan oldin radiusni kvadratga olishingiz. Yarim shar — sharning yarmi, demak (4/3)πr³ ning yarmi, ya'ni (2/3)πr³. 'Hemisphere' chiqsa, o'qing.",
-        "Tuzoqlar — 1/3 ni unutish, diametrni ishlatish va π ning aniq karralisi bor ekan, sonli yaqinlashish berish. 30π — javob. 94.2 — aylanma yo'l. Jism uchiga kelsa, ko'paytirishdan oldin uchdan birni qidiring.",
+        "Bular varaqada. Imtihon ikki narsani tekshiradi: uchli jismda 1/3 ni olishingiz va balandlikka ko'paytirishdan oldin radiusni kvadratga olishingiz. Yarim shar — sharning yarmi, demak (4/3)πr³ ning yarmi, ya'ni (2/3)πr³. 'Hemisphere' chiqsa, o'qing.",
+        "Tuzoqlar — 1/3 ni unutish, diametrni ishlatish va π ning aniq karralisi bor ekan, sonli yaqinlashish berish. 30π — javob. 94.2 — aylanma yo'l. Jismning uchi bo'lsa, avval 1/3 ni yozib qo'ying.",
     ),
+    figure="solids",
+    figure_caption_en="A cylinder and a cone with the same radius and height: the cone fills one third of the cylinder. A sphere needs only the radius.",
+    figure_caption_uz="Radiusi va balandligi bir xil silindr va konus: konus silindrning uchdan bir qismini egallaydi. Shar uchun faqat radius kerak.",
+    figure_width_cm=14.5,
     examples=(
         Example(
             kind="foundation",
@@ -682,6 +954,18 @@ L56 = Lesson(
             ),
             answer="60",
             checks=value("3*4*5", "60"),
+        ),
+        Example(
+            kind="foundation",
+            prompt_en="A cylinder has a diameter of 6 and a height of 7. What is its volume?",
+            prompt_uz="Silindrning diametri 6 va balandligi 7. Hajmi necha?",
+            steps=(
+                ("The formula needs the radius. Halve the diameter first: r = 6/2 = 3.", "Formulaga radius kerak. Avval diametrni ikkiga bo'ling: r = 6/2 = 3."),
+                ("The base area is π × 3² = 9π.", "Asosining yuzi: π × 3² = 9π bo'ladi."),
+                ("Multiply by the height: 9π × 7 = 63π. With 6 in place of the radius you would get 252π, four times too much.", "Balandlikka ko'paytiring: 9π × 7 = 63π. Radius o'rniga 6 qo'yilsa, 252π chiqadi, bu to'rt baravar ko'p."),
+            ),
+            answer="63π",
+            checks=eq("pi*(6/2)**2*7", "63*pi", "63π"),
         ),
         Example(
             kind="sat",
@@ -701,6 +985,44 @@ L56 = Lesson(
             ),
             answer="A. 30π",
             checks=eq("(1/3)*pi*3**2*10", "30*pi", "30π"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="The radius of a cone is multiplied by 3 and its height is divided by 2. By what number is the volume of the cone multiplied?",
+            prompt_uz="Konusning radiusi 3 baravar oshirildi, balandligi esa 2 baravar kamaytirildi. Konusning hajmi qaysi songa ko'paytiriladi?",
+            choices=(
+                ("A", "3/2", "3/2"),
+                ("B", "9/2", "9/2"),
+                ("C", "9", "9"),
+                ("D", "27/2", "27/2"),
+            ),
+            steps=(
+                ("In (1/3)πr²h the radius is squared, so multiplying r by 3 multiplies the volume by 3² = 9.", "(1/3)πr²h da radius kvadratda, shuning uchun r 3 ga ko'paytirilsa, hajm 3² = 9 ga ko'paytiriladi."),
+                ("The height is not squared, so half the height gives half the volume.", "Balandlik kvadratda emas, demak balandlik yarmi bo'lsa, hajm ham yarmi bo'ladi."),
+                ("Together: 9 × 1/2 = 9/2. The numbers 1/3 and π do not change.", "Birgalikda: 9 × 1/2 = 9/2. 1/3 va π o'zgarmaydi."),
+                ("A does not square the 3. C forgets the height. D cubes the 3.", "A 3 ni kvadratga ko'tarmaydi. C balandlikni unutadi. D 3 ni kubga ko'taradi."),
+            ),
+            answer="B. 9/2",
+            checks=value("3**2/2", "9/2"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="A solid metal ball of radius 3 is melted and made into a cylinder of radius 2. What is the height of the cylinder?",
+            prompt_uz="Radiusi 3 bo'lgan metall shar eritilib, radiusi 2 bo'lgan silindr quyildi. Silindrning balandligi necha?",
+            choices=(
+                ("A", "27/4", "27/4"),
+                ("B", "9", "9"),
+                ("C", "18", "18"),
+                ("D", "36", "36"),
+            ),
+            steps=(
+                ("The amount of metal does not change, so the two volumes are equal.", "Metall miqdori o'zgarmaydi, demak ikki jismning hajmi teng."),
+                ("The ball has volume (4/3)π × 3³ = 36π. The cylinder has volume π × 2² × h = 4πh.", "Sharning hajmi (4/3)π × 3³ = 36π. Silindrning hajmi π × 2² × h = 4πh."),
+                ("4πh = 36π, so the height is h = 9.", "4πh = 36π, demak balandlik h = 9."),
+                ("A forgets the 4/3. C divides by 2 instead of 2². D forgets to divide by the base area.", "A 4/3 ni unutadi. C 2² o'rniga 2 ga bo'ladi. D asos yuziga bo'lishni unutadi."),
+            ),
+            answer="B. 9",
+            checks=eq("(4/3)*pi*3**3/(pi*2**2)", "9", "9"),
         ),
     ),
     mistakes=(
@@ -771,12 +1093,12 @@ L57 = Lesson(
     prereq_uz="O'quvchilar sonning kasrini, 360 ning kasrini ham, topa oladi va (x − h)² ni yoya oladi.",
     teacher_en=(
         "Draw the circle in the figure: center O, two radii, a 72° wedge. Ask what fraction of the circle 72° is before any formula. 72/360 = 1/5. Then the arc is one fifth of the circumference and the sector is one fifth of the area.",
-        "SAY: Markaziy burchak — butunning kasri, burchak bo'lingan 360. Yoy — o'sha kasr marta aylana uzunligi. Sektor — o'sha kasr marta yuza. Tenglamada markaz (h, k), radius esa kvadrat ildiz.",
+        "SAY: Markaziy burchak aylananing qaysi qismi ekanini bilish uchun uni 360 ga bo'ling. Yoy — o'sha kasr marta aylana uzunligi. Sektor — o'sha kasr marta yuza. Tenglamada markaz (h, k), radius esa kvadrat ildiz.",
         "Read (x − 2)² + (y + 1)² = 16 as center (2, −1) and radius 4. The plus inside the second square is a minus of a negative.",
     ),
     teacher_uz=(
-        "Rasmdagi aylanani chizing: markaz O, ikki radius, 72° lik bo'lak. Formuladan oldin 72° aylananing qanday kasri ekanini so'rang. 72/360 = 1/5. So'ng yoy aylana uzunligining beshdan biri va sektor yuza ning beshdan biri.",
-        "SAY: Markaziy burchak — butunning kasri, burchak bo'lingan 360. Yoy — o'sha kasr marta aylana uzunligi. Sektor — o'sha kasr marta yuza. Tenglamada markaz (h, k), radius esa kvadrat ildiz.",
+        "Rasmdagi aylanani chizing: markaz O, ikki radius, 72° lik bo'lak. Formuladan oldin 72° aylananing qanday kasri ekanini so'rang. 72/360 = 1/5. So'ng yoy aylana uzunligining beshdan biri va sektor doira yuzining beshdan biri.",
+        "SAY: Markaziy burchak aylananing qaysi qismi ekanini bilish uchun uni 360 ga bo'ling. Yoy — o'sha kasr marta aylana uzunligi. Sektor — o'sha kasr marta yuza. Tenglamada markaz (h, k), radius esa kvadrat ildiz.",
         "(x − 2)² + (y + 1)² = 16 ni markaz (2, −1) va radius 4 deb o'qing. Ikkinchi kvadrat ichidagi plus — manfiyning minusi.",
     ),
     explain_en=(
@@ -812,6 +1134,18 @@ L57 = Lesson(
             checks=eq("(72/360)*2*pi*5", "2*pi", "2π"),
         ),
         Example(
+            kind="foundation",
+            prompt_en="A circle has center (3, −2) and passes through the point (6, 2). What is the equation of the circle?",
+            prompt_uz="Aylananing markazi (3, −2) va u (6, 2) nuqtadan o'tadi. Aylananing tenglamasini yozing.",
+            steps=(
+                ("The radius squared is the squared distance from the center to the point: (6 − 3)² + (2 + 2)² = 9 + 16 = 25.", "Radius kvadrati — markazdan nuqtagacha masofaning kvadrati: (6 − 3)² + (2 + 2)² = 9 + 16 = 25."),
+                ("The center has x = 3 and y = −2, so the brackets are (x − 3) and (y + 2).", "Markazda x = 3, y = −2, demak qavslar (x − 3) va (y + 2)."),
+                ("The equation is (x − 3)² + (y + 2)² = 25. The right side is r² = 25, not r = 5.", "Tenglama: (x − 3)² + (y + 2)² = 25. O'ng tomonda r = 5 emas, r² = 25 turadi."),
+            ),
+            answer="(x − 3)² + (y + 2)² = 25",
+            checks=value("(6-3)**2+(2+2)**2", "25"),
+        ),
+        Example(
             kind="sat",
             prompt_en="A sector of a circle has radius 6 and central angle 90°. What is the area of the sector?",
             prompt_uz="Aylana sektorining radiusi 6 va markaziy burchagi 90°. Sektor yuzi necha?",
@@ -829,6 +1163,44 @@ L57 = Lesson(
             ),
             answer="A. 9π",
             checks=eq("(90/360)*pi*6**2", "9*pi", "9π"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="What is the radius of the circle x² + y² + 8x − 10y + 5 = 0?",
+            prompt_uz="x² + y² + 8x − 10y + 5 = 0 aylanasining radiusi necha?",
+            choices=(
+                ("A", "√5", "√5"),
+                ("B", "6", "6"),
+                ("C", "√46", "√46"),
+                ("D", "36", "36"),
+            ),
+            steps=(
+                ("Group the terms and move 5 to the right: (x² + 8x) + (y² − 10y) = −5.", "Hadlarni guruhlang va 5 ni o'ngga o'tkazing: (x² + 8x) + (y² − 10y) = −5."),
+                ("Complete both squares. Half of 8 is 4 and half of −10 is −5, so add 16 and 25 to both sides.", "Ikkala to'la kvadratni ajrating. 8 ning yarmi 4, −10 ning yarmi −5, demak ikki tomonga 16 va 25 ni qo'shing."),
+                ("(x + 4)² + (y − 5)² = −5 + 16 + 25 = 36, so r = √36 = 6.", "(x + 4)² + (y − 5)² = −5 + 16 + 25 = 36, demak r = √36 = 6."),
+                ("A takes the root of the 5 in the equation. C adds 5 instead of subtracting it. D is r², not r.", "A tenglamadagi 5 ning ildizini oladi. C 5 ni ayirish o'rniga qo'shadi. D — r emas, r²."),
+            ),
+            answer="B. 6",
+            checks=(eq("x**2+y**2+8*x-10*y+5", "(x+4)**2+(y-5)**2-36", "6"), value("sqrt(36)", "6")),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="In a circle of radius 9, a central angle measures 2π/3 radians. What is the length of its arc?",
+            prompt_uz="Radiusi 9 bo'lgan aylanada markaziy burchak 2π/3 radian. Shu burchakka tegishli yoyning uzunligi necha?",
+            choices=(
+                ("A", "3π", "3π"),
+                ("B", "6π", "6π"),
+                ("C", "18π", "18π"),
+                ("D", "27π", "27π"),
+            ),
+            steps=(
+                ("In radians the arc is simply radius times angle: 9 × 2π/3 = 6π.", "Radianda yoy uzunligi radius va burchak ko'paytmasiga teng: 9 × 2π/3 = 6π."),
+                ("Another way: 2π/3 radians is 120°, which is 120/360 = 1/3 of the circle.", "Boshqa usul: 2π/3 radian — 120°, bu aylananing 120/360 = 1/3 qismi."),
+                ("The circumference is 2π × 9 = 18π, and one third of it is 6π.", "Aylana uzunligi 2π × 9 = 18π, uning uchdan biri 6π."),
+                ("A uses π × 9 as the circumference. C is the whole circumference. D is the area of the sector.", "A aylana uzunligini π × 9 deb oladi. C — butun aylana uzunligi. D — sektor yuzi."),
+            ),
+            answer="B. 6π",
+            checks=eq("9*2*pi/3", "6*pi", "6π"),
         ),
     ),
     mistakes=(
