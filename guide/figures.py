@@ -689,6 +689,67 @@ def _margin_interval() -> None:
     _save(fig, "margin_interval")
 
 
+def _fraction_grid() -> None:
+    fig, ax = _blank(5.6, 4.2)
+    for x in range(5):
+        for y in range(4):
+            color = LIGHT if x < 2 else CREAM if y == 3 else "white"
+            ax.add_patch(plt.Rectangle((x, y), 1, 1, facecolor=color, edgecolor=NAVY, lw=1.3))
+    for x, y, label, color in ((1, 2, "2/5", TEAL), (3.5, 3.5, "3/20", GOLD), (3.5, 1.5, "9/20", NAVY)):
+        ax.text(x, y, label, ha="center", va="center", fontsize=20, color=color, bbox=dict(facecolor="white", edgecolor="none", pad=3))
+    ax.add_patch(plt.Rectangle((0, 0), 5, 4, fill=False, edgecolor=NAVY, lw=2.6))
+    ax.set_xlim(-0.1, 5.1)
+    ax.set_ylim(-0.1, 4.1)
+    _save(fig, "fraction_grid")
+
+
+def _module_plan() -> None:
+    fig, ax = _blank(7.4, 1.9)
+    for start, end, color, label in ((0, 25, LIGHT, "1"), (25, 33, CREAM, "2"), (33, 35, GOLD, "3")):
+        ax.add_patch(plt.Rectangle((start, 0), end - start, 1, facecolor=color, edgecolor=NAVY, lw=1.6))
+        ax.text((start + end) / 2, 0.5, label, ha="center", va="center", fontsize=17, color="white" if color == GOLD else NAVY)
+    for x in (0, 25, 33, 35):
+        ax.text(x + (0.35 if x == 35 else -0.35 if x == 33 else 0), -0.15, str(x), ha="center", va="top", fontsize=13, color=TEAL)
+    ax.set_xlim(-0.8, 36)
+    ax.set_ylim(-0.7, 1.15)
+    ax.set_aspect("auto")
+    _save(fig, "module_plan")
+
+
+def _vertex_line() -> None:
+    fig, ax = plt.subplots(figsize=(5.6, 4.4))
+    _plain_axes(ax)
+    xs = [i / 20 for i in range(-10, 91)]
+    ax.plot(xs, [x * x - 4 * x + 7 for x in xs], color=NAVY, lw=2.4)
+    for k, color, style in ((5, INK, "--"), (3, TEAL, "-"), (1.5, INK, "--")):
+        ax.plot([-0.7, 4.7], [k, k], color=color, lw=1.4 if style == "--" else 2.4, ls=style, zorder=1)
+    ax.text(4.75, 3, "k = 3", va="center", fontsize=13, color=TEAL)
+    ax.scatter([2], [3], s=70, color=TEAL, zorder=4)
+    ax.annotate("(2, 3)", (2, 3), textcoords="offset points", xytext=(0, -20), ha="center", fontsize=13, color=TEAL)
+    root = 2 ** 0.5
+    ax.scatter([2 - root, 2 + root], [5, 5], s=36, color=INK, zorder=4)
+    ax.set_xlim(-0.8, 5.6)
+    ax.set_ylim(-0.4, 9)
+    fig.tight_layout()
+    _save(fig, "vertex_line")
+
+
+def _radius_trap() -> None:
+    fig, ax = _blank(5.0, 4.9)
+    ax.add_patch(plt.Circle((0, 0), 10, facecolor="white", edgecolor=GOLD, lw=2, ls="--"))
+    ax.add_patch(plt.Circle((0, 0), 5, facecolor=LIGHT, edgecolor=TEAL, lw=2.4))
+    ax.plot([0, 5], [0, 0], color=TEAL, lw=2.4)
+    ax.scatter([0], [0], s=36, color=NAVY, zorder=4)
+    ax.text(2.5, 0.35, "5", ha="center", va="bottom", fontsize=15, color=TEAL)
+    ax.text(0, -2.6, "25π", ha="center", va="center", fontsize=18, color=NAVY)
+    ax.text(0, 7.3, "100π", ha="center", va="center", fontsize=18, color=GOLD)
+    ax.plot([0, -7.07], [0, 7.07], color=GOLD, lw=1.6, ls="--")
+    ax.text(-5.2, 6.1, "10", ha="center", va="bottom", fontsize=15, color=GOLD)
+    ax.set_xlim(-10.4, 10.4)
+    ax.set_ylim(-10.4, 10.4)
+    _save(fig, "radius_trap")
+
+
 def make_figures() -> dict[str, Path]:
     _style()
     _number_line()
@@ -718,6 +779,10 @@ def make_figures() -> dict[str, Path]:
     _mean_median()
     _two_way_table()
     _margin_interval()
+    _fraction_grid()
+    _module_plan()
+    _vertex_line()
+    _radius_trap()
     names = (
         "number_line",
         "line_slope",
@@ -746,6 +811,10 @@ def make_figures() -> dict[str, Path]:
         "mean_median",
         "two_way_table",
         "margin_interval",
+        "fraction_grid",
+        "module_plan",
+        "vertex_line",
+        "radius_trap",
     )
     return {name: ASSET_DIR / f"{name}.png" for name in names}
 
