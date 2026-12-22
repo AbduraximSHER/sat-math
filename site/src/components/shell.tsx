@@ -6,11 +6,13 @@ import { AccountBoot, AccountButton, AnnouncementBar } from "@/components/accoun
 import { AndroidAppLink } from "@/components/android-app-link";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { cycleLang, prefsStore, PrefsEffects, setFocus, setLang, setTheme, stepFont, usePrefs, type Lang } from "@/components/prefs";
 import { openSearch, SearchButton, SearchDialog } from "@/components/search-dialog";
 import { openShortcuts, SettingsMenu, ShortcutsDialog } from "@/components/settings-menu";
 import { KeyToggle, PinDialog, toggleKeys } from "@/components/teacher-key";
+import { scrollToTop, TabBar } from "@/components/tab-bar";
+import { setChrome, useChrome } from "@/lib/chrome";
 import { useProgress } from "@/lib/progress";
 
 export type IndexUnit = {
@@ -153,15 +155,33 @@ function useOpenFoldsForPrint() {
   }, []);
 }
 
+/** On a phone, the page title takes the place of the header buttons while the reader scrolls down. */
+function HeaderTitle() {
+  const title = useChrome((chrome) => chrome.title);
+  if (!title) return null;
+  return (
+    <button
+      type="button"
+      onClick={scrollToTop}
+      title="Sahifa boshiga"
+      className="min-w-0 flex-1 animate-in truncate py-1.5 text-left font-serif text-lg text-heading duration-200 fade-in slide-in-from-bottom-2 lg:hidden"
+    >
+      {title}
+    </button>
+  );
+}
+
 export function Shell({ units, children }: { units: IndexUnit[]; children: React.ReactNode }) {
   const pathname = usePathname();
-  const [drawer, setDrawer] = useState(false);
+  const drawer = useChrome((chrome) => chrome.drawer);
+  const reading = useChrome((chrome) => chrome.title !== null);
+  const setDrawer = (open: boolean) => setChrome({ drawer: open });
   useShortcuts(units);
   useServiceWorker();
   useOpenFoldsForPrint();
 
   return (
-    <div className="min-h-dvh bg-paper text-ink">
+    <div className="min-h-dvh overflow-x-clip bg-paper text-ink">
       <AccountBoot />
       <a
         href="#main"
@@ -169,7 +189,12 @@ export function Shell({ units, children }: { units: IndexUnit[]; children: React
       >
         Asosiy matnga o&apos;tish
       </a>
-      <header className="no-print sticky top-0 z-30 border-b border-line bg-raised/90 backdrop-blur supports-[backdrop-filter]:bg-raised/80">
+      <div className="app-frame" data-drawer={drawer ? "open" : "closed"}>
+      <header
+        data-app-header
+        data-reading={reading ? "on" : "off"}
+        className="no-print sticky top-0 z-30 border-b border-line bg-raised/90 backdrop-blur supports-[backdrop-filter]:bg-raised/80"
+      >
         <div className="flex h-14 items-center gap-2 px-3 sm:gap-3 lg:px-5">
           <button
             type="button"
@@ -179,16 +204,19 @@ export function Shell({ units, children }: { units: IndexUnit[]; children: React
           >
             <Menu className="size-5" aria-hidden />
           </button>
-          <Link href="/" className="flex items-center gap-2.5" aria-label="SAT Math, bosh sahifa">
+          <HeaderTitle />
+          <Link href="/" className="reading-hide flex items-center gap-2.5 max-[359px]:hidden" aria-label="SAT Math, bosh sahifa">
             <LogoMark />
             <span className="hidden font-serif text-xl leading-none text-heading sm:inline">SAT Math</span>
           </Link>
           <span className="hidden text-sm text-ink-muted xl:inline">O&apos;qituvchi va o&apos;quvchi uchun</span>
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-            <SearchButton />
-            <LangSwitch />
-            <AccountButton />
-            <KeyToggle />
+            <div className="reading-hide flex items-center gap-1.5 sm:gap-2">
+              <SearchButton />
+              <LangSwitch />
+              <AccountButton />
+              <KeyToggle />
+            </div>
             <SettingsMenu />
           </div>
         </div>
@@ -198,7 +226,7 @@ export function Shell({ units, children }: { units: IndexUnit[]; children: React
         <aside className="focus-hide no-print sticky top-14 hidden h-[calc(100dvh-3.5rem)] overflow-y-auto border-r border-line bg-raised px-3 py-4 lg:block">
           <Nav units={units} pathname={pathname} />
         </aside>
-        <main id="main" className="app-main mx-auto w-full max-w-[70rem] px-4 pt-8 pb-16 sm:px-6 lg:px-10">
+        <main id="main" className="app-main mx-auto w-full max-w-[70rem] px-4 pt-8 pb-32 sm:px-6 lg:px-10 lg:pb-16">
           <AnnouncementBar />
           {children}
           <footer className="no-print mt-16 border-t border-line pt-6 text-sm leading-relaxed text-ink-muted">
@@ -210,11 +238,14 @@ export function Shell({ units, children }: { units: IndexUnit[]; children: React
           </footer>
         </main>
       </div>
+      </div>
+
+      <TabBar units={units} />
 
       <Dialog.Root open={drawer} onOpenChange={setDrawer}>
         <Dialog.Portal>
-          <Dialog.Backdrop className="fixed inset-0 z-40 bg-black/45" />
-          <Dialog.Popup className="fixed inset-y-0 left-0 z-50 w-[min(88vw,20rem)] overflow-y-auto bg-raised p-4 shadow-2xl outline-none">
+          <Dialog.Backdrop className="fixed inset-0 z-40 bg-black/45 transition-opacity duration-300 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
+          <Dialog.Popup className="fixed inset-y-0 left-0 z-50 w-[var(--drawer)] overflow-y-auto bg-raised p-4 shadow-2xl outline-none transition-transform duration-300 ease-out data-[ending-style]:-translate-x-full data-[starting-style]:-translate-x-full">
             <div className="mb-3 flex items-center justify-between">
               <Dialog.Title className="font-serif text-lg text-heading">Darslar</Dialog.Title>
               <Dialog.Close className="inline-flex size-9 items-center justify-center rounded-lg border border-line bg-surface hover:bg-hover">

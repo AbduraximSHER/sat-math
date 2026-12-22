@@ -7,6 +7,7 @@ import { ExamResults } from "@/components/exam-results";
 import { ExamTools } from "@/components/exam-tools";
 import { M, Prompt } from "@/components/text";
 import { exams, findForm, secondModule, type ExamItem, type Route } from "@/lib/exam";
+import { useFocusTime } from "@/lib/chrome";
 import { recordActivity } from "@/lib/progress";
 import { readSession, saveAttempt, writeSession, type ExamAttempt, type ExamOutcome, type ExamSession } from "@/lib/exam-history";
 
@@ -149,6 +150,8 @@ export function ExamRunner({ form }: { form: number }) {
     const saved = readSession();
     if (saved && saved.form === form) setResumable(saved);
   }, [form]);
+
+  useFocusTime(Boolean(session));
 
   // Save every change, so a refresh resumes where the student was.
   useEffect(() => {

@@ -8,6 +8,7 @@ export const dynamic = "force-static";
 export function GET() {
   const pages: SearchEntry[] = [
     { kind: "page", href: "/", title: "Kirish", subtitle: "Bosh sahifa", badge: "", text: "home start boshlash" },
+    { kind: "page", href: "/darslar", title: "Darslar", subtitle: "44 darsning hammasi", badge: "", text: "lessons units bo'limlar darslar royxati" },
     { kind: "page", href: "/formulalar", title: "Formulalar", subtitle: "Formula varaqasi", badge: "", text: "formula reference sheet area volume circle" },
     { kind: "page", href: "/lugat", title: "Atamalar", subtitle: "Inglizcha–o'zbekcha lug'at", badge: "", text: "glossary dictionary terms lugat" },
     { kind: "page", href: "/mini", title: "Mini-test", subtitle: "20 savollik aralash sinov", badge: "", text: "test quiz mixed review sinov" },

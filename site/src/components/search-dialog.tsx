@@ -24,13 +24,14 @@ function loadIndex(): Promise<SearchEntry[]> {
 const ICONS = { lesson: BookOpen, term: Languages, page: FileText };
 const KIND_LABEL = { lesson: "Dars", term: "Atama", page: "Sahifa" };
 
+/** On phones the search lives in the tab bar's menu, within reach of the thumb. */
 export function SearchButton() {
   return (
     <button
       type="button"
       onClick={openSearch}
       title="Qidirish (/ yoki Ctrl K)"
-      className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-2.5 text-sm text-ink-muted transition-colors hover:bg-hover md:w-56"
+      className="hidden h-9 items-center gap-2 rounded-lg sm:inline-flex border border-line bg-surface px-2.5 text-sm text-ink-muted transition-colors hover:bg-hover md:w-56"
     >
       <Search className="size-4" aria-hidden />
       <span className="hidden md:inline">Dars yoki atama…</span>
