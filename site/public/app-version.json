@@ -1,7 +1,7 @@
 {
-  "code": 4,
-  "name": "2.1.0",
-  "url": "/downloads/sat-math.apk?v=2.1.0",
-  "sha256": "7188f226f00dd69c1d81b631232ca63187ee110b507fea8a4a3f446a15e4c4c1",
-  "notes": "Yangi: «Darsda» bo‘limi — jonli viktorina, QR bilan davomat («Keldim»), ustozga savol (har masala yechimi yonida ham) va kurs sertifikati."
+  "code": 5,
+  "name": "2.2.0",
+  "url": "/downloads/sat-math.apk?v=2.2.0",
+  "sha256": "c56e5249926f74d1fd466fd6e00847f23a13e062783e46eedf7a5aba2e5a6695",
+  "notes": "Yangi: darslar ketma-ket ochiladi (ustoz sinf uchun yoqsa). Yopiq darsda qulf belgisi, nima qolgani (masalan 37/100) va joriy darsga o‘tish tugmasi."
 }
