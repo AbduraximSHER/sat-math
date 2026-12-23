@@ -9,6 +9,7 @@ import { skillTotals, weakSkills } from "@/lib/insights";
 import { dailyPlan, type PlanTask } from "@/lib/plan";
 import { useProgress } from "@/lib/progress";
 import { dayKey } from "@/lib/study";
+import { useGate } from "@/lib/use-gate";
 
 const ICON: Record<PlanTask["kind"], typeof Target> = { diagnostic: Compass, review: RotateCcw, gap: BookOpen, weak: Target, next: BookOpen, test: ClipboardCheck };
 
@@ -17,18 +18,22 @@ export function TodayPlan({ satSkill, titles, order }: { satSkill: Record<string
   const progress = useProgress();
   const history = useExamHistory();
   const today = useToday();
+  const { current, locked } = useGate();
   const tasks = useMemo(() => {
     if (!today) return [];
     const rows = skillTotals(progress, satSkill, history.slice(0, 3).map((attempt) => attempt.skills));
+    // With lessons opening one after another the next lesson is the current one, even if it is already marked as covered.
+    const done = { ...progress.done };
+    if (current) delete done[current];
     return dailyPlan({
-      progress,
+      progress: current ? { ...progress, done } : progress,
       today,
-      weak: weakSkills(rows),
-      order,
+      weak: weakSkills(rows).filter((row) => !locked(row.code)),
+      order: current ? [current] : order,
       titles,
       lastTestDay: history[0] ? dayKey(history[0].finishedAt) : null,
     });
-  }, [progress, history, today, satSkill, titles, order]);
+  }, [progress, history, today, satSkill, titles, order, current, locked]);
 
   if (!today) return <div className="mt-4 h-24" aria-hidden />;
   const minutes = tasks.filter((task) => task.kind !== "test").reduce((sum, task) => sum + task.minutes, 0);

@@ -27,6 +27,7 @@ import type { IndexUnit } from "@/components/shell";
 import { setChrome, useChrome } from "@/lib/chrome";
 import { nextLesson } from "@/lib/plan";
 import { useProgress } from "@/lib/progress";
+import { useGate } from "@/lib/use-gate";
 import { dayKey, dueReviews } from "@/lib/study";
 import { badgeText, cleanPlaces, nextBar, TAB_ROOT, tabOf, tapTab, type BarState, type Place, type Places, type TabId } from "@/lib/tabs";
 
@@ -350,7 +351,8 @@ export function TabBar({ units }: { units: IndexUnit[] }) {
   }, [units]);
 
   const last = progress.last && titles[progress.last] ? progress.last : null;
-  const next = last ? nextLesson(progress, order, titles) : undefined;
+  const { current: gated } = useGate();
+  const next = gated ?? (last ? nextLesson(progress, order, titles) : undefined);
   const go = (url: string) => () => router.push(url);
   const shortcuts: Partial<Record<PageTab, Shortcut[]>> = {
     lessons: [

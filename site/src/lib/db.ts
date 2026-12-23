@@ -43,6 +43,11 @@ const SCHEMA = [
      code TEXT NOT NULL UNIQUE,
      created_at INTEGER NOT NULL
    )`,
+  // The lesson from which a class opens lessons one after another; no row means all are open.
+  `CREATE TABLE IF NOT EXISTS class_gates (
+     class_id INTEGER PRIMARY KEY REFERENCES classes(id) ON DELETE CASCADE,
+     start TEXT NOT NULL
+   )`,
   `CREATE TABLE IF NOT EXISTS students (
      id INTEGER PRIMARY KEY AUTOINCREMENT,
      class_id INTEGER NOT NULL REFERENCES classes(id) ON DELETE CASCADE,

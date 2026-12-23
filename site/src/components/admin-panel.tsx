@@ -29,6 +29,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { assignmentHref, shortDay } from "@/components/account";
 import { ClassTab } from "@/components/admin-class";
 import type { Assignment, AssignmentStatus, StudentSummary } from "@/lib/classroom";
+import type { LessonWork } from "@/lib/gate";
 import type { SkillRow } from "@/lib/insights";
 import { classCsv, classReport, csvName, longDay, reportText } from "@/lib/report";
 import { dayKey } from "@/lib/study";
@@ -37,12 +38,14 @@ type Option = { value: string; label: string };
 export type AdminOptions = { lessons: Option[]; topics: Option[]; forms: Option[]; titles: Record<string, string> };
 
 type Session = { database: boolean; setup: boolean; signedIn: boolean; needsTeacherPin?: boolean };
-type StudentView = { id: number; name: string; lastSeen: number | null; hasPin: boolean; summary: StudentSummary };
+type StudentView = { id: number; name: string; lastSeen: number | null; hasPin: boolean; summary: StudentSummary; step?: (LessonWork & { code: string }) | null };
 type ClassView = {
   id: number;
   name: string;
   code: string;
   created_at: number;
+  /** The lesson from which lessons open one after another, or null when all are open. */
+  gate?: string | null;
   students: StudentView[];
   assignments: (Assignment & { statuses: Record<string, AssignmentStatus> })[];
 };
@@ -498,7 +501,7 @@ function StudentDrawer({ id, titles, act, onClose }: { id: number; titles: Recor
 // ---------------------------------------------------------------------------
 // Classes
 
-function Classes({ data, titles, act }: { data: Data; titles: Record<string, string>; act: Act }) {
+function Classes({ data, titles, lessons, act }: { data: Data; titles: Record<string, string>; lessons: Option[]; act: Act }) {
   const [name, setName] = useState("");
   const [open, setOpen] = useState<number | null>(null);
   const [copied, setCopied] = useState("");
@@ -572,6 +575,18 @@ function Classes({ data, titles, act }: { data: Data; titles: Record<string, str
             </div>
           </div>
 
+          <label className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+            <span className="font-semibold text-heading">Darslar ketma-ket ochilsin</span>
+            <select value={klass.gate ?? ""} onChange={(event) => void act({ type: "setGate", id: klass.id, start: event.target.value })} className="field h-9 max-w-full">
+              <option value="">Yo&apos;q, hammasi ochiq</option>
+              {lessons.map((lesson) => (
+                <option key={lesson.value} value={lesson.value}>
+                  {lesson.label} dan boshlab
+                </option>
+              ))}
+            </select>
+          </label>
+
           {klass.students.length === 0 ? (
             <p className="mt-3 text-sm text-ink-muted">
               Hali o&apos;quvchi yo&apos;q. O&apos;quvchilar <span className="font-semibold">/kirish</span> sahifasida shu kod, o&apos;z ismi va PIN bilan
@@ -603,6 +618,12 @@ function Classes({ data, titles, act }: { data: Data; titles: Record<string, str
                             {student.name}
                           </button>
                           {!student.hasPin && <span className="ml-1 text-xs text-warn">PIN tiklangan</span>}
+                          {student.step && (
+                            <span className="block text-xs text-ink-muted">
+                              Hozir {student.step.code}: {student.step.finished}/{student.step.total}
+                              {student.step.read ? "" : ", o'qildi deb belgilanmagan"}
+                            </span>
+                          )}
                         </td>
                         <td className="px-2 py-2 text-ink-muted">{ago(student.lastSeen)}</td>
                         <td className={`px-2 py-2 tabular-nums ${s.today >= s.goal ? "text-good" : ""}`}>
@@ -1245,7 +1266,7 @@ export function AdminPanel({ options }: { options: AdminOptions }) {
         ) : tab === "stats" ? (
           <Stats data={data} titles={options.titles} />
         ) : tab === "classes" ? (
-          <Classes data={data} titles={options.titles} act={act} />
+          <Classes data={data} titles={options.titles} lessons={options.lessons} act={act} />
         ) : tab === "lesson" ? (
           <ClassTab topics={options.topics} classes={data.classes.map((row) => ({ id: row.id, name: row.name }))} />
         ) : tab === "report" ? (

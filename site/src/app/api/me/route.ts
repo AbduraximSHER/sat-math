@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { STUDENT_COOKIE, clearCookie, currentStudent, endSession, joinOrSignIn, json, readJson, signInStudent, text, NO_DB } from "@/lib/auth";
 import { assignmentStatus } from "@/lib/classroom";
-import { announcementsFor, assignmentsFor, loadState, messagesFor, syncState, type StoredState } from "@/lib/class-data";
+import { announcementsFor, assignmentsFor, gateFor, loadState, messagesFor, syncState, type StoredState } from "@/lib/class-data";
 import { db, type D1 } from "@/lib/db";
 import type { StudentRow } from "@/lib/auth";
 
@@ -14,7 +14,7 @@ async function view(database: D1, student: StudentRow, state: StoredState) {
   }));
   return {
     database: true,
-    student: { name: student.name, className: student.class_name, classCode: student.class_code },
+    student: { name: student.name, className: student.class_name, classCode: student.class_code, gate: await gateFor(database, student.class_id) },
     state,
     assignments,
     announcements: await announcementsFor(database, student.class_id),

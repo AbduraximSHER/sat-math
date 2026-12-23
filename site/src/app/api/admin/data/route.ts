@@ -1,16 +1,17 @@
 import type { NextRequest } from "next/server";
 import { NO_DB, isAdmin, json } from "@/lib/auth";
 import { assignmentStatus, summarize, type Assignment } from "@/lib/classroom";
-import { parseState, satSkill, type Announcement } from "@/lib/class-data";
+import { gateOf, parseState, satSkill, type Announcement } from "@/lib/class-data";
 import type { AppPush } from "@/lib/app-push";
 import { db } from "@/lib/db";
+import { currentLesson, lessonWork } from "@/lib/gate";
 import { listReports } from "@/lib/reports";
 import { skillTotals } from "@/lib/insights";
 import { dayKey } from "@/lib/study";
 
 export const dynamic = "force-dynamic";
 
-type ClassRow = { id: number; name: string; code: string; created_at: number };
+type ClassRow = { id: number; name: string; code: string; created_at: number; gate: string | null };
 type StudentRow = { id: number; class_id: number; name: string; created_at: number; last_seen: number | null; has_pin: number; progress: string | null; exams: string | null; updated_at: number | null };
 
 /** Everything the admin panel shows, in one request. */
@@ -21,7 +22,7 @@ export async function GET(request: NextRequest) {
   const today = request.nextUrl.searchParams.get("today") ?? dayKey(Date.now());
 
   const [classes, students, assignments, announcements, reports, pushes] = await Promise.all([
-    database.prepare("SELECT id, name, code, created_at FROM classes ORDER BY created_at DESC").all<ClassRow>(),
+    database.prepare("SELECT c.id, c.name, c.code, c.created_at, g.start AS gate FROM classes c LEFT JOIN class_gates g ON g.class_id = c.id ORDER BY c.created_at DESC").all<ClassRow>(),
     database
       .prepare(
         "SELECT s.id, s.class_id, s.name, s.created_at, s.last_seen, s.pin_hash IS NOT NULL AS has_pin, st.progress, st.exams, st.updated_at FROM students s LEFT JOIN student_state st ON st.student_id = s.id ORDER BY s.name COLLATE NOCASE",
@@ -71,16 +72,20 @@ export async function GET(request: NextRequest) {
     },
     classes: classes.results.map((klass) => {
       const members = students.results.filter((row) => row.class_id === klass.id);
+      const gate = gateOf(klass.gate);
       const classAssignments = assignments.results.filter((row) => row.class_id === klass.id);
       return {
         ...klass,
         students: members.map((row) => {
           const state = states.get(row.id)!;
+          const lesson = currentLesson(gate, state.progress);
           return {
             id: row.id,
             name: row.name,
             lastSeen: row.last_seen,
             hasPin: Boolean(row.has_pin),
+            /** Where the student is when lessons open one after another. */
+            step: lesson ? { code: lesson, ...lessonWork(state.progress, lesson) } : null,
             summary: summarize(state.progress, state.exams, satSkill, today),
           };
         }),
