@@ -66,7 +66,7 @@ const index = guide.units.map((unit) => ({
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="uz" data-lang="both" data-focus="off" suppressHydrationWarning className={`${sans.variable} ${serif.variable}`}>
+    <html lang="uz" data-scroll-behavior="smooth" data-lang="both" data-focus="off" suppressHydrationWarning className={`${sans.variable} ${serif.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />
       </head>
