@@ -85,6 +85,7 @@ Kamida 6 belgili PIN tanlang. PIN o'zgarsa, barcha qurilmalardan kalit qayta so'
 
 - **Statistika**: sinflar, o'quvchilar, oxirgi 7 kunda faol bo'lganlar, testlar va o'rtacha ball, eng qiyin darslar.
 - **Sinflar**: sinf yaratish, har sinfning 6 belgili kodi, o'quvchilar jadvali (bugungi maqsad, seriya, bank va SAT natijalari, oxirgi test), o'quvchi tafsilotlari, PIN'ni tiklash, nomini o'zgartirish, o'chirish.
+- **Darslar ketma-ket ochilsin** (Sinflar bo'limida, har sinf uchun): tanlangan darsdan boshlab keyingi dars faqat oldingisi tugagach ochiladi. Tugagan dars: «O'tildi» deb belgilangan va bankdagi 100 savolning hammasi yechilgan yoki ikki xatodan keyin yechimi ko'rilgan. Oldingi darslar ochiq qoladi. Faqat sinfga kirgan o'quvchiga ta'sir qiladi: darslar ochiq sahifa, shuning uchun bu tartib uchun, maxfiylik uchun emas. Qoida: `site/src/lib/gate.ts`.
 - **Topshiriqlar**: dars savollari, SAT uslubidagi mavzu yoki to'liq amaliy test; muddat bilan. Har o'quvchining bajarilishi ko'rinadi.
 - **Sinflar** jadvalida **CSV** tugmasi: butun sinf jadvalini (haftalik faollik, bank, SAT, testlar, zaif darslar, har topshiriq holati) Excel yoki Google Sheets uchun yuklab oladi.
 - **Hisobot**: har sinf bo'yicha oxirgi 7 kun — faol o'quvchilar, yechilgan savollar va o'tgan haftaga nisbatan farq, topshirilgan testlar, muddati o'tgan topshiriqlar va kim bajarmagani. **Matnni nusxalash** hisobotni Telegram yoki ota-onalar guruhiga qo'yish uchun tayyor matn qilib beradi; bu hafta mashq qilmaganlarga bir tugma bilan eslatma yuborish mumkin.

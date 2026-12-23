@@ -12,6 +12,7 @@ import type { Verdict } from "@/lib/answer-check";
 import type { BankItem } from "@/lib/guide";
 import { mistakesOf, progressStore, useProgress, type Progress } from "@/lib/progress";
 import { dayKey } from "@/lib/study";
+import { useGate } from "@/lib/use-gate";
 
 type IndexUnit = { code: string; titleUz: string; lessons: { code: string; titleUz: string }[] };
 type Level = "all" | "oson" | "orta" | "sat" | "adaptive";
@@ -87,8 +88,9 @@ export function PracticeView({ units }: { units: IndexUnit[] }) {
   );
 
   const requested = params.get("dars") ?? (params.get("rejim") === MISTAKES ? MISTAKES : null);
-  const fallback = progress.last && titles[progress.last] ? progress.last : allCodes[0];
-  const source = requested === MISTAKES || (requested && titles[requested]) ? requested : fallback;
+  const { current: gated, locked } = useGate();
+  const fallback = gated ?? (progress.last && titles[progress.last] ? progress.last : allCodes[0]);
+  const source = requested === MISTAKES || (requested && titles[requested] && !locked(requested)) ? requested : fallback;
   const [level, setLevel] = useState<Level>(() => (params.get("daraja") === "moslashuvchan" ? "adaptive" : "all"));
   // The tab bar's shortcut can ask for adaptive practice while this page is already open.
   const asked = params.get("daraja") === "moslashuvchan";
@@ -175,7 +177,7 @@ export function PracticeView({ units }: { units: IndexUnit[] }) {
             {units.map((unit) => (
               <optgroup key={unit.code} label={`${unit.code}-bo'lim · ${unit.titleUz}`}>
                 {unit.lessons.map((lesson) => (
-                  <option key={lesson.code} value={lesson.code}>
+                  <option key={lesson.code} value={lesson.code} disabled={locked(lesson.code)}>
                     {lesson.code}. {lesson.titleUz}
                   </option>
                 ))}

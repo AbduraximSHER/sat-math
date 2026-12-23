@@ -1,5 +1,7 @@
 import "server-only";
 import type { D1 } from "@/lib/db";
+import { gateFrom, type Gate } from "@/lib/gate";
+import { allLessons } from "@/lib/guide";
 import { mergeAttempts, normalizeAttempts, type Assignment } from "@/lib/classroom";
 import type { ExamAttempt } from "@/lib/exam-history";
 import { mergeProgress, normalizeProgress, type Progress } from "@/lib/progress-data";
@@ -77,6 +79,14 @@ export async function messagesFor(database: D1, studentId: number, limit = 10): 
     .bind(studentId, limit)
     .all<Message>();
   return result.results;
+}
+
+const lessonOrder = allLessons().map(({ lesson }) => lesson.code);
+export const gateOf = (start: string | null | undefined): Gate | null => gateFrom(start, lessonOrder);
+
+export async function gateFor(database: D1, classId: number): Promise<Gate | null> {
+  const row = await database.prepare("SELECT start FROM class_gates WHERE class_id = ?").bind(classId).first<{ start: string }>();
+  return gateOf(row?.start);
 }
 
 export async function assignmentsFor(database: D1, classId: number): Promise<Assignment[]> {

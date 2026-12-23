@@ -3,12 +3,14 @@
 import { useSyncExternalStore } from "react";
 import type { AssignmentStatus, Assignment } from "@/lib/classroom";
 import { mergeAttempts } from "@/lib/classroom";
+import type { Gate } from "@/lib/gate";
+import { gateStore } from "@/lib/use-gate";
 import { historyStore, writeSession, type ExamAttempt } from "@/lib/exam-history";
 import { mergeProgress, normalizeProgress, progressStore, type Progress } from "@/lib/progress";
 
 export type Announcement = { id: number; class_id: number | null; text: string; created_at: number };
 export type Message = { id: number; text: string; created_at: number; read_at: number | null };
-export type StudentInfo = { name: string; className: string; classCode: string };
+export type StudentInfo = { name: string; className: string; classCode: string; gate?: Gate | null };
 export type AssignmentView = Assignment & { status: AssignmentStatus };
 export type Me = {
   database: boolean;
@@ -27,6 +29,8 @@ const SERVER: Account = account;
 
 function setAccount(next: Partial<Account>) {
   account = { ...account, ...next };
+  // A failed request (me: null) says nothing about the class, so the last known gate stays.
+  if (next.me && JSON.stringify(gateStore.get()) !== JSON.stringify(next.me.student?.gate ?? null)) gateStore.set(next.me.student?.gate ?? null);
   listeners.forEach((listener) => listener());
 }
 

@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { BankSection } from "@/components/lesson/bank-section";
 import { DoneToggle } from "@/components/lesson/done-toggle";
 import { ExampleCard } from "@/components/lesson/example-card";
+import { LessonGate } from "@/components/lesson/lesson-gate";
 import { LessonVideos } from "@/components/lesson/lesson-videos";
 import { PracticeSection } from "@/components/lesson/practice-section";
 import { Toc, TocChips, type TocItem } from "@/components/lesson/toc";
@@ -56,6 +57,8 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
+const titles = Object.fromEntries(allLessons().map(({ lesson }) => [lesson.code, lesson.titleUz]));
+
 export default async function LessonPage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
   const found = findLesson(decodeURIComponent(code));
@@ -67,6 +70,7 @@ export default async function LessonPage({ params }: { params: Promise<{ code: s
   const videos = LESSON_VIDEOS[lesson.code] ?? [];
 
   return (
+    <LessonGate code={lesson.code} titles={titles}>
     <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_13.5rem] xl:gap-12">
       <article className="reading mx-auto w-full max-w-3xl xl:mx-0">
         <p className="text-sm text-ink-muted">
@@ -262,5 +266,6 @@ export default async function LessonPage({ params }: { params: Promise<{ code: s
         </div>
       </aside>
     </div>
+    </LessonGate>
   );
 }

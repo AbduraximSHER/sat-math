@@ -1,7 +1,7 @@
 "use client";
 
 import { Dialog } from "@base-ui/react/dialog";
-import { BookA, ChartColumn, CheckCircle2, ClipboardCheck, Compass, Home, Menu, Printer, Sigma, Target, X, Timer, RotateCcw } from "lucide-react";
+import { BookA, ChartColumn, CheckCircle2, ClipboardCheck, Compass, Home, Lock, Menu, Printer, Sigma, Target, X, Timer, RotateCcw } from "lucide-react";
 import { AccountBoot, AccountButton, AnnouncementBar } from "@/components/account";
 import { AndroidAppLink } from "@/components/android-app-link";
 import Link from "next/link";
@@ -14,6 +14,7 @@ import { KeyToggle, PinDialog, toggleKeys } from "@/components/teacher-key";
 import { scrollToTop, TabBar } from "@/components/tab-bar";
 import { setChrome, useChrome } from "@/lib/chrome";
 import { useProgress } from "@/lib/progress";
+import { useGate } from "@/lib/use-gate";
 
 export type IndexUnit = {
   code: string;
@@ -269,6 +270,7 @@ export function Shell({ units, children }: { units: IndexUnit[]; children: React
 
 function Nav({ units, pathname, onNavigate }: { units: IndexUnit[]; pathname: string; onNavigate?: () => void }) {
   const progress = useProgress();
+  const { locked } = useGate();
   const box = useRef<HTMLElement>(null);
   const total = units.reduce((sum, unit) => sum + unit.lessons.length, 0);
   const doneCount = units.reduce(
@@ -356,6 +358,7 @@ function Nav({ units, pathname, onNavigate }: { units: IndexUnit[]; pathname: st
                         {lesson.code}
                       </span>
                       <span className="min-w-0 flex-1">{lesson.titleUz}</span>
+                      {locked(lesson.code) && <Lock className="mt-0.5 size-3.5 shrink-0 text-ink-muted" aria-label="yopiq" />}
                       {done && (
                         <CheckCircle2
                           className={`mt-0.5 size-4 shrink-0 ${active ? "" : "text-good"}`}

@@ -54,6 +54,16 @@ export async function POST(request: NextRequest) {
       await database.prepare("UPDATE classes SET name = ? WHERE id = ?").bind(name, id(body.id)).run();
       return json({ ok: true });
     }
+    case "setGate": {
+      // Open lessons one after another from `start`; an empty start opens them all.
+      const start = text(body.start, 10);
+      if (start && !findLesson(start)) return json({ error: "lesson" }, 400);
+      const classId = id(body.id);
+      if (!(await database.prepare("SELECT 1 FROM classes WHERE id = ?").bind(classId).first())) return json({ error: "not-found" }, 404);
+      if (start) await database.prepare("INSERT INTO class_gates (class_id, start) VALUES (?, ?) ON CONFLICT(class_id) DO UPDATE SET start = excluded.start").bind(classId, start).run();
+      else await database.prepare("DELETE FROM class_gates WHERE class_id = ?").bind(classId).run();
+      return json({ ok: true });
+    }
     case "newCode": {
       const code = await freshCode(database);
       await database.prepare("UPDATE classes SET code = ? WHERE id = ?").bind(code, id(body.id)).run();

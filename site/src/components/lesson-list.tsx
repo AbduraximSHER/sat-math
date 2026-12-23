@@ -1,11 +1,13 @@
 "use client";
 
-import { CheckCircle2, ChevronRight } from "lucide-react";
+import { CheckCircle2, ChevronRight, Lock } from "lucide-react";
 import Link from "next/link";
 import { useProgress } from "@/lib/progress";
+import { useGate } from "@/lib/use-gate";
 
 export function LessonList({ lessons }: { lessons: { code: string; titleUz: string; titleEn: string }[] }) {
   const progress = useProgress();
+  const { locked } = useGate();
   return (
     <ul className="mt-3 divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
       {lessons.map((lesson) => (
@@ -19,7 +21,9 @@ export function LessonList({ lessons }: { lessons: { code: string; titleUz: stri
               </span>
             </span>
             {progress.last === lesson.code && <span className="chip shrink-0">oxirgi</span>}
-            {progress.done[lesson.code] ? (
+            {locked(lesson.code) ? (
+              <Lock className="size-4 shrink-0 text-ink-muted" aria-label="yopiq" />
+            ) : progress.done[lesson.code] ? (
               <CheckCircle2 className="size-5 shrink-0 text-good" aria-label="o'tilgan" />
             ) : (
               <ChevronRight className="size-4 shrink-0 text-ink-muted" aria-hidden />

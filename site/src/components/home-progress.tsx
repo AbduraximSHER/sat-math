@@ -5,6 +5,7 @@ import { ArrowRight, ChartColumn, Compass, ListChecks, PlayCircle, Sigma, Target
 import Link from "next/link";
 import { isNewcomer, nextLesson, openGaps } from "@/lib/plan";
 import { mistakesOf, solvedCount, useProgress } from "@/lib/progress";
+import { useGate } from "@/lib/use-gate";
 
 /** Keeps <html data-known> right after the first answers; before paint the script in prefs.tsx sets it. */
 export function KnownSync() {
@@ -17,10 +18,11 @@ export function KnownSync() {
 
 export function ContinueButton({ titles, order }: { titles: Record<string, string>; order: string[] }) {
   const progress = useProgress();
+  const { current } = useGate();
   const last = progress.last && titles[progress.last] ? progress.last : null;
   const gap = openGaps(progress, order)[0];
-  const code = last ? (nextLesson(progress, order, titles) ?? last) : (gap ?? order[0] ?? "0.1");
-  const label = !last ? (gap ? `Boshlash: ${gap}-dars` : "Birinchi darsdan boshlash") : code === last ? `Davom etish: ${code}` : `Keyingi dars: ${code}`;
+  const code = current ? current : last ? (nextLesson(progress, order, titles) ?? last) : (gap ?? order[0] ?? "0.1");
+  const label = current ? `Davom etish: ${current}` : !last ? (gap ? `Boshlash: ${gap}-dars` : "Birinchi darsdan boshlash") : code === last ? `Davom etish: ${code}` : `Keyingi dars: ${code}`;
   return (
     <Link href={`/dars/${code}`} className="btn-primary h-11 px-5 text-base">
       <PlayCircle className="size-5" aria-hidden />
