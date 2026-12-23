@@ -3,11 +3,13 @@
 import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Clock, Eye, EyeOff, Grid3x3, Strikethrough, TriangleAlert, Undo2, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ExamFigure, figureUrl } from "@/components/exam-figure";
 import { ExamResults } from "@/components/exam-results";
 import { ExamTools } from "@/components/exam-tools";
 import { M, Prompt } from "@/components/text";
 import { exams, findForm, secondModule, type ExamItem, type Route } from "@/lib/exam";
 import { useFocusTime } from "@/lib/chrome";
+import { toSeconds } from "@/lib/exam-time";
 import { recordActivity } from "@/lib/progress";
 import { readSession, saveAttempt, writeSession, type ExamAttempt, type ExamOutcome, type ExamSession } from "@/lib/exam-history";
 
@@ -145,6 +147,9 @@ export function ExamRunner({ form }: { form: number }) {
   const [error, setError] = useState("");
   const [outcome, setOutcome] = useState<ExamAttempt | null>(null);
   const submitting = useRef(false);
+  // How long each question has been on the screen. Kept outside the state: it changes all the time and nothing shows it.
+  const spent = useRef<Record<string, number>>({});
+  const bankTime = useRef(() => {});
 
   useEffect(() => {
     const saved = readSession();
@@ -155,7 +160,7 @@ export function ExamRunner({ form }: { form: number }) {
 
   // Save every change, so a refresh resumes where the student was.
   useEffect(() => {
-    if (session) writeSession(session);
+    if (session) writeSession({ ...session, spent: spent.current });
   }, [session]);
 
   useEffect(() => {
@@ -172,9 +177,42 @@ export function ExamRunner({ form }: { form: number }) {
   const item = items[session?.index ?? 0];
   const left = session ? session.deadline - now : MODULE_MS;
 
+  // Only the open question counts, and only while the page is in view.
+  const openId = session && !reviewing ? item?.id : undefined;
+  useEffect(() => {
+    if (!openId) return;
+    let from = Date.now();
+    const bank = () => {
+      const time = Date.now();
+      spent.current = { ...spent.current, [openId]: (spent.current[openId] ?? 0) + time - from };
+      from = time;
+    };
+    let away = document.hidden;
+    const onView = () => {
+      if (document.hidden) bank();
+      else from = Date.now();
+      away = document.hidden;
+    };
+    bankTime.current = () => {
+      if (!away) bank();
+    };
+    document.addEventListener("visibilitychange", onView);
+    return () => {
+      bankTime.current();
+      bankTime.current = () => {};
+      document.removeEventListener("visibilitychange", onView);
+    };
+  }, [openId]);
+
+  // Load the module's figures at once, so a lost connection does not hide one in the middle of the test.
+  useEffect(() => {
+    for (const row of items) if (row.figure) new window.Image().src = figureUrl(row.figure);
+  }, [items]);
+
   function start() {
     const begin = Date.now();
     setNow(begin);
+    spent.current = {};
     setSession({ form, phase: "m1", route: null, m1: {}, m2: {}, flags: [], index: 0, deadline: begin + MODULE_MS, startedAt: begin });
     setResumable(null);
   }
@@ -234,8 +272,10 @@ export function ExamRunner({ form }: { form: number }) {
         window.scrollTo({ top: 0 });
       } else {
         const result = await post<ExamOutcome>({ form, step: "finish", m1: session.m1, m2: session.m2 });
+        bankTime.current();
         const attempt: ExamAttempt = {
           ...result,
+          times: toSeconds(spent.current),
           form,
           finishedAt: Date.now(),
           seconds: Math.round((Date.now() - session.startedAt) / 1000),
@@ -284,7 +324,11 @@ export function ExamRunner({ form }: { form: number }) {
         </ul>
         <div className="flex flex-wrap gap-2">
           {resumable && (
-            <button type="button" className="btn-primary" onClick={() => (setSession(resumable), setNow(Date.now()))}>
+            <button type="button" className="btn-primary" onClick={() => {
+                spent.current = resumable.spent ?? {};
+                setSession(resumable);
+                setNow(Date.now());
+              }}>
               Davom ettirish ({resumable.phase === "m1" ? "1" : "2"}-modul)
             </button>
           )}
@@ -432,6 +476,7 @@ export function ExamRunner({ form }: { form: number }) {
               )}
             </div>
             <div className="text-lg">
+              <ExamFigure item={item} className="mx-auto mb-4" />
               <Prompt en={item.promptEn} uz={item.promptUz} />
             </div>
             {item.type === "mc" ? (

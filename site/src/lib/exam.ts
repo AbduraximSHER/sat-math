@@ -15,6 +15,10 @@ export type ExamItem = {
   type: "mc" | "spr";
   promptEn: string;
   promptUz: string;
+  /** File name of the drawing under /figures/exam, with a description that is enough to solve the question. */
+  figure?: string;
+  altEn?: string;
+  altUz?: string;
   choices?: Choice[];
 };
 

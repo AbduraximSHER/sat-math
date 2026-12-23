@@ -3,10 +3,12 @@
 import { Check, ChevronDown, Eye, Minus, RotateCcw, X } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { ExamFigure } from "@/components/exam-figure";
 import { M, Prompt } from "@/components/text";
 import { exams, findForm, secondModule, type Domain, type ExamItem } from "@/lib/exam";
 import type { ExamAttempt, ExamItemResult } from "@/lib/exam-history";
 import { sameAnswer } from "@/lib/exam-retry";
+import { clockText, PACE_SECONDS, timeSummary, type TimeSummary } from "@/lib/exam-time";
 import { ScoreTarget } from "@/components/score-target";
 
 type Filter = "all" | "wrong";
@@ -72,7 +74,7 @@ function Retry({ item, answer, onDone }: { item: ExamItem; answer: string; onDon
   );
 }
 
-function Review({ item, result, number }: { item: ExamItem; result: ExamItemResult; number: string }) {
+function Review({ item, result, number, seconds }: { item: ExamItem; result: ExamItemResult; number: string; seconds?: number }) {
   const [open, setOpen] = useState(false);
   // null: not tried again yet; "shown": answer revealed without a second try; true/false: the second try.
   const [retry, setRetry] = useState<boolean | "shown" | null>(result.result === "correct" ? "shown" : null);
@@ -82,10 +84,16 @@ function Review({ item, result, number }: { item: ExamItem; result: ExamItemResu
         <Mark result={result.result} />
         <span className="w-7 shrink-0 text-right text-sm font-semibold tabular-nums text-heading">{number}</span>
         <span className="min-w-0 flex-1 truncate text-sm text-ink-muted">{item.promptUz}</span>
+        {seconds ? (
+          <span className={`shrink-0 text-xs tabular-nums ${seconds >= PACE_SECONDS * 1.5 ? "font-semibold text-warn" : "text-ink-muted"}`} title="Shu savolga ketgan vaqt">
+            {clockText(seconds)}
+          </span>
+        ) : null}
         <ChevronDown className={`size-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
       </button>
       {open && (
         <div className="border-t border-line px-3 py-3">
+          <ExamFigure item={item} className="mb-3" />
           <Prompt en={item.promptEn} uz={item.promptUz} />
           {item.choices && item.choices.length > 0 && (
             <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
@@ -134,6 +142,50 @@ function Review({ item, result, number }: { item: ExamItem; result: ExamItemResu
   );
 }
 
+/** Where the minutes went, and what to change next time. */
+function TimeReport({ summary, label }: { summary: TimeSummary; label: (id: string) => string | null }) {
+  const { average, averageCorrect, averageMissed, slowest, rushed } = summary;
+  const tiles = [
+    { name: "O'rtacha", value: average },
+    { name: "To'g'ri javoblarda", value: averageCorrect },
+    { name: "Xato va bo'shlarda", value: averageMissed },
+  ];
+  return (
+    <section className="card p-5">
+      <h2 className="font-serif text-xl text-heading">Vaqt</h2>
+      <p className="mt-1 text-sm text-ink-muted">Bir savolga ketgan vaqt. SAT sur&apos;ati: savoliga {clockText(PACE_SECONDS)}.</p>
+      <dl className="mt-3 grid grid-cols-3 gap-2">
+        {tiles.map((tile) => (
+          <div key={tile.name} className="flex flex-col rounded-lg bg-surface-2 px-3 py-2">
+            <dt className="order-2 text-xs leading-snug text-ink-muted">{tile.name}</dt>
+            <dd className="order-1 font-serif text-2xl tabular-nums text-heading">{tile.value === null ? "—" : clockText(tile.value)}</dd>
+          </div>
+        ))}
+      </dl>
+      {slowest.length > 0 && (
+        <div className="mt-4 text-sm">
+          <p className="font-semibold text-heading">Eng ko&apos;p vaqt olgan savollar</p>
+          <ul className="mt-1.5 space-y-1">
+            {slowest.map((row) => (
+              <li key={row.id} className="flex items-center gap-2">
+                <Mark result={row.correct ? "correct" : "incorrect"} />
+                <span className="text-ink">{label(row.id)}</span>
+                <span className="ml-auto font-semibold tabular-nums text-warn">{clockText(row.seconds)}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 leading-relaxed text-ink-muted">Savol 2 daqiqada yechilmasa, belgilab qo&apos;ying va oxirida qayting.</p>
+        </div>
+      )}
+      {rushed > 0 && (
+        <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+          {rushed} ta xato javob 20 soniyadan tez berilgan. Bunday savollarda shartni ikki marta o&apos;qing.
+        </p>
+      )}
+    </section>
+  );
+}
+
 /** Score, domain breakdown and a question-by-question review of one finished test. */
 export function ExamResults({ attempt }: { attempt: ExamAttempt }) {
   const form = findForm(attempt.form);
@@ -148,6 +200,8 @@ export function ExamResults({ attempt }: { attempt: ExamAttempt }) {
         .slice(0, 5),
     [attempt.skills],
   );
+
+  const time = useMemo(() => timeSummary(attempt.times, attempt.results), [attempt.times, attempt.results]);
 
   if (!form) return null;
   const modules: [string, ExamItem[]][] = [
@@ -236,6 +290,17 @@ export function ExamResults({ attempt }: { attempt: ExamAttempt }) {
         )}
       </section>
 
+      {time && (
+        <TimeReport
+          summary={time}
+          label={(id) => {
+            const index = modules.findIndex(([, items]) => items.some((item) => item.id === id));
+            const item = modules[index]?.[1].find((row) => row.id === id);
+            return item ? `${index + 1}-modul, ${item.number}-savol · ${item.skill}-dars` : null;
+          }}
+        />
+      )}
+
       <section>
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="font-serif text-xl text-heading">Savollar tahlili</h2>
@@ -268,7 +333,7 @@ export function ExamResults({ attempt }: { attempt: ExamAttempt }) {
               {shown.length ? (
                 <ul className="space-y-1.5">
                   {shown.map((item) => (
-                    <Review key={item.id} item={item} result={attempt.results[item.id]} number={String(item.number)} />
+                    <Review key={item.id} item={item} result={attempt.results[item.id]} number={String(item.number)} seconds={attempt.times?.[item.id]} />
                   ))}
                 </ul>
               ) : (

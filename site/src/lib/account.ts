@@ -49,7 +49,7 @@ function pullState(me: Me) {
   historyStore.set((local) => mergeAttempts(local, fromServer));
 }
 
-const slim = (rows: ExamAttempt[]) => rows.map((row) => ({ ...row, results: {} }));
+const slim = (rows: ExamAttempt[]) => rows.map((row) => ({ ...row, results: {}, times: undefined }));
 
 let timer: number | undefined;
 let watching = false;

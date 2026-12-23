@@ -25,7 +25,13 @@ export type ExamOutcome = {
   skills: Record<string, Tally>;
 };
 
-export type ExamAttempt = ExamOutcome & { form: number; finishedAt: number; seconds: number };
+export type ExamAttempt = ExamOutcome & {
+  form: number;
+  finishedAt: number;
+  seconds: number;
+  /** Seconds spent on each question, by id. Stays on this device; missing in older attempts. */
+  times?: Record<string, number>;
+};
 
 /** A test in progress, so a refresh or a closed tab does not lose it. */
 export type ExamSession = {
@@ -41,6 +47,8 @@ export type ExamSession = {
   /** When the current module's time runs out, in ms since the epoch. */
   deadline: number;
   startedAt: number;
+  /** Milliseconds each question was on the screen, by id. */
+  spent?: Record<string, number>;
 };
 
 const HISTORY_KEY = "sat-exam-history-v1";
