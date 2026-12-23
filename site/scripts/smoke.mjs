@@ -58,6 +58,13 @@ await expectPage("/test", 200, "To'liq amaliy test");
 await expectPage("/test/1", 200, "1-variant");
 await expectPage("/test/9", 404);
 await expectPage("/lugat", 200, "Atamalar");
+
+await expectJson("mcp metadata", { path: "/.well-known/oauth-protected-resource/mcp" }, (response, data) =>
+  response.status === 200 && data?.resource === `${base}/mcp` ? null : `status ${response.status}, resource ${data?.resource}`,
+);
+await expectJson("mcp is closed without a token", { path: "/mcp", method: "POST", body: { jsonrpc: "2.0", id: 1, method: "tools/list" } }, (response, data) =>
+  (response.status === 401 || response.status === 503) && !data?.result ? null : `status ${response.status}`,
+);
 await expectPage("/formulalar", 200, "Formula varaqasi");
 await expectPage("/varaq?dars=3.2&soni=5&variant=7", 200, "Dars 3.2");
 await expectPage("/varaq?dars=1.7&gacha=1.10&daraja=oson,orta&soni=40", 200, "Darslar 1.7–1.10");
