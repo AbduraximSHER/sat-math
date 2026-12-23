@@ -11,6 +11,7 @@ export function GET() {
     { kind: "page", href: "/darslar", title: "Darslar", subtitle: "44 darsning hammasi", badge: "", text: "lessons units bo'limlar darslar royxati" },
     { kind: "page", href: "/formulalar", title: "Formulalar", subtitle: "Formula varaqasi", badge: "", text: "formula reference sheet area volume circle" },
     { kind: "page", href: "/lugat", title: "Atamalar", subtitle: "Inglizcha–o'zbekcha lug'at", badge: "", text: "glossary dictionary terms lugat" },
+    { kind: "page", href: "/diagnostika", title: "Diagnostika testi", subtitle: "Qaysi darsdan boshlash", badge: "", text: "diagnostic placement test daraja aniqlash boshlash" },
     { kind: "page", href: "/mini", title: "Mini-test", subtitle: "20 savollik aralash sinov", badge: "", text: "test quiz mixed review sinov" },
     { kind: "page", href: "/varaq", title: "Mashq varag'i", subtitle: "Bankdan chop etiladigan varaq", badge: "", text: "worksheet print chop varaq" },
   ];

@@ -14,7 +14,7 @@ export const TAB_ROOT: Record<Exclude<TabId, "more">, string> = {
 
 const under = (path: string, root: string) => path === root || path.startsWith(`${root}/`);
 
-const MORE = ["/test", "/mini", "/natijam", "/formulalar", "/lugat", "/varaq"];
+const MORE = ["/diagnostika", "/test", "/mini", "/natijam", "/formulalar", "/lugat", "/varaq"];
 
 export function tabOf(path: string): TabId | null {
   if (path === "/") return "home";

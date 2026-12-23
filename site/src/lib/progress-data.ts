@@ -32,6 +32,8 @@ export type Progress = {
   target?: number;
   /** The lesson opened most recently, for "continue". */
   last?: string;
+  /** The newest diagnostic test: 1 for each lesson answered right, 0 for a miss. */
+  diagnostic?: { at: number; form: number; skills: Record<string, 0 | 1> };
 };
 
 export const EMPTY_PROGRESS: Progress = { done: {}, bank: {}, tries: {}, sat: {}, review: {}, days: {}, goal: DEFAULT_GOAL };
@@ -44,6 +46,13 @@ export function cleanTarget(value: unknown): number | undefined {
   if (typeof value !== "number" || !Number.isFinite(value)) return undefined;
   const rounded = Math.round(value / 10) * 10;
   return rounded >= 200 && rounded <= 800 ? rounded : undefined;
+}
+
+function cleanDiagnostic(value: unknown): Progress["diagnostic"] {
+  if (!isObject(value) || typeof value.at !== "number" || !Number.isFinite(value.at) || !isObject(value.skills)) return undefined;
+  const skills: Record<string, 0 | 1> = {};
+  for (const [code, result] of Object.entries(value.skills).slice(0, 60)) if (/^\d\.\d{1,2}$/.test(code) && (result === 0 || result === 1)) skills[code] = result;
+  return Object.keys(skills).length ? { at: value.at, form: value.form === 2 ? 2 : 1, skills } : undefined;
 }
 
 /** Accept stored or imported progress, dropping anything malformed. */
@@ -85,6 +94,8 @@ export function normalizeProgress(input: unknown): Progress {
   const target = cleanTarget(input.target);
   if (target) progress.target = target;
   if (typeof input.last === "string") progress.last = input.last;
+  const diagnostic = cleanDiagnostic(input.diagnostic);
+  if (diagnostic) progress.diagnostic = diagnostic;
   return progress;
 }
 
@@ -119,5 +130,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
   if (target) merged.target = target;
   const last = a.last ?? b.last;
   if (last) merged.last = last;
+  const diagnostic = (a.diagnostic?.at ?? 0) >= (b.diagnostic?.at ?? 0) ? a.diagnostic : b.diagnostic;
+  if (diagnostic) merged.diagnostic = diagnostic;
   return merged;
 }

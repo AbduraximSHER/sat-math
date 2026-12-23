@@ -85,6 +85,10 @@ export function recordActivity(count: number): void {
   progressStore.set((previous) => ({ ...previous, days: addActivity(previous.days, dayKey(Date.now()), count) }));
 }
 
+export function recordDiagnostic(form: number, skills: Record<string, 0 | 1>): void {
+  progressStore.set((previous) => ({ ...previous, diagnostic: { at: Date.now(), form, skills } }));
+}
+
 export function setGoal(goal: number): void {
   progressStore.set((previous) => ({ ...previous, goal: Math.min(200, Math.max(1, Math.round(goal) || 1)) }));
 }

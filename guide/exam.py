@@ -21,12 +21,14 @@ from pathlib import Path
 import sympy as sp
 
 from guide.bank import MINUS, X, c_num, c_pi, num, par, pi_text, poly
-from guide.exam_figures import FIGURE_POOLS
+from guide.exam_figures import FIGURE_POOLS, fig_circle, fig_exponential, fig_line, fig_parallel, fig_right, fig_scatter, fig_table
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_PATH = ROOT / "site" / "data" / "exams.json"
 KEYS_PATH = ROOT / "site" / "data" / "exams-keys.json"
 FIGURES_DIR = ROOT / "site" / "public" / "figures" / "exam"
+DIAGNOSTIC_PATH = ROOT / "site" / "data" / "diagnostic.json"
+DIAGNOSTIC_KEYS_PATH = ROOT / "site" / "data" / "diagnostic-keys.json"
 PRACTICE_PATH = ROOT / "site" / "data" / "sat-practice.json"
 PRACTICE_KEYS_PATH = ROOT / "site" / "data" / "sat-practice-keys.json"
 
@@ -1864,6 +1866,21 @@ def write_figures(forms: list[dict]) -> None:
             path.unlink()
 
 
+def public_row(row: dict) -> dict:
+    return {field: row[field] for field in PUBLIC_FIELDS if field in row}
+
+
+def key_row(row: dict) -> dict:
+    return {
+        **{field: row[field] for field in ("answer", "solutionEn", "solutionUz")},
+        **({"correct": row["correct"]} if row["type"] == "mc" else {"check": row["check"]}),
+    }
+
+
+def write_json(path: Path, data) -> None:
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def export(forms: list[dict]) -> tuple[dict, dict]:
     public = {
         "minutes": MODULE_MINUTES,
@@ -1873,7 +1890,7 @@ def export(forms: list[dict]) -> tuple[dict, dict]:
             {
                 "form": form["form"],
                 "modules": {
-                    key: [{field: row[field] for field in PUBLIC_FIELDS if field in row} for row in module]
+                    key: [public_row(row) for row in module]
                     for key, module in form["modules"].items()
                 },
             }
@@ -1883,12 +1900,7 @@ def export(forms: list[dict]) -> tuple[dict, dict]:
     keys = {
         "forms": {
             str(form["form"]): {
-                row["id"]: {
-                    "answer": row["answer"],
-                    "solutionEn": row["solutionEn"],
-                    "solutionUz": row["solutionUz"],
-                    **({"correct": row["correct"]} if row["type"] == "mc" else {"check": row["check"]}),
-                }
+                row["id"]: key_row(row)
                 for module in form["modules"].values()
                 for row in module
             }
@@ -1898,14 +1910,76 @@ def export(forms: list[dict]) -> tuple[dict, dict]:
     return public, keys
 
 
-def write_exams() -> tuple[Path, Path]:
+# --------------------------------------------------------------------------
+# Diagnostic: 15 questions, one lesson each, to find where a new student should start
+# --------------------------------------------------------------------------
+
+
+def g_fraction(rng: random.Random, level: int) -> Q:
+    b, d = rng.sample([2, 3, 4, 5, 6, 8], 2)
+    a, c = rng.randint(1, b - 1), rng.randint(1, d - 1)
+    x, y = sp.Rational(a, b), sp.Rational(c, d)
+    if x.q != b or y.q != d or x + y == 1:
+        return g_fraction(rng, level)
+    total, common = x + y, sp.ilcm(b, d)
+    return q(
+        skill="0.1",
+        en=f"What is the value of {a}/{b} + {c}/{d}?",
+        uz=f"{a}/{b} + {c}/{d} ning qiymati nechaga teng?",
+        answer=num(total),
+        sen=f"The common denominator is {common}: {a * common // b}/{common} + {c * common // d}/{common} = {num(total)}.",
+        suz=f"Umumiy maxraj {common}: {a * common // b}/{common} + {c * common // d}/{common} = {num(total)}.",
+        wrong=[num(sp.Rational(a + c, b + d)), num(x * y), num(abs(x - y))],
+        check=c_num(total),
+    )
+
+
+# Block, then (generator, level, answer type) for each of its three lessons, in teaching order.
+DIAGNOSTIC = [
+    ("base", "Foundations", "Asos: kasr, foiz, daraja", [(g_fraction, 1, "spr"), (g_percent, 1, "mc"), (g_exponent, 2, "mc")]),
+    ("algebra", "Algebra", "Algebra", [(g_lin_eq, 2, "spr"), (fig_line, 1, "mc"), (g_system, 2, "mc")]),
+    ("advanced", "Advanced Math", "Yuqori matematika", [(g_factor, 1, "mc"), (g_quad, 2, "spr"), (fig_exponential, 2, "mc")]),
+    ("data", "Data Analysis", "Ma'lumotlar va ehtimollik", [(g_stats, 2, "spr"), (fig_scatter, 2, "mc"), (fig_table, 2, "mc")]),
+    ("geometry", "Geometry", "Geometriya", [(fig_parallel, 2, "mc"), (fig_right, 1, "spr"), (fig_circle, 1, "mc")]),
+]
+DIAGNOSTIC_FORMS = 2
+
+
+def build_diagnostics(forms: list[dict]) -> list[list[dict]]:
+    """Two versions, so a second try later is not the same test. No question is shared with the practice tests."""
+    seen = {row["promptEn"] + row.get("altEn", "") for form in forms for module in form["modules"].values() for row in module}
+    out = []
+    for form in range(1, DIAGNOSTIC_FORMS + 1):
+        rows = []
+        for block, _, _, parts in DIAGNOSTIC:
+            for make, level, kind in parts:
+                number = len(rows) + 1
+                place = {"domain": block, "level": level, "type": kind, "id": f"d{form}-{number:02d}", "number": number}
+                row = fresh(make, f"diagnostic-{form}-{number}", seen, place, "")
+                assert row, (form, number)
+                rows.append(row)
+        assert len({row["skill"] for row in rows}) == 15, form
+        out.append(rows)
+    return out
+
+
+def write_exams() -> tuple[Path, ...]:
     forms = build_forms()
     verify(forms)
-    write_figures(forms)
+    diagnostics = build_diagnostics(forms)
+    write_figures([*forms, *({"modules": {"all": rows}} for rows in diagnostics)])
+    write_json(
+        DIAGNOSTIC_PATH,
+        {
+            "blocks": [{"id": block, "en": en, "uz": uz} for block, en, uz, _ in DIAGNOSTIC],
+            "forms": [[public_row(row) for row in rows] for rows in diagnostics],
+        },
+    )
+    write_json(DIAGNOSTIC_KEYS_PATH, {row["id"]: key_row(row) for rows in diagnostics for row in rows})
     public, keys = export(forms)
-    PUBLIC_PATH.write_text(json.dumps(public, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    KEYS_PATH.write_text(json.dumps(keys, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return PUBLIC_PATH, KEYS_PATH
+    write_json(PUBLIC_PATH, public)
+    write_json(KEYS_PATH, keys)
+    return PUBLIC_PATH, KEYS_PATH, DIAGNOSTIC_PATH, DIAGNOSTIC_KEYS_PATH
 
 
 # --------------------------------------------------------------------------

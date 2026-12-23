@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DiagnosticCard } from "@/components/diagnostic-card";
 import { MasteryList } from "@/components/mastery-view";
 import { ResultsView } from "@/components/results-view";
 import { TodayPlan } from "@/components/today-plan";
@@ -30,8 +31,9 @@ export default function ResultsPage() {
         Natijalar faqat shu brauzerda saqlanadi, serverga yuborilmaydi. Boshqa telefon yoki kompyuterga o&apos;tsangiz, pastdagi
         «Ko&apos;chirish» kodidan foydalaning.
       </p>
-      <StudyToday planHref="#reja" />
       <TodayPlan satSkill={satSkill} titles={titles} order={order} />
+      <DiagnosticCard />
+      <StudyToday planHref="#reja" />
 
       <section className="mt-10" aria-labelledby="ozlashtirish">
         <h2 id="ozlashtirish" className="font-serif text-2xl text-heading">

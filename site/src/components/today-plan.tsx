@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, BookOpen, ClipboardCheck, RotateCcw, Target } from "lucide-react";
+import { ArrowRight, BookOpen, ClipboardCheck, Compass, RotateCcw, Target } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
 import { useToday } from "@/components/study-today";
@@ -10,7 +10,7 @@ import { dailyPlan, type PlanTask } from "@/lib/plan";
 import { useProgress } from "@/lib/progress";
 import { dayKey } from "@/lib/study";
 
-const ICON: Record<PlanTask["kind"], typeof Target> = { review: RotateCcw, weak: Target, next: BookOpen, test: ClipboardCheck };
+const ICON: Record<PlanTask["kind"], typeof Target> = { diagnostic: Compass, review: RotateCcw, gap: BookOpen, weak: Target, next: BookOpen, test: ClipboardCheck };
 
 /** "Bugungi reja": a short list built from reviews due, the weakest lesson, the next lesson and the exam date. */
 export function TodayPlan({ satSkill, titles, order }: { satSkill: Record<string, string>; titles: Record<string, string>; order: string[] }) {

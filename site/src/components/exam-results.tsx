@@ -74,7 +74,7 @@ function Retry({ item, answer, onDone }: { item: ExamItem; answer: string; onDon
   );
 }
 
-function Review({ item, result, number, seconds }: { item: ExamItem; result: ExamItemResult; number: string; seconds?: number }) {
+export function Review({ item, result, number, seconds }: { item: ExamItem; result: ExamItemResult; number: string; seconds?: number }) {
   const [open, setOpen] = useState(false);
   // null: not tried again yet; "shown": answer revealed without a second try; true/false: the second try.
   const [retry, setRetry] = useState<boolean | "shown" | null>(result.result === "correct" ? "shown" : null);
