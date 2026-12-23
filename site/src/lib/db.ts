@@ -115,6 +115,74 @@ const SCHEMA = [
      updated_at INTEGER NOT NULL,
      PRIMARY KEY (student_id, day)
    )`,
+  // Darsda (Android ilova 2.1): jonli viktorina, QR davomat, o'qituvchiga savol, sertifikat.
+  `CREATE TABLE IF NOT EXISTS live_sessions (
+     id TEXT PRIMARY KEY,
+     code TEXT NOT NULL,
+     title TEXT NOT NULL,
+     class_id INTEGER,
+     qs TEXT NOT NULL,
+     secs INTEGER NOT NULL,
+     state TEXT NOT NULL,
+     qi INTEGER NOT NULL,
+     q_at INTEGER,
+     created_at INTEGER NOT NULL,
+     ended_at INTEGER
+   )`,
+  `CREATE TABLE IF NOT EXISTS live_players (
+     sid TEXT NOT NULL,
+     student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+     name TEXT NOT NULL,
+     joined_at INTEGER NOT NULL,
+     PRIMARY KEY (sid, student_id)
+   )`,
+  `CREATE TABLE IF NOT EXISTS live_answers (
+     sid TEXT NOT NULL,
+     student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+     qi INTEGER NOT NULL,
+     choice INTEGER NOT NULL,
+     ok INTEGER NOT NULL,
+     ms INTEGER NOT NULL,
+     pts INTEGER NOT NULL,
+     PRIMARY KEY (sid, student_id, qi)
+   )`,
+  `CREATE TABLE IF NOT EXISTS att_lessons (
+     id TEXT PRIMARY KEY,
+     class_id INTEGER REFERENCES classes(id) ON DELETE CASCADE,
+     title TEXT NOT NULL,
+     secret TEXT NOT NULL,
+     created_at INTEGER NOT NULL,
+     ended_at INTEGER
+   )`,
+  `CREATE TABLE IF NOT EXISTS att_marks (
+     lesson TEXT NOT NULL,
+     student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+     name TEXT NOT NULL,
+     at INTEGER NOT NULL,
+     how TEXT NOT NULL,
+     PRIMARY KEY (lesson, student_id)
+   )`,
+  `CREATE TABLE IF NOT EXISTS questions (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+     ref TEXT,
+     qtext TEXT,
+     body TEXT NOT NULL,
+     created_at INTEGER NOT NULL,
+     answer TEXT,
+     answered_at INTEGER,
+     seen INTEGER NOT NULL DEFAULT 0
+   )`,
+  `CREATE TABLE IF NOT EXISTS certs (
+     code TEXT PRIMARY KEY,
+     student_id INTEGER NOT NULL UNIQUE REFERENCES students(id) ON DELETE CASCADE,
+     name TEXT NOT NULL,
+     lessons INTEGER NOT NULL,
+     created_at INTEGER NOT NULL
+   )`,
+  `CREATE INDEX IF NOT EXISTS live_code ON live_sessions(code, created_at)`,
+  `CREATE INDEX IF NOT EXISTS att_student ON att_marks(student_id, at)`,
+  `CREATE INDEX IF NOT EXISTS questions_student ON questions(student_id, created_at)`,
   `CREATE INDEX IF NOT EXISTS students_class ON students(class_id)`,
   `CREATE INDEX IF NOT EXISTS messages_student ON messages(student_id)`,
   `CREATE INDEX IF NOT EXISTS assignments_class ON assignments(class_id)`,
