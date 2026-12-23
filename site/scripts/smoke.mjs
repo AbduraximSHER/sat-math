@@ -42,6 +42,8 @@ async function expectJson(label, request, check) {
 await waitForServer();
 
 await expectPage("/", 200, "SAT Math");
+await expectPage("/darslar", 200, "Kasr malakasi");
+await expectPage("/diagnostika", 200, "Diagnostika testi");
 await expectPage("/dars/0.1", 200, "DARS 0.1");
 await expectPage("/dars/2.6", 200, "Burchak koeffitsienti");
 await expectPage("/dars/1.10", 200, "DARS 1.10");
@@ -64,6 +66,7 @@ await expectPage("/sitemap.xml", 200, "/dars/5.7");
 await expectPage("/manifest.webmanifest", 200, "SAT Math");
 await expectPage("/figures/parabola.svg", 200, "<svg");
 await expectPage("/sw.js", 200, "sat-math-v1");
+await expectPage("/sw.js", 200, "startsWith(\"/downloads/\")");
 
 // Video lessons must be seekable: the route has to answer Range requests with 206.
 {
@@ -108,6 +111,9 @@ await expectJson("keys: no grading specs leak", { path: "/api/keys?code=2.6" }, 
   if (d.bank?.length !== 100) return "bank keys missing";
   return d.bank.some((row) => "check" in row) ? "grading spec sent to the browser" : null;
 });
+await expectJson("diagnostic: grades 15 questions", { path: "/api/diagnostic", method: "POST", body: { form: 1, answers: {} } }, (r, d) =>
+  r.status !== 200 ? `status ${r.status}` : Object.keys(d.results).length !== 15 ? "expected 15 results" : null,
+);
 await expectJson("exam: route step sends no answers", { path: "/api/exam", method: "POST", body: { form: 1, step: "route", m1: {} } }, (r, d) =>
   r.ok && d?.route === "easy" && Object.keys(d).length === 1 ? null : `got ${r.status} ${JSON.stringify(d)}`,
 );

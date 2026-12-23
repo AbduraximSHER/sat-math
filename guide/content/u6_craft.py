@@ -16,9 +16,9 @@ L61 = Lesson(
         "Tell them Module 2 gets harder if Module 1 went well. Do not invent a scaled-score formula. Accuracy on the first module is the lever you can actually teach.",
     ),
     teacher_uz=(
-        "Doskaga ikkita quti chizing, har birida 22 savol va 35 daqiqa. Vaqt teng bo'linsa bitta savolga necha soniya tegishini so'rang, so'ng soxta aniqlikni rad eting. Gap bo'limning o'lchami haqida, sekundomer haqida emas.",
+        "Doskaga ikkita quti chizing, har birida 22 savol va 35 daqiqa. Vaqt teng bo'linsa bitta savolga necha soniya tegishini so'rang, so'ng bu faqat o'rtacha son ekanini ayting. Maqsad — bo'lim hajmini his qilish, har savolni sekundomer bilan yechish emas.",
         "SAY: Ikki modul, har birida 22 savol va taxminan 35 daqiqa. Jami 44 savol, 70 daqiqa. Kalkulyator hammada ruxsat. Noto'g'ri javob uchun alohida jarima yo'q. Bo'sh qoldirish yordam bermaydi.",
-        "Ayting: birinchi modul yaxshi o'tsa, ikkinchisi qiyinlashadi. Scaled ball formulasini o'ylab topmang. Birinchi moduldagi aniqlik — haqiqatan o'rgata oladigan richag.",
+        "Ayting: birinchi modul yaxshi o'tsa, ikkinchisi qiyinlashadi. Yakuniy ball formulasini o'ylab topmang. Sinfda haqiqatan yaxshilash mumkin bo'lgan narsa — birinchi moduldagi aniqlik.",
     ),
     explain_en=(
         "Digital SAT Math is two modules. Each module has 22 questions and 35 minutes. Together that is 44 questions and 70 minutes. The Desmos calculator is allowed on every math question. There is no separate non-calculator section. About three quarters of the questions are four-choice. The rest ask the student to produce the number. This book does not convert a raw count into a scaled score. That conversion is the test's, and it is not a classroom formula.",
@@ -27,11 +27,15 @@ L61 = Lesson(
         "A usable pace is about a minute and a half for a question, with a few questions finished faster so the long ones have room. 15 minutes for 10 remaining questions is 1.5 minutes each. If a question is not moving after about two minutes, mark it, guess if the module is ending, and move. The reference sheet will not tell you the slope, the percent change, or the meaning of f(4). Those live in the earlier lessons.",
     ),
     explain_uz=(
-        "Raqamli SAT Math — ikki modul. Har modulda 22 savol va 35 daqiqa. Birga 44 savol va 70 daqiqa. Desmos kalkulyatori har bir math savolida ruxsat. Alohida kalkulyatorsiz bo'lim yo'q. Savollarning taxminan to'rtdan uchi to'rt variantli. Qolganida o'quvchi sonning o'zini yozadi. Bu kitob raw sonni scaled ballga aylantirmaydi. O'sha aylantirish imtihonniki va u sinf formulasi emas.",
-        "Ikkinchi modul moslashuvchan. Kuchliroq birinchi modul qiyinroq ikkinchi modulga olib boradi. Qiyinroq ikkinchi modul — birinchisi yaxshi o'tganining belgisi. U jazo emas va birinchi modulni shoshqaloq xatolarga yugurtirish uchun sabab emas. Birinchi modul — aniqlik qiyinroq, shipi balandroq ikkinchi modulni sotib oladigan joy.",
-        "Taxmin uchun jarima yo'q. Noto'g'ri javob va bo'sh javob bir xil narsa emas: bo'sh joy to'g'ri bo'lib qololmaydi, taxmin esa ba'zan tegadi. Oxirgi daqiqada hech narsani bo'sh qoldirmang. Undan oldin beshta oson savol kutib turganda bitta savolga olti daqiqa sarflamang. Moduldagi har bir savolning ishi — javob olish. Mazmun qiyinligi o'zgaradi. O'quvchi ko'ra oladigan ball birligi ommaviy og'irlik ro'yxati bilan kelmaydi.",
-        "Yaroqli sur'at — savolga taxminan bir yarim daqiqa, bir nechtasi tezroq tugashi uchun uzunlariga joy qolsin. Qolgan 10 savolga 15 daqiqa — har biriga 1.5 daqiqa. Savol taxminan ikki daqiqadan keyin siljimasa, belgilang, modul tugayotgan bo'lsa taxmin qiling va o'ting. Formula varaqasi burchak koeffitsientini, foiz o'zgarishini yoki f(4) ning ma'nosini aytmaydi. Ular oldingi darslarda yashaydi.",
+        "Raqamli SAT Math — ikki modul. Har modulda 22 savol va 35 daqiqa. Birga 44 savol va 70 daqiqa. Desmos kalkulyatori har bir math savolida ruxsat. Alohida kalkulyatorsiz bo'lim yo'q. Savollarning taxminan to'rtdan uchi to'rt variantli. Qolganida o'quvchi sonning o'zini yozadi. Bu darsda to'g'ri javoblar sonini yakuniy ballga aylantirish formulasi berilmaydi, chunki uni imtihon tashkilotchilari belgilaydi.",
+        "Ikkinchi modul moslashuvchan. Kuchliroq birinchi modul qiyinroq ikkinchi modulga olib boradi. Qiyinroq ikkinchi modul — birinchisi yaxshi o'tganining belgisi. U jazo emas. Birinchi modulda shoshilmang: undagi aniqlik yuqoriroq ball olish mumkin bo'lgan ikkinchi modulni ochadi.",
+        "Taxmin uchun jarima yo'q. Bo'sh qoldirilgan savol hech qachon ball bermaydi, taxmin esa ba'zan to'g'ri chiqadi. Oxirgi daqiqada hech narsani bo'sh qoldirmang. Undan oldin beshta oson savol kutib turganda bitta savolga olti daqiqa sarflamang. Moduldagi har bir savolga javob bering. Savollarning qiyinligi har xil, lekin qaysi savol qancha ball berishi e'lon qilinmaydi.",
+        "Yaxshi sur'at — savolga taxminan bir yarim daqiqa. Oson savollarni tezroq yechsangiz, uzunlariga vaqt qoladi. Qolgan 10 savolga 15 daqiqa — har biriga 1.5 daqiqa. Ikki daqiqada savol yechilmasa, belgilang, modul tugayotgan bo'lsa taxmin qiling va o'ting. Formula varaqasi burchak koeffitsientini, foiz o'zgarishini yoki f(4) ning ma'nosini aytmaydi. Ular oldingi darslarda berilgan.",
     ),
+    figure="module_plan",
+    figure_caption_en="One plan for a 35-minute module. 1: all the questions you can do quickly. 2: the marked ones. 3: the last two minutes, no blank answers.",
+    figure_caption_uz="35 daqiqalik modul uchun reja. 1: tez yechiladigan hamma savollar. 2: belgilab qo'yilganlari. 3: oxirgi ikki daqiqa, bo'sh javob qolmasin.",
+    figure_width_cm=13.5,
     examples=(
         Example(
             kind="foundation",
@@ -44,6 +48,18 @@ L61 = Lesson(
             ),
             answer="35",
             checks=value("70/2", "35"),
+        ),
+        Example(
+            kind="foundation",
+            prompt_en="A module has 35 minutes. A student spends 1.2 minutes on each of the first 10 questions. How many minutes are left?",
+            prompt_uz="Modul uchun 35 daqiqa berilgan. O'quvchi birinchi 10 ta savolning har biriga 1.2 daqiqa sarfladi. Necha daqiqa qoldi?",
+            steps=(
+                ("Find the time used: 10 × 1.2 = 12 minutes.", "Sarflangan vaqtni toping: 10 × 1.2 = 12 daqiqa."),
+                ("Subtract from the whole module: 35 − 12 = 23 minutes.", "Butun moduldan ayiring: 35 − 12 = 23 daqiqa."),
+                ("23 minutes stay for the other 12 questions, almost 2 minutes each. Fast work at the start pays for the hard questions at the end.", "Qolgan 12 savolga 23 daqiqa bor, ya'ni har biriga deyarli 2 daqiqa. Boshida tejalgan vaqt oxirgi qiyin savollarga qoladi."),
+            ),
+            answer="23",
+            checks=value("35-10*(12/10)", "23"),
         ),
         Example(
             kind="sat",
@@ -59,10 +75,48 @@ L61 = Lesson(
             steps=(
                 ("Share 15 minutes across 10 questions: 15/10.", "15 daqiqani 10 savolga bo'ling: 15/10."),
                 ("15/10 = 3/2 = 1.5 minutes per question.", "15/10 = 3/2 = savoliga 1.5 daqiqa."),
-                ("A rounds down to a minute and hides the half. C is 15 − 10. D adds them. The equal share is 3/2 minutes.", "A yarimni yashirib, daqiqagacha yaxlitlaydi. C — 15 − 10. D ularni qo'shadi. Teng ulush 3/2 daqiqa."),
+                ("A rounds down to a minute and hides the half. C is 15 − 10. D adds them. The equal share is 3/2 minutes.", "A yarim daqiqani tashlab yuboradi. C — 15 − 10. D ularni qo'shadi. Teng ulush 3/2 daqiqa."),
             ),
             answer="B. 3/2",
             checks=value("15/10", "3/2"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="A module has 22 questions and 35 minutes. After 14 minutes a student has answered 8 questions. How many minutes per question are left for the rest?",
+            prompt_uz="Modulda 22 savol va 35 daqiqa bor. 14 daqiqadan keyin o'quvchi 8 savolga javob berdi. Qolgan savollarning har biriga necha daqiqadan to'g'ri keladi?",
+            choices=(
+                ("A", "21/22", "21/22"),
+                ("B", "3/2", "3/2"),
+                ("C", "7/4", "7/4"),
+                ("D", "5/2", "5/2"),
+            ),
+            steps=(
+                ("Time left: 35 − 14 = 21 minutes.", "Qolgan vaqtni toping: 35 − 14 = 21 daqiqa."),
+                ("Questions left: 22 − 8 = 14.", "Qolgan savollar soni: 22 − 8 = 14."),
+                ("Divide: 21/14 = 3/2, that is 1.5 minutes per question.", "Vaqtni savollarga bo'ling: 21/14 = 3/2, ya'ni savoliga 1.5 daqiqa."),
+                ("A divides the 21 minutes by all 22 questions. C is the pace of the first 8 questions, 14/8. D divides all 35 minutes by 14.", "A 21 daqiqani hamma 22 savolga bo'ladi. C — birinchi 8 savolning sur'ati, 14/8. D butun 35 daqiqani 14 ga bo'ladi."),
+            ),
+            answer="B. 3/2",
+            checks=value("(35-14)/(22-8)", "3/2"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="A student does not know the answers to 8 four-choice questions, but can cross out 2 wrong choices in each. The student guesses between the other two. About how many correct answers can the student expect?",
+            prompt_uz="O'quvchi to'rt variantli 8 ta savolning javobini bilmaydi, lekin har birida 2 ta noto'g'ri variantni chiqarib tashlay oladi. Qolgan ikkitasidan birini taxminan tanlaydi. O'rtacha nechta to'g'ri javob kutish mumkin?",
+            choices=(
+                ("A", "0", "0"),
+                ("B", "2", "2"),
+                ("C", "4", "4"),
+                ("D", "8", "8"),
+            ),
+            steps=(
+                ("Two choices are left, so the probability of a correct guess is 1/2.", "Ikkita variant qoldi, demak taxmin to'g'ri chiqish ehtimoli 1/2."),
+                ("For 8 questions: 8 × 1/2 = 4 correct answers on average.", "8 ta savol uchun: 8 × 1/2 = o'rtacha 4 ta to'g'ri javob."),
+                ("A blank answer gives 0 for sure, and a wrong guess costs nothing. So always answer.", "Bo'sh qoldirilsa, natija aniq 0. Noto'g'ri taxmin uchun esa ball ayrilmaydi. Demak har doim javob bering."),
+                ("A is the result of leaving blanks. B guesses among all four choices, 8 × 1/4. D would need every guess to be right.", "A — bo'sh qoldirish natijasi. B to'rt variantning hammasidan tanlaydi: 8 × 1/4. D uchun hamma taxmin to'g'ri chiqishi kerak."),
+            ),
+            answer="C. 4",
+            checks=value("8*(1/2)", "4"),
         ),
     ),
     mistakes=(
@@ -139,7 +193,7 @@ L62 = Lesson(
     teacher_uz=(
         "Doskaga olti ibora yozing va sinf o'zbekchasini aytmaguncha algebrani boshlamang. Iboralar: the value of x, which of the following, equivalent, in terms of, satisfies, no solution.",
         "SAY: 'The value of x' — x ning o'zi. 'Equivalent' — teng kuchli, bir xil qiymat. 'In terms of y' — javobda y qoladi, x ketadi. 'Satisfies' — sonni qo'yib, tenglik rost chiqadi. 'No solution' — hech qanday son rost qilmaydi.",
-        "So'ng har bir iboraga bitta kichik tenglama bering, inglizcha ular tekshira oladigan songa yopishsin.",
+        "So'ng har bir iboraga bitta kichik tenglama bering, ibora aniq son bilan esda qolsin.",
     ),
     explain_en=(
         "The math on this test is wrapped in a small set of English sentences. Learning the sentences is as useful as learning another formula. 'What is the value of x?' asks for the number x stands for. 'Which of the following' means one of the four choices, and the others are traps built from real mistakes. 'Equivalent' means the same value in different clothes. You rewrite, you do not pick the one that looks busy.",
@@ -148,10 +202,10 @@ L62 = Lesson(
         "Read the last line twice. It names the noun. A correct equation for the wrong noun is the most expensive English error in this course. Translate the stem into one Uzbek sentence before you compute, for as long as the class still needs the translation. Later, the English can stand alone.",
     ),
     explain_uz=(
-        "Bu imtihondagi matematika kichik inglizcha gaplar ichiga o'ralgan. Gaplarni o'rganish yana bitta formulani o'rganishchalik foydali. 'What is the value of x?' x turgan sonni so'raydi. 'Which of the following' to'rt variantdan bittasi degani, qolganlari haqiqiy xatolardan qurilgan tuzoq. 'Equivalent' boshqa kiyimdagi bir xil qiymat degani. Siz qayta yozasiz, band ko'ringanini tanlamaysiz.",
-        "'In terms of y' javobda y qoladi va x ketadi degani. x + y = 10 dan y orqali x bu 10 − y. 'Satisfies the equation' 'o'rniga qo'ysangiz, rost bo'ladi' degani. x + 4 = 7 uchun 3 qanoatlantiradi, chunki 3 + 4 = 7. 2 qanoatlantirmaydi. 'No solution' gap hech qachon rost emas degani. x + 1 = x + 2 dan x ni ayirsangiz 0 = 1 chiqadi. To'xtang va yechim yo'q deb ayting.",
-        "Sinf yana uchratadigan iboralar: 'how many,' 'the best interpretation,' 'according to the table,' 'according to the graph.' Talqin savollari ikkinchi sir emas. Ular burchak koeffitsienti, kesishish yoki qoldiq hikoyada nimani anglatishini so'raydi. Daftariga 2 dollar burchak koeffitsienti — yana bitta daftarning narxi. Kesishish — sanoq nol bo'lgandagi haq.",
-        "Oxirgi qatorni ikki marta o'qing. U otni aytadi. Noto'g'ri ot uchun to'g'ri tenglama — shu kursdagi eng qimmat inglizcha xato. Sinf tarjimaga muhtoj ekan, hisoblashdan oldin iborani bitta o'zbekcha gapga aylantiring. Keyinroq inglizcha o'zi tura oladi.",
+        "Imtihonda masalalar qisqa inglizcha gaplar bilan beriladi. Bu gaplarni o'rganish formula o'rganishdek foydali. 'What is the value of x?' x turgan sonni so'raydi. 'Which of the following' to'rt variantdan bittasi degani, qolganlari haqiqiy xatolardan qurilgan tuzoq. 'Equivalent' — ko'rinishi boshqa, qiymati bir xil degani. Ifodani soddalashtirib solishtiring, ko'rinishiga qarab tanlamang.",
+        "'In terms of y' javobda y qoladi va x ketadi degani. x + y = 10 dan y orqali x bu 10 − y. 'Satisfies the equation' 'o'rniga qo'ysangiz, rost bo'ladi' degani. x + 4 = 7 uchun 3 qanoatlantiradi, chunki 3 + 4 = 7. 2 qanoatlantirmaydi. 'No solution' gap hech qachon rost emas degani. x + 1 = x + 2 dan x ni ayirsangiz 0 = 1 chiqadi. Demak yechim yo'q.",
+        "Sinf yana uchratadigan iboralar: 'how many,' 'the best interpretation,' 'according to the table,' 'according to the graph.' Ma'no so'raydigan savollar qiyin emas. Ular burchak koeffitsienti, kesishish yoki qoldiq hikoyada nimani anglatishini so'raydi. Daftariga 2 dollar burchak koeffitsienti — yana bitta daftarning narxi. Kesishish — sanoq nol bo'lgandagi haq.",
+        "Oxirgi qatorni ikki marta o'qing: unda nima so'ralgani yoziladi. Tenglamani to'g'ri yechib, boshqa narsani javob qilish — eng ko'p ball yo'qotadigan xato. Boshida har bir iborani hisoblashdan oldin o'zbekchaga o'giring. Keyinroq bunga ehtiyoj qolmaydi.",
     ),
     examples=(
         Example(
@@ -166,6 +220,18 @@ L62 = Lesson(
             ),
             answer="5",
             checks=solve("2*x - 10", "5"),
+        ),
+        Example(
+            kind="foundation",
+            prompt_en="If 3y = 12x − 6, what is y in terms of x?",
+            prompt_uz="Agar 3y = 12x − 6 bo'lsa, y ni x orqali ifodalang.",
+            steps=(
+                ("'y in terms of x' means: y alone on one side, and x may stay on the other.", "'y in terms of x' — bir tomonda faqat y qoladi, ikkinchi tomonda x bo'lishi mumkin."),
+                ("Divide every term by 3: y = 12x/3 − 6/3.", "Har bir hadni 3 ga bo'ling: y = 12x/3 − 6/3."),
+                ("So y = 4x − 2. The answer is an expression, not a number.", "Demak y = 4x − 2. Javob son emas, ifoda bo'ladi."),
+            ),
+            answer="y = 4x − 2",
+            checks=eq("(12*x-6)/3", "4*x-2", "4x − 2"),
         ),
         Example(
             kind="sat",
@@ -186,6 +252,45 @@ L62 = Lesson(
             answer="A. 3",
             checks=solve("x + 4 - 7", "3"),
         ),
+        Example(
+            kind="sat",
+            prompt_en="If 2x + 3 = 11, what is the value of 6x − 1?",
+            prompt_uz="Agar 2x + 3 = 11 bo'lsa, 6x − 1 ning qiymati necha?",
+            choices=(
+                ("A", "4", "4"),
+                ("B", "11", "11"),
+                ("C", "23", "23"),
+                ("D", "24", "24"),
+            ),
+            steps=(
+                ("Underline what is asked: the value of 6x − 1, not of x.", "So'ralgan narsaning tagiga chizing: x emas, 6x − 1 ning qiymati."),
+                ("Solve for x: 2x = 8, so x = 4.", "x ni toping: 2x = 8, demak x = 4."),
+                ("Put it into the expression: 6 × 4 − 1 = 23.", "Uni ifodaga qo'ying: 6 × 4 − 1 = 23."),
+                ("Another way: 2x = 8, so 6x = 24 and 6x − 1 = 23. A stops at x. B repeats a number from the question. D stops at 6x.", "Boshqa usul: 2x = 8, demak 6x = 24 va 6x − 1 = 23. A x da to'xtaydi. B savoldagi sonni takrorlaydi. D 6x da to'xtaydi."),
+            ),
+            answer="C. 23",
+            checks=value("6*(11-3)/2-1", "23"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="A plumber's price, in dollars, is C = 40h + 25, where h is the number of hours. What is the best interpretation of 25?",
+            prompt_uz="Santexnik xizmatining narxi (dollarda) C = 40h + 25, bunda h — soatlar soni. 25 sonining eng to'g'ri ma'nosi qaysi?",
+            gloss="best interpretation — eng to'g'ri ma'no; fixed fee — bir martalik to'lov",
+            choices=(
+                ("A", "The plumber charges $25 for each hour.", "Santexnik har soat uchun 25 dollar oladi."),
+                ("B", "The plumber charges a fixed fee of $25.", "Santexnik bir martalik 25 dollar haq oladi."),
+                ("C", "The job takes 25 hours.", "Ish 25 soat davom etadi."),
+                ("D", "A one-hour job costs $25 in total.", "Bir soatlik ish jami 25 dollar turadi."),
+            ),
+            steps=(
+                ("'Best interpretation' asks what the number means in the story. No calculation is needed.", "'Best interpretation' — son hikoyada nimani bildirishini so'raydi. Hisoblash shart emas."),
+                ("25 stands alone, without h. At h = 0 the price is 40 × 0 + 25 = 25.", "25 yolg'iz turibdi, yonida h yo'q. h = 0 bo'lganda narx 40 × 0 + 25 = 25."),
+                ("So 25 dollars is paid once, whatever the number of hours is.", "Demak 25 dollar soatlar soniga bog'liq emas, bir marta to'lanadi."),
+                ("The price of one hour is 40, the number next to h. So A mixes up the two numbers. One hour costs 65 in total, so D is wrong too, and nothing in the rule gives 25 hours.", "Bir soat narxi — h oldidagi son, 40. A ikki sonni almashtiradi. Bir soatlik ish jami 65 dollar, demak D ham noto'g'ri. Formulada 25 soat haqida hech narsa yo'q."),
+            ),
+            answer="B. The plumber charges a fixed fee of $25. / Santexnik bir martalik 25 dollar haq oladi.",
+            checks=value("40*0+25", "25"),
+        ),
     ),
     mistakes=(
         Mistake(
@@ -198,7 +303,7 @@ L62 = Lesson(
         ),
         Mistake(
             en="Forcing a solution out of x + 1 = x + 2. Subtracting x leaves 1 = 2, which is never true. The honest answer is no solution.",
-            uz="x + 1 = x + 2 dan zo'rlab yechim chiqarish. x ni ayirish 1 = 2 qoldiradi, bu hech qachon rost emas. Halol javob — yechim yo'q.",
+            uz="x + 1 = x + 2 dan zo'rlab yechim chiqarish. x ni ayirish 1 = 2 qoldiradi, bu hech qachon rost emas. To'g'ri javob — yechim yo'q.",
         ),
     ),
     practice=(
@@ -257,12 +362,12 @@ L63 = Lesson(
     prereq_uz="O'quvchilar chiziqli sistemani yecha oladi va f(son) ni hisoblay oladi. Noutbuk foydali va shart emas.",
     teacher_en=(
         "Do the intersection by hand first: y = 2x + 1 and y = −x + 7. Get (2, 5). Then, if a screen is available, type both equations and point at the same dot. If no screen is available, write the two lines you would type and stop.",
-        "SAY: Sinfda qo'l g'oyani ushlaydi. Imtihon kunida Desmos shu g'oyani tekshiradi yoki kesishishni tez chizadi. Qisqa foiz va kasrni kalkulyatorga berib yubormang. Aniq kasr kerak bo'lsa, qo'l tozaroq.",
+        "SAY: Darsda avval qo'lda yeching. Imtihon kunida Desmos shu g'oyani tekshiradi yoki kesishishni tez chizadi. Qisqa foiz va kasrni kalkulyatorga berib yubormang. Aniq kasr kerak bo'lsa, qo'l tozaroq.",
         "Name three jobs for Desmos: a system intersection, a quick check that two expressions match, and a graph of a parabola's vertex. Name three jobs for the hand: a one-step percent, a sign flip, a fraction in lowest terms.",
     ),
     teacher_uz=(
         "Avval kesishishni qo'lda qiling: y = 2x + 1 va y = −x + 7. (2, 5) ni oling. So'ng ekran bo'lsa, ikkala tenglamani yozing va o'sha nuqtani ko'rsating. Ekran bo'lmasa, yozadigan ikki qatorni yozing va to'xtang.",
-        "SAY: Sinfda qo'l g'oyani ushlaydi. Imtihon kunida Desmos shu g'oyani tekshiradi yoki kesishishni tez chizadi. Qisqa foiz va kasrni kalkulyatorga berib yubormang. Aniq kasr kerak bo'lsa, qo'l tozaroq.",
+        "SAY: Darsda avval qo'lda yeching. Imtihon kunida Desmos shu g'oyani tekshiradi yoki kesishishni tez chizadi. Qisqa foiz va kasrni kalkulyatorga berib yubormang. Aniq kasr kerak bo'lsa, qo'l tozaroq.",
         "Desmos uchun uch ishni ayting: sistema kesishishi, ikki ifoda mosligini tez tekshirish va parabola uchini chizish. Qo'l uchun uch ish: bir qadamli foiz, ishora almashtirish, eng kichik hadli kasr.",
     ),
     explain_en=(
@@ -272,11 +377,15 @@ L63 = Lesson(
         "Use Desmos when a graph is the object: an intersection, a vertex you want to see, a line of fit you were given as an equation. Use the hand when the object is a reason: why the sign flips, why the second 20% is not the undo of the first, why x = −1 failed the radical. A student who can only tap has nothing to tap when the screen is the wrong tool.",
     ),
     explain_uz=(
-        "Desmos — raqamli imtihonga o'rnatilgan kalkulyator. U grafik chizadi, hisoblaydi va ikki grafik qayerda uchrashishini ko'rsata oladi. U savol nima so'raganini bilmaydi. Sinfda avval qo'l, chunki burchak koeffitsientini, almashtirishni yoki umumiy maxrajni tushunadigan qo'l. Imtihon kunida kalkulyator — tekshiruv va ba'zi rasmlarda algebra topa oladigan nuqtaga tezroq yo'l.",
-        "Sistema — eng ravshan kalkulyator ishi. y = 2x + 1 va y = −x + 7 ni yozing. Chiziqlar (2, 5) da uchrashadi. Qo'lda 2x + 1 = −x + 7, demak 3x = 6, x = 2 va y = 5. Ekran va qo'l kelishmasa, qo'ldagi algebrani ham, ekrandagi noto'g'ri ishorani ham qayta tekshiring. Sababsiz birortasiga ishonmang.",
-        "Teng kuchli ifodalarni ikkalasini chizib yoki ayirmani 0 ko'rib tekshirish mumkin. Bu tekshiruv qayta yozishdan keyingi xavfsizlik to'ri. U qayta yozishni o'rganishning yomon yo'li. 80 ning 15 foizi (15/100) × 80 = 12, ma'no mustahkam bo'lsa 0.15 × 80 ni yozish joiz. Manfiy daraja, almashtirilgan tengsizlik va eng kichik hadli kasr hali qo'l ishi. Kalkulyator 7/12 uchun xursand o'nli kasr beradi. Imtihon ko'pincha 7/12 ni afzal ko'radi.",
-        "Grafik obyekt bo'lsa, Desmos ishlating: kesishish, ko'rmoqchi bo'lgan uch, tenglama berilgan mos chiziq. Obyekt sabab bo'lsa, qo'l ishlating: nima uchun belgi almashtiriladi, nima uchun ikkinchi 20% birinchisini qaytarmaydi, nima uchun x = −1 ildizli tenglamani qanoatlantirmadi. Faqat bosa oladigan o'quvchining ekran noto'g'ri qurol bo'lganda bosadigan narsasi qolmaydi.",
+        "Desmos — raqamli imtihonga o'rnatilgan kalkulyator. U grafik chizadi, hisoblaydi va ikki grafik qayerda uchrashishini ko'rsata oladi. U savol nima so'raganini bilmaydi. Darsda avval qo'lda yeching: burchak koeffitsienti, tengsizlik belgisi yoki umumiy maxraj shunda tushunarli bo'ladi. Imtihon kunida esa kalkulyator javobni tekshiradi va ba'zan kerakli nuqtani tezroq topadi.",
+        "Desmos sistemalarda ayniqsa qulay. y = 2x + 1 va y = −x + 7 ni yozing. Chiziqlar (2, 5) da uchrashadi. Qo'lda 2x + 1 = −x + 7, demak 3x = 6, x = 2 va y = 5. Ekran va qo'l kelishmasa, qo'ldagi algebrani ham, ekrandagi noto'g'ri ishorani ham qayta tekshiring. Sababsiz birortasiga ishonmang.",
+        "Teng kuchli ifodalarni ikkalasini chizib yoki ayirmani 0 ko'rib tekshirish mumkin. Bu usul javobni tekshirish uchun yaxshi, lekin ifodani soddalashtirishni o'rgatmaydi. 80 ning 15 foizi (15/100) × 80 = 12, ma'nosini tushunsangiz, 0.15 × 80 deb yozish ham mumkin. Manfiy daraja, tengsizlik belgisini almashtirish va qisqartirilgan kasr qo'lda bajariladi. Kalkulyator 7/12 o'rniga o'nli kasr beradi, imtihonda esa ko'pincha 7/12 qulayroq.",
+        "Savol grafik haqida bo'lsa, Desmosdan foydalaning: kesishish nuqtasi, parabola uchi, mos chiziq. Savol sabab haqida bo'lsa, qo'lda ishlang: nima uchun belgi almashtiriladi, nima uchun ikkinchi 20% birinchisini qaytarmaydi, nima uchun x = −1 ildizli tenglamani qanoatlantirmadi. Faqat kalkulyatorga suyangan o'quvchi u yordam bermaydigan savolda qiynaladi.",
     ),
+    figure="vertex_line",
+    figure_caption_en="Example 4: only the line through the vertex (2, 3) meets the parabola at one point. A higher line meets it twice, a lower one never.",
+    figure_caption_uz="4-misol: faqat (2, 3) uchidan o'tgan chiziq parabola bilan bitta nuqtada uchrashadi. Yuqoriroq chiziq ikki marta kesadi, pastrog'i kesmaydi.",
+    figure_width_cm=10.5,
     examples=(
         Example(
             kind="foundation",
@@ -286,10 +395,23 @@ L63 = Lesson(
             steps=(
                 ("Set the right-hand sides equal: 2x + 1 = −x + 7.", "O'ng tomonlarni tenglang: 2x + 1 = −x + 7."),
                 ("Add x and subtract 1: 3x = 6, so x = 2. Then y = 2(2) + 1 = 5.", "x ni qo'shing va 1 ni ayiring: 3x = 6, demak x = 2. So'ng y = 2(2) + 1 = 5."),
-                ("The intersection is (2, 5). On Desmos, the same two equations meet at that dot.", "Kesishish (2, 5). Desmosda o'sha ikki tenglama o'sha nuqtada uchrashadi."),
+                ("The intersection is (2, 5). On Desmos, the same two equations meet at that dot.", "Kesishish (2, 5). Desmosda ham shu ikki chiziq (2, 5) da kesishadi."),
             ),
             answer="x = 2, y = 5",
             checks=system("y - (2*x + 1)", "y - (-x + 7)", "2", "5"),
+        ),
+        Example(
+            kind="foundation",
+            prompt_en="The graph of y = x² − 8x + 12 crosses the x-axis at two points. What is the distance between them?",
+            prompt_uz="y = x² − 8x + 12 grafigi x o'qini ikki nuqtada kesadi. Ular orasidagi masofa necha?",
+            steps=(
+                ("By hand: x² − 8x + 12 = (x − 2)(x − 6), so the graph crosses at x = 2 and x = 6.", "Qo'lda: x² − 8x + 12 = (x − 2)(x − 6), demak grafik x o'qini 2 va 6 da kesadi."),
+                ("The distance is 6 − 2 = 4.", "Nuqtalar orasidagi masofa: 6 − 2 = 4."),
+                ("In Desmos: type the equation and click the two gray points on the x-axis. It shows (2, 0) and (6, 0).", "Desmosda: tenglamani yozing va x o'qidagi ikkita kulrang nuqtani bosing. (2, 0) va (6, 0) chiqadi."),
+                ("Desmos gives the points, but you still subtract. The question asks for the distance.", "Desmos nuqtalarni beradi, ayirishni esa o'zingiz bajarasiz. Savol masofani so'rayapti."),
+            ),
+            answer="4",
+            checks=value("6-2", "4"),
         ),
         Example(
             kind="sat",
@@ -310,19 +432,57 @@ L63 = Lesson(
             answer="B. 45",
             checks=value("(18/100)*250", "45"),
         ),
+        Example(
+            kind="sat",
+            prompt_en="The graph of y = x² − 4x + 7 and the line y = k meet at exactly one point. What is the value of k?",
+            prompt_uz="y = x² − 4x + 7 grafigi va y = k to'g'ri chiziq faqat bitta nuqtada uchrashadi. k ning qiymati necha?",
+            choices=(
+                ("A", "2", "2"),
+                ("B", "3", "3"),
+                ("C", "4", "4"),
+                ("D", "7", "7"),
+            ),
+            steps=(
+                ("A horizontal line touches a parabola at one point only at the vertex.", "Gorizontal chiziq parabola bilan faqat uning uchida bitta umumiy nuqtaga ega bo'ladi."),
+                ("By hand: the vertex is at x = 4/2 = 2, and y = 4 − 8 + 7 = 3.", "Qo'lda: uch x = 4/2 = 2 da, y = 4 − 8 + 7 = 3."),
+                ("In Desmos: draw the parabola and click its lowest point. It shows (2, 3), so k = 3.", "Desmosda: parabolani chizing va eng past nuqtasini bosing. (2, 3) chiqadi, demak k = 3."),
+                ("A takes the x-coordinate of the vertex. C is the 4 from the equation. D is the y-intercept.", "A uchning x koordinatasini oladi. C — tenglamadagi 4. D — y o'qi bilan kesishish."),
+            ),
+            answer="B. 3",
+            checks=value("2**2-4*2+7", "3"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="The lines y = 2x + 3 and y = 5x + 4 meet at the point (a, b). What is the value of b?",
+            prompt_uz="y = 2x + 3 va y = 5x + 4 to'g'ri chiziqlar (a, b) nuqtada kesishadi. b ning qiymati necha?",
+            choices=(
+                ("A", "−1/3", "−1/3"),
+                ("B", "1/3", "1/3"),
+                ("C", "7/3", "7/3"),
+                ("D", "11/3", "11/3"),
+            ),
+            steps=(
+                ("By hand: 2x + 3 = 5x + 4, so −1 = 3x and a = −1/3.", "Qo'lda: 2x + 3 = 5x + 4, demak −1 = 3x va a = −1/3."),
+                ("Then b = 2 × (−1/3) + 3 = −2/3 + 9/3 = 7/3.", "Keyin b = 2 × (−1/3) + 3 = −2/3 + 9/3 = 7/3."),
+                ("Desmos shows (−0.333, 2.333). It helps you check, and the hand work gives the exact fraction.", "Desmos (−0.333, 2.333) ni ko'rsatadi. U tekshirishga yordam beradi, aniq kasrni esa qo'lda hisoblash beradi."),
+                ("A is a, not b. B loses the minus of a. D uses a = 1/3: 2/3 + 3.", "A — b emas, a. B a ning minusini yo'qotadi. D a = 1/3 deb oladi: 2/3 + 3."),
+            ),
+            answer="C. 7/3",
+            checks=value("2*(-1/3)+3", "7/3"),
+        ),
     ),
     mistakes=(
         Mistake(
             en="Typing before translating. Desmos will graph y = 2x + 1 happily and still not know that the question asked for the intercept. Read the noun, then type.",
-            uz="Tarjima qilishdan oldin yozish. Desmos y = 2x + 1 ni xursand chizadi va savol kesishishni so'raganini baribir bilmaydi. Avval otni o'qing, so'ng yozing.",
+            uz="Tarjima qilishdan oldin yozish. Desmos y = 2x + 1 ni chizadi, lekin savol kesishishni so'raganini bilmaydi. Avval nima so'ralganini o'qing, so'ng yozing.",
         ),
         Mistake(
             en="Accepting a long decimal for a fraction the test wants in lowest terms. 7/12 is the answer. 0.583 is a rounded cousin, and a student-produced grid may want the fraction.",
-            uz="Imtihon eng kichik hadlarda xohlagan kasr o'rniga uzun o'nli kasrni qabul qilish. 7/12 — javob. 0.583 — yaxlitlangan qarindosh, va o'quvchi yozadigan katak kasrni xohlashi mumkin.",
+            uz="Imtihon eng kichik hadlarda xohlagan kasr o'rniga uzun o'nli kasrni qabul qilish. 7/12 — javob. 0.583 — yaxlitlangan qiymat. Javob yoziladigan katakka kasrni ham kiritish mumkin.",
         ),
         Mistake(
             en="Letting the calculator flip an inequality. You still have to flip the sign when you divide by a negative. The screen does not do that reasoning unless you already typed the correct relation.",
-            uz="Kalkulyatorga tengsizlikni almashtirishni topshirish. Manfiyga bo'lganda belgini hali ham o'zingiz almashtirasiz. Siz to'g'ri munosabatni yozib qo'ymaguningizcha ekran o'sha mulohazani qilmaydi.",
+            uz="Kalkulyatorga tengsizlikni almashtirishni topshirish. Manfiyga bo'lganda belgini hali ham o'zingiz almashtirasiz. Tengsizlikni qo'lda qayta yozayotganda buni Desmos siz uchun bajarmaydi.",
         ),
     ),
     practice=(
@@ -383,7 +543,7 @@ L64 = Lesson(
         "Photocopy the blank log under this lesson. Six rows are enough for a week.",
     ),
     teacher_uz=(
-        "Yangi mavzu o'qitmang. Doskaga har bir tuzoq oilasidan bittadan, beshta noto'g'ri o'quvchi qatorini qo'ying va faqat 'xato nima edi va tuzatish nima?' deb so'rang. Tuzatish — son. Xato — nom.",
+        "Yangi mavzu o'qitmang. Doskaga har bir tuzoq oilasidan bittadan, beshta noto'g'ri o'quvchi qatorini qo'ying va faqat 'xato nima edi va tuzatish nima?' deb so'rang. Tuzatish — to'g'ri son, xato esa — uning nomi.",
         "SAY: Xato daftari — yangi mavzu emas. Har bir qator: sana, mavzu, men nima qildim, to'g'ri g'oya, qayta sana. Ertangi dars shu daftarning bitta qatoridan boshlanadi.",
         "Shu dars ostidagi bo'sh daftarni nusxa qiling. Haftaga olti qator yetadi.",
     ),
@@ -394,12 +554,16 @@ L64 = Lesson(
         "The log is a table with five columns: date, topic, what I did, the correct idea, and the date I redo it. One row per mistake, in the student's words plus the correction. The next class starts by redoing one row, not by opening a new definition. A mistake that is redone correctly three days later can leave the active list. A mistake that is only admired stays.",
     ),
     explain_uz=(
-        "Bir xil xatolar yangi ko'rinishda qaytadi. Ularni nomlash — ularning kutilmagan bo'lib qolishini to'xtatish. Sonning foizi — son marta foiz, son bo'lingan foiz emas. 50 ning 20 foizi 10, 50/20 emas. Tengsizlik faqat manfiyga ko'paytirganda yoki bo'lganda almashtiriladi. −2x > 6 dan x < −3 chiqadi, x > −3 emas.",
-        "Aylana yuzi radiusni ishlatadi. Radius 5 bo'lsa, yuza 25π. Yaqin turgani uchun 10 ni, diametrni ishlatish 100π beradi, to'rt baravar katta. Sistema sizga juft beradi. Savol y ni so'rasa va siz x = 3, y = 4 topgan bo'lsangiz, javob 4. x ni ramkalash algebra xatosidek tuyuladigan o'qish xatosi.",
-        "Foiz o'zgarishi eskisiga bo'linadi. 50 dan 80 gacha o'zgarish 30 va eski son 50, demak o'sish 30/50 = 60%. Yangi songa bo'lish, 30/80, 37.5% beradi va tartibli ko'rinadi. U boshqa kasrga javob beradi. O'zgarish savolida maxraj — eski son.",
+        "Bir xil xatolar yangi ko'rinishda qaytadi. Xatoga nom bersangiz, keyingi safar uni oldindan sezasiz. Sonning foizi — son marta foiz, son bo'lingan foiz emas. 50 ning 20 foizi 10, 50/20 emas. Tengsizlik faqat manfiyga ko'paytirganda yoki bo'lganda almashtiriladi. −2x > 6 dan x < −3 chiqadi, x > −3 emas.",
+        "Aylana yuzi radiusni ishlatadi. Radius 5 bo'lsa, yuza 25π. Yaqin turgani uchun 10 ni, diametrni ishlatish 100π beradi, to'rt baravar katta. Sistema sizga juft beradi. Savol y ni so'rasa va siz x = 3, y = 4 topgan bo'lsangiz, javob 4. x ni yozish — hisob xatosi emas, savolni noto'g'ri o'qish.",
+        "Foiz o'zgarishi eskisiga bo'linadi. 50 dan 80 gacha o'zgarish 30 va eski son 50, demak o'sish 30/50 = 60%. Yangi songa bo'lish, 30/80, 37.5% beradi, bu esa xato. O'zgarish savolida maxraj — eski son.",
         "Daftar — besh ustunli jadval: sana, mavzu, men nima qildim, to'g'ri g'oya va qayta qilgan sana. Har bir xato uchun bitta qator, o'quvchining so'zlari va tuzatish. Keyingi dars yangi ta'rifdan emas, bitta qatorni qayta qilishdan boshlanadi. Uch kundan keyin to'g'ri qayta qilingan xato faol ro'yxatdan chiqishi mumkin. Faqat qarab qo'yilgan xato qoladi.",
     ),
     extras=("error_log",),
+    figure="radius_trap",
+    figure_caption_en="Radius 5 gives the area 25π. If you take the diameter 10 as the radius, you get 100π, four times too much.",
+    figure_caption_uz="Radius 5 bo'lsa, yuza 25π. Diametr 10 ni radius deb olsangiz, 100π chiqadi, bu to'rt baravar ko'p.",
+    figure_width_cm=9.5,
     examples=(
         Example(
             kind="foundation",
@@ -415,6 +579,18 @@ L64 = Lesson(
             checks=value("(20/100)*50", "10"),
         ),
         Example(
+            kind="foundation",
+            prompt_en="Solve 5 − 3x ≥ 20.",
+            prompt_uz="5 − 3x ≥ 20 tengsizligini yeching.",
+            steps=(
+                ("Subtract 5 from both sides: −3x ≥ 15.", "Ikki tomondan 5 ni ayiring: −3x ≥ 15."),
+                ("Divide by −3 and flip the sign: x ≤ −5. The trap is to keep ≥ here.", "−3 ga bo'ling va belgini almashtiring: x ≤ −5. Bu yerdagi tuzoq — ≥ ni o'zgartirmay qoldirish."),
+                ("Test x = −6: 5 + 18 = 23, and 23 ≥ 20 is true. Test x = 0: 5 ≥ 20 is false.", "x = −6 ni tekshiring: 5 + 18 = 23, 23 ≥ 20 to'g'ri. x = 0 da esa 5 ≥ 20 noto'g'ri."),
+            ),
+            answer="x ≤ −5",
+            checks=ineq("(20-5)/(-3)", "-5", "x <= -5"),
+        ),
+        Example(
             kind="sat",
             prompt_en="A price goes from 50 to 80. By what percent did it increase? A student divides 30 by 80 and gets 37.5%. What is the correct percent?",
             prompt_uz="Narx 50 dan 80 ga o'tadi. U necha foizga oshdi? O'quvchi 30 ni 80 ga bo'lib 37.5% oladi. To'g'ri foiz necha?",
@@ -428,10 +604,48 @@ L64 = Lesson(
             steps=(
                 ("The change is 80 − 50 = 30. The original is 50.", "O'zgarish 80 − 50 = 30. Eski son 50."),
                 ("Percent increase = 30/50 = 3/5 = 60%.", "O'sish foizi = 30/50 = 3/5 = 60%."),
-                ("B divides by the new price. A is the raw change, not a percent of the original. The correct percent is 60.", "B yangi narxga bo'ladi. A — foiz emas, xom o'zgarish. To'g'ri foiz 60."),
+                ("B divides by the new price. A is the raw change, not a percent of the original. The correct percent is 60.", "B yangi narxga bo'ladi. A — foiz emas, o'zgarishning o'zi. To'g'ri foiz 60."),
             ),
             answer="C. 60%",
             checks=value("(80-50)/50*100", "60"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="A rectangle is 3 meters long and 40 centimeters wide. What is its area in square centimeters?",
+            prompt_uz="To'g'ri to'rtburchakning uzunligi 3 metr, eni 40 santimetr. Uning yuzi necha kvadrat santimetr?",
+            choices=(
+                ("A", "1.2", "1.2"),
+                ("B", "120", "120"),
+                ("C", "1200", "1200"),
+                ("D", "12000", "12000"),
+            ),
+            steps=(
+                ("The units are different. The answer must be in centimeters, so change the meters: 3 m = 300 cm.", "Birliklar har xil. Javob santimetrda bo'lishi kerak, shuning uchun metrni aylantiring: 3 m = 300 sm."),
+                ("Multiply: 300 × 40 = 12,000 square centimeters.", "Tomonlarni ko'paytiring: 300 × 40 = 12,000 kvadrat santimetr."),
+                ("For the error log: topic — units; what I did — multiplied 3 by 40; the right idea — first the same unit.", "Xato daftari uchun: mavzu — birliklar; nima qildim — 3 ni 40 ga ko'paytirdim; to'g'ri g'oya — avval birliklarni bir xil qilish."),
+                ("A is the area in square meters. B multiplies 3 by 40 without changing the unit. C changes meters with 10 instead of 100.", "A — kvadrat metrdagi yuza. B birlikni o'zgartirmay 3 ni 40 ga ko'paytiradi. C metrni 100 ga emas, 10 ga ko'paytiradi."),
+            ),
+            answer="D. 12000",
+            checks=value("3*100*40", "12000"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="An interest rate rises from 8% to 10%. By what percent did the rate increase?",
+            prompt_uz="Foiz stavkasi 8% dan 10% ga ko'tarildi. Stavka necha foizga oshdi?",
+            choices=(
+                ("A", "2%", "2%"),
+                ("B", "20%", "20%"),
+                ("C", "25%", "25%"),
+                ("D", "80%", "80%"),
+            ),
+            steps=(
+                ("The change is 10 − 8 = 2 percentage points. That is not yet the answer.", "O'zgarish 10 − 8 = 2 foiz punkti. Bu hali javob emas."),
+                ("Percent increase compares the change with the old value: 2/8 = 1/4.", "O'sish foizi o'zgarishni eski qiymat bilan solishtiradi: 2/8 = 1/4."),
+                ("1/4 = 25%. Check: 8 × 1.25 = 10.", "1/4 = 25%. Tekshiruv: 8 × 1.25 = 10, to'g'ri."),
+                ("A gives the percentage points. B divides by the new value, 2/10. D divides the old rate by the new one.", "A foiz punktini beradi. B yangi qiymatga bo'ladi: 2/10. D eski stavkani yangisiga bo'ladi."),
+            ),
+            answer="C. 25%",
+            checks=value("100*(10-8)/8", "25"),
         ),
     ),
     mistakes=(
@@ -445,7 +659,7 @@ L64 = Lesson(
         ),
         Mistake(
             en="Calling every arithmetic slip a new topic. A flipped inequality, a diameter used as a radius, and a percent of the new amount are three named moves. They do not need three new chapters.",
-            uz="Har bir hisob sirpanishini yangi mavzu deyish. Almashtirilgan tengsizlik, radius o'rniga diametr va yangi miqdorning foizi — uchta nomlangan xato. Ularga uchta yangi bob kerak emas.",
+            uz="Har bir hisob xatosini yangi mavzu deb o'ylash. Almashtirilgan tengsizlik, radius o'rniga diametr va yangi miqdorning foizi — uchta nomlangan xato. Ular uchun uchta yangi dars kerak emas.",
         ),
     ),
     practice=(

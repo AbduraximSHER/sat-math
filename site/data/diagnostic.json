@@ -1,0 +1,817 @@
+{
+  "blocks": [
+    {
+      "id": "base",
+      "en": "Foundations",
+      "uz": "Asos: kasr, foiz, daraja"
+    },
+    {
+      "id": "algebra",
+      "en": "Algebra",
+      "uz": "Algebra"
+    },
+    {
+      "id": "advanced",
+      "en": "Advanced Math",
+      "uz": "Yuqori matematika"
+    },
+    {
+      "id": "data",
+      "en": "Data Analysis",
+      "uz": "Ma'lumotlar va ehtimollik"
+    },
+    {
+      "id": "geometry",
+      "en": "Geometry",
+      "uz": "Geometriya"
+    }
+  ],
+  "forms": [
+    [
+      {
+        "id": "d1-01",
+        "number": 1,
+        "domain": "base",
+        "skill": "0.1",
+        "level": 1,
+        "type": "spr",
+        "promptEn": "What is the value of 1/4 + 1/2?",
+        "promptUz": "1/4 + 1/2 ning qiymati nechaga teng?"
+      },
+      {
+        "id": "d1-02",
+        "number": 2,
+        "domain": "base",
+        "skill": "1.4",
+        "level": 1,
+        "type": "mc",
+        "promptEn": "What is 12% of 60?",
+        "promptUz": "60 ning 12% i nechaga teng?",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "7.2",
+            "uz": "7.2"
+          },
+          {
+            "letter": "B",
+            "en": "48",
+            "uz": "48"
+          },
+          {
+            "letter": "C",
+            "en": "500",
+            "uz": "500"
+          },
+          {
+            "letter": "D",
+            "en": "72",
+            "uz": "72"
+          }
+        ]
+      },
+      {
+        "id": "d1-03",
+        "number": 3,
+        "domain": "base",
+        "skill": "1.8",
+        "level": 2,
+        "type": "mc",
+        "promptEn": "For x > 0, the expression (x^8)^2 · x^(−4) is equivalent to x^n. What is the value of n?",
+        "promptUz": "x > 0 bo'lganda (x^8)^2 · x^(−4) ifoda x^n ga teng. n nechaga teng?",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "6",
+            "uz": "6"
+          },
+          {
+            "letter": "B",
+            "en": "20",
+            "uz": "20"
+          },
+          {
+            "letter": "C",
+            "en": "12",
+            "uz": "12"
+          },
+          {
+            "letter": "D",
+            "en": "60",
+            "uz": "60"
+          }
+        ]
+      },
+      {
+        "id": "d1-04",
+        "number": 4,
+        "domain": "algebra",
+        "skill": "2.2",
+        "level": 2,
+        "type": "spr",
+        "promptEn": "What value of x satisfies the equation 3(x − 1) = 6x − 39?",
+        "promptUz": "x ning qaysi qiymati 3(x − 1) = 6x − 39 tenglamani qanoatlantiradi?"
+      },
+      {
+        "id": "d1-05",
+        "number": 5,
+        "domain": "algebra",
+        "skill": "2.6",
+        "level": 1,
+        "type": "mc",
+        "promptEn": "The graph of a line is shown. What is the slope of the line?",
+        "promptUz": "Rasmda to'g'ri chiziq grafigi berilgan. Uning burchak koeffitsienti nechaga teng?",
+        "figure": "d1-05-b1024d",
+        "altEn": "A line in the xy-plane passes through the points (0, −4) and (−4, 2).",
+        "altUz": "Koordinata tekisligida to'g'ri chiziq (0, −4) va (−4, 2) nuqtalardan o'tadi.",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "−4",
+            "uz": "−4"
+          },
+          {
+            "letter": "B",
+            "en": "−3/2",
+            "uz": "−3/2"
+          },
+          {
+            "letter": "C",
+            "en": "3/2",
+            "uz": "3/2"
+          },
+          {
+            "letter": "D",
+            "en": "−2/3",
+            "uz": "−2/3"
+          }
+        ]
+      },
+      {
+        "id": "d1-06",
+        "number": 6,
+        "domain": "algebra",
+        "skill": "2.7",
+        "level": 2,
+        "type": "mc",
+        "promptEn": "4x + 3y = −14\n2x − 5y = 6\nIf (x, y) is the solution to the system above, what is the value of x + y?",
+        "promptUz": "4x + 3y = −14\n2x − 5y = 6\nAgar (x, y) yuqoridagi sistemaning yechimi bo'lsa, x + y nechaga teng?",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "−4",
+            "uz": "−4"
+          },
+          {
+            "letter": "B",
+            "en": "−2",
+            "uz": "−2"
+          },
+          {
+            "letter": "C",
+            "en": "−3",
+            "uz": "−3"
+          },
+          {
+            "letter": "D",
+            "en": "0",
+            "uz": "0"
+          }
+        ]
+      },
+      {
+        "id": "d1-07",
+        "number": 7,
+        "domain": "advanced",
+        "skill": "3.2",
+        "level": 1,
+        "type": "mc",
+        "promptEn": "Which expression is equivalent to x² − 81?",
+        "promptUz": "Qaysi ifoda x² − 81 ga teng kuchli?",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "(x + 9)²",
+            "uz": "(x + 9)²"
+          },
+          {
+            "letter": "B",
+            "en": "(x − 9)(x + 9)",
+            "uz": "(x − 9)(x + 9)"
+          },
+          {
+            "letter": "C",
+            "en": "(x − 9)²",
+            "uz": "(x − 9)²"
+          },
+          {
+            "letter": "D",
+            "en": "(x − 81)(x + 1)",
+            "uz": "(x − 81)(x + 1)"
+          }
+        ]
+      },
+      {
+        "id": "d1-08",
+        "number": 8,
+        "domain": "advanced",
+        "skill": "3.3",
+        "level": 2,
+        "type": "spr",
+        "promptEn": "What is the positive solution to the equation 3x² + 13x − 10 = 0?",
+        "promptUz": "3x² + 13x − 10 = 0 tenglamaning musbat yechimi nechaga teng?"
+      },
+      {
+        "id": "d1-09",
+        "number": 9,
+        "domain": "advanced",
+        "skill": "3.8",
+        "level": 2,
+        "type": "mc",
+        "promptEn": "The graph of the exponential function f(x) = a · bˣ is shown. What is the value of f(4)?",
+        "promptUz": "Rasmda f(x) = a · bˣ eksponensial funksiya grafigi berilgan. f(4) ning qiymati nechaga teng?",
+        "figure": "d1-09-376fd0",
+        "altEn": "An exponential curve in the xy-plane through the points (0, 4), (1, 12), (2, 36).",
+        "altUz": "Koordinata tekisligida eksponensial egri chiziq. U (0, 4), (1, 12), (2, 36) nuqtalardan o'tadi.",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "972",
+            "uz": "972"
+          },
+          {
+            "letter": "B",
+            "en": "108",
+            "uz": "108"
+          },
+          {
+            "letter": "C",
+            "en": "324",
+            "uz": "324"
+          },
+          {
+            "letter": "D",
+            "en": "36",
+            "uz": "36"
+          }
+        ]
+      },
+      {
+        "id": "d1-10",
+        "number": 10,
+        "domain": "data",
+        "skill": "4.3",
+        "level": 2,
+        "type": "spr",
+        "promptEn": "The mean of 4 numbers is 15. When one more number is added, the mean of the 5 numbers is 17. What number was added?",
+        "promptUz": "4 ta sonning o'rta arifmetigi 15. Yana bitta son qo'shilganda 5 ta sonning o'rta arifmetigi 17 bo'ldi. Qaysi son qo'shilgan?"
+      },
+      {
+        "id": "d1-11",
+        "number": 11,
+        "domain": "data",
+        "skill": "4.4",
+        "level": 2,
+        "type": "mc",
+        "promptEn": "The scatterplot shows a line of best fit that passes through (0, 8) and (10, 48). What y-value does the line predict for x = 19?",
+        "promptUz": "Diagrammada (0, 8) va (10, 48) nuqtalardan o'tgan eng mos chiziq berilgan. x = 19 uchun chiziq y ning qanday qiymatini bashorat qiladi?",
+        "figure": "d1-11-f8c043",
+        "altEn": "A scatterplot with a line of best fit from (0, 8) to (10, 48). The data points are (1, 7), (2, 20), (3, 18), (4, 29), (5, 25), (6, 29), (7, 32), (8, 38), (9, 48).",
+        "altUz": "Nuqtali diagramma va (0, 8) dan (10, 48) gacha eng mos chiziq. Nuqtalar: (1, 7), (2, 20), (3, 18), (4, 29), (5, 25), (6, 29), (7, 32), (8, 38), (9, 48).",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "228",
+            "uz": "228"
+          },
+          {
+            "letter": "B",
+            "en": "76",
+            "uz": "76"
+          },
+          {
+            "letter": "C",
+            "en": "84",
+            "uz": "84"
+          },
+          {
+            "letter": "D",
+            "en": "67",
+            "uz": "67"
+          }
+        ]
+      },
+      {
+        "id": "d1-12",
+        "number": 12,
+        "domain": "data",
+        "skill": "4.5",
+        "level": 2,
+        "type": "mc",
+        "promptEn": "The table shows how the students in two grades get to school. One of the students who take the bus is chosen at random. What is the probability that the student is in grade 10?",
+        "promptUz": "Jadvalda ikki sinf o'quvchilari maktabga qanday kelishi ko'rsatilgan (Bus — avtobus, Walk — piyoda, Car — mashina). Avtobusda keladigan o'quvchilardan biri tasodifan tanlanadi. Uning 10-sinfda o'qish ehtimoli qancha?",
+        "figure": "d1-12-be0c34",
+        "altEn": "A table of how students get to school. Grade 10: bus 15, walk 17, car 16, total 48. Grade 11: bus 5, walk 13, car 8, total 26.",
+        "altUz": "O'quvchilar maktabga qanday kelishi jadvali. 10-sinf: avtobus 15, piyoda 17, mashina 16, jami 48. 11-sinf: avtobus 5, piyoda 13, mashina 8, jami 26.",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "15/74",
+            "uz": "15/74"
+          },
+          {
+            "letter": "B",
+            "en": "5/16",
+            "uz": "5/16"
+          },
+          {
+            "letter": "C",
+            "en": "3/4",
+            "uz": "3/4"
+          },
+          {
+            "letter": "D",
+            "en": "10/37",
+            "uz": "10/37"
+          }
+        ]
+      },
+      {
+        "id": "d1-13",
+        "number": 13,
+        "domain": "geometry",
+        "skill": "5.1",
+        "level": 2,
+        "type": "mc",
+        "promptEn": "In the figure, lines m and n are parallel, and line t crosses both. What is the value of x?",
+        "promptUz": "Rasmda m va n to'g'ri chiziqlar parallel, t chiziq ikkalasini kesadi. x ning qiymati nechaga teng?",
+        "figure": "d1-13-18dfca",
+        "altEn": "Parallel lines m (above) and n (below) are crossed by line t: the angle above line m and to the right of line t is 68°, and the angle in the same position at line n is (3x + 2)°.",
+        "altUz": "Parallel m (yuqorida) va n (pastda) chiziqlarni t chiziq kesadi: m chiziqdan yuqorida, t dan o'ngdagi burchak 68°, n chiziqda xuddi shu joydagi burchak (3x + 2)°.",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "110/3",
+            "uz": "110/3"
+          },
+          {
+            "letter": "B",
+            "en": "68/3",
+            "uz": "68/3"
+          },
+          {
+            "letter": "C",
+            "en": "22",
+            "uz": "22"
+          },
+          {
+            "letter": "D",
+            "en": "68",
+            "uz": "68"
+          }
+        ]
+      },
+      {
+        "id": "d1-14",
+        "number": 14,
+        "domain": "geometry",
+        "skill": "5.3",
+        "level": 1,
+        "type": "spr",
+        "promptEn": "In the right triangle shown, angle C is the right angle. What is the value of x?",
+        "promptUz": "Rasmdagi uchburchakda C burchagi to'g'ri. x ning qiymati nechaga teng?",
+        "figure": "d1-14-e382c1",
+        "altEn": "Right triangle ABC with the right angle at C. BC = 20, AC = 21, AB = x.",
+        "altUz": "ABC to'g'ri burchakli uchburchak, to'g'ri burchak C da. BC = 20, AC = 21, AB = x."
+      },
+      {
+        "id": "d1-15",
+        "number": 15,
+        "domain": "geometry",
+        "skill": "5.7",
+        "level": 1,
+        "type": "mc",
+        "promptEn": "In the figure, O is the center of the circle, and A, B and P are points on the circle. What is the value of x?",
+        "promptUz": "Rasmda O — aylana markazi, A, B va P nuqtalar aylanada yotadi. x ning qiymati nechaga teng?",
+        "figure": "d1-15-131a6d",
+        "altEn": "A circle with center O. Points A, B and P are on the circle. The central angle AOB is 106°, and the inscribed angle APB on the same arc is x°.",
+        "altUz": "Markazi O bo'lgan aylana. A, B va P nuqtalar aylanada. Markaziy AOB burchak 106°, shu yoyga tiralgan APB burchak x°.",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "74",
+            "uz": "74"
+          },
+          {
+            "letter": "B",
+            "en": "53",
+            "uz": "53"
+          },
+          {
+            "letter": "C",
+            "en": "37",
+            "uz": "37"
+          },
+          {
+            "letter": "D",
+            "en": "106",
+            "uz": "106"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "id": "d2-01",
+        "number": 1,
+        "domain": "base",
+        "skill": "0.1",
+        "level": 1,
+        "type": "spr",
+        "promptEn": "What is the value of 3/4 + 1/2?",
+        "promptUz": "3/4 + 1/2 ning qiymati nechaga teng?"
+      },
+      {
+        "id": "d2-02",
+        "number": 2,
+        "domain": "base",
+        "skill": "1.4",
+        "level": 1,
+        "type": "mc",
+        "promptEn": "What is 25% of 120?",
+        "promptUz": "120 ning 25% i nechaga teng?",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "95",
+            "uz": "95"
+          },
+          {
+            "letter": "B",
+            "en": "480",
+            "uz": "480"
+          },
+          {
+            "letter": "C",
+            "en": "30",
+            "uz": "30"
+          },
+          {
+            "letter": "D",
+            "en": "300",
+            "uz": "300"
+          }
+        ]
+      },
+      {
+        "id": "d2-03",
+        "number": 3,
+        "domain": "base",
+        "skill": "1.8",
+        "level": 2,
+        "type": "mc",
+        "promptEn": "For x > 0, the expression (x^4)^5 · x^(−7) is equivalent to x^n. What is the value of n?",
+        "promptUz": "x > 0 bo'lganda (x^4)^5 · x^(−7) ifoda x^n ga teng. n nechaga teng?",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "1017",
+            "uz": "1017"
+          },
+          {
+            "letter": "B",
+            "en": "27",
+            "uz": "27"
+          },
+          {
+            "letter": "C",
+            "en": "2",
+            "uz": "2"
+          },
+          {
+            "letter": "D",
+            "en": "13",
+            "uz": "13"
+          }
+        ]
+      },
+      {
+        "id": "d2-04",
+        "number": 4,
+        "domain": "algebra",
+        "skill": "2.2",
+        "level": 2,
+        "type": "spr",
+        "promptEn": "What value of x satisfies the equation 5(x + 3) = 7x − 5?",
+        "promptUz": "x ning qaysi qiymati 5(x + 3) = 7x − 5 tenglamani qanoatlantiradi?"
+      },
+      {
+        "id": "d2-05",
+        "number": 5,
+        "domain": "algebra",
+        "skill": "2.6",
+        "level": 1,
+        "type": "mc",
+        "promptEn": "The graph of a line is shown. What is the slope of the line?",
+        "promptUz": "Rasmda to'g'ri chiziq grafigi berilgan. Uning burchak koeffitsienti nechaga teng?",
+        "figure": "d2-05-baa2ae",
+        "altEn": "A line in the xy-plane passes through the points (0, −2) and (−4, 4).",
+        "altUz": "Koordinata tekisligida to'g'ri chiziq (0, −2) va (−4, 4) nuqtalardan o'tadi.",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "−2/3",
+            "uz": "−2/3"
+          },
+          {
+            "letter": "B",
+            "en": "3/2",
+            "uz": "3/2"
+          },
+          {
+            "letter": "C",
+            "en": "−2",
+            "uz": "−2"
+          },
+          {
+            "letter": "D",
+            "en": "−3/2",
+            "uz": "−3/2"
+          }
+        ]
+      },
+      {
+        "id": "d2-06",
+        "number": 6,
+        "domain": "algebra",
+        "skill": "2.7",
+        "level": 2,
+        "type": "mc",
+        "promptEn": "2x + 3y = 40\n3x − y = 16\nIf (x, y) is the solution to the system above, what is the value of x + y?",
+        "promptUz": "2x + 3y = 40\n3x − y = 16\nAgar (x, y) yuqoridagi sistemaning yechimi bo'lsa, x + y nechaga teng?",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "0",
+            "uz": "0"
+          },
+          {
+            "letter": "B",
+            "en": "17",
+            "uz": "17"
+          },
+          {
+            "letter": "C",
+            "en": "8",
+            "uz": "8"
+          },
+          {
+            "letter": "D",
+            "en": "16",
+            "uz": "16"
+          }
+        ]
+      },
+      {
+        "id": "d2-07",
+        "number": 7,
+        "domain": "advanced",
+        "skill": "3.2",
+        "level": 1,
+        "type": "mc",
+        "promptEn": "Which expression is equivalent to x² − 4?",
+        "promptUz": "Qaysi ifoda x² − 4 ga teng kuchli?",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "(x − 2)²",
+            "uz": "(x − 2)²"
+          },
+          {
+            "letter": "B",
+            "en": "(x − 2)(x + 2)",
+            "uz": "(x − 2)(x + 2)"
+          },
+          {
+            "letter": "C",
+            "en": "(x + 2)²",
+            "uz": "(x + 2)²"
+          },
+          {
+            "letter": "D",
+            "en": "(x − 4)(x + 1)",
+            "uz": "(x − 4)(x + 1)"
+          }
+        ]
+      },
+      {
+        "id": "d2-08",
+        "number": 8,
+        "domain": "advanced",
+        "skill": "3.3",
+        "level": 2,
+        "type": "spr",
+        "promptEn": "What is the positive solution to the equation 2x² + 3x − 20 = 0?",
+        "promptUz": "2x² + 3x − 20 = 0 tenglamaning musbat yechimi nechaga teng?"
+      },
+      {
+        "id": "d2-09",
+        "number": 9,
+        "domain": "advanced",
+        "skill": "3.8",
+        "level": 2,
+        "type": "mc",
+        "promptEn": "The graph of the exponential function f(x) = a · bˣ is shown. What is the value of f(4)?",
+        "promptUz": "Rasmda f(x) = a · bˣ eksponensial funksiya grafigi berilgan. f(4) ning qiymati nechaga teng?",
+        "figure": "d2-09-f45b38",
+        "altEn": "An exponential curve in the xy-plane through the points (0, 1), (1, 5), (2, 25).",
+        "altUz": "Koordinata tekisligida eksponensial egri chiziq. U (0, 1), (1, 5), (2, 25) nuqtalardan o'tadi.",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "625",
+            "uz": "625"
+          },
+          {
+            "letter": "B",
+            "en": "125",
+            "uz": "125"
+          },
+          {
+            "letter": "C",
+            "en": "17",
+            "uz": "17"
+          },
+          {
+            "letter": "D",
+            "en": "3125",
+            "uz": "3125"
+          }
+        ]
+      },
+      {
+        "id": "d2-10",
+        "number": 10,
+        "domain": "data",
+        "skill": "4.3",
+        "level": 2,
+        "type": "spr",
+        "promptEn": "The mean of 6 numbers is 14. When one more number is added, the mean of the 7 numbers is 17. What number was added?",
+        "promptUz": "6 ta sonning o'rta arifmetigi 14. Yana bitta son qo'shilganda 7 ta sonning o'rta arifmetigi 17 bo'ldi. Qaysi son qo'shilgan?"
+      },
+      {
+        "id": "d2-11",
+        "number": 11,
+        "domain": "data",
+        "skill": "4.4",
+        "level": 2,
+        "type": "mc",
+        "promptEn": "The scatterplot shows a line of best fit that passes through (0, 7) and (10, 27). What y-value does the line predict for x = 14?",
+        "promptUz": "Diagrammada (0, 7) va (10, 27) nuqtalardan o'tgan eng mos chiziq berilgan. x = 14 uchun chiziq y ning qanday qiymatini bashorat qiladi?",
+        "figure": "d2-11-c2c130",
+        "altEn": "A scatterplot with a line of best fit from (0, 7) to (10, 27). The data points are (1, 13), (2, 6), (3, 11), (4, 13), (5, 21), (6, 14), (7, 16), (8, 27), (9, 20).",
+        "altUz": "Nuqtali diagramma va (0, 7) dan (10, 27) gacha eng mos chiziq. Nuqtalar: (1, 13), (2, 6), (3, 11), (4, 13), (5, 21), (6, 14), (7, 16), (8, 27), (9, 20).",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "28",
+            "uz": "28"
+          },
+          {
+            "letter": "B",
+            "en": "41",
+            "uz": "41"
+          },
+          {
+            "letter": "C",
+            "en": "35",
+            "uz": "35"
+          },
+          {
+            "letter": "D",
+            "en": "126",
+            "uz": "126"
+          }
+        ]
+      },
+      {
+        "id": "d2-12",
+        "number": 12,
+        "domain": "data",
+        "skill": "4.5",
+        "level": 2,
+        "type": "mc",
+        "promptEn": "The table shows how the students in two grades get to school. One of the students who take the bus is chosen at random. What is the probability that the student is in grade 10?",
+        "promptUz": "Jadvalda ikki sinf o'quvchilari maktabga qanday kelishi ko'rsatilgan (Bus — avtobus, Walk — piyoda, Car — mashina). Avtobusda keladigan o'quvchilardan biri tasodifan tanlanadi. Uning 10-sinfda o'qish ehtimoli qancha?",
+        "figure": "d2-12-2795e3",
+        "altEn": "A table of how students get to school. Grade 10: bus 20, walk 19, car 12, total 51. Grade 11: bus 8, walk 5, car 4, total 17.",
+        "altUz": "O'quvchilar maktabga qanday kelishi jadvali. 10-sinf: avtobus 20, piyoda 19, mashina 12, jami 51. 11-sinf: avtobus 8, piyoda 5, mashina 4, jami 17.",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "20/51",
+            "uz": "20/51"
+          },
+          {
+            "letter": "B",
+            "en": "5/7",
+            "uz": "5/7"
+          },
+          {
+            "letter": "C",
+            "en": "7/17",
+            "uz": "7/17"
+          },
+          {
+            "letter": "D",
+            "en": "5/17",
+            "uz": "5/17"
+          }
+        ]
+      },
+      {
+        "id": "d2-13",
+        "number": 13,
+        "domain": "geometry",
+        "skill": "5.1",
+        "level": 2,
+        "type": "mc",
+        "promptEn": "In the figure, lines m and n are parallel, and line t crosses both. What is the value of x?",
+        "promptUz": "Rasmda m va n to'g'ri chiziqlar parallel, t chiziq ikkalasini kesadi. x ning qiymati nechaga teng?",
+        "figure": "d2-13-b411f3",
+        "altEn": "Parallel lines m (above) and n (below) are crossed by line t: the angle above line m and to the right of line t is 61°, and the angle in the same position at line n is (4x − 27)°.",
+        "altUz": "Parallel m (yuqorida) va n (pastda) chiziqlarni t chiziq kesadi: m chiziqdan yuqorida, t dan o'ngdagi burchak 61°, n chiziqda xuddi shu joydagi burchak (4x − 27)°.",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "61/4",
+            "uz": "61/4"
+          },
+          {
+            "letter": "B",
+            "en": "61",
+            "uz": "61"
+          },
+          {
+            "letter": "C",
+            "en": "73/2",
+            "uz": "73/2"
+          },
+          {
+            "letter": "D",
+            "en": "22",
+            "uz": "22"
+          }
+        ]
+      },
+      {
+        "id": "d2-14",
+        "number": 14,
+        "domain": "geometry",
+        "skill": "5.3",
+        "level": 1,
+        "type": "spr",
+        "promptEn": "In the right triangle shown, angle C is the right angle. What is the value of x?",
+        "promptUz": "Rasmdagi uchburchakda C burchagi to'g'ri. x ning qiymati nechaga teng?",
+        "figure": "d2-14-4f6ca8",
+        "altEn": "Right triangle ABC with the right angle at C. BC = 8, AC = 15, AB = x.",
+        "altUz": "ABC to'g'ri burchakli uchburchak, to'g'ri burchak C da. BC = 8, AC = 15, AB = x."
+      },
+      {
+        "id": "d2-15",
+        "number": 15,
+        "domain": "geometry",
+        "skill": "5.7",
+        "level": 1,
+        "type": "mc",
+        "promptEn": "In the figure, O is the center of the circle, and A, B and P are points on the circle. What is the value of x?",
+        "promptUz": "Rasmda O — aylana markazi, A, B va P nuqtalar aylanada yotadi. x ning qiymati nechaga teng?",
+        "figure": "d2-15-6a259d",
+        "altEn": "A circle with center O. Points A, B and P are on the circle. The central angle AOB is 134°, and the inscribed angle APB on the same arc is x°.",
+        "altUz": "Markazi O bo'lgan aylana. A, B va P nuqtalar aylanada. Markaziy AOB burchak 134°, shu yoyga tiralgan APB burchak x°.",
+        "choices": [
+          {
+            "letter": "A",
+            "en": "134",
+            "uz": "134"
+          },
+          {
+            "letter": "B",
+            "en": "67",
+            "uz": "67"
+          },
+          {
+            "letter": "C",
+            "en": "23",
+            "uz": "23"
+          },
+          {
+            "letter": "D",
+            "en": "46",
+            "uz": "46"
+          }
+        ]
+      }
+    ]
+  ]
+}

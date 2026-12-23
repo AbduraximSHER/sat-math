@@ -215,18 +215,18 @@ def _circle() -> None:
 
 def _scatter() -> None:
     fig, ax = plt.subplots(figsize=(7.2, 4.6))
-    points = [(1, 2), (2, 3.2), (3, 5), (4, 5.8), (5, 8)]
+    points = [(1, 1.6), (2, 3.9), (3, 4.6), (4, 6.9), (5, 8)]
     xs, ys = zip(*points)
-    ax.scatter(xs, ys, s=48, color=TEAL, zorder=3, label="measured points")
+    ax.scatter(xs, ys, s=48, color=TEAL, zorder=3)
     line_x = [0.4, 6]
-    ax.plot(line_x, [1.5 * x + 0.5 for x in line_x], color=NAVY, lw=2, label="y = 1.5x + 0.5")
+    ax.plot(line_x, [1.5 * x + 0.5 for x in line_x], color=NAVY, lw=2)
+    ax.text(3.9, 7.6, "y = 1.5x + 0.5", ha="right", fontsize=13, color=NAVY)
     ax.set_xlim(0, 6.4)
     ax.set_ylim(0, 10.5)
     ax.set_xlabel("x")
     ax.set_ylabel("y")
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.legend(frameon=False, loc="upper left")
     fig.tight_layout()
     _save(fig, "scatter")
 
@@ -533,6 +533,223 @@ def _system_lines() -> None:
     _save(fig, "system_lines")
 
 
+def _decimal_line() -> None:
+    fig, ax = _blank(7.4, 2.0)
+    ax.plot([0, 1], [0, 0], color=NAVY, lw=1.8)
+    points = ((0, "0", "0"), (0.125, "1/8", "0.125"), (0.25, "1/4", "0.25"), (0.375, "3/8", "0.375"))
+    points += ((0.5, "1/2", "0.5"), (0.75, "3/4", "0.75"), (1, "1", "1"))
+    for x, fraction, decimal in points:
+        ax.plot([x, x], [-0.05, 0.05], color=NAVY, lw=1.4)
+        ax.scatter([x], [0], s=40, color=TEAL, zorder=3)
+        ax.text(x, 0.12, fraction, ha="center", va="bottom", fontsize=14, color=TEAL)
+        ax.text(x, -0.12, decimal, ha="center", va="top", fontsize=12, color=NAVY)
+    ax.set_xlim(-0.06, 1.06)
+    ax.set_ylim(-0.4, 0.42)
+    ax.set_aspect("auto")
+    _save(fig, "decimal_line")
+
+
+def _percent_bar() -> None:
+    fig, ax = _blank(7.4, 2.3)
+    for i in range(4):
+        ax.add_patch(plt.Rectangle((i, 0), 1, 0.9, facecolor=CREAM if i == 3 else LIGHT, edgecolor=NAVY, lw=1.6))
+    for i in range(5):
+        ax.text(i, 1.02, f"{25 * i}%", ha="center", va="bottom", fontsize=13, color=TEAL)
+        ax.text(i, -0.12, f"${10 * i}", ha="center", va="top", fontsize=13, color=NAVY)
+    ax.text(1.5, 0.45, "$30", ha="center", va="center", fontsize=16, color=NAVY)
+    ax.text(3.5, 0.45, "−$10", ha="center", va="center", fontsize=16, color=GOLD)
+    ax.set_xlim(-0.3, 4.3)
+    ax.set_ylim(-0.6, 1.5)
+    _save(fig, "percent_bar")
+
+
+def _percent_steps() -> None:
+    fig, ax = _blank(6.2, 3.6)
+    for x, height, color in ((0, 100, LIGHT), (2, 120, CREAM), (4, 96, LIGHT)):
+        ax.add_patch(plt.Rectangle((x, 0), 1.1, height, facecolor=color, edgecolor=NAVY, lw=1.8))
+        ax.text(x + 0.55, height / 2, str(height), ha="center", va="center", fontsize=17, color=NAVY)
+    for x, change, factor in ((1.55, "+20", "× 1.2"), (3.55, "−24", "× 0.8")):
+        ax.annotate("", xy=(x + 0.36, 60), xytext=(x - 0.36, 60), arrowprops=dict(arrowstyle="->", color=TEAL, lw=2))
+        ax.text(x, 67, factor, ha="center", va="bottom", fontsize=12, color=TEAL)
+        ax.text(x, 53, change, ha="center", va="top", fontsize=13, color=GOLD)
+    ax.plot([-0.2, 5.3], [0, 0], color=NAVY, lw=1.6)
+    ax.set_xlim(-0.3, 5.4)
+    ax.set_ylim(-6, 126)
+    ax.set_aspect("auto")
+    _save(fig, "percent_steps")
+
+
+def _radical_square() -> None:
+    fig, ax = _blank(4.4, 4.2)
+    for i in range(3):
+        for j in range(3):
+            ax.add_patch(plt.Rectangle((i, j), 1, 1, facecolor=LIGHT if (i + j) % 2 else "white", edgecolor=NAVY, lw=1.4))
+            ax.text(i + 0.5, j + 0.5, "2", ha="center", va="center", fontsize=17, color=NAVY)
+        ax.text(i + 0.5, -0.12, "√2", ha="center", va="top", fontsize=15, color=TEAL)
+        ax.text(-0.12, i + 0.5, "√2", ha="right", va="center", fontsize=15, color=TEAL)
+    ax.text(1.5, 3.12, "√18 = 3√2", ha="center", va="bottom", fontsize=16, color=NAVY)
+    ax.set_xlim(-0.6, 3.3)
+    ax.set_ylim(-0.6, 3.6)
+    ax.set_aspect("equal")
+    _save(fig, "radical_square")
+
+
+def _ratio_bars() -> None:
+    fig, ax = _blank(7.4, 2.8)
+    for y, count, color in ((1.35, 3, LIGHT), (0, 5, CREAM)):
+        for i in range(count):
+            ax.add_patch(plt.Rectangle((1.45 * i, y), 1.45, 0.9, facecolor=color, edgecolor=NAVY, lw=1.6))
+            ax.text(1.45 * i + 0.725, y + 0.45, "k", ha="center", va="center", fontsize=15, color=NAVY)
+        ax.text(-0.2, y + 0.45, f"{count}k", ha="right", va="center", fontsize=16, color=TEAL)
+    ax.annotate("", xy=(4.38, 1.55), xytext=(7.22, 1.55), arrowprops=dict(arrowstyle="<->", color=GOLD, lw=1.8))
+    ax.text(5.8, 1.68, "2k = 16", ha="center", va="bottom", fontsize=15, color=GOLD)
+    ax.set_xlim(-1.0, 7.5)
+    ax.set_ylim(-0.2, 2.5)
+    _save(fig, "ratio_bars")
+
+
+def _table_graph() -> None:
+    fig, (left, ax) = plt.subplots(1, 2, figsize=(7.8, 3.7), gridspec_kw=dict(width_ratios=(1, 2)))
+    left.axis("off")
+    rows = (("x", "y"), ("2", "7"), ("5", "16"), ("8", "25"))
+    for i, row in enumerate(rows):
+        for j, cell in enumerate(row):
+            left.add_patch(plt.Rectangle((j, 3 - i), 1, 1, facecolor=LIGHT if i == 0 else "white", edgecolor=NAVY, lw=1.4))
+            left.text(j + 0.5, 3.5 - i, cell, ha="center", va="center", fontsize=15, color=NAVY)
+    left.set_xlim(-0.1, 2.1)
+    left.set_ylim(-0.7, 4.7)
+    ax.plot([0, 9], [1, 28], color=NAVY, lw=2)
+    ax.scatter([2, 5, 8], [7, 16, 25], s=60, color=TEAL, zorder=3)
+    ax.scatter([0], [1], s=60, facecolor="white", edgecolor=GOLD, lw=2.2, zorder=4, clip_on=False)
+    for x, y in ((2, 7), (5, 16), (8, 25)):
+        ax.annotate(f"({x}, {y})", (x, y), textcoords="offset points", xytext=(9, -14), fontsize=12, color=INK)
+    ax.annotate("1", (0, 1), textcoords="offset points", xytext=(10, -5), fontsize=13, color=GOLD)
+    ax.text(3.7, 20, "y = 3x + 1", ha="right", fontsize=14, color=NAVY)
+    ax.set_xlim(0, 9.8)
+    ax.set_ylim(0, 30)
+    ax.set_xticks(range(0, 10))
+    ax.set_xlabel("x")
+    ax.set_ylabel("y")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    fig.tight_layout()
+    _save(fig, "table_graph")
+
+
+def _mean_median() -> None:
+    fig, ax = _blank(7.6, 3.6)
+    for y, last, mean in ((2, 11, 7), (0, 31, 11)):
+        ax.plot([2, 32], [y, y], color=NAVY, lw=1.6)
+        for x, height in ((4, 0.2), (4, 0.5), (7, 0.2), (9, 0.2), (last, 0.2)):
+            ax.scatter([x], [y + height], s=95, color=NAVY, zorder=3)
+        for x in (4, 9, last):
+            if x != mean:
+                ax.text(x, y - 0.12, str(x), ha="center", va="top", fontsize=12, color=INK)
+        shift = 0.35 if mean == 7 else 0
+        ax.scatter([7 - shift], [y - 0.17], marker="^", s=130, color=TEAL, zorder=4)
+        ax.scatter([mean + shift], [y - 0.17], marker="^", s=130, color=GOLD, zorder=4)
+        ax.text(7, y - 0.36, "7", ha="center", va="top", fontsize=14, color=TEAL)
+        if mean != 7:
+            ax.text(mean, y - 0.36, str(mean), ha="center", va="top", fontsize=14, color=GOLD)
+    ax.text(11, 1.88, "11", ha="center", va="top", fontsize=12, color=INK)
+    ax.set_xlim(1.5, 32.5)
+    ax.set_ylim(-0.9, 2.8)
+    ax.set_aspect("auto")
+    _save(fig, "mean_median")
+
+
+def _two_way_table() -> None:
+    fig, ax = _blank(5.6, 3.6)
+    rows = (("", "✓", "✗", "Σ"), ("9-A", "18", "6", "24"), ("9-B", "12", "12", "24"), ("Σ", "30", "18", "48"))
+    for i, row in enumerate(rows):
+        for j, cell in enumerate(row):
+            fill = CREAM if j == 1 and i else LIGHT if not i or not j else "white"
+            ax.add_patch(plt.Rectangle((1.5 * j, 3 - i), 1.5, 1, facecolor=fill, edgecolor=NAVY, lw=1.2))
+            ax.text(1.5 * j + 0.75, 3.5 - i, cell, ha="center", va="center", fontsize=16, color=NAVY)
+    ax.add_patch(plt.Rectangle((1.5, 0), 1.5, 3, fill=False, edgecolor=GOLD, lw=3, zorder=4))
+    ax.set_xlim(-0.1, 6.1)
+    ax.set_ylim(-0.1, 4.1)
+    _save(fig, "two_way_table")
+
+
+def _margin_interval() -> None:
+    fig, ax = _blank(7.4, 2.3)
+    ax.annotate("", xy=(74, 0), xytext=(46, 0), arrowprops=dict(arrowstyle="<->", color=NAVY, lw=1.5))
+    ax.plot([58, 66], [0, 0], color=TEAL, lw=7, solid_capstyle="butt", zorder=2)
+    for x in (50, 58, 62, 66, 70):
+        inside = 58 <= x <= 66
+        ax.plot([x, x], [-0.12, 0.12], color=NAVY, lw=1.6, zorder=3)
+        ax.text(x, -0.22, f"{x}%", ha="center", va="top", fontsize=14, color=TEAL if inside else INK)
+    for x, end, label in ((60, 58, "−4"), (64, 66, "+4")):
+        ax.annotate("", xy=(end, 0.42), xytext=(62, 0.42), arrowprops=dict(arrowstyle="->", color=GOLD, lw=1.8))
+        ax.text(x, 0.5, label, ha="center", va="bottom", fontsize=14, color=GOLD)
+    ax.set_xlim(45, 75)
+    ax.set_ylim(-0.7, 1.0)
+    ax.set_aspect("auto")
+    _save(fig, "margin_interval")
+
+
+def _fraction_grid() -> None:
+    fig, ax = _blank(5.6, 4.2)
+    for x in range(5):
+        for y in range(4):
+            color = LIGHT if x < 2 else CREAM if y == 3 else "white"
+            ax.add_patch(plt.Rectangle((x, y), 1, 1, facecolor=color, edgecolor=NAVY, lw=1.3))
+    for x, y, label, color in ((1, 2, "2/5", TEAL), (3.5, 3.5, "3/20", GOLD), (3.5, 1.5, "9/20", NAVY)):
+        ax.text(x, y, label, ha="center", va="center", fontsize=20, color=color, bbox=dict(facecolor="white", edgecolor="none", pad=3))
+    ax.add_patch(plt.Rectangle((0, 0), 5, 4, fill=False, edgecolor=NAVY, lw=2.6))
+    ax.set_xlim(-0.1, 5.1)
+    ax.set_ylim(-0.1, 4.1)
+    _save(fig, "fraction_grid")
+
+
+def _module_plan() -> None:
+    fig, ax = _blank(7.4, 1.9)
+    for start, end, color, label in ((0, 25, LIGHT, "1"), (25, 33, CREAM, "2"), (33, 35, GOLD, "3")):
+        ax.add_patch(plt.Rectangle((start, 0), end - start, 1, facecolor=color, edgecolor=NAVY, lw=1.6))
+        ax.text((start + end) / 2, 0.5, label, ha="center", va="center", fontsize=17, color="white" if color == GOLD else NAVY)
+    for x in (0, 25, 33, 35):
+        ax.text(x + (0.35 if x == 35 else -0.35 if x == 33 else 0), -0.15, str(x), ha="center", va="top", fontsize=13, color=TEAL)
+    ax.set_xlim(-0.8, 36)
+    ax.set_ylim(-0.7, 1.15)
+    ax.set_aspect("auto")
+    _save(fig, "module_plan")
+
+
+def _vertex_line() -> None:
+    fig, ax = plt.subplots(figsize=(5.6, 4.4))
+    _plain_axes(ax)
+    xs = [i / 20 for i in range(-10, 91)]
+    ax.plot(xs, [x * x - 4 * x + 7 for x in xs], color=NAVY, lw=2.4)
+    for k, color, style in ((5, INK, "--"), (3, TEAL, "-"), (1.5, INK, "--")):
+        ax.plot([-0.7, 4.7], [k, k], color=color, lw=1.4 if style == "--" else 2.4, ls=style, zorder=1)
+    ax.text(4.75, 3, "k = 3", va="center", fontsize=13, color=TEAL)
+    ax.scatter([2], [3], s=70, color=TEAL, zorder=4)
+    ax.annotate("(2, 3)", (2, 3), textcoords="offset points", xytext=(0, -20), ha="center", fontsize=13, color=TEAL)
+    root = 2 ** 0.5
+    ax.scatter([2 - root, 2 + root], [5, 5], s=36, color=INK, zorder=4)
+    ax.set_xlim(-0.8, 5.6)
+    ax.set_ylim(-0.4, 9)
+    fig.tight_layout()
+    _save(fig, "vertex_line")
+
+
+def _radius_trap() -> None:
+    fig, ax = _blank(5.0, 4.9)
+    ax.add_patch(plt.Circle((0, 0), 10, facecolor="white", edgecolor=GOLD, lw=2, ls="--"))
+    ax.add_patch(plt.Circle((0, 0), 5, facecolor=LIGHT, edgecolor=TEAL, lw=2.4))
+    ax.plot([0, 5], [0, 0], color=TEAL, lw=2.4)
+    ax.scatter([0], [0], s=36, color=NAVY, zorder=4)
+    ax.text(2.5, 0.35, "5", ha="center", va="bottom", fontsize=15, color=TEAL)
+    ax.text(0, -2.6, "25π", ha="center", va="center", fontsize=18, color=NAVY)
+    ax.text(0, 7.3, "100π", ha="center", va="center", fontsize=18, color=GOLD)
+    ax.plot([0, -7.07], [0, 7.07], color=GOLD, lw=1.6, ls="--")
+    ax.text(-5.2, 6.1, "10", ha="center", va="bottom", fontsize=15, color=GOLD)
+    ax.set_xlim(-10.4, 10.4)
+    ax.set_ylim(-10.4, 10.4)
+    _save(fig, "radius_trap")
+
+
 def make_figures() -> dict[str, Path]:
     _style()
     _number_line()
@@ -553,6 +770,19 @@ def make_figures() -> dict[str, Path]:
     _fraction_bar()
     _inequality_lines()
     _system_lines()
+    _decimal_line()
+    _percent_bar()
+    _percent_steps()
+    _radical_square()
+    _ratio_bars()
+    _table_graph()
+    _mean_median()
+    _two_way_table()
+    _margin_interval()
+    _fraction_grid()
+    _module_plan()
+    _vertex_line()
+    _radius_trap()
     names = (
         "number_line",
         "line_slope",
@@ -572,6 +802,19 @@ def make_figures() -> dict[str, Path]:
         "fraction_bar",
         "inequality_lines",
         "system_lines",
+        "decimal_line",
+        "percent_bar",
+        "percent_steps",
+        "radical_square",
+        "ratio_bars",
+        "table_graph",
+        "mean_median",
+        "two_way_table",
+        "margin_interval",
+        "fraction_grid",
+        "module_plan",
+        "vertex_line",
+        "radius_trap",
     )
     return {name: ASSET_DIR / f"{name}.png" for name in names}
 

@@ -1,6 +1,6 @@
 """Problem-solving and data lessons 4.1–4.6."""
 
-from guide.model import Example, Lesson, Mistake, Practice, stat, value
+from guide.model import Example, Lesson, Mistake, Practice, eq, solve, stat, value
 
 L41 = Lesson(
     code="4.1",
@@ -16,9 +16,9 @@ L41 = Lesson(
         "The SAT example asks for the total, not the boys. Circle 'total' before the arithmetic ends.",
     ),
     teacher_uz=(
-        "Toshlarni qaytaring, so'ng ularni bo'yoq litriga almashtiring. Hisob — 1.6-dars. Yangi ish — nisbat ham, jami ham ko'ringuncha abzasni o'qish.",
+        "1.6-darsdagi sharlarni eslating, so'ng ularni litrlab bo'yoqqa almashtiring. Hisob — 1.6-dars. Yangi ish — nisbat ham, jami ham ko'ringuncha abzasni o'qish.",
         "SAY: Avval nisbatning ulushlarini qo'shing. Butun — o'sha yig'indi. '16 ta ko'proq' degani ayirma, ulushlar ayirmasi. k ni toping, so'ng savol so'ragan sonni.",
-        "SAT misoli o'g'illarni emas, jami ni so'raydi. Hisob tugashidan oldin 'total' so'zini aylana qiling.",
+        "SAT misoli o'g'il bolalar sonini emas, jamini so'raydi. Hisob tugashidan oldin 'total' so'zini aylana qiling.",
     ),
     explain_en=(
         "A context does not change the ratio. Red paint to blue paint is 2:3. In 10 liters of mixture there are 5 parts, so each part is 2 liters. Red is 4 liters and blue is 6. Concentrate to water is 1:4, so concentrate is 1 part out of 5. In 15 liters of drink, the concentrate is 3 liters. The sentence is longer than the fraction.",
@@ -27,11 +27,15 @@ L41 = Lesson(
         "Rates in context are the unit-rate lesson again. A car that uses 8 liters per 100 kilometers uses (8/100) × 250 = 20 liters on a 250 kilometer trip. Keep the units in the fraction so kilometers cancel. The SAT trap is answering the part the story mentioned first, usually the boys or the red paint, when the question asked for the total or the other part. Write the part names next to the numbers before you box an answer.",
     ),
     explain_uz=(
-        "Kontekst nisbatni o'zgartirmaydi. Qizil bo'yoqning ko'kka nisbati 2:3. 10 litr aralashmada 5 ulush bor, har ulush 2 litr. Qizil 4 litr, ko'k 6 litr. Konsentratning suvga nisbati 1:4, demak konsentrat 5 ulushdan 1 tasi. 15 litr ichimlikda konsentrat 3 litr. Gap kasrdan uzunroq.",
+        "Kontekst nisbatni o'zgartirmaydi. Qizil bo'yoqning ko'kka nisbati 2:3. 10 litr aralashmada 5 ulush bor, har ulush 2 litr. Qizil 4 litr, ko'k 6 litr. Konsentratning suvga nisbati 1:4, demak konsentrat 5 ulushdan 1 tasi. 15 litr ichimlikda konsentrat 3 litr. Matn uzun, hisob esa qisqa.",
         "Uch qismli nisbat ham xuddi shunday. 2:3:5 da 10 ulush bor. Jami 100 dan o'rta qism (3/10) × 100 = 30. Savol o'rta qismni faqat oxirgi qism bilan solishtirmasa, 3/5 ni ishlatmang.",
-        "Jami o'rniga ayirma berilsa, masshtab k ishlating. O'g'illar 3k, qizlar 5k va 5k − 3k = 16. So'ng 2k = 16, k = 8, o'g'illar 24, qizlar 40 va jami 64. Savol shulardan istalganini so'rashi mumkin. k ni topgandan keyin oxirgi otni o'qing.",
-        "Kontekstdagi tezlik — yana birlik qiymat darsi. 100 kilometrga 8 litr sarflaydigan mashina 250 kilometrlik safarda (8/100) × 250 = 20 litr sarflaydi. Kilometr qisqarishi uchun birliklarni kasrda saqlang. SAT tuzog'i — hikoya birinchi aytgan qismga, odatda o'g'il yoki qizil bo'yoqqa javob berish, savol esa jami yoki boshqa qismni so'ragan. Javobni ramkalashdan oldin sonlar yoniga qism nomlarini yozing.",
+        "Jami o'rniga ayirma berilsa, masshtab k ishlating. O'g'illar 3k, qizlar 5k va 5k − 3k = 16. So'ng 2k = 16, k = 8, o'g'illar 24, qizlar 40 va jami 64. Savol shulardan istalganini so'rashi mumkin. k ni topgandan keyin savolda nima so'ralganini qayta o'qing.",
+        "Kontekstdagi tezlik — yana birlik qiymat darsi. 100 kilometrga 8 litr sarflaydigan mashina 250 kilometrlik safarda (8/100) × 250 = 20 litr sarflaydi. Kilometr qisqarishi uchun birliklarni kasrda saqlang. SAT dagi odatiy xato — matnda birinchi aytilgan qismni javob deb yozish, savol esa jamini yoki boshqa qismni so'ragan bo'ladi. Javobni yozishdan oldin sonlar yoniga qism nomlarini yozing.",
     ),
+    figure="ratio_bars",
+    figure_caption_en="The ratio 3:5 as equal parts. The difference is 2 parts, and it is 16 students, so one part is 8.",
+    figure_caption_uz="3:5 nisbat teng ulushlarda. Farq 2 ulush va u 16 o'quvchi, demak bitta ulush 8.",
+    figure_width_cm=13.0,
     examples=(
         Example(
             kind="foundation",
@@ -47,6 +51,18 @@ L41 = Lesson(
             checks=value("(2/5)*10", "4"),
         ),
         Example(
+            kind="foundation",
+            prompt_en="A recipe uses 3 cups of flour for 24 cookies. How many cups of flour are needed for 40 cookies?",
+            prompt_uz="Retseptda 24 ta pechenyega 3 stakan un ketadi. 40 ta pechenyega necha stakan un kerak?",
+            steps=(
+                ("Find the flour for one cookie: 3/24 = 1/8 cup.", "Bitta pechenyega ketadigan unni toping: 3/24 = 1/8 stakan."),
+                ("Multiply by 40: 40 × 1/8 = 5 cups.", "40 ga ko'paytiring: 40 × 1/8 = 5 stakan."),
+                ("Another way: 24 cookies need 3 cups, so 1 cup makes 8 cookies, and 40 ÷ 8 = 5.", "Boshqa usul: 24 ta pechenyega 3 stakan, demak 1 stakandan 8 ta chiqadi va 40 ÷ 8 = 5."),
+            ),
+            answer="5",
+            checks=value("(3/24)*40", "5"),
+        ),
+        Example(
             kind="sat",
             prompt_en="In a club, the ratio of boys to girls is 3:5. There are 16 more girls than boys. How many students are in the club in total?",
             prompt_uz="To'garakda o'g'il va qiz nisbati 3:5. Qizlar o'g'illardan 16 ta ko'p. To'garakda jami nechta o'quvchi bor?",
@@ -60,20 +76,58 @@ L41 = Lesson(
             steps=(
                 ("Let boys be 3k and girls be 5k. Then 5k − 3k = 16, so 2k = 16 and k = 8.", "O'g'illar 3k, qizlar 5k bo'lsin. Unda 5k − 3k = 16, demak 2k = 16 va k = 8."),
                 ("Boys are 24 and girls are 40. The total is 24 + 40 = 64.", "O'g'illar 24, qizlar 40. Jami 24 + 40 = 64."),
-                ("A is the boys. B is the girls. D uses 16 as if it were one part instead of the difference of two parts.", "A — o'g'illar. B — qizlar. D 16 ni ikki ulush ayirmasi o'rniga bitta ulush deb oladi."),
+                ("A is the boys. B is the girls. D takes 16 as one part, not two, and finds the girls: 16 × 5.", "A — o'g'illar. B — qizlar. D 16 ni ikki ulush emas, bitta ulush deb oladi va qizlarni topadi: 16 × 5."),
             ),
             answer="C. 64",
             checks=value("3*8 + 5*8", "64"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="A drink is made from concentrate and water in the ratio 2:7. How many liters of the drink can be made with 6 liters of concentrate?",
+            prompt_uz="Ichimlik konsentrat va suvdan 2:7 nisbatda tayyorlanadi. 6 litr konsentratdan necha litr ichimlik chiqadi?",
+            choices=(
+                ("A", "9", "9"),
+                ("B", "21", "21"),
+                ("C", "27", "27"),
+                ("D", "54", "54"),
+            ),
+            steps=(
+                ("The 6 liters are the 2 parts of concentrate, so one part is 3 liters.", "6 litr — konsentratning 2 ulushi, demak bitta ulush 3 litr."),
+                ("The drink is all the parts together: 2 + 7 = 9 parts.", "Ichimlik hamma ulushlardan iborat: 2 + 7 = 9 ulush."),
+                ("9 × 3 = 27 liters. Check: 6 liters of concentrate and 21 liters of water.", "9 × 3 = 27 litr. Tekshiruv: 6 litr konsentrat va 21 litr suv."),
+                ("A is the number of parts. B is only the water. D multiplies 6 by all 9 parts.", "A — ulushlar soni. B — faqat suv. D 6 ni 9 ulushning hammasiga ko'paytiradi."),
+            ),
+            answer="C. 27",
+            checks=value("(6/2)*(2+7)", "27"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="The ratio of a to b is 2:3, and the ratio of b to c is 4:5. What is the ratio of a to c?",
+            prompt_uz="a ning b ga nisbati 2:3, b ning c ga nisbati 4:5. a ning c ga nisbati qanday?",
+            choices=(
+                ("A", "2:5", "2:5"),
+                ("B", "3:4", "3:4"),
+                ("C", "5:6", "5:6"),
+                ("D", "8:15", "8:15"),
+            ),
+            steps=(
+                ("The letter b has 3 parts in one ratio and 4 parts in the other. Make them equal: use 12.", "b bir nisbatda 3 ulush, boshqasida 4 ulush. Ularni tenglang: 12 ni oling."),
+                ("a:b = 2:3 = 8:12 and b:c = 4:5 = 12:15.", "a:b = 2:3 = 8:12 va b:c = 4:5 = 12:15."),
+                ("Now b is the same, so a:b:c = 8:12:15 and a:c = 8:15.", "Endi b bir xil, demak a:b:c = 8:12:15 va a:c = 8:15."),
+                ("Another way: multiply the fractions, 2/3 × 4/5 = 8/15. A takes the first and last numbers. B compares the two values of b. C divides the fractions.", "Boshqa usul: kasrlarni ko'paytiring, 2/3 × 4/5 = 8/15. A birinchi va oxirgi sonni oladi. B ikki xil b ni solishtiradi. C kasrlarni bo'ladi."),
+            ),
+            answer="D. 8:15",
+            checks=eq("(2/3)*(4/5)", "8/15", "8:15"),
         ),
     ),
     mistakes=(
         Mistake(
             en="Using 2/3 of the total when the ratio is 2:3. Red is 2 parts out of 5, so 2/5 of the mixture. 2/3 compares red with blue only.",
-            uz="Nisbat 2:3 bo'lganda jami ning 2/3 qismini olish. Qizil 5 ulushdan 2 tasi, demak aralashmaning 2/5 qismi. 2/3 faqat qizilni ko'k bilan solishtiradi.",
+            uz="Nisbat 2:3 bo'lganda jamining 2/3 qismini olish. Qizil 5 ulushdan 2 tasi, demak aralashmaning 2/5 qismi. 2/3 faqat qizilni ko'k bilan solishtiradi.",
         ),
         Mistake(
             en="Answering the first group when the question asks for the total. After k = 8, boys are 24, but 24 is not the total. Add both groups.",
-            uz="Savol jami ni so'raganda birinchi guruhga javob berish. k = 8 dan keyin o'g'illar 24, lekin 24 jami emas. Ikkala guruhni qo'shing.",
+            uz="Savol jamini so'raganda birinchi guruhga javob berish. k = 8 dan keyin o'g'illar 24, lekin 24 jami emas. Ikkala guruhni qo'shing.",
         ),
         Mistake(
             en="Treating '16 more girls' as 16 parts. The 16 is the difference 5k − 3k, which is 2k, not 5k and not 3k.",
@@ -140,7 +194,7 @@ L42 = Lesson(
     teacher_uz=(
         "Doskaga uch qatorli jadval qo'ying: daftar 2, 5, 8 va narx 7, 16, 25. Daftar 3 taga oshganda narx nima bo'lishini so'rang. Kimdir '9 dollar ko'proq, demak har biri 3 dollar' demaguncha formula bermang.",
         "SAY: Jadval — nuqtalar ro'yxati. Avval farqni toping. Farq o'zgarmas bo'lsa, chiziq. (0, 0) dan o'tsa yoki y/x o'zgarmas bo'lsa, proporsiya. Keyin yetishmayotgan qiymatni shu qoida bilan toping.",
-        "Qoidaga ishonishdan oldin uchinchi qatorni tekshirtiring. Berilgan qatorni qo'ldan chiqargan qoida — noto'g'ri qoida.",
+        "Qoidaga ishonishdan oldin uchinchi qatorni tekshirtiring. Berilgan qatorga mos kelmagan qoida noto'g'ri.",
     ),
     explain_en=(
         "A table is a list of points. The row '2 notebooks, $7' is the point (2, 7). Read across before you read down. To see the pattern, look at the change in x and the change in y. If every step of 1 in x raises y by the same amount, the relationship is linear: y = mx + b. If y/x is the same in every row, and the pattern passes through (0, 0), it is proportional: y = kx, a line through the origin.",
@@ -152,8 +206,12 @@ L42 = Lesson(
         "Jadval — nuqtalar ro'yxati. '2 daftar, 7 dollar' qatori — (2, 7) nuqtasi. Pastga qarab o'qishdan oldin yonlama o'qing. Naqshni ko'rish uchun x dagi o'zgarish va y dagi o'zgarishga qarang. x dagi har 1 qadam y ni bir xil miqdorga ko'tarsa, munosabat chiziqli: y = mx + b. Har qatorda y/x bir xil bo'lsa va naqsh (0, 0) dan o'tsa, u proporsional: y = kx, koordinata boshidan o'tgan chiziq.",
         "Mana daftar jadvali. 2 daftardan 5 gacha narx 7 dan 16 ga o'tadi, x 3 ga oshganda narx 9 ga oshadi, demak har daftar 3 dollar. So'ng 3 × 2 + b = 7, demak b = 1. Qoida: narx = 3n + 1. Uchinchi qatorni tekshiring: 3 × 8 + 1 = 25, mos. Endi 10 daftar 3 × 10 + 1 = 31 dollar. 1 dollar — haq. Jadval shuning uchun chiziqli, lekin proporsional emas: 7/2 soni 16/5 ga teng emas.",
         "Proporsional jadval, masalan x = 2, 4, 6 va y = 5, 10, 15, da y = (5/2)x. x = 10 da y = 25. Proporsional bo'lmagan chiziqli jadval, x = 1, 2, 3 va y = 5, 8, 11, 3 ga ko'tariladi va kesishishi 2: y = 3x + 2. x = 5 da y = 17. SAT qaysi jadval chiziqli, o'sish necha yoki yetishmayotgan katak nima bo'lishini so'raydi. Qoidani ikki qatordan quring va uchinchi bilan tekshiring.",
-        "Ustun yoki grafikdagi nuqta — o'sha juft. Nuqta (3, 12) desa va vaziyat proporsional bo'lsa, birlik qiymat 12/3 = 4. Birlikni ovoz chiqarib ayting: soatiga 4 dollar, 12 emas. Grafik o'qlari birlikni aytadi. Balandlikni o'qib, yorliqni e'tiborsiz qoldirgan o'quvchi noto'g'ri ot uchun to'g'ri sonni olgan bo'ladi.",
+        "Ustun yoki grafikdagi nuqta — o'sha juft. Nuqta (3, 12) desa va vaziyat proporsional bo'lsa, birlik qiymat 12/3 = 4. Birlikni ovoz chiqarib ayting: soatiga 4 dollar, 12 emas. Grafik o'qlari birlikni aytadi. Balandlikni o'qib, o'q nomiga qaramagan o'quvchi to'g'ri sonni noto'g'ri miqdor deb oladi.",
     ),
+    figure="table_graph",
+    figure_caption_en="The notebook table and its graph. The points are on one line, but the line starts at 1, not at 0, so it is linear and not proportional.",
+    figure_caption_uz="Daftar jadvali va uning grafigi. Nuqtalar bitta chiziqda, lekin chiziq 0 dan emas, 1 dan boshlanadi. Demak bog'lanish chiziqli, proporsional emas.",
+    figure_width_cm=14.5,
     examples=(
         Example(
             kind="foundation",
@@ -169,6 +227,19 @@ L42 = Lesson(
             checks=value("3*4+4", "16"),
         ),
         Example(
+            kind="foundation",
+            prompt_en="A table gives y = 11, 19, 27 for x = 1, 3, 5. The pattern is linear. For what value of x is y = 35?",
+            prompt_uz="Jadvalda x = 1, 3, 5 uchun y = 11, 19, 27. Bog'lanish chiziqli. y = 35 bo'lganda x necha?",
+            steps=(
+                ("When x grows by 2, y grows by 8. So y grows by 4 for each 1 in x.", "x 2 ga oshganda y 8 ga oshadi. Demak x har 1 ga oshganda y 4 ga oshadi."),
+                ("Find the start: 4 × 1 + b = 11, so b = 7. The rule is y = 4x + 7.", "Boshlang'ich qiymatni toping: 4 × 1 + b = 11, demak b = 7. Qoida: y = 4x + 7."),
+                ("Solve 4x + 7 = 35: 4x = 28 and x = 7.", "4x + 7 = 35 ni yeching: 4x = 28 va x = 7."),
+                ("Check in the table: 27 + 8 = 35, so x is 5 + 2 = 7.", "Jadval bilan tekshiring: 27 + 8 = 35, demak x = 5 + 2 = 7."),
+            ),
+            answer="7",
+            checks=solve("4*x+7-35", "7"),
+        ),
+        Example(
             kind="sat",
             prompt_en="Notebooks and prices: 2 notebooks cost $7, 5 cost $16, and 8 cost $25. At this pattern, what is the cost of 10 notebooks?",
             prompt_uz="Daftar va narx: 2 daftar 7 dollar, 5 tasi 16 dollar, 8 tasi 25 dollar. Shu naqshda 10 daftarning narxi necha?",
@@ -182,10 +253,48 @@ L42 = Lesson(
             steps=(
                 ("From 2 to 5 notebooks, the price rises by 9. The rate is 9/3 = 3 dollars per notebook.", "2 daftardan 5 gacha narx 9 ga oshadi. Tezlik 9/3 = daftariga 3 dollar."),
                 ("Price = 3n + b. At n = 2, 6 + b = 7, so b = 1. Check n = 8: 24 + 1 = 25.", "Narx = 3n + b. n = 2 da 6 + b = 7, demak b = 1. n = 8 ni tekshiring: 24 + 1 = 25."),
-                ("At n = 10, the cost is 30 + 1 = 31. A forgets the fee. C and D use a different rate.", "n = 10 da narx 30 + 1 = 31. A haqni unutadi. C va D boshqa tezlikni ishlatadi."),
+                ("At n = 10, the cost is 30 + 1 = 31. A forgets the fixed $1. C adds 9 to 25, which is the price of 11 notebooks. D takes 7/2 dollars for each notebook.", "n = 10 da narx 30 + 1 = 31. A doimiy 1 dollarni unutadi. C 25 ga yana 9 ni qo'shadi, bu 11 daftar narxi. D bir daftarni 7/2 dollar deb oladi."),
             ),
             answer="B. 31",
             checks=value("3*10+1", "31"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="A tank is filled at a constant rate. A table shows 48 liters after 4 minutes and 78 liters after 10 minutes. How many liters were in the tank at the start?",
+            prompt_uz="Idish bir xil tezlikda to'ldirilmoqda. Jadvalga ko'ra 4 minutdan keyin unda 48 litr, 10 minutdan keyin 78 litr suv bor. Boshida idishda necha litr suv bo'lgan?",
+            choices=(
+                ("A", "5", "5"),
+                ("B", "12", "12"),
+                ("C", "28", "28"),
+                ("D", "30", "30"),
+            ),
+            steps=(
+                ("Find the rate from the two rows: (78 − 48)/(10 − 4) = 30/6 = 5 liters per minute.", "Ikki qatordan tezlikni toping: (78 − 48)/(10 − 4) = 30/6 = minutiga 5 litr."),
+                ("In the first 4 minutes the tank gained 4 × 5 = 20 liters.", "Birinchi 4 minutda idishga 4 × 5 = 20 litr quyilgan."),
+                ("Go back to minute 0: 48 − 20 = 28 liters.", "0-minutga qayting: 48 − 20 = 28 litr."),
+                ("A is the rate. B is 48/4, which is right only if the tank was empty at the start. D is the change between the rows.", "A — tezlik. B — 48/4, bu faqat idish boshida bo'sh bo'lsa to'g'ri. D — qatorlar orasidagi o'zgarish."),
+            ),
+            answer="C. 28",
+            checks=value("48-4*(78-48)/(10-4)", "28"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="A bar graph shows how 250 students get to school: 90 walk, 110 take the bus, and the rest come by car. What percent of the students come by car?",
+            prompt_uz="Ustunli diagramma 250 o'quvchi maktabga qanday kelishini ko'rsatadi: 90 tasi piyoda, 110 tasi avtobusda, qolganlari mashinada. O'quvchilarning necha foizi mashinada keladi?",
+            choices=(
+                ("A", "20%", "20%"),
+                ("B", "25%", "25%"),
+                ("C", "50%", "50%"),
+                ("D", "80%", "80%"),
+            ),
+            steps=(
+                ("Find the missing bar: 250 − 90 − 110 = 50 students.", "Yetishmayotgan ustunni toping: 250 − 90 − 110 = 50 o'quvchi."),
+                ("Divide by all the students: 50/250 = 1/5.", "Hamma o'quvchilar soniga bo'ling: 50/250 = 1/5."),
+                ("1/5 = 20%. The three groups give 36% + 44% + 20% = 100%.", "1/5 = 20%. Uch guruh birga: 36% + 44% + 20% = 100%."),
+                ("B divides by the other 200 students. C is the number of students, not the percent. D is everyone who does not come by car.", "B qolgan 200 o'quvchiga bo'ladi. C — foiz emas, o'quvchilar soni. D — mashinada kelmaydiganlar."),
+            ),
+            answer="A. 20%",
+            checks=value("100*(250-90-110)/250", "20"),
         ),
     ),
     mistakes=(
@@ -262,7 +371,7 @@ L43 = Lesson(
     teacher_uz=(
         "4, 4, 7, 9, 11 sonlarini bering va to'rt xil savolni birma-bir so'rang: o'rta arifmetik, mediana, moda, qamrov. Sinf ularni o'rtachaning to'rt nomi deb olmasin.",
         "SAY: O'rta arifmetik — yig'indini songa bo'lish. Mediana — tartiblangan ro'yxatning o'rtasi. Moda — eng ko'p chiqqan son. Qamrov — eng katta minus eng kichik. Ular to'rt xil savol.",
-        "So'ng bitta sonni yashiring va o'rta arifmetikni bering. Richag — yig'indi: o'rta arifmetik marta soni.",
+        "So'ng bitta sonni yashiring va o'rta arifmetikni bering. Kalit — yig'indi: o'rta arifmetik × sonlar soni.",
     ),
     explain_en=(
         "The mean is the arithmetic average: add the values and divide by how many there are. For 4, 4, 7, 9, 11 the sum is 35 and the mean is 35/5 = 7. One large value pulls the mean toward itself. The mean does not have to be a number in the list.",
@@ -275,9 +384,13 @@ L43 = Lesson(
         "O'rta arifmetik — yig'indini qiymatlar soniga bo'lish. 4, 4, 7, 9, 11 uchun yig'indi 35 va o'rta arifmetik 35/5 = 7. Bitta katta qiymat o'rtani o'ziga tortadi. O'rta arifmetik ro'yxatdagi son bo'lishi shart emas.",
         "Mediana — tartiblagandan keyingi o'rta qiymat. Avval tartiblang. Besh sonda uchinchisi mediana, bu yerda 7. Son juft bo'lsa, ikkita o'rta sonning o'rtasini oling. Moda — eng ko'p uchraydigan qiymat. Bu yerda 4 ikki marta, qolganlari bir marta, demak moda 4. Qamrov — eng katta minus eng kichik: 11 − 4 = 7. Qamrov — tarqalish, odatiy qiymat emas. Uni funksiya ola oladigan y qiymatlari bilan aralashtirmang. Shu darsda qamrov eng katta minus eng kichik degani.",
         "F: o'rta arifmetik = yig'indi / soni",
-        "Besh sonning o'rta arifmetigi 10 bo'lsa, yig'indi 5 × 10 = 50. To'rttasi 8, 9, 10 va 12 bo'lsa, ularning yig'indisi 39, demak beshinchisi 50 − 39 = 11. Bu SAT ning sevimli o'rta savoli: yetishmayotgan qiymat yoki yana bitta baho qo'shilgandan keyingi yangi o'rta. To'rtta sinovning o'rtasi 80, yig'indi 320. Beshinchi baho 90 yangi yig'indini 410 qiladi va yangi o'rta 410/5 = 82.",
+        "Besh sonning o'rta arifmetigi 10 bo'lsa, yig'indi 5 × 10 = 50. To'rttasi 8, 9, 10 va 12 bo'lsa, ularning yig'indisi 39, demak beshinchisi 50 − 39 = 11. SAT shu turdagi savolni ko'p beradi: yetishmayotgan qiymat yoki yana bitta baho qo'shilgandan keyingi yangi o'rta. To'rtta sinovning o'rtasi 80, yig'indi 320. Beshinchi baho 90 yangi yig'indini 410 qiladi va yangi o'rta 410/5 = 82.",
         "Tuzoqlar — medianadan oldin tartiblamaslik, qamrovni markaz deyish va qiymat qo'shilgandan keyin yig'indini noto'g'ri songa bo'lish. Beshinchi baho qo'shilsa, 4 ga emas, 5 ga bo'lasiz.",
     ),
+    figure="mean_median",
+    figure_caption_en="The green triangle is the median, the gold one is the mean. When 11 becomes 31, the mean moves from 7 to 11 and the median stays at 7.",
+    figure_caption_uz="Yashil uchburchak — mediana, tilla rang — o'rta arifmetik. 11 o'rniga 31 qo'yilsa, o'rta arifmetik 7 dan 11 ga suriladi, mediana 7 da qoladi.",
+    figure_width_cm=13.5,
     examples=(
         Example(
             kind="foundation",
@@ -293,6 +406,19 @@ L43 = Lesson(
             checks=stat("mean", ("4", "4", "7", "9", "11"), "7"),
         ),
         Example(
+            kind="foundation",
+            prompt_en="What is the median of 12, 5, 9, 20, 7 and 15?",
+            prompt_uz="12, 5, 9, 20, 7 va 15 sonlarining medianasi necha?",
+            steps=(
+                ("Sort the list first: 5, 7, 9, 12, 15, 20.", "Avval sonlarni tartiblang: 5, 7, 9, 12, 15, 20."),
+                ("There are 6 numbers, an even count, so two of them are in the middle: 9 and 12.", "Sonlar 6 ta, ya'ni juft, shuning uchun o'rtada ikkita son turadi: 9 va 12."),
+                ("Take their average: (9 + 12)/2 = 10.5.", "Ularning o'rtachasini oling: (9 + 12)/2 = 10.5."),
+                ("Without sorting you would take 9 and 20 and get 14.5, which is wrong.", "Tartiblamasangiz, 9 va 20 ni olib, 14.5 topasiz, bu xato."),
+            ),
+            answer="10.5",
+            checks=value("(9+12)/2", "21/2"),
+        ),
+        Example(
             kind="sat",
             prompt_en="The mean of five numbers is 10. Four of the numbers are 8, 9, 10, and 12. What is the fifth number?",
             prompt_uz="Besh sonning o'rta arifmetigi 10. To'rttasi 8, 9, 10 va 12. Beshinchi son necha?",
@@ -306,10 +432,48 @@ L43 = Lesson(
             steps=(
                 ("The five numbers sum to 5 × 10 = 50.", "Besh sonning yig'indisi 5 × 10 = 50."),
                 ("The known four sum to 8 + 9 + 10 + 12 = 39. The fifth is 50 − 39 = 11.", "Ma'lum to'rttasining yig'indisi 8 + 9 + 10 + 12 = 39. Beshinchisi 50 − 39 = 11."),
-                ("D is the total sum, not the missing number. A is the average of the four. Check: 8 + 9 + 10 + 12 + 11 = 50, and 50/5 = 10.", "D — umumiy yig'indi, yetishmayotgan son emas. A — to'rttasining o'rtasi. Tekshiruv: 8 + 9 + 10 + 12 + 11 = 50 va 50/5 = 10."),
+                ("D is the total sum, not the missing number. A is one of the known numbers; the average of those four is 39/4. Check: 8 + 9 + 10 + 12 + 11 = 50, and 50/5 = 10.", "D — umumiy yig'indi, yetishmayotgan son emas. A — ma'lum sonlardan biri, to'rttasining o'rtachasi esa 39/4. Tekshiruv: 8 + 9 + 10 + 12 + 11 = 50 va 50/5 = 10."),
             ),
             answer="B. 11",
             checks=value("5*10 - (8+9+10+12)", "11"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="The mean of 5 test scores is 78. What score on the sixth test would make the mean of all 6 scores equal to 80?",
+            prompt_uz="5 ta test bahosining o'rta arifmetigi 78. 6 ta bahoning o'rta arifmetigi 80 bo'lishi uchun oltinchi testda necha ball olish kerak?",
+            choices=(
+                ("A", "80", "80"),
+                ("B", "82", "82"),
+                ("C", "90", "90"),
+                ("D", "96", "96"),
+            ),
+            steps=(
+                ("Turn each mean into a sum. Now: 5 × 78 = 390.", "Har bir o'rtani yig'indiga aylantiring. Hozir: 5 × 78 = 390."),
+                ("The sum needed for six scores: 6 × 80 = 480.", "Kerakli yig'indi oltita baho uchun: 6 × 80 = 480."),
+                ("The sixth score is the difference: 480 − 390 = 90.", "Oltinchi baho — ularning farqi: 480 − 390 = 90."),
+                ("A thinks one score of 80 is enough. B adds the 2 missing points only once, but each of the 5 old scores is 2 short. D divides 480 by 5.", "A bitta 80 ball yetadi deb o'ylaydi. B yetishmayotgan 2 ballni bir marta qo'shadi, lekin 5 ta eski bahoning har biriga 2 ball yetmaydi. D 480 ni 5 ga bo'ladi."),
+            ),
+            answer="C. 90",
+            checks=value("6*80-5*78", "90"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="In the list 4, 4, 7, 9, 11, the number 11 is replaced by 31. What happens to the mean and the median?",
+            prompt_uz="4, 4, 7, 9, 11 ro'yxatida 11 o'rniga 31 qo'yildi. O'rta arifmetik va mediana qanday o'zgaradi?",
+            choices=(
+                ("A", "Both increase.", "Ikkalasi ham oshadi."),
+                ("B", "Only the mean increases.", "Faqat o'rta arifmetik oshadi."),
+                ("C", "Only the median increases.", "Faqat mediana oshadi."),
+                ("D", "Neither changes.", "Ikkalasi ham o'zgarmaydi."),
+            ),
+            steps=(
+                ("The median is the third number in order. It was 7, and in 4, 4, 7, 9, 31 it is still 7.", "Mediana — tartibdagi uchinchi son. U 7 edi, 4, 4, 7, 9, 31 ro'yxatida ham 7."),
+                ("The sum grows by 20, from 35 to 55. The mean goes from 35/5 = 7 to 55/5 = 11.", "Yig'indi 20 ga oshadi: 35 dan 55 ga. O'rta arifmetik 35/5 = 7 dan 55/5 = 11 ga o'tadi."),
+                ("So only the mean increases. The figure shows both lists.", "Demak faqat o'rta arifmetik oshadi. Rasmda ikkala ro'yxat ko'rsatilgan."),
+                ("The other choices say that the median moves or that the mean stays. One very large value pulls the mean, but it stays last in the order, so the middle does not change.", "Qolgan variantlarda mediana o'zgaradi yoki o'rta arifmetik o'zgarmaydi. Bitta juda katta son o'rta arifmetikni tortadi, lekin tartibda oxirgi bo'lib qoladi, shuning uchun o'rtadagi son o'zgarmaydi."),
+            ),
+            answer="B. Only the mean increases. / Faqat o'rta arifmetik oshadi. (7 → 11)",
+            checks=value("(4+4+7+9+31)/5", "11"),
         ),
     ),
     mistakes=(
@@ -396,11 +560,11 @@ L44 = Lesson(
         "An outlier is a point far from the cloud. One outlier can tilt a line. The question may ask what happens to the slope if that point is removed. You do not need a calculator recipe. You need to see whether the stray point was pulling the line up or down on the right side.",
     ),
     explain_uz=(
-        "Sochilma diagramma — nuqtalar buluti, har biri kuzatilgan juft. Musbat bog'lanish degani o'ngga qaraganda bulut ko'tariladi: kattaroq x kattaroq y bilan boradi. Manfiy bog'lanish tushadi. Bog'lanish yo'q — ishonadigan og'ishsiz bulut. Rasm musbat bog'lanishni va y = 1.5x + 0.5 mos chiziqni ko'rsatadi, bu y = (3/2)x + 1/2.",
+        "Sochilma diagramma — nuqtalar buluti, har biri kuzatilgan juft. Musbat bog'lanish degani o'ngga qaraganda bulut ko'tariladi: kattaroq x kattaroq y bilan boradi. Manfiy bog'lanish tushadi. Bog'lanish bo'lmasa, bulut aniq yo'nalishga ega emas. Rasm musbat bog'lanishni va y = 1.5x + 0.5 mos chiziqni ko'rsatadi, bu y = (3/2)x + 1/2.",
         "Chiziq — model, har bir nuqta uning ustida o'tirishiga va'da emas. Bashorat qilish uchun kerakli x ni qo'ying. x = 6 da y = (3/2)(6) + 1/2 = 19/2 = 9.5. Bu bashorat chizilgan nuqtalardan naridagi x uchun, shuning uchun uni ekstrapolyatsiya deb ayting va savol so'ragan hisobni baribir qiling.",
         "F: qoldiq = haqiqiy y − bashorat qilingan y",
         "Mos chiziq y = 2x + 1 bo'lsa, x = 7 dagi bashorat 15. Haqiqiy y 14 bo'lsa, qoldiq 14 − 15 = −1. Nuqta chiziqdan 1 birlik pastda. Musbat qoldiq chiziqdan tepada. SAT bashoratni, qoldiqni yoki bog'lanish yo'nalishini so'raydi. Mos chiziqning burchak koeffitsienti — yo'nalish: manfiy burchak koeffitsienti, manfiy bog'lanish.",
-        "Chetki nuqta — bulutdan uzoq nuqta. Bitta chetki nuqta chiziqni og'dirishi mumkin. Savol o'sha nuqta olib tashlansa burchak koeffitsienti nima bo'lishini so'rashi mumkin. Kalkulyator retsepti kerak emas. Adashgan nuqta chiziqni o'ng tomonda yuqoriga yoki pastga tortganini ko'rish kerak.",
+        "Chetki nuqta — bulutdan uzoq nuqta. Bitta chetki nuqta chiziqni og'dirishi mumkin. Savol o'sha nuqta olib tashlansa burchak koeffitsienti nima bo'lishini so'rashi mumkin. Buning uchun hisoblash shart emas. Chetki nuqta chiziqni yuqoriga yoki pastga tortayotganini ko'rish kifoya.",
     ),
     figure="scatter",
     figure_caption_en="The points rise overall. The line of fit is y = 1.5x + 0.5.",
@@ -418,6 +582,19 @@ L44 = Lesson(
             ),
             answer="9.5",
             checks=value("(3/2)*6 + 1/2", "19/2"),
+        ),
+        Example(
+            kind="foundation",
+            prompt_en="A line of best fit passes through (2, 9) and (6, 21). What does it predict at x = 10?",
+            prompt_uz="Mos chiziq (2, 9) va (6, 21) nuqtalardan o'tadi. x = 10 bo'lganda u qanday qiymatni bashorat qiladi?",
+            steps=(
+                ("Slope: (21 − 9)/(6 − 2) = 12/4 = 3.", "Burchak koeffitsienti: (21 − 9)/(6 − 2) = 12/4 = 3."),
+                ("Use one point to find b: 9 = 3 × 2 + b, so b = 3. The line is y = 3x + 3.", "Bitta nuqtadan b ni toping: 9 = 3 × 2 + b, demak b = 3. Chiziq: y = 3x + 3."),
+                ("At x = 10: y = 30 + 3 = 33.", "x = 10 ni qo'ying: y = 30 + 3 = 33."),
+                ("Another way: from 6 to 10 is 4 steps of 3, and 21 + 12 = 33.", "Boshqa usul: 6 dan 10 gacha 4 qadam, har biri 3 dan, 21 + 12 = 33."),
+            ),
+            answer="33",
+            checks=value("21+4*(21-9)/(6-2)", "33"),
         ),
         Example(
             kind="sat",
@@ -438,6 +615,44 @@ L44 = Lesson(
             answer="A. −1",
             checks=value("14 - (2*7+1)", "-1"),
         ),
+        Example(
+            kind="sat",
+            prompt_en="The line of best fit y = 0.8x + 12 models the height y of a plant, in centimeters, x days after it was bought. What does 0.8 mean?",
+            prompt_uz="y = 0.8x + 12 mos chizig'i o'simlik sotib olingandan x kun keyingi balandligini (y, santimetrda) ifodalaydi. 0.8 soni nimani bildiradi?",
+            choices=(
+                ("A", "The plant was about 0.8 cm tall when it was bought.", "Sotib olinganda o'simlik balandligi taxminan 0.8 sm bo'lgan."),
+                ("B", "The plant grows about 0.8 cm each day.", "O'simlik kuniga taxminan 0.8 sm o'sadi."),
+                ("C", "The plant grows about 12 cm each day.", "O'simlik kuniga taxminan 12 sm o'sadi."),
+                ("D", "The plant stops growing after 0.8 days.", "O'simlik 0.8 kundan keyin o'sishdan to'xtaydi."),
+            ),
+            steps=(
+                ("0.8 is the slope: the change in y when x grows by 1.", "0.8 — burchak koeffitsienti: x 1 ga oshganda y qancha o'zgarishini bildiradi."),
+                ("Put the units in: x is in days and y is in centimeters, so it is 0.8 centimeters per day.", "Birliklarni qo'ying: x — kun, y — santimetr, demak kuniga 0.8 santimetr."),
+                ("It comes from a line of fit, so say 'about': real growth is a little different each day.", "Bu mos chiziqdan olingan, shuning uchun 'taxminan' deymiz: haqiqiy o'sish har kuni biroz boshqacha."),
+                ("The starting height is the other number, 12. So A mixes up the two numbers. C uses 12 as the slope. D has no meaning in this model.", "Boshlang'ich balandlik — boshqa son, 12. A ikki sonni almashtiradi. C 12 ni burchak koeffitsienti deb oladi. D bu modelda ma'noga ega emas."),
+            ),
+            answer="B. The plant grows about 0.8 cm each day. / O'simlik kuniga taxminan 0.8 sm o'sadi.",
+            checks=eq("((4/5)*(x+1)+12)-((4/5)*x+12)", "4/5", "0.8"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="A scatterplot has 25 points. 9 points are above the line of best fit and 4 are exactly on it. How many points have a negative residual?",
+            prompt_uz="Sochilma diagrammada 25 ta nuqta bor. 9 tasi mos chiziqdan yuqorida, 4 tasi aynan chiziq ustida. Nechta nuqtaning qoldig'i manfiy?",
+            choices=(
+                ("A", "9", "9"),
+                ("B", "12", "12"),
+                ("C", "16", "16"),
+                ("D", "21", "21"),
+            ),
+            steps=(
+                ("Residual = actual − predicted. It is negative when the point is below the line.", "Qoldiq = haqiqiy − bashorat. Nuqta chiziqdan pastda bo'lsa, u manfiy."),
+                ("A point on the line has residual 0, which is not negative.", "Chiziq ustidagi nuqtaning qoldig'i 0, bu manfiy emas."),
+                ("Points below the line: 25 − 9 − 4 = 12.", "Chiziqdan pastdagi nuqtalar: 25 − 9 − 4 = 12."),
+                ("A counts the points above. C forgets the points on the line. D counts every point that is not on the line.", "A yuqoridagi nuqtalarni sanaydi. C chiziq ustidagilarni unutadi. D chiziq ustida bo'lmagan hamma nuqtani sanaydi."),
+            ),
+            answer="B. 12",
+            checks=value("25-9-4", "12"),
+        ),
     ),
     mistakes=(
         Mistake(
@@ -446,11 +661,11 @@ L44 = Lesson(
         ),
         Mistake(
             en="Reading a negative slope as a positive association because the points are in the first quadrant. Direction comes from the tilt, not from the points being positive. Slope −4 is a negative association.",
-            uz="Nuqtalar birinchi chorakda ekani uchun manfiy burchak koeffitsientli chiziqni musbat bog'lanish deb o'qish. Yo'nalish og'ishdan keladi, nuqtalarning musbatligidan emas. −4 burchak koeffitsienti — manfiy bog'lanish.",
+            uz="Nuqtalar birinchi chorakda ekani uchun manfiy burchak koeffitsientli chiziqni musbat bog'lanish deb o'qish. Yo'nalishni chiziqning qiyaligi belgilaydi, nuqtalarning musbatligidan emas. −4 burchak koeffitsienti — manfiy bog'lanish.",
         ),
         Mistake(
             en="Treating the line of fit as if every point must satisfy it. The line is a summary. A point off the line is ordinary data, and its residual measures the miss.",
-            uz="Mos chiziqni har bir nuqta qanoatlantirishi shart dek olish. Chiziq — xulosa. Chiziqdan tashqaridagi nuqta oddiy ma'lumot, qoldig'i adashishni o'lchaydi.",
+            uz="Mos chiziqni har bir nuqta qanoatlantirishi shart dek olish. Chiziq — xulosa. Chiziqdan tashqaridagi nuqta oddiy ma'lumot, qoldiq esa farqni o'lchaydi.",
         ),
     ),
     practice=(
@@ -511,7 +726,7 @@ L45 = Lesson(
         "Do the conditional example slowly. The denominator changes. That is the whole idea.",
     ),
     teacher_uz=(
-        "Qop hikoyasini doskaga bo'shating: 3 qizil, 5 ko'k, 8 ta shar. Formuladan oldin qizil ehtimolini so'rang. 3/8 kasri ta'rifdan emas, toshlardan kelishi kerak.",
+        "Qop hikoyasini doskaga bo'shating: 3 qizil, 5 ko'k, 8 ta shar. Formuladan oldin qizil ehtimolini so'rang. 3/8 kasri ta'rifdan emas, sharlarni sanashdan chiqishi kerak.",
         "SAY: Ehtimollik — kasr. Surat qulay holat, maxraj barcha teng ehtimolli holat. 'Emas' so'zi 1 dan ayirish. Sportchilar ichidan musiqa — maxraj endi butun sinf emas, faqat sportchilar.",
         "Shartli misolni sekin yeching. Maxraj o'zgaradi. G'oya shu.",
     ),
@@ -524,11 +739,15 @@ L45 = Lesson(
     ),
     explain_uz=(
         "Holatlar teng ehtimolli bo'lsa, hodisaning ehtimoli — qulay holatlar sonini mumkin bo'lgan holatlar soniga bo'lish. 3 ta qizil va 5 ta ko'k sharli qopda 8 ta shar bor. Qizil ehtimoli 3/8. Ko'k ehtimoli 5/8. Ular 1 ga qo'shiladi, chunki faqat shu ranglar bor va ular ustma-ust tushmaydi.",
-        "Teskarisining, 'qizil emas' ning ehtimoli — 1 minus qizil ehtimoli. P(qizil) = 1/5 bo'lsa, P(qizil emas) = 4/5. Sanash ham mumkin: qulay bo'lmagan holatlar, o'sha jami ustida. Teng tangada P(gerb) = 1/2. Teng oltita yonli sharda P(juft) = 3/6 = 1/2, ya'ni 2, 4 va 6 yonlari.",
+        "Teskarisining, 'qizil emas' ning ehtimoli — 1 minus qizil ehtimoli. P(qizil) = 1/5 bo'lsa, P(qizil emas) = 4/5. Sanash ham mumkin: qulay bo'lmagan holatlar, o'sha jami ustida. Teng tangada P(gerb) = 1/2. Olti yoqli o'yin kubigida P(juft) = 3/6 = 1/2, ya'ni 2, 4 va 6.",
         "F: P(hodisa) = qulay / jami, holatlar teng ehtimolli bo'lganda",
-        "Shartli ehtimollik jami ni kichraytiradi. 20 o'quvchili sinfda 12 tasi sport bilan shug'ullanadi va o'sha 12 tadan 8 tasi musiqa ham chaladi. Sportchilar orasidan o'quvchi tanlansa, u musiqa chalish ehtimoli 8/12 = 2/3. 20 endi maxraj emas. 'Berilgan bo'lsa' yoki 'shug'ullanadiganlar ichidan' iborasi yangi jami ni aytadi. SAT buni 'shartli ehtimollik' so'zidan ko'ra qisqa jadval bilan yozadi.",
-        "Savol o'nli kasr yoki foiz so'ramasa, kasrni qisqartiring. 8/12 bu 2/3. Tuzoqlar — noto'g'ri jami, 'A emas' to'ldiruvchi ekanini unutish va jamidan katta sonni sanash, bu ehtimollikni 1 dan katta qiladi. Ehtimollik 0 dan 1 gacha yashaydi, chegaralar bilan.",
+        "Shartli ehtimollikda jami kichrayadi. 20 o'quvchili sinfda 12 tasi sport bilan shug'ullanadi va o'sha 12 tadan 8 tasi musiqa ham chaladi. Sportchilar orasidan o'quvchi tanlansa, u musiqa chalish ehtimoli 8/12 = 2/3. 20 endi maxraj emas. 'Berilgan bo'lsa' yoki 'shug'ullanadiganlar ichidan' iborasi yangi jamini aytadi. SAT buni 'shartli ehtimollik' so'zidan ko'ra qisqa jadval bilan yozadi.",
+        "Savol o'nli kasr yoki foiz so'ramasa, kasrni qisqartiring. 8/12 bu 2/3. Tuzoqlar — noto'g'ri jami, 'A emas' to'ldiruvchi ekanini unutish va jamidan katta sonni sanash, bu ehtimollikni 1 dan katta qiladi. Ehtimollik doim 0 dan 1 gacha, chegaralar ham kiradi.",
     ),
+    figure="two_way_table",
+    figure_caption_en="Example 4: ✓ passed, ✗ did not pass, Σ total. 'Among those who passed' means that only the ✓ column counts.",
+    figure_caption_uz="4-misol: ✓ — o'tdi, ✗ — o'tmadi, Σ — jami. 'Testdan o'tganlar orasidan' desa, faqat ✓ ustuni olinadi.",
+    figure_width_cm=10.5,
     examples=(
         Example(
             kind="foundation",
@@ -544,6 +763,18 @@ L45 = Lesson(
             checks=value("3/(3+5)", "3/8"),
         ),
         Example(
+            kind="foundation",
+            prompt_en="A bag has 4 red, 5 blue and 3 green marbles. One is drawn at random. What is the probability that it is not green?",
+            prompt_uz="Qopda 4 ta qizil, 5 ta ko'k va 3 ta yashil shar bor. Bittasi tasodifiy olinadi. Uning yashil bo'lmaslik ehtimoli necha?",
+            steps=(
+                ("Count all the marbles: 4 + 5 + 3 = 12.", "Hamma sharlarni sanang: 4 + 5 + 3 = 12."),
+                ("P(green) = 3/12 = 1/4, so P(not green) = 1 − 1/4 = 3/4.", "P(yashil) = 3/12 = 1/4, demak P(yashil emas) = 1 − 1/4 = 3/4."),
+                ("Another way: count directly. 4 + 5 = 9 marbles are not green, and 9/12 = 3/4.", "Boshqa usul, to'g'ridan-to'g'ri sanash: 4 + 5 = 9 shar yashil emas, 9/12 = 3/4."),
+            ),
+            answer="3/4",
+            checks=value("1-3/12", "3/4"),
+        ),
+        Example(
             kind="sat",
             prompt_en="Of 20 students, 12 play a sport, and 8 of those 12 also play music. A student is chosen at random from the students who play a sport. What is the probability the student plays music?",
             prompt_uz="20 o'quvchidan 12 tasi sport bilan shug'ullanadi va o'sha 12 tadan 8 tasi musiqa ham chaladi. Sportchilar orasidan o'quvchi tasodifiy tanlanadi. U musiqa chalish ehtimoli necha?",
@@ -555,12 +786,50 @@ L45 = Lesson(
                 ("D", "1/2", "1/2"),
             ),
             steps=(
-                ("The phrase 'from the students who play a sport' makes the total 12, not 20.", "'Sportchilar orasidan' iborasi jami ni 12 qiladi, 20 emas."),
+                ("The phrase 'from the students who play a sport' makes the total 12, not 20.", "'Sportchilar orasidan' iborasiga ko'ra jami 12, 20 emas."),
                 ("Favorable outcomes are the 8 who also play music. The probability is 8/12.", "Qulay holatlar — musiqa ham chaladigan 8 ta. Ehtimollik 8/12."),
-                ("Simplify 8/12 = 2/3. A uses the whole class as the total. B is the share who play a sport. D is one half, which is not 8/12.", "8/12 = 2/3 ga qisqaradi. A butun sinfni jami qiladi. B sport bilan shug'ullanadigan ulush. D — yarim, bu 8/12 emas."),
+                ("Simplify 8/12 = 2/3. A uses the whole class as the total. B is the share who play a sport. D is one half, which is not 8/12.", "8/12 = 2/3 ga qisqaradi. A butun sinfni jami deb oladi. B sport bilan shug'ullanadigan ulush. D — yarim, bu 8/12 emas."),
             ),
             answer="C. 2/3",
             checks=value("8/12", "2/3"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="24 students in class 9-A and 24 students in class 9-B took a test. 18 students in 9-A and 12 students in 9-B passed. A student who passed is chosen at random. What is the probability that the student is from 9-A?",
+            prompt_uz="9-A sinfda 24, 9-B sinfda 24 o'quvchi test topshirdi. 9-A dan 18, 9-B dan 12 o'quvchi testdan o'tdi. Testdan o'tganlar orasidan bir o'quvchi tasodifiy tanlanadi. Uning 9-A dan bo'lish ehtimoli necha?",
+            choices=(
+                ("A", "3/8", "3/8"),
+                ("B", "3/5", "3/5"),
+                ("C", "5/8", "5/8"),
+                ("D", "3/4", "3/4"),
+            ),
+            steps=(
+                ("The words 'who passed' choose the new total: 18 + 12 = 30 students. In the figure it is the ✓ column.", "'Testdan o'tganlar orasidan' degan so'zlar yangi jamini beradi: 18 + 12 = 30 o'quvchi. Rasmda bu ✓ ustuni."),
+                ("Of these 30 students, 18 are from 9-A.", "Shu 30 o'quvchidan 18 tasi 9-A sinfidan."),
+                ("The probability is 18/30 = 3/5.", "Ehtimollik 18/30 = 3/5 ga teng."),
+                ("A divides by all 48 students. C is the part of all students who passed, 30/48. D divides by class 9-A, 18/24: that answers 'a student from 9-A is chosen, did they pass?'", "A hamma 48 o'quvchiga bo'ladi. C — hamma o'quvchidan testdan o'tganlar ulushi, 30/48. D 9-A sinfiga bo'ladi, 18/24: bu '9-A dan tanlangan o'quvchi testdan o'tganmi?' degan savolga javob."),
+            ),
+            answer="B. 3/5",
+            checks=value("18/(18+12)", "3/5"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="A bag has 4 red and 6 blue marbles. Two marbles are drawn at random without replacement. What is the probability that both are red?",
+            prompt_uz="Qopda 4 ta qizil va 6 ta ko'k shar bor. Ikkita shar qaytarib solinmasdan tasodifiy olinadi. Ikkalasi ham qizil bo'lish ehtimoli necha?",
+            choices=(
+                ("A", "2/15", "2/15"),
+                ("B", "4/25", "4/25"),
+                ("C", "1/3", "1/3"),
+                ("D", "2/5", "2/5"),
+            ),
+            steps=(
+                ("First marble: 4 red out of 10, so 4/10.", "Birinchi shar: 10 tadan 4 tasi qizil, demak 4/10."),
+                ("Now one red marble is gone. 3 red are left out of 9, so 3/9.", "Endi bitta qizil shar kamaydi. 9 tadan 3 tasi qizil, demak 3/9."),
+                ("Both must happen, so multiply: 4/10 × 3/9 = 12/90 = 2/15.", "Ikkalasi ham bo'lishi kerak, shuning uchun ko'paytiring: 4/10 × 3/9 = 12/90 = 2/15."),
+                ("B puts the first marble back: 4/10 × 4/10. C is only the second draw, and D is only the first.", "B birinchi sharni qaytarib soladi: 4/10 × 4/10. C — faqat ikkinchi shar, D — faqat birinchi shar ehtimoli."),
+            ),
+            answer="A. 2/15",
+            checks=value("(4/10)*(3/9)", "2/15"),
         ),
     ),
     mistakes=(
@@ -632,12 +901,12 @@ L46 = Lesson(
     prereq_uz="O'quvchilar foizlarni qo'sha va ayira oladi hamda bitta maktabning qismini butun mamlakat haqidagi da'vodan ajrata oladi.",
     teacher_en=(
         "Write 62% ± 4% and draw the interval from 58 to 66 on a number line before any vocabulary. Ask whether 70 sits inside it. Then ask whether 'more than half' survives, since the whole interval is above 50.",
-        "SAY: Taxmin — bitta nuqta. Xato chegarasi o'sha nuqta atrofidagi ruxsat. Da'vo butun oraliqqa sig'sa, oraliq uni ko'taradi. Tanlanma qayerdan olingan bo'lsa, da'vo o'sha yerga tegishli.",
+        "SAY: Taxmin — bitta nuqta. Xato chegarasi o'sha nuqta atrofidagi ruxsat. Da'vo butun oraliq uchun to'g'ri bo'lsa, u asosli. Tanlanma qayerdan olingan bo'lsa, da'vo o'sha yerga tegishli.",
         "One practice item is only the arithmetic of the endpoints. Another is the judgment. Do not skip the judgment.",
     ),
     teacher_uz=(
-        "62% ± 4% yozing va lug'atdan oldin 58 dan 66 gacha oraliqni son o'qiga chizing. 70 uning ichidami, deb so'rang. So'ng 'yarmidan ko'p' yashaydimi, deb so'rang, chunki butun oraliq 50 dan yuqorida.",
-        "SAY: Taxmin — bitta nuqta. Xato chegarasi o'sha nuqta atrofidagi ruxsat. Da'vo butun oraliqqa sig'sa, oraliq uni ko'taradi. Tanlanma qayerdan olingan bo'lsa, da'vo o'sha yerga tegishli.",
+        "62% ± 4% yozing va lug'atdan oldin 58 dan 66 gacha oraliqni son o'qiga chizing. 70 uning ichidami, deb so'rang. So'ng 'yarmidan ko'p' degan da'vo to'g'rimi, deb so'rang, chunki butun oraliq 50 dan yuqorida.",
+        "SAY: Taxmin — bitta nuqta. Xato chegarasi o'sha nuqta atrofidagi ruxsat. Da'vo butun oraliq uchun to'g'ri bo'lsa, u asosli. Tanlanma qayerdan olingan bo'lsa, da'vo o'sha yerga tegishli.",
         "Bitta mashq faqat chekkaning hisobi. Boshqasi hukm. Hukmni tashlab ketmang.",
     ),
     explain_en=(
@@ -650,12 +919,16 @@ L46 = Lesson(
     ),
     explain_uz=(
         "Tanlanma — guruhning bir qismi, guruh o'rnini bosa oladigan qilib tanlangan. Bitta maktabdan olingan tasodifiy tanlanma o'sha maktab haqidagi ehtiyot da'voni ko'tara oladi. U mamlakatdagi har bir maktab haqidagi da'voni ko'tara olmaydi. Tanlanma qayerdan olingan bo'lsa, da'vo o'sha yer haqida gapirishi mumkin. Ixtiyoriy onlayn forma tasodifiy tanlanmadan zaifroq, chunki javob berishni o'zi xohlagan odamlar butun guruh emas.",
-        "Xato chegarali taxmin — oraliq, bitta aniq foiz emas. 4 foiz punkti xato chegarali 62% soni 62 − 4 = 58 dan 62 + 4 = 66 gacha yuradi. Da'vo butun oraliq unga rozi bo'lsagina ko'tariladi. 'Yarmidan ko'p' bu yerda ko'tariladi, chunki hatto past chekka, 58, 50 dan yuqori. 'Kamida 70%' ko'tarilmaydi, chunki 70 oraliqdan tashqarida.",
+        "Xato chegarali taxmin — oraliq, bitta aniq foiz emas. 4 foiz punkti xato chegarali 62% soni 62 − 4 = 58 dan 62 + 4 = 66 gacha yuradi. Da'vo butun oraliqqa mos kelsagina asosli bo'ladi. 'Yarmidan ko'p' bu yerda asosli, chunki hatto past chekka, 58, 50 dan yuqori. 'Kamida 70%' asosli emas, chunki 70 oraliqdan tashqarida.",
         "F: oraliq = taxmin − chegara dan taxmin + chegara gacha",
         "Foiz punkti — chegaraning o'lchovi. 4 foiz punkti chegara — 62 ning 4 foiz o'zgarishi emas. 62 ga 4 ni qo'shasiz va ayirasiz. Chegaraning o'zi uchun 62 ni 0.04 ga ko'paytirmaysiz. Foiz o'zgarishi darsi va bu dars 'foiz' so'zini turlicha ishlatadi. Matn 'foiz punkti' deyaptimi yoki 'foizi' deyaptimi, o'qing.",
-        "SAT chekkani, son ishonarli yoki yo'qligini yoki da'vo tanlangan guruhdan tashqariga chiqishini so'raydi. Avval oraliqni hisoblang. So'ng da'voni faqat markazga emas, butun oraliqqa tuting. Markazga sig'ib, past chekkaga sig'maydigan da'vo ko'tarilmaydi.",
+        "SAT chekkani, son ishonarli yoki yo'qligini yoki da'vo tanlangan guruhdan tashqariga chiqishini so'raydi. Avval oraliqni hisoblang. So'ng da'voni faqat o'rtadagi son bilan emas, butun oraliq bilan solishtiring. Markazga mos kelib, pastki chekkaga mos kelmasa, da'vo asosli emas.",
         "Da'vo savollarining ikkinchi turi tadqiqot nimani xulosa qila olishini so'raydi. Buni ikki savol hal qiladi. Odamlar guruhdan tasodifan tanlanganmi? Unda natija o'sha butun guruh haqida gapira oladi. Ular ta'sirga tasodifiy ajratilganmi? Unda tadqiqot sabab-oqibat haqida da'vo qila oladi. Agar odatni odamlarning o'zi tanlagan bo'lsa, tadqiqot faqat bog'liqlikni ko'rsatadi: bu odamlar boshqa jihatlardan ham farq qilishi mumkin. Tasodifiy ajratilgan ko'ngillilar sababni ko'rsatadi, lekin faqat ularga o'xshash odamlar uchun.",
     ),
+    figure="margin_interval",
+    figure_caption_en="62% with a margin of 4 points is the interval from 58% to 66%. All of it is above 50, and 70 is outside.",
+    figure_caption_uz="62%, xato chegarasi 4 foiz punkti: 58% dan 66% gacha oraliq. U butunlay 50 dan yuqorida, 70 esa tashqarida.",
+    figure_width_cm=13.0,
     examples=(
         Example(
             kind="foundation",
@@ -671,9 +944,21 @@ L46 = Lesson(
             checks=value("62-4", "58"),
         ),
         Example(
+            kind="foundation",
+            prompt_en="A survey reports an interval from 41% to 49%. What is the margin of error, in percentage points?",
+            prompt_uz="So'rovnoma 41% dan 49% gacha oraliqni beradi. Xato chegarasi necha foiz punkti?",
+            steps=(
+                ("The estimate is in the middle of the interval: (41 + 49)/2 = 45.", "Taxmin oraliqning o'rtasida turadi: (41 + 49)/2 = 45."),
+                ("The margin is the distance from the middle to an end: 49 − 45 = 4.", "Xato chegarasi — o'rtadan chekkagacha bo'lgan masofa: 49 − 45 = 4."),
+                ("The whole width is 49 − 41 = 8, and the margin is half of it. Check: 45 − 4 = 41.", "Oraliqning kengligi 49 − 41 = 8, xato chegarasi uning yarmi. Tekshiruv: 45 − 4 = 41."),
+            ),
+            answer="4",
+            checks=value("(49-41)/2", "4"),
+        ),
+        Example(
             kind="sat",
             prompt_en="A random sample gives the estimate 62% with a margin of error of 4 percentage points. Which claim is supported by the entire interval?",
-            prompt_uz="Tasodifiy tanlanma 4 foiz punkti xato chegarasi bilan 62% taxmin beradi. Butun oraliq qaysi da'voni ko'taradi?",
+            prompt_uz="Tasodifiy tanlanma 4 foiz punkti xato chegarasi bilan 62% taxmin beradi. Butun oraliq qaysi da'voni asoslaydi?",
             gloss="supported — ko'tariladi; entire interval — butun oraliq; claim — da'vo",
             choices=(
                 ("A", "The percent is at least 70.", "Foiz kamida 70."),
@@ -683,11 +968,49 @@ L46 = Lesson(
             ),
             steps=(
                 ("The interval is 58 to 66. Every number in it is above 50.", "Oraliq 58 dan 66 gacha. Uning ichidagi har bir son 50 dan yuqori."),
-                ("So 'greater than 50' is supported by the entire interval.", "Demak '50 dan katta' ni butun oraliq ko'taradi."),
+                ("So 'greater than 50' is supported by the entire interval.", "Demak '50 dan katta' degan da'vo butun oraliq uchun to'g'ri."),
                 ("A requires 70, which is outside. C treats the estimate as exact. D is the opposite of the interval.", "A 70 ni talab qiladi, u tashqarida. C taxminni aniq deb oladi. D oraliqning teskarisi."),
             ),
             answer="B. The percent is greater than 50. / Foiz 50 dan katta. (58% – 66%)",
             checks=value("62-4", "58"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="In a random sample from a school of 1200 students, 36% walk to school. The margin of error is 5 percentage points. What is the largest number of walkers that the interval allows for the school?",
+            prompt_uz="1200 o'quvchili maktabdan olingan tasodifiy tanlanmada o'quvchilarning 36 foizi maktabga piyoda keladi. Xato chegarasi 5 foiz punkti. Oraliqqa ko'ra maktabda piyoda keladiganlar soni ko'pi bilan necha bo'lishi mumkin?",
+            choices=(
+                ("A", "60", "60"),
+                ("B", "372", "372"),
+                ("C", "432", "432"),
+                ("D", "492", "492"),
+            ),
+            steps=(
+                ("Find the upper end of the interval: 36% + 5% = 41%.", "Oraliqning yuqori chekkasini toping: 36% + 5% = 41%."),
+                ("Take 41% of the whole school: 0.41 × 1200 = 492.", "Butun maktabning 41 foizini oling: 0.41 × 1200 = 492."),
+                ("The interval for the school is from 31%, or 372 students, to 41%, or 492 students.", "Maktab uchun oraliq: 31%, ya'ni 372 o'quvchidan 41%, ya'ni 492 o'quvchigacha."),
+                ("A is 5% of the school. B is the lower end. C uses the estimate without the margin.", "A — maktabning 5 foizi. B — pastki chekka. C taxminni xato chegarasisiz ishlatadi."),
+            ),
+            answer="D. 492",
+            checks=value("1200*(36+5)/100", "492"),
+        ),
+        Example(
+            kind="sat",
+            prompt_en="200 students were chosen at random from one large school. 110 of them want a longer break. Which conclusion is supported?",
+            prompt_uz="Bitta katta maktabdan 200 o'quvchi tasodifiy tanlandi. Ulardan 110 tasi uzunroq tanaffusni xohlaydi. Qaysi xulosa asosli?",
+            choices=(
+                ("A", "About 55% of the students at this school want a longer break.", "Shu maktab o'quvchilarining taxminan 55 foizi uzunroq tanaffusni xohlaydi."),
+                ("B", "About 55% of all students in the country want a longer break.", "Mamlakatdagi hamma o'quvchilarning taxminan 55 foizi uzunroq tanaffusni xohlaydi."),
+                ("C", "Exactly 55% of the students at this school want a longer break.", "Shu maktab o'quvchilarining aynan 55 foizi uzunroq tanaffusni xohlaydi."),
+                ("D", "A longer break gives better grades.", "Uzunroq tanaffus baholarni yaxshilaydi."),
+            ),
+            steps=(
+                ("Compute the sample percent: 110/200 = 55%.", "Tanlanmadagi foizni hisoblang: 110/200 = 55%."),
+                ("Ask who was sampled. The students came from this school only, so the conclusion is about this school.", "Kimlar tanlanganini so'rang. O'quvchilar faqat shu maktabdan, demak xulosa ham shu maktab haqida."),
+                ("A sample gives an estimate, so the word 'about' belongs in the conclusion.", "Tanlanma taxminiy qiymat beradi, shuning uchun xulosada 'taxminan' so'zi bo'lishi kerak."),
+                ("B speaks about schools that were not sampled. C treats an estimate as exact. D talks about grades, which nobody measured.", "B tanlanmaga kirmagan maktablar haqida gapiradi. C taxminni aniq son deb oladi. D baholar haqida, ularni hech kim o'lchamagan."),
+            ),
+            answer="A. About 55% of the students at this school want a longer break. / Shu maktab o'quvchilarining taxminan 55 foizi uzunroq tanaffusni xohlaydi.",
+            checks=value("100*110/200", "55"),
         ),
     ),
     mistakes=(
@@ -697,11 +1020,11 @@ L46 = Lesson(
         ),
         Mistake(
             en="Supporting a claim from the center alone. 62 is above 50, and so is the whole interval, so 'more than half' stands. A claim of 'at least 70' fits neither the center nor the interval.",
-            uz="Da'voni faqat markazdan ko'tarish. 62 soni 50 dan yuqori va butun oraliq ham shunday, demak 'yarmidan ko'p' turadi. 'Kamida 70' da'vosi na markazga, na oraliqqa sig'adi.",
+            uz="Da'voni faqat o'rtadagi songa qarab baholash. 62 soni 50 dan yuqori va butun oraliq ham shunday, demak 'yarmidan ko'p' turadi. 'Kamida 70' da'vosi na markazga, na oraliqqa sig'adi.",
         ),
         Mistake(
             en="Letting a sample from one school speak for the whole country. The estimate can be careful and still be about the wrong group. The sampled population is the population in the claim.",
-            uz="Bitta maktabdan olingan tanlanmani butun mamlakat nomidan gapirtirish. Taxmin ehtiyot bo'lishi mumkin va baribir noto'g'ri guruh haqida. Tanlangan to'da — da'vodagi to'da.",
+            uz="Bitta maktabdan olingan tanlanmani butun mamlakat nomidan gapirtirish. Taxmin ehtiyot bo'lishi mumkin va baribir noto'g'ri guruh haqida. Da'vo faqat tanlanma olingan guruh haqida bo'lishi mumkin.",
         ),
     ),
     practice=(

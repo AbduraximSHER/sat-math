@@ -409,12 +409,12 @@ def _spot_recompute(lessons: list[Lesson], mini: tuple[MiniItem, ...], errors: l
     need("1.4", "example", 0, "12", "15 percent of 80")
     if sym("40*3/4") != 30:
         errors.append("spot sale price failed")
-    need("1.4", "example", 1, "30", "25 percent off 40")
+    need("1.4", "example", 2, "30", "25 percent off 40")
 
     # 20% up then 20% down on 100 leaves 96, a 4% loss.
     if sym("100*6/5*4/5") != 96:
         errors.append("spot successive percent failed")
-    need("1.5", "example", 1, "96", "successive percent level")
+    need("1.5", "example", 2, "96", "successive percent level")
 
     # (x/2) + (x/4) = 9 → x = 12
     if sym("9 / (1/2 + 1/4)") != 12:

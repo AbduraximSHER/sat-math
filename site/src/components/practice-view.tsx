@@ -90,6 +90,11 @@ export function PracticeView({ units }: { units: IndexUnit[] }) {
   const fallback = progress.last && titles[progress.last] ? progress.last : allCodes[0];
   const source = requested === MISTAKES || (requested && titles[requested]) ? requested : fallback;
   const [level, setLevel] = useState<Level>(() => (params.get("daraja") === "moslashuvchan" ? "adaptive" : "all"));
+  // The tab bar's shortcut can ask for adaptive practice while this page is already open.
+  const asked = params.get("daraja") === "moslashuvchan";
+  useEffect(() => {
+    if (asked) setLevel("adaptive");
+  }, [asked]);
   const [adaptive, setAdaptive] = useState<AdaptiveState>({ level: "oson", run: 0 });
   const countedFirstTry = useRef<string | null>(null);
   const [openOnly, setOpenOnly] = useState(true);

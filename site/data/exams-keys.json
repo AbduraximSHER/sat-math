@@ -19,13 +19,13 @@
           "value": "-6"
         }
       },
-      "1-m1-03": {
-        "answer": "27",
-        "solutionEn": "Scale factor = DE/AB = 24/8 = 3. EF = 9 · 3 = 27.",
-        "solutionUz": "O'xshashlik koeffitsienti = DE/AB = 24/8 = 3. EF = 9 · 3 = 27.",
+      "1-m1-03f": {
+        "answer": "35",
+        "solutionEn": "An inscribed angle is half of the central angle on the same arc: x = 70/2 = 35.",
+        "solutionUz": "Aylanaga ichki chizilgan burchak shu yoyga tiralgan markaziy burchakning yarmiga teng: x = 70/2 = 35.",
         "check": {
           "kind": "number",
-          "value": "27"
+          "value": "35"
         }
       },
       "1-m1-04": {
@@ -58,11 +58,11 @@
         "solutionUz": "Tenglamalarni qo'shing: 2x = −4, demak x = −2.",
         "correct": "B"
       },
-      "1-m1-08": {
-        "answer": "The cost for each mile of the ride",
-        "solutionEn": "18 multiplies the variable, so it is the change for each one unit: a rate.",
-        "solutionUz": "18 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik.",
-        "correct": "D"
+      "1-m1-08f": {
+        "answer": "−11",
+        "solutionEn": "The slope is (2)/(−3) = −2/3 and the y-intercept is −1. At x = 15: n = −2/3 · 15 + (−1) = −11.",
+        "solutionUz": "Burchak koeffitsienti (2)/(−3) = −2/3, y o'qini −1 da kesadi. x = 15 da: n = −2/3 · 15 + (−1) = −11.",
+        "correct": "A"
       },
       "1-m1-09": {
         "answer": "f(x) = −x − 1",
@@ -94,10 +94,10 @@
         "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (4 − 5)x² + (−5 − 2)x + (−7 − 7) = −x² − 7x − 14.",
         "correct": "C"
       },
-      "1-m1-14": {
-        "answer": "64.4",
-        "solutionEn": "Substitute x = 8: 1.8 · 8 + 50 = 64.4.",
-        "solutionUz": "x = 8 ni qo'ying: 1.8 · 8 + 50 = 64.4.",
+      "1-m1-14f": {
+        "answer": "4/5",
+        "solutionEn": "The group in the question has 25 students, and 20 of them fit. Probability = 20/25 = 4/5.",
+        "solutionUz": "Savoldagi guruhda 25 o'quvchi bor, ulardan 20 tasi mos keladi. Ehtimol = 20/25 = 4/5.",
         "correct": "A"
       },
       "1-m1-15": {
@@ -121,11 +121,11 @@
         "solutionUz": "60 + 6n = 20 + 16n, demak 40 = 10n va n = 4.",
         "correct": "A"
       },
-      "1-m1-18": {
-        "answer": "7",
-        "solutionEn": "Squaring gives x² − 3x − 28 = 0, so x = 7 or x = −4. Check: x = −4 makes the right side −5, negative, but a square root is never negative. Only x = 7 works.",
-        "solutionUz": "Kvadratga oshirsak x² − 3x − 28 = 0, demak x = 7 yoki x = −4. Tekshiruv: x = −4 da o'ng tomon −5, manfiy, ildiz esa manfiy bo'lmaydi. Faqat x = 7 mos.",
-        "correct": "C"
+      "1-m1-18f": {
+        "answer": "4",
+        "solutionEn": "a = f(0) = 64 and b = 32/64 = 1/2. So f(4) = 64 · (1/2)^4 = 4.",
+        "solutionUz": "a = f(0) = 64 va b = 32/64 = 1/2. Demak f(4) = 64 · (1/2)^4 = 4.",
+        "correct": "D"
       },
       "1-m1-19": {
         "answer": "10",
@@ -160,13 +160,13 @@
           "value": "8"
         }
       },
-      "1-m2-hard-02": {
-        "answer": "17",
-        "solutionEn": "c² = 8² + 15² = 289, so c = 17.",
-        "solutionUz": "c² = 8² + 15² = 289, demak c = 17.",
+      "1-m2-hard-02f": {
+        "answer": "109",
+        "solutionEn": "The two marked angles are on the same side of line t, between the parallel lines, so they add to 180°: x = 180 − 71 = 109.",
+        "solutionUz": "Belgilangan ikki burchak parallel chiziqlar orasida, t ning bir tomonida, yig'indisi 180°: x = 180 − 71 = 109.",
         "check": {
           "kind": "number",
-          "value": "17"
+          "value": "109"
         }
       },
       "1-m2-hard-03": {
@@ -196,10 +196,10 @@
         "solutionUz": "Darajaning darajasi: ko'paytiring, 3 · 5 = 15. Keyin 15 + (−6) = 9.",
         "correct": "D"
       },
-      "1-m2-hard-07": {
-        "answer": "(x − 5)(x + 4)",
-        "solutionEn": "Find two numbers with product −20 and sum −1: −5 and 4.",
-        "solutionUz": "Ko'paytmasi −20 va yig'indisi −1 bo'lgan ikki son: −5 va 4.",
+      "1-m2-hard-07f": {
+        "answer": "−6",
+        "solutionEn": "The graph has the value 3 at x = −5 and x = −1. Their sum is −6, twice the x-coordinate of the vertex.",
+        "solutionUz": "Grafik 3 qiymatni x = −5 va x = −1 da oladi. Yig'indi −6, ya'ni uch x koordinatasining ikki baravari.",
         "correct": "D"
       },
       "1-m2-hard-08": {
@@ -229,13 +229,13 @@
         "solutionUz": "x li had faqat ikki ko'paytmadan chiqadi: 2x · 1 va 5 · −4x. r = 2 + (−20) = −18.",
         "correct": "A"
       },
-      "1-m2-hard-12": {
-        "answer": "7",
-        "solutionEn": "The lines must have the same slope: the second equation is 3 times the first on the left, so 3k = 21 and k = 7.",
-        "solutionUz": "Chiziqlar burchak koeffitsienti bir xil bo'lishi kerak: ikkinchi tenglamaning chap tomoni birinchisidan 3 marta katta, demak 3k = 21 va k = 7.",
+      "1-m2-hard-12f": {
+        "answer": "14",
+        "solutionEn": "The solution is the point where the lines cross: (−3, −4), so x = −3 and y = −4. 2x − 5y = 14.",
+        "solutionUz": "Yechim — chiziqlar kesishgan nuqta: (−3, −4), demak x = −3 va y = −4. 2x − 5y = 14.",
         "check": {
           "kind": "number",
-          "value": "7"
+          "value": "14"
         }
       },
       "1-m2-hard-13": {
@@ -283,11 +283,11 @@
         "solutionUz": "Asos 0.85 = 1 − 0.15: har yili miqdor shu songa ko'paytiriladi, ya'ni 15% kamayish.",
         "correct": "D"
       },
-      "1-m2-hard-20": {
-        "answer": "36/79",
-        "solutionEn": "Favorable: 13 + 23 = 36. Total: 79. Probability = 36/79.",
-        "solutionUz": "Qulay holatlar: 13 + 23 = 36. Jami: 79. Ehtimol = 36/79.",
-        "correct": "A"
+      "1-m2-hard-20f": {
+        "answer": "4.2",
+        "solutionEn": "Multiply each value by its number of dots and add: 63. Divide by 15 students: 63/15 = 4.2.",
+        "solutionUz": "Har bir qiymatni nuqtalari soniga ko'paytirib qo'shing: 63. 15 o'quvchiga bo'ling: 63/15 = 4.2.",
+        "correct": "C"
       },
       "1-m2-hard-21": {
         "answer": "10π/3",
@@ -310,11 +310,11 @@
           "value": "1"
         }
       },
-      "1-m2-easy-02": {
-        "answer": "(x − 3)(x + 3)",
-        "solutionEn": "x² − 9 = x² − 3² is a difference of squares.",
-        "solutionUz": "x² − 9 = x² − 3² — kvadratlar ayirmasi.",
-        "correct": "B"
+      "1-m2-easy-02f": {
+        "answer": "3",
+        "solutionEn": "f(x) = 0 where the graph crosses the x-axis: x = −1 and x = 3. The positive one is 3.",
+        "solutionUz": "f(x) = 0 — grafik x o'qini kesgan joylar: x = −1 va x = 3. Musbati 3.",
+        "correct": "C"
       },
       "1-m2-easy-03": {
         "answer": "−1",
@@ -334,11 +334,11 @@
           "value": "179/2"
         }
       },
-      "1-m2-easy-05": {
-        "answer": "9π",
-        "solutionEn": "Area = πr² = π · 3² = 9π.",
-        "solutionUz": "Yuz = πr² = π · 3² = 9π.",
-        "correct": "C"
+      "1-m2-easy-05f": {
+        "answer": "34",
+        "solutionEn": "x is the hypotenuse: x² = 30² + 16² = 1156, so x = 34.",
+        "solutionUz": "x — gipotenuza: x² = 30² + 16² = 1156, demak x = 34.",
+        "correct": "B"
       },
       "1-m2-easy-06": {
         "answer": "9",
@@ -379,13 +379,13 @@
         "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (3 − 4)x² + (7 − 8)x + (5 − 3) = −x² − x + 2.",
         "correct": "B"
       },
-      "1-m2-easy-12": {
-        "answer": "2520",
-        "solutionEn": "28/2 = 14 pages per minute; 3 hour = 180 minutes; 14 · 180 = 2520.",
-        "solutionUz": "Daqiqasiga 28/2 = 14 bet; 3 soat = 180 daqiqa; 14 · 180 = 2520.",
+      "1-m2-easy-12f": {
+        "answer": "28",
+        "solutionEn": "Slope = (24 − 4)/10 = 2, so y = 2x + 4. At x = 12: 2 · 12 + 4 = 28.",
+        "solutionUz": "Burchak koeffitsienti = (24 − 4)/10 = 2, demak y = 2x + 4. x = 12 da: 2 · 12 + 4 = 28.",
         "check": {
           "kind": "number",
-          "value": "2520"
+          "value": "28"
         }
       },
       "1-m2-easy-13": {
@@ -406,13 +406,13 @@
         "solutionUz": "Tenglashtiring: x² + 4x − 2 = 0. Yechimlar yig'indisi −b/a = −4.",
         "correct": "C"
       },
-      "1-m2-easy-16": {
-        "answer": "−2",
-        "solutionEn": "Solve by elimination or substitution: x = −1, y = −1, so x + y = −2.",
-        "solutionUz": "Qo'shish yoki o'rniga qo'yish usuli bilan: x = −1, y = −1, demak x + y = −2.",
+      "1-m2-easy-16f": {
+        "answer": "600",
+        "solutionEn": "Rate: (360 − 120)/4 = 60. Start: 120. Cost = 120 + 60 · 8 = 600.",
+        "solutionUz": "Tezlik: (360 − 120)/4 = 60. Boshlang'ich narx: 120. Narx = 120 + 60 · 8 = 600.",
         "check": {
           "kind": "number",
-          "value": "-2"
+          "value": "600"
         }
       },
       "1-m2-easy-17": {
@@ -462,13 +462,13 @@
           "value": "-4"
         }
       },
-      "2-m1-02": {
-        "answer": "5",
-        "solutionEn": "c² = 3² + 4² = 25, so c = 5.",
-        "solutionUz": "c² = 3² + 4² = 25, demak c = 5.",
+      "2-m1-02f": {
+        "answer": "9",
+        "solutionEn": "Triangles ADE and ABC are similar. AB = 10 + 5 = 15, so BC = 6 · 15/10 = 9.",
+        "solutionUz": "ADE va ABC uchburchaklar o'xshash. AB = 10 + 5 = 15, demak BC = 6 · 15/10 = 9.",
         "check": {
           "kind": "number",
-          "value": "5"
+          "value": "9"
         }
       },
       "2-m1-03": {
@@ -531,13 +531,13 @@
         "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (7 − 1)x² + (2 − 4)x + (4 − 1) = 6x² − 2x + 3.",
         "correct": "D"
       },
-      "2-m1-12": {
-        "answer": "7/5",
-        "solutionEn": "Factor: (5x − 7)(x + 1) = 0. So 5x − 7 = 0 gives x = 7/5; the other solution, −1, is negative.",
-        "solutionUz": "Ko'paytuvchilarga ajrating: (5x − 7)(x + 1) = 0. 5x − 7 = 0 dan x = 7/5; ikkinchi yechim −1 manfiy.",
+      "2-m1-12f": {
+        "answer": "−6",
+        "solutionEn": "The graph has the value −1 at x = −5 and x = −1. Their sum is −6, twice the x-coordinate of the vertex.",
+        "solutionUz": "Grafik −1 qiymatni x = −5 va x = −1 da oladi. Yig'indi −6, ya'ni uch x koordinatasining ikki baravari.",
         "check": {
           "kind": "number",
-          "value": "7/5"
+          "value": "-6"
         }
       },
       "2-m1-13": {
@@ -552,11 +552,11 @@
         "solutionUz": "Qo'shish yoki o'rniga qo'yish usuli bilan: x = 5, y = 7, demak x + y = 12.",
         "correct": "C"
       },
-      "2-m1-15": {
-        "answer": "152",
-        "solutionEn": "Substitute x = 28: 4.5 · 28 + 26 = 152.",
-        "solutionUz": "x = 28 ni qo'ying: 4.5 · 28 + 26 = 152.",
-        "correct": "B"
+      "2-m1-15f": {
+        "answer": "200",
+        "solutionEn": "Change: 45 − 15 = 30. Divide by the Thursday value: 30/15 = 200%.",
+        "solutionUz": "O'zgarish: 45 − 15 = 30. Payshanba kungi songa bo'ling: 30/15 = 200%.",
+        "correct": "D"
       },
       "2-m1-16": {
         "answer": "4",
@@ -573,11 +573,11 @@
         "solutionUz": "Qulay holatlar: 16 + 17 = 33. Jami: 76. Ehtimol = 33/76.",
         "correct": "A"
       },
-      "2-m1-18": {
+      "2-m1-18f": {
         "answer": "10",
-        "solutionEn": "80 + 5n = 60 + 7n, so 20 = 2n and n = 10.",
-        "solutionUz": "80 + 5n = 60 + 7n, demak 20 = 2n va n = 10.",
-        "correct": "B"
+        "solutionEn": "The solution is the point where the lines cross: (3, 1), so x = 3 and y = 1. 4x − 2y = 10.",
+        "solutionUz": "Yechim — chiziqlar kesishgan nuqta: (3, 1), demak x = 3 va y = 1. 4x − 2y = 10.",
+        "correct": "C"
       },
       "2-m1-19": {
         "answer": "0",
@@ -633,13 +633,13 @@
         "solutionUz": "−6x ≤ 0. Manfiy songa bo'linganda belgi teskari bo'ladi: x ≥ 0. Variantlardan faqat 4 mos keladi.",
         "correct": "D"
       },
-      "2-m2-hard-05": {
-        "answer": "9/2",
-        "solutionEn": "Slope = (change in y)/(change in x) = (12 − 3)/(3 − 1) = 9/2.",
-        "solutionUz": "Burchak koeffitsienti = (y o'zgarishi)/(x o'zgarishi) = (12 − 3)/(3 − 1) = 9/2.",
+      "2-m2-hard-05f": {
+        "answer": "175",
+        "solutionEn": "Rate: (100 − 40)/4 = 15. Start: 40. Cost = 40 + 15 · 9 = 175.",
+        "solutionUz": "Tezlik: (100 − 40)/4 = 15. Boshlang'ich narx: 40. Narx = 40 + 15 · 9 = 175.",
         "check": {
           "kind": "number",
-          "value": "9/2"
+          "value": "175"
         }
       },
       "2-m2-hard-06": {
@@ -666,11 +666,11 @@
           "value": "234/5"
         }
       },
-      "2-m2-hard-09": {
-        "answer": "540",
-        "solutionEn": "36/4 = 9 pages per minute; 1 hour = 60 minutes; 9 · 60 = 540.",
-        "solutionUz": "Daqiqasiga 36/4 = 9 bet; 1 soat = 60 daqiqa; 9 · 60 = 540.",
-        "correct": "B"
+      "2-m2-hard-09f": {
+        "answer": "1",
+        "solutionEn": "There are 13 values, so the median is number 7 in order. Counting the dots from the left gives 1.",
+        "solutionUz": "Qiymatlar 13 ta, demak mediana tartibda 7-o'rinda. Nuqtalarni chapdan sanasak, 1 chiqadi.",
+        "correct": "C"
       },
       "2-m2-hard-10": {
         "answer": "−3",
@@ -678,10 +678,10 @@
         "solutionUz": "Qavsni oching: 2x + 2 = x − 1. x larni bir tomonga yig'ing: x = −3, demak x = −3.",
         "correct": "C"
       },
-      "2-m2-hard-11": {
-        "answer": "124",
-        "solutionEn": "Alternate interior angles are equal: 3x − 17 = 2x + 30, so x = 47 and each angle is 124°.",
-        "solutionUz": "Ichki almashinuvchi burchaklar teng: 3x − 17 = 2x + 30, demak x = 47 va har bir burchak 124°.",
+      "2-m2-hard-11f": {
+        "answer": "16",
+        "solutionEn": "The angles are on the same side of line t, between the parallel lines, so they add to 180: 9x + 36 = 180, and x = 16.",
+        "solutionUz": "Burchaklar parallel chiziqlar orasida, t ning bir tomonida, yig'indisi 180: 9x + 36 = 180, demak x = 16.",
         "correct": "A"
       },
       "2-m2-hard-12": {
@@ -693,11 +693,11 @@
           "value": "5"
         }
       },
-      "2-m2-hard-13": {
-        "answer": "9x² + 6x + 1",
-        "solutionEn": "(a + b)² = a² + 2ab + b²: (3x + 1)² = 9x² + 6x + 1. The middle term 2 · 3x · 1 is easy to forget.",
-        "solutionUz": "(a + b)² = a² + 2ab + b²: (3x + 1)² = 9x² + 6x + 1. O'rtadagi 2 · 3x · 1 hadni unutish oson.",
-        "correct": "B"
+      "2-m2-hard-13f": {
+        "answer": "−3",
+        "solutionEn": "The x-intercepts give r and s: −3 and 5. At x = 0: a · (3) · (−5) = 45, so a = 45/(−15) = −3.",
+        "solutionUz": "x o'qi bilan kesishish r va s ni beradi: −3 va 5. x = 0 da: a · (3) · (−5) = 45, demak a = 45/(−15) = −3.",
+        "correct": "D"
       },
       "2-m2-hard-14": {
         "answer": "8",
@@ -771,11 +771,11 @@
           "value": "4"
         }
       },
-      "2-m2-easy-03": {
-        "answer": "The height of the plant when it was first measured",
-        "solutionEn": "4 is the value when the variable is 0: the starting or fixed amount.",
-        "solutionUz": "4 — o'zgaruvchi 0 bo'lgandagi qiymat: boshlang'ich yoki doimiy miqdor.",
-        "correct": "C"
+      "2-m2-easy-03f": {
+        "answer": "2",
+        "solutionEn": "From (0, −3) to (4, 5): slope = (8)/(4) = 2.",
+        "solutionUz": "(0, −3) dan (4, 5) gacha: burchak koeffitsienti = (8)/(4) = 2.",
+        "correct": "D"
       },
       "2-m2-easy-04": {
         "answer": "25",
@@ -786,13 +786,13 @@
           "value": "25"
         }
       },
-      "2-m2-easy-05": {
-        "answer": "15",
-        "solutionEn": "Sum 75 divided by 5 values = 15.",
-        "solutionUz": "Yig'indi 75 ni 5 ta qiymatga bo'ling: 15.",
+      "2-m2-easy-05f": {
+        "answer": "6",
+        "solutionEn": "Compare each point with the line at the same x. 6 points are above it and 3 are below.",
+        "solutionUz": "Har bir nuqtani shu x dagi chiziq bilan solishtiring. 6 tasi yuqorida, 3 tasi pastda.",
         "check": {
           "kind": "number",
-          "value": "15"
+          "value": "6"
         }
       },
       "2-m2-easy-06": {
@@ -843,17 +843,17 @@
         "solutionUz": "Burchak koeffitsienti = (43 − 25)/(6 − 3) = 6. 25 = 6 · 3 + b dan b = 7.",
         "correct": "A"
       },
-      "2-m2-easy-14": {
-        "answer": "3/5",
-        "solutionEn": "Factor: (5x − 3)(x + 4) = 0. So 5x − 3 = 0 gives x = 3/5; the other solution, −4, is negative.",
-        "solutionUz": "Ko'paytuvchilarga ajrating: (5x − 3)(x + 4) = 0. 5x − 3 = 0 dan x = 3/5; ikkinchi yechim −4 manfiy.",
-        "correct": "C"
-      },
-      "2-m2-easy-15": {
-        "answer": "5/13",
-        "solutionEn": "For angle A: opposite side BC = 5, adjacent side AC = 12, hypotenuse AB = 13. sin A = 5/13.",
-        "solutionUz": "A burchak uchun: qarama-qarshi tomon BC = 5, yopishgan tomon AC = 12, gipotenuza AB = 13. sin A = 5/13.",
+      "2-m2-easy-14f": {
+        "answer": "48",
+        "solutionEn": "a = f(0) = 3 and b = 6/3 = 2. So f(4) = 3 · (2)^4 = 48.",
+        "solutionUz": "a = f(0) = 3 va b = 6/3 = 2. Demak f(4) = 3 · (2)^4 = 48.",
         "correct": "B"
+      },
+      "2-m2-easy-15f": {
+        "answer": "3/4",
+        "solutionEn": "First find AC: AC² = 5² − 3² = 16, so AC = 4. Then tan A = BC/AC = 3/4 = 3/4.",
+        "solutionUz": "Avval AC ni toping: AC² = 5² − 3² = 16, demak AC = 4. tan A = BC/AC = 3/4 = 3/4.",
+        "correct": "A"
       },
       "2-m2-easy-16": {
         "answer": "165.5",
@@ -905,11 +905,11 @@
       }
     },
     "3": {
-      "3-m1-01": {
-        "answer": "(x − 4)(x + 4)",
-        "solutionEn": "x² − 16 = x² − 4² is a difference of squares.",
-        "solutionUz": "x² − 16 = x² − 4² — kvadratlar ayirmasi.",
-        "correct": "C"
+      "3-m1-01f": {
+        "answer": "2",
+        "solutionEn": "f(x) = 0 where the graph crosses the x-axis: x = −4 and x = 2. The positive one is 2.",
+        "solutionUz": "f(x) = 0 — grafik x o'qini kesgan joylar: x = −4 va x = 2. Musbati 2.",
+        "correct": "A"
       },
       "3-m1-02": {
         "answer": "6",
@@ -971,17 +971,17 @@
         "solutionUz": "10000 · 1.1² = 12100.",
         "correct": "B"
       },
-      "3-m1-10": {
-        "answer": "61",
-        "solutionEn": "Old sum = 7 · 29 = 203. New sum = 8 · 33 = 264. Added number = 61.",
-        "solutionUz": "Eski yig'indi = 7 · 29 = 203. Yangi yig'indi = 8 · 33 = 264. Qo'shilgan son = 61.",
+      "3-m1-10f": {
+        "answer": "80",
+        "solutionEn": "Change: 45 − 25 = 20. Divide by the Tuesday value: 20/25 = 80%.",
+        "solutionUz": "O'zgarish: 45 − 25 = 20. Seshanba kungi songa bo'ling: 20/25 = 80%.",
         "correct": "C"
       },
-      "3-m1-11": {
-        "answer": "8",
-        "solutionEn": "Slope = (−16 − 5)/(8 − 1) = −3. Going back 1 steps from x = 1: f(0) = 5 − (−3) · 1 = 8.",
-        "solutionUz": "Burchak koeffitsienti = (−16 − 5)/(8 − 1) = −3. x = 1 dan 1 qadam orqaga: f(0) = 5 − (−3) · 1 = 8.",
-        "correct": "C"
+      "3-m1-11f": {
+        "answer": "155",
+        "solutionEn": "Rate: (95 − 20)/5 = 15. Start: 20. Cost = 20 + 15 · 9 = 155.",
+        "solutionUz": "Tezlik: (95 − 20)/5 = 15. Boshlang'ich narx: 20. Narx = 20 + 15 · 9 = 155.",
+        "correct": "D"
       },
       "3-m1-12": {
         "answer": "8",
@@ -1016,11 +1016,11 @@
         "solutionUz": "Faqat san'at ustuni hisobga olinadi: 19 + 21 = 40 o'quvchi, ulardan 21 tasi 11-sinfda. Ehtimol = 21/40 = 21/40.",
         "correct": "B"
       },
-      "3-m1-17": {
-        "answer": "14",
-        "solutionEn": "The acute angles of a right triangle add up to 90°: 7k − 8 = 90, so k = 14.",
-        "solutionUz": "To'g'ri burchakli uchburchakning o'tkir burchaklari yig'indisi 90°: 7k − 8 = 90, demak k = 14.",
-        "correct": "C"
+      "3-m1-17f": {
+        "answer": "6",
+        "solutionEn": "The sides are in the ratio 12/6 = 2, so the areas are in the ratio 4. Area of ABC = 8, and DBCE = 8 − 2 = 6.",
+        "solutionUz": "Tomonlar nisbati 12/6 = 2, demak yuzalar nisbati 4. ABC yuzi = 8, DBCE = 8 − 2 = 6.",
+        "correct": "A"
       },
       "3-m1-18": {
         "answer": "16",
@@ -1091,11 +1091,11 @@
         "solutionUz": "Burchak koeffitsienti = (y o'zgarishi)/(x o'zgarishi) = (10 − 1)/(1 − (−4)) = 9/5.",
         "correct": "C"
       },
-      "3-m2-hard-06": {
-        "answer": "32",
-        "solutionEn": "Alternate interior angles are equal: 2x + 18 = 4x + 4, so x = 7 and each angle is 32°.",
-        "solutionUz": "Ichki almashinuvchi burchaklar teng: 2x + 18 = 4x + 4, demak x = 7 va har bir burchak 32°.",
-        "correct": "B"
+      "3-m2-hard-06f": {
+        "answer": "4π",
+        "solutionEn": "The arc is 72/360 of the circumference: 72/360 · 2π · 10 = 4π.",
+        "solutionUz": "Yoy aylana uzunligining 72/360 qismi: 72/360 · 2π · 10 = 4π.",
+        "correct": "C"
       },
       "3-m2-hard-07": {
         "answer": "3",
@@ -1118,11 +1118,11 @@
         "solutionUz": "Maxraj bir xil: 8/x = 1, demak x = 8/1 = 8.",
         "correct": "D"
       },
-      "3-m2-hard-10": {
-        "answer": "1/3",
-        "solutionEn": "Factor: (3x − 1)(x + 4) = 0. So 3x − 1 = 0 gives x = 1/3; the other solution, −4, is negative.",
-        "solutionUz": "Ko'paytuvchilarga ajrating: (3x − 1)(x + 4) = 0. 3x − 1 = 0 dan x = 1/3; ikkinchi yechim −4 manfiy.",
-        "correct": "D"
+      "3-m2-hard-10f": {
+        "answer": "1250",
+        "solutionEn": "a = f(0) = 2 and b = 10/2 = 5. So f(4) = 2 · (5)^4 = 1250.",
+        "solutionUz": "a = f(0) = 2 va b = 10/2 = 5. Demak f(4) = 2 · (5)^4 = 1250.",
+        "correct": "B"
       },
       "3-m2-hard-11": {
         "answer": "10",
@@ -1139,11 +1139,11 @@
           "value": "16"
         }
       },
-      "3-m2-hard-13": {
-        "answer": "25",
-        "solutionEn": "90 km/h · 1000 m/km ÷ 3600 s/h = 25 m/s.",
-        "solutionUz": "90 km/soat · 1000 m/km ÷ 3600 s/soat = 25 m/s.",
-        "correct": "B"
+      "3-m2-hard-13f": {
+        "answer": "37/48",
+        "solutionEn": "The group in the question has 48 students, and 37 of them fit. Probability = 37/48 = 37/48.",
+        "solutionUz": "Savoldagi guruhda 48 o'quvchi bor, ulardan 37 tasi mos keladi. Ehtimol = 37/48 = 37/48.",
+        "correct": "D"
       },
       "3-m2-hard-14": {
         "answer": "∛(x^5)",
@@ -1172,11 +1172,11 @@
         "solutionUz": "x li had faqat ikki ko'paytmadan chiqadi: 4x · (−2) va (−3) · −4x. r = −8 + 12 = 4.",
         "correct": "D"
       },
-      "3-m2-hard-18": {
-        "answer": "The cost per hour of renting the boat",
-        "solutionEn": "2 multiplies the variable, so it is the change for each one unit: a rate.",
-        "solutionUz": "2 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik.",
-        "correct": "B"
+      "3-m2-hard-18f": {
+        "answer": "−10",
+        "solutionEn": "Line j has slope −2, so line k has slope 1/2. Set y = 0 in y = (1/2)x + 5: x = −10.",
+        "solutionUz": "j ning burchak koeffitsienti −2, demak k niki 1/2. y = (1/2)x + 5 da y = 0 desak, x = −10.",
+        "correct": "A"
       },
       "3-m2-hard-19": {
         "answer": "The mean decreases and the median decreases.",
@@ -1205,13 +1205,13 @@
         "solutionUz": "x² + 6 = 4x + 2 dan x² − 4x + 4 = 0. Diskriminant: 16 − 4 · 4 = 0, demak sistema aynan bitta yechimga ega.",
         "correct": "A"
       },
-      "3-m2-easy-01": {
-        "answer": "21",
-        "solutionEn": "Angles on a line add up to 180°: 9x − 9 = 180, so x = 21.",
-        "solutionUz": "To'g'ri chiziqdagi burchaklar yig'indisi 180°: 9x − 9 = 180, demak x = 21.",
+      "3-m2-easy-01f": {
+        "answer": "51",
+        "solutionEn": "x is the hypotenuse: x² = 45² + 24² = 2601, so x = 51.",
+        "solutionUz": "x — gipotenuza: x² = 45² + 24² = 2601, demak x = 51.",
         "check": {
           "kind": "number",
-          "value": "21"
+          "value": "51"
         }
       },
       "3-m2-easy-02": {
@@ -1220,10 +1220,10 @@
         "solutionUz": "5x > 20, demak x > 4. Variantlardan faqat 5 mos keladi.",
         "correct": "A"
       },
-      "3-m2-easy-03": {
-        "answer": "(x − 3)(x + 3)",
-        "solutionEn": "x² − 9 = x² − 3² is a difference of squares.",
-        "solutionUz": "x² − 9 = x² − 3² — kvadratlar ayirmasi.",
+      "3-m2-easy-03f": {
+        "answer": "2",
+        "solutionEn": "Draw the horizontal line y = 1. The vertex is at y = 3 and the parabola opens downward, so the line meets the graph 2 times.",
+        "solutionUz": "y = 1 gorizontal chizig'ini tasavvur qiling. Uchi y = 3 da, parabola pastga ochilgan, demak umumiy nuqtalar soni 2.",
         "correct": "C"
       },
       "3-m2-easy-04": {
@@ -1298,11 +1298,11 @@
         "solutionUz": "V = πr²h = π · 6² · 5 = 180π.",
         "correct": "A"
       },
-      "3-m2-easy-14": {
-        "answer": "The cost per hour of renting the boat",
-        "solutionEn": "3 multiplies the variable, so it is the change for each one unit: a rate.",
-        "solutionUz": "3 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik.",
-        "correct": "A"
+      "3-m2-easy-14f": {
+        "answer": "−5",
+        "solutionEn": "The solution is the point where the lines cross: (−3, −2), so x = −3 and y = −2. x + y = −5.",
+        "solutionUz": "Yechim — chiziqlar kesishgan nuqta: (−3, −2), demak x = −3 va y = −2. x + y = −5.",
+        "correct": "D"
       },
       "3-m2-easy-15": {
         "answer": "11",
@@ -1310,13 +1310,13 @@
         "solutionUz": "Burchak koeffitsienti = (53 − 17)/(7 − 1) = 6. x = 1 dan 1 qadam orqaga: f(0) = 17 − 6 · 1 = 11.",
         "correct": "B"
       },
-      "3-m2-easy-16": {
-        "answer": "1440",
-        "solutionEn": "60/5 = 12 pages per minute; 2 hour = 120 minutes; 12 · 120 = 1440.",
-        "solutionUz": "Daqiqasiga 60/5 = 12 bet; 2 soat = 120 daqiqa; 12 · 120 = 1440.",
+      "3-m2-easy-16f": {
+        "answer": "79",
+        "solutionEn": "Slope = (47 − 7)/10 = 4, so y = 4x + 7. At x = 18: 4 · 18 + 7 = 79.",
+        "solutionUz": "Burchak koeffitsienti = (47 − 7)/10 = 4, demak y = 4x + 7. x = 18 da: 4 · 18 + 7 = 79.",
         "check": {
           "kind": "number",
-          "value": "1440"
+          "value": "79"
         }
       },
       "3-m2-easy-17": {
@@ -1325,17 +1325,17 @@
         "solutionUz": "Burchak koeffitsienti = (y o'zgarishi)/(x o'zgarishi) = (4 − (−1))/(−1 − (−4)) = 5/3.",
         "correct": "B"
       },
-      "3-m2-easy-18": {
-        "answer": "3/2",
-        "solutionEn": "Factor: (2x − 3)(x + 6) = 0. So 2x − 3 = 0 gives x = 3/2; the other solution, −6, is negative.",
-        "solutionUz": "Ko'paytuvchilarga ajrating: (2x − 3)(x + 6) = 0. 2x − 3 = 0 dan x = 3/2; ikkinchi yechim −6 manfiy.",
-        "correct": "B"
+      "3-m2-easy-18b": {
+        "answer": "1/2",
+        "solutionEn": "Factor: (2x − 1)(x + 2) = 0. So 2x − 1 = 0 gives x = 1/2; the other solution, −2, is negative.",
+        "solutionUz": "Ko'paytuvchilarga ajrating: (2x − 1)(x + 2) = 0. 2x − 1 = 0 dan x = 1/2; ikkinchi yechim −2 manfiy.",
+        "correct": "C"
       },
-      "3-m2-easy-19": {
-        "answer": "720",
-        "solutionEn": "500 · 1.2² = 720.",
-        "solutionUz": "500 · 1.2² = 720.",
-        "correct": "D"
+      "3-m2-easy-19b": {
+        "answer": "2500",
+        "solutionEn": "1600 · 1.25² = 2500.",
+        "solutionUz": "1600 · 1.25² = 2500.",
+        "correct": "B"
       },
       "3-m2-easy-20": {
         "answer": "f(x) = 4x − 7",
@@ -1375,11 +1375,11 @@
           "value": "6"
         }
       },
-      "4-m1-03": {
-        "answer": "16π",
-        "solutionEn": "Area = πr² = π · 4² = 16π.",
-        "solutionUz": "Yuz = πr² = π · 4² = 16π.",
-        "correct": "C"
+      "4-m1-03f": {
+        "answer": "14",
+        "solutionEn": "Triangles ADE and ABC are similar. AB = 12 + 9 = 21, so BC = 8 · 21/12 = 14.",
+        "solutionUz": "ADE va ABC uchburchaklar o'xshash. AB = 12 + 9 = 21, demak BC = 8 · 21/12 = 14.",
+        "correct": "B"
       },
       "4-m1-04": {
         "answer": "8",
@@ -1390,17 +1390,17 @@
           "value": "8"
         }
       },
-      "4-m1-05": {
-        "answer": "9",
-        "solutionEn": "Factor: (x − 9)(x + 3) = 0, so x = 9 or x = −3. The positive one is 9.",
-        "solutionUz": "Ko'paytuvchilarga ajrating: (x − 9)(x + 3) = 0, demak x = 9 yoki x = −3. Musbati 9.",
-        "correct": "B"
+      "4-m1-05b": {
+        "answer": "5",
+        "solutionEn": "Factor: (x − 5)(x + 6) = 0, so x = 5 or x = −6. The positive one is 5.",
+        "solutionUz": "Ko'paytuvchilarga ajrating: (x − 5)(x + 6) = 0, demak x = 5 yoki x = −6. Musbati 5.",
+        "correct": "C"
       },
-      "4-m1-06": {
-        "answer": "−4",
-        "solutionEn": "Slope = (change in y)/(change in x) = (−21 − (−1))/(8 − 3) = −20/5 = −4.",
-        "solutionUz": "Burchak koeffitsienti = (y o'zgarishi)/(x o'zgarishi) = (−21 − (−1))/(8 − 3) = −20/5 = −4.",
-        "correct": "B"
+      "4-m1-06f": {
+        "answer": "−2",
+        "solutionEn": "From (0, 4) to (4, −4): slope = (−8)/(4) = −2.",
+        "solutionUz": "(0, 4) dan (4, −4) gacha: burchak koeffitsienti = (−8)/(4) = −2.",
+        "correct": "D"
       },
       "4-m1-07": {
         "answer": "11",
@@ -1435,11 +1435,11 @@
         "solutionUz": "Qo'shish yoki o'rniga qo'yish usuli bilan: x = 7, y = 1, demak x + y = 8.",
         "correct": "A"
       },
-      "4-m1-12": {
-        "answer": "(x − 2)(x + 5)",
-        "solutionEn": "Find two numbers with product −10 and sum 3: −2 and 5.",
-        "solutionUz": "Ko'paytmasi −10 va yig'indisi 3 bo'lgan ikki son: −2 va 5.",
-        "correct": "D"
+      "4-m1-12f": {
+        "answer": "405",
+        "solutionEn": "a = f(0) = 5 and b = 15/5 = 3. So f(4) = 5 · (3)^4 = 405.",
+        "solutionUz": "a = f(0) = 5 va b = 15/5 = 3. Demak f(4) = 5 · (3)^4 = 405.",
+        "correct": "A"
       },
       "4-m1-13": {
         "answer": "The number of centimeters the plant grows each week",
@@ -1474,10 +1474,10 @@
         "solutionUz": "Burchak koeffitsienti = (−36 − (−21))/(6 − 3) = −5. −21 = −5 · 3 + b dan b = −6.",
         "correct": "B"
       },
-      "4-m1-18": {
-        "answer": "13/21",
-        "solutionEn": "Favorable: 28 + 24 = 52. Total: 84. Probability = 13/21.",
-        "solutionUz": "Qulay holatlar: 28 + 24 = 52. Jami: 84. Ehtimol = 13/21.",
+      "4-m1-18f": {
+        "answer": "23",
+        "solutionEn": "Sum of five days: 175. Needed sum: 6 · 33 = 198. Saturday: 198 − 175 = 23.",
+        "solutionUz": "Besh kun yig'indisi: 175. Kerakli yig'indi: 6 · 33 = 198. Shanba: 198 − 175 = 23.",
         "correct": "B"
       },
       "4-m1-19": {
@@ -1522,11 +1522,11 @@
         "solutionUz": "Ikkala tomonni x + 1 ga ko'paytiring: -6 = 3(x + 1), demak x + 1 = −2 va x = −3.",
         "correct": "A"
       },
-      "4-m2-hard-03": {
-        "answer": "f(x) = 4 − 5x",
-        "solutionEn": "Slope = (−26 − (−6))/(6 − 2) = −5. Then −6 = −5 · 2 + b gives b = 4.",
-        "solutionUz": "Burchak koeffitsienti = (−26 − (−6))/(6 − 2) = −5. −6 = −5 · 2 + b dan b = 4.",
-        "correct": "C"
+      "4-m2-hard-03f": {
+        "answer": "−2",
+        "solutionEn": "The solution is the point where the lines cross: (−3, 1), so x = −3 and y = 1. x + y = −2.",
+        "solutionUz": "Yechim — chiziqlar kesishgan nuqta: (−3, 1), demak x = −3 va y = 1. x + y = −2.",
+        "correct": "B"
       },
       "4-m2-hard-04": {
         "answer": "7",
@@ -1543,16 +1543,16 @@
         "solutionUz": "−3x ≤ −15. Manfiy songa bo'linganda belgi teskari bo'ladi: x ≥ 5. Variantlardan faqat 9 mos keladi.",
         "correct": "B"
       },
-      "4-m2-hard-06": {
-        "answer": "25/39",
-        "solutionEn": "Only the art column counts: 14 + 25 = 39 students, of whom 25 are in grade 11. Probability = 25/39 = 25/39.",
-        "solutionUz": "Faqat san'at ustuni hisobga olinadi: 14 + 25 = 39 o'quvchi, ulardan 25 tasi 11-sinfda. Ehtimol = 25/39 = 25/39.",
+      "4-m2-hard-06f": {
+        "answer": "1/3",
+        "solutionEn": "The group in the question has 27 students, and 9 of them fit. Probability = 9/27 = 1/3.",
+        "solutionUz": "Savoldagi guruhda 27 o'quvchi bor, ulardan 9 tasi mos keladi. Ehtimol = 9/27 = 1/3.",
         "correct": "C"
       },
-      "4-m2-hard-07": {
-        "answer": "12100",
-        "solutionEn": "10000 · 1.1² = 12100.",
-        "solutionUz": "10000 · 1.1² = 12100.",
+      "4-m2-hard-07b": {
+        "answer": "900",
+        "solutionEn": "400 · 1.5² = 900.",
+        "solutionUz": "400 · 1.5² = 900.",
         "correct": "C"
       },
       "4-m2-hard-08": {
@@ -1576,11 +1576,11 @@
         "solutionUz": "Burchak koeffitsienti = (1 − (−1))/(4 − 3) = 2. x = 3 dan 3 qadam orqaga: f(0) = −1 − 2 · 3 = −7.",
         "correct": "B"
       },
-      "4-m2-hard-11": {
-        "answer": "−6",
-        "solutionEn": "For ax² + bx + c = 0 the solutions add up to −b/a = −12/2 = −6.",
-        "solutionUz": "ax² + bx + c = 0 tenglama yechimlari yig'indisi −b/a = −12/2 = −6.",
-        "correct": "B"
+      "4-m2-hard-11f": {
+        "answer": "6",
+        "solutionEn": "The vertex of f is (−1, 1). f(x − 5) moves it 5 to the right and + 1 moves it up 1: (4, 2). The sum is 6.",
+        "solutionUz": "f ning uchi (−1, 1). f(x − 5) uni 5 birlik o'ngga, + 1 esa 1 birlik yuqoriga suradi: (4, 2). Yig'indi 6.",
+        "correct": "A"
       },
       "4-m2-hard-12": {
         "answer": "6",
@@ -1609,13 +1609,13 @@
         "solutionUz": "x li had faqat ikki ko'paytmadan chiqadi: 4x · (−6) va (−2) · 6x. r = −24 + (−12) = −36.",
         "correct": "D"
       },
-      "4-m2-hard-16": {
-        "answer": "62",
-        "solutionEn": "Alternate interior angles are equal: 5x + 32 = 6x + 26, so x = 6 and each angle is 62°.",
-        "solutionUz": "Ichki almashinuvchi burchaklar teng: 5x + 32 = 6x + 26, demak x = 6 va har bir burchak 62°.",
+      "4-m2-hard-16f": {
+        "answer": "10",
+        "solutionEn": "A tangent is perpendicular to the radius at T, so OTP is a right triangle: OP² = 8² + 6² = 100, OP = 10.",
+        "solutionUz": "Urinma T nuqtadagi radiusga perpendikulyar, demak OTP to'g'ri burchakli: OP² = 8² + 6² = 100, OP = 10.",
         "check": {
           "kind": "number",
-          "value": "62"
+          "value": "10"
         }
       },
       "4-m2-hard-17": {
@@ -1678,20 +1678,20 @@
           "value": "34"
         }
       },
-      "4-m2-easy-04": {
-        "answer": "95.6",
-        "solutionEn": "Substitute x = 28: 1.2 · 28 + 62 = 95.6.",
-        "solutionUz": "x = 28 ni qo'ying: 1.2 · 28 + 62 = 95.6.",
+      "4-m2-easy-04f": {
+        "answer": "11",
+        "solutionEn": "'At least 7' includes 7. Count the dots at 7 and above: 11.",
+        "solutionUz": "'Kamida 7' ga 7 ham kiradi. 7 va undan katta qiymatlardagi nuqtalar soni: 11.",
         "check": {
           "kind": "number",
-          "value": "478/5"
+          "value": "11"
         }
       },
-      "4-m2-easy-05": {
-        "answer": "The fixed cost of renting the boat, before any hours",
-        "solutionEn": "4 is the value when the variable is 0: the starting or fixed amount.",
-        "solutionUz": "4 — o'zgaruvchi 0 bo'lgandagi qiymat: boshlang'ich yoki doimiy miqdor.",
-        "correct": "C"
+      "4-m2-easy-05f": {
+        "answer": "60",
+        "solutionEn": "The increase is the slope: (360 − 120)/4 = 60.",
+        "solutionUz": "O'sish — burchak koeffitsienti: (360 − 120)/4 = 60.",
+        "correct": "B"
       },
       "4-m2-easy-06": {
         "answer": "−3",
@@ -1726,11 +1726,11 @@
         "solutionUz": "x² − 25 = x² − 5² — kvadratlar ayirmasi.",
         "correct": "A"
       },
-      "4-m2-easy-11": {
-        "answer": "52",
-        "solutionEn": "Alternate interior angles are equal: 5x + 17 = 2x + 38, so x = 7 and each angle is 52°.",
-        "solutionUz": "Ichki almashinuvchi burchaklar teng: 5x + 17 = 2x + 38, demak x = 7 va har bir burchak 52°.",
-        "correct": "A"
+      "4-m2-easy-11f": {
+        "answer": "10",
+        "solutionEn": "The two marked angles are corresponding angles, so they are equal: 6x − 6 = 54. Then 6x = 60 and x = 10.",
+        "solutionUz": "Belgilangan ikki burchak mos burchaklar, ular teng: 6x − 6 = 54. Demak 6x = 60, x = 10.",
+        "correct": "B"
       },
       "4-m2-easy-12": {
         "answer": "6",
@@ -1774,11 +1774,11 @@
         "solutionUz": "Burchak koeffitsienti = (21 − 12)/(5 − 2) = 3. 12 = 3 · 2 + b dan b = 6.",
         "correct": "C"
       },
-      "4-m2-easy-18": {
-        "answer": "1210",
-        "solutionEn": "1000 · 1.1² = 1210.",
-        "solutionUz": "1000 · 1.1² = 1210.",
-        "correct": "B"
+      "4-m2-easy-18f": {
+        "answer": "8",
+        "solutionEn": "In vertex form f(x) = a(x − (1))² + (9). From (4, 0): a = −1. Then f(0) = 8.",
+        "solutionUz": "Uchi orqali: f(x) = a(x − (1))² + (9). (4, 0) nuqtadan a = −1. Demak f(0) = 8.",
+        "correct": "C"
       },
       "4-m2-easy-19": {
         "answer": "8",
@@ -1795,11 +1795,11 @@
           "value": "72"
         }
       },
-      "4-m2-easy-21": {
-        "answer": "∛(x^5)",
-        "solutionEn": "x^(m/k) is the k-th root of x^m: the denominator 3 is the root, the numerator 5 is the power.",
-        "solutionUz": "x^(m/k) — x^m ning k-darajali ildizi: maxraj 3 — ildiz, surat 5 — daraja.",
-        "correct": "D"
+      "4-m2-easy-21b": {
+        "answer": "∛(x^2)",
+        "solutionEn": "x^(m/k) is the k-th root of x^m: the denominator 3 is the root, the numerator 2 is the power.",
+        "solutionUz": "x^(m/k) — x^m ning k-darajali ildizi: maxraj 3 — ildiz, surat 2 — daraja.",
+        "correct": "B"
       },
       "4-m2-easy-22": {
         "answer": "The mean decreases and the median decreases.",
@@ -1830,13 +1830,13 @@
           "value": "2"
         }
       },
-      "5-m1-04": {
-        "answer": "3/5",
-        "solutionEn": "For angle A: opposite side BC = 3, adjacent side AC = 4, hypotenuse AB = 5. sin A = 3/5.",
-        "solutionUz": "A burchak uchun: qarama-qarshi tomon BC = 3, yopishgan tomon AC = 4, gipotenuza AB = 5. sin A = 3/5.",
+      "5-m1-04f": {
+        "answer": "26",
+        "solutionEn": "Triangles ADE and ABC are similar. AB = 5 + 8 = 13, so BC = 10 · 13/5 = 26.",
+        "solutionUz": "ADE va ABC uchburchaklar o'xshash. AB = 5 + 8 = 13, demak BC = 10 · 13/5 = 26.",
         "check": {
           "kind": "number",
-          "value": "3/5"
+          "value": "26"
         }
       },
       "5-m1-05": {
@@ -1872,11 +1872,11 @@
         "solutionUz": "Ko'paytmasi 20 va yig'indisi −9 bo'lgan ikki son: −4 va −5.",
         "correct": "C"
       },
-      "5-m1-09": {
-        "answer": "11",
-        "solutionEn": "Slope = (4 − 9)/(7 − 2) = −1. Going back 2 steps from x = 2: f(0) = 9 − (−1) · 2 = 11.",
-        "solutionUz": "Burchak koeffitsienti = (4 − 9)/(7 − 2) = −1. x = 2 dan 2 qadam orqaga: f(0) = 9 − (−1) · 2 = 11.",
-        "correct": "A"
+      "5-m1-09f": {
+        "answer": "7",
+        "solutionEn": "The solution is the point where the lines cross: (3, 4), so x = 3 and y = 4. x + y = 7.",
+        "solutionUz": "Yechim — chiziqlar kesishgan nuqta: (3, 4), demak x = 3 va y = 4. x + y = 7.",
+        "correct": "D"
       },
       "5-m1-10": {
         "answer": "The number of centimeters the plant grows each week",
@@ -1884,10 +1884,10 @@
         "solutionUz": "18 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik.",
         "correct": "D"
       },
-      "5-m1-11": {
-        "answer": "38",
-        "solutionEn": "Old sum = 4 · 23 = 92. New sum = 5 · 26 = 130. Added number = 38.",
-        "solutionUz": "Eski yig'indi = 4 · 23 = 92. Yangi yig'indi = 5 · 26 = 130. Qo'shilgan son = 38.",
+      "5-m1-11f": {
+        "answer": "125",
+        "solutionEn": "Change: 45 − 20 = 25. Divide by the Wednesday value: 25/20 = 125%.",
+        "solutionUz": "O'zgarish: 45 − 20 = 25. Chorshanba kungi songa bo'ling: 25/20 = 125%.",
         "correct": "A"
       },
       "5-m1-12": {
@@ -1935,11 +1935,11 @@
         "solutionUz": "Ayqash ko'paytiring: 3(x + 2) = 1(x − 4), demak 2x = −10 va x = −5. U maxrajni nolga aylantirmaydi.",
         "correct": "D"
       },
-      "5-m1-19": {
-        "answer": "It increases by 4% each year",
-        "solutionEn": "The base 1.04 = 1 + 0.04: each year the amount is multiplied by it, a 4% increase.",
-        "solutionUz": "Asos 1.04 = 1 + 0.04: har yili miqdor shu songa ko'paytiriladi, ya'ni 4% oshish.",
-        "correct": "D"
+      "5-m1-19f": {
+        "answer": "8",
+        "solutionEn": "The vertex of f is (1, −3). f(x − 4) moves it 4 to the right and + 6 moves it up 6: (5, 3). The sum is 8.",
+        "solutionUz": "f ning uchi (1, −3). f(x − 4) uni 4 birlik o'ngga, + 6 esa 6 birlik yuqoriga suradi: (5, 3). Yig'indi 8.",
+        "correct": "A"
       },
       "5-m1-20": {
         "answer": "Each additional hour of study is associated with a score about 1.8 points higher.",
@@ -1989,19 +1989,19 @@
         "solutionUz": "12 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik.",
         "correct": "B"
       },
-      "5-m2-hard-05": {
-        "answer": "76",
-        "solutionEn": "Alternate interior angles are equal: 3x + 37 = 6x − 2, so x = 13 and each angle is 76°.",
-        "solutionUz": "Ichki almashinuvchi burchaklar teng: 3x + 37 = 6x − 2, demak x = 13 va har bir burchak 76°.",
+      "5-m2-hard-05f": {
+        "answer": "13",
+        "solutionEn": "The two marked angles are corresponding angles, so they are equal: 6x − 26 = 52. Then 6x = 78 and x = 13.",
+        "solutionUz": "Belgilangan ikki burchak mos burchaklar, ular teng: 6x − 26 = 52. Demak 6x = 78, x = 13.",
         "check": {
           "kind": "number",
-          "value": "76"
+          "value": "13"
         }
       },
-      "5-m2-hard-06": {
-        "answer": "4",
-        "solutionEn": "4√x = 8, so √x = 2 and x = 4.",
-        "solutionUz": "4√x = 8, demak √x = 2 va x = 4.",
+      "5-m2-hard-06f": {
+        "answer": "−16",
+        "solutionEn": "In vertex form f(x) = a(x − (−1))² + (−18). From (2, 0): a = 2. Then f(0) = −16.",
+        "solutionUz": "Uchi orqali: f(x) = a(x − (−1))² + (−18). (2, 0) nuqtadan a = 2. Demak f(0) = −16.",
         "correct": "A"
       },
       "5-m2-hard-07": {
@@ -2025,11 +2025,11 @@
         "solutionUz": "Maxraj bir xil: 20/x = 4, demak x = 20/4 = 5.",
         "correct": "A"
       },
-      "5-m2-hard-10": {
-        "answer": "2520",
-        "solutionEn": "28/2 = 14 pages per minute; 3 hour = 180 minutes; 14 · 180 = 2520.",
-        "solutionUz": "Daqiqasiga 28/2 = 14 bet; 3 soat = 180 daqiqa; 14 · 180 = 2520.",
-        "correct": "A"
+      "5-m2-hard-10b": {
+        "answer": "1080",
+        "solutionEn": "36/4 = 9 pages per minute; 2 hour = 120 minutes; 9 · 120 = 1080.",
+        "solutionUz": "Daqiqasiga 36/4 = 9 bet; 2 soat = 120 daqiqa; 9 · 120 = 1080.",
+        "correct": "D"
       },
       "5-m2-hard-11": {
         "answer": "4",
@@ -2046,11 +2046,11 @@
           "value": "43"
         }
       },
-      "5-m2-hard-13": {
-        "answer": "−5/2",
-        "solutionEn": "A perpendicular line has slope −1/2. Then −4 = −1/2 · 3 + b, so b = −5/2.",
-        "solutionUz": "Perpendikulyar chiziqning burchak koeffitsienti −1/2. −4 = −1/2 · 3 + b, demak b = −5/2.",
-        "correct": "A"
+      "5-m2-hard-13f": {
+        "answer": "13",
+        "solutionEn": "The rule is y = 30x + 50, because (170 − 50)/4 = 30. Solve 30x + 50 = 440: x = 390/30 = 13.",
+        "solutionUz": "Qoida: y = 30x + 50, chunki (170 − 50)/4 = 30. 30x + 50 = 440 dan x = 390/30 = 13.",
+        "correct": "C"
       },
       "5-m2-hard-14": {
         "answer": "162",
@@ -2064,11 +2064,11 @@
         "solutionUz": "(a + b)² = a² + 2ab + b²: (3x − 2)² = 9x² − 12x + 4. O'rtadagi 2 · 3x · (−2) hadni unutish oson.",
         "correct": "C"
       },
-      "5-m2-hard-16": {
-        "answer": "13/28",
-        "solutionEn": "Favorable: 16 + 10 = 26. Total: 56. Probability = 13/28.",
-        "solutionUz": "Qulay holatlar: 16 + 10 = 26. Jami: 56. Ehtimol = 13/28.",
-        "correct": "A"
+      "5-m2-hard-16f": {
+        "answer": "29/45",
+        "solutionEn": "The group in the question has 45 students, and 29 of them fit. Probability = 29/45 = 29/45.",
+        "solutionUz": "Savoldagi guruhda 45 o'quvchi bor, ulardan 29 tasi mos keladi. Ehtimol = 29/45 = 29/45.",
+        "correct": "B"
       },
       "5-m2-hard-17": {
         "answer": "−50",
@@ -2133,13 +2133,13 @@
           "value": "-3"
         }
       },
-      "5-m2-easy-04": {
-        "answer": "22",
-        "solutionEn": "Angles on a line add up to 180°: 9x − 18 = 180, so x = 22.",
-        "solutionUz": "To'g'ri chiziqdagi burchaklar yig'indisi 180°: 9x − 18 = 180, demak x = 22.",
+      "5-m2-easy-04f": {
+        "answer": "117",
+        "solutionEn": "The two marked angles are on the same side of line t, between the parallel lines, so they add to 180°: x = 180 − 63 = 117.",
+        "solutionUz": "Belgilangan ikki burchak parallel chiziqlar orasida, t ning bir tomonida, yig'indisi 180°: x = 180 − 63 = 117.",
         "check": {
           "kind": "number",
-          "value": "22"
+          "value": "117"
         }
       },
       "5-m2-easy-05": {
@@ -2151,11 +2151,11 @@
           "value": "29"
         }
       },
-      "5-m2-easy-06": {
-        "answer": "22/31",
-        "solutionEn": "Only the art column counts: 9 + 22 = 31 students, of whom 22 are in grade 11. Probability = 22/31 = 22/31.",
-        "solutionUz": "Faqat san'at ustuni hisobga olinadi: 9 + 22 = 31 o'quvchi, ulardan 22 tasi 11-sinfda. Ehtimol = 22/31 = 22/31.",
-        "correct": "D"
+      "5-m2-easy-06f": {
+        "answer": "9",
+        "solutionEn": "'At least 5' includes 5. Count the dots at 5 and above: 9.",
+        "solutionUz": "'Kamida 5' ga 5 ham kiradi. 5 va undan katta qiymatlardagi nuqtalar soni: 9.",
+        "correct": "C"
       },
       "5-m2-easy-07": {
         "answer": "36π",
@@ -2175,11 +2175,11 @@
         "solutionUz": "x = 24 ni qo'ying: 2.5 · 24 + 35 = 95.",
         "correct": "A"
       },
-      "5-m2-easy-10": {
-        "answer": "It increases by 12% each year",
-        "solutionEn": "The base 1.12 = 1 + 0.12: each year the amount is multiplied by it, a 12% increase.",
-        "solutionUz": "Asos 1.12 = 1 + 0.12: har yili miqdor shu songa ko'paytiriladi, ya'ni 12% oshish.",
-        "correct": "D"
+      "5-m2-easy-10f": {
+        "answer": "2",
+        "solutionEn": "When x grows by 1, the value is multiplied by b: 4/2 = 2.",
+        "solutionUz": "x 1 ga oshganda qiymat b ga ko'paytiriladi: 4/2 = 2.",
+        "correct": "B"
       },
       "5-m2-easy-11": {
         "answer": "(x + 5)(x + 4)",
@@ -2202,11 +2202,11 @@
         "solutionUz": "Ko'paytuvchilarga ajrating: (2x − 5)(x + 5) = 0. 2x − 5 = 0 dan x = 5/2; ikkinchi yechim −5 manfiy.",
         "correct": "B"
       },
-      "5-m2-easy-14": {
-        "answer": "−3",
-        "solutionEn": "Slope = (−8 − (−6))/(5 − 3) = −1. Going back 3 steps from x = 3: f(0) = −6 − (−1) · 3 = −3.",
-        "solutionUz": "Burchak koeffitsienti = (−8 − (−6))/(5 − 3) = −1. x = 3 dan 3 qadam orqaga: f(0) = −6 − (−1) · 3 = −3.",
-        "correct": "D"
+      "5-m2-easy-14f": {
+        "answer": "36",
+        "solutionEn": "The slope is (−8)/(−4) = 2 and the y-intercept is 4. At x = 16: n = 2 · 16 + (4) = 36.",
+        "solutionUz": "Burchak koeffitsienti (−8)/(−4) = 2, y o'qini 4 da kesadi. x = 16 da: n = 2 · 16 + (4) = 36.",
+        "correct": "B"
       },
       "5-m2-easy-15": {
         "answer": "6/5",
@@ -2247,11 +2247,11 @@
         "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 57 ± 5, ya'ni 52% dan 62% gacha. Tanlanmaning o'zida ulush aynan 57%.",
         "correct": "C"
       },
-      "5-m2-easy-21": {
+      "5-m2-easy-21b": {
         "answer": "The cost for each mile of the ride",
-        "solutionEn": "8 multiplies the variable, so it is the change for each one unit: a rate.",
-        "solutionUz": "8 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik.",
-        "correct": "D"
+        "solutionEn": "2 multiplies the variable, so it is the change for each one unit: a rate.",
+        "solutionUz": "2 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik.",
+        "correct": "B"
       },
       "5-m2-easy-22": {
         "answer": "4",
@@ -2291,11 +2291,11 @@
           "value": "-4"
         }
       },
-      "6-m1-05": {
-        "answer": "62.8",
-        "solutionEn": "Substitute x = 9: 1.2 · 9 + 52 = 62.8.",
-        "solutionUz": "x = 9 ni qo'ying: 1.2 · 9 + 52 = 62.8.",
-        "correct": "B"
+      "6-m1-05f": {
+        "answer": "4",
+        "solutionEn": "Compare each point with the line at the same x. 4 points are above it and 5 are below.",
+        "solutionUz": "Har bir nuqtani shu x dagi chiziq bilan solishtiring. 4 tasi yuqorida, 5 tasi pastda.",
+        "correct": "A"
       },
       "6-m1-06": {
         "answer": "5",
@@ -2309,13 +2309,13 @@
         "solutionUz": "To'g'ri chiziqdagi burchaklar yig'indisi 180°: 9x + 54 = 180, demak x = 14.",
         "correct": "D"
       },
-      "6-m1-08": {
-        "answer": "3",
-        "solutionEn": "Complete the squares: (x − 3)² + (y − 1)² = 9 + 1 − 1 = 9. Radius = 3.",
-        "solutionUz": "To'liq kvadratga keltiring: (x − 3)² + (y − 1)² = 9 + 1 − 1 = 9. Radius = 3.",
+      "6-m1-08f": {
+        "answer": "8/15",
+        "solutionEn": "First find AC: AC² = 34² − 16² = 900, so AC = 30. Then tan A = BC/AC = 16/30 = 8/15.",
+        "solutionUz": "Avval AC ni toping: AC² = 34² − 16² = 900, demak AC = 30. tan A = BC/AC = 16/30 = 8/15.",
         "check": {
           "kind": "number",
-          "value": "3"
+          "value": "8/15"
         }
       },
       "6-m1-09": {
@@ -2330,11 +2330,11 @@
         "solutionUz": "Burchak koeffitsienti = (−13 − (−4))/(4 − 1) = −3. x = 1 dan 1 qadam orqaga: f(0) = −4 − (−3) · 1 = −1.",
         "correct": "B"
       },
-      "6-m1-11": {
-        "answer": "7/5",
-        "solutionEn": "Factor: (5x − 7)(x + 1) = 0. So 5x − 7 = 0 gives x = 7/5; the other solution, −1, is negative.",
-        "solutionUz": "Ko'paytuvchilarga ajrating: (5x − 7)(x + 1) = 0. 5x − 7 = 0 dan x = 7/5; ikkinchi yechim −1 manfiy.",
-        "correct": "D"
+      "6-m1-11f": {
+        "answer": "−10",
+        "solutionEn": "In vertex form f(x) = a(x − (−2))² + (−18). From (1, 0): a = 2. Then f(0) = −10.",
+        "solutionUz": "Uchi orqali: f(x) = a(x − (−2))² + (−18). (1, 0) nuqtadan a = 2. Demak f(0) = −10.",
+        "correct": "C"
       },
       "6-m1-12": {
         "answer": "−1",
@@ -2363,20 +2363,20 @@
         "solutionUz": "Minus ikkinchi ko'phadning har bir hadiga tegishli. O'xshash hadlarni ayiring: (7 − 1)x² + (3 − (−4))x + (−1 − 6) = 6x² + 7x − 7.",
         "correct": "B"
       },
-      "6-m1-16": {
-        "answer": "720",
-        "solutionEn": "500 · 1.2² = 720.",
-        "solutionUz": "500 · 1.2² = 720.",
+      "6-m1-16b": {
+        "answer": "2205",
+        "solutionEn": "2000 · 1.05² = 2205.",
+        "solutionUz": "2000 · 1.05² = 2205.",
         "check": {
           "kind": "number",
-          "value": "720"
+          "value": "2205"
         }
       },
-      "6-m1-17": {
-        "answer": "The cost per hour of renting the boat",
-        "solutionEn": "4 multiplies the variable, so it is the change for each one unit: a rate.",
-        "solutionUz": "4 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik.",
-        "correct": "B"
+      "6-m1-17f": {
+        "answer": "11",
+        "solutionEn": "The rule is y = 5x + 25, because (45 − 25)/4 = 5. Solve 5x + 25 = 80: x = 55/5 = 11.",
+        "solutionUz": "Qoida: y = 5x + 25, chunki (45 − 25)/4 = 5. 5x + 25 = 80 dan x = 55/5 = 11.",
+        "correct": "D"
       },
       "6-m1-18": {
         "answer": "7",
@@ -2405,10 +2405,10 @@
         "solutionUz": "Burchak koeffitsienti = (13 − 9)/(4 − 2) = 2. 9 = 2 · 2 + b dan b = 5.",
         "correct": "C"
       },
-      "6-m1-22": {
-        "answer": "9x² − 12x + 4",
-        "solutionEn": "(a + b)² = a² + 2ab + b²: (3x − 2)² = 9x² − 12x + 4. The middle term 2 · 3x · (−2) is easy to forget.",
-        "solutionUz": "(a + b)² = a² + 2ab + b²: (3x − 2)² = 9x² − 12x + 4. O'rtadagi 2 · 3x · (−2) hadni unutish oson.",
+      "6-m1-22b": {
+        "answer": "4x² − 16x + 16",
+        "solutionEn": "(a + b)² = a² + 2ab + b²: (2x − 4)² = 4x² − 16x + 16. The middle term 2 · 2x · (−4) is easy to forget.",
+        "solutionUz": "(a + b)² = a² + 2ab + b²: (2x − 4)² = 4x² − 16x + 16. O'rtadagi 2 · 2x · (−4) hadni unutish oson.",
         "correct": "A"
       },
       "6-m2-hard-01": {
@@ -2420,17 +2420,17 @@
           "value": "7"
         }
       },
-      "6-m2-hard-02": {
-        "answer": "(x − 3)(x + 3)",
-        "solutionEn": "x² − 9 = x² − 3² is a difference of squares.",
-        "solutionUz": "x² − 9 = x² − 3² — kvadratlar ayirmasi.",
-        "correct": "A"
+      "6-m2-hard-02b": {
+        "answer": "(x − 6)(x + 6)",
+        "solutionEn": "x² − 36 = x² − 6² is a difference of squares.",
+        "solutionUz": "x² − 36 = x² − 6² — kvadratlar ayirmasi.",
+        "correct": "D"
       },
-      "6-m2-hard-03": {
-        "answer": "The cost for each mile of the ride",
-        "solutionEn": "3 multiplies the variable, so it is the change for each one unit: a rate.",
-        "solutionUz": "3 o'zgaruvchiga ko'paytiriladi, demak u har bir birlik uchun o'zgarish, ya'ni tezlik.",
-        "correct": "A"
+      "6-m2-hard-03f": {
+        "answer": "−10",
+        "solutionEn": "The slope is (5)/(−5) = −1 and the y-intercept is −1. At x = 9: n = −1 · 9 + (−1) = −10.",
+        "solutionUz": "Burchak koeffitsienti (5)/(−5) = −1, y o'qini −1 da kesadi. x = 9 da: n = −1 · 9 + (−1) = −10.",
+        "correct": "C"
       },
       "6-m2-hard-04": {
         "answer": "7",
@@ -2510,11 +2510,11 @@
         "solutionUz": "Qulay holatlar: 14 + 23 = 37. Jami: 81. Ehtimol = 37/81.",
         "correct": "C"
       },
-      "6-m2-hard-15": {
-        "answer": "It decreases by 15% each year",
-        "solutionEn": "The base 0.85 = 1 − 0.15: each year the amount is multiplied by it, a 15% decrease.",
-        "solutionUz": "Asos 0.85 = 1 − 0.15: har yili miqdor shu songa ko'paytiriladi, ya'ni 15% kamayish.",
-        "correct": "B"
+      "6-m2-hard-15f": {
+        "answer": "3",
+        "solutionEn": "a = f(0) = 48 and b = 24/48 = 1/2. So f(4) = 48 · (1/2)^4 = 3.",
+        "solutionUz": "a = f(0) = 48 va b = 24/48 = 1/2. Demak f(4) = 48 · (1/2)^4 = 3.",
+        "correct": "D"
       },
       "6-m2-hard-16": {
         "answer": "Zero",
@@ -2522,16 +2522,16 @@
         "solutionUz": "x² + 5 = −4x − 4 dan x² + 4x + 9 = 0. Diskriminant: 16 − 4 · 9 = −20, demak sistema yechimga ega emas.",
         "correct": "A"
       },
-      "6-m2-hard-17": {
-        "answer": "5π/2",
-        "solutionEn": "The arc is 90/360 of the circumference: 90/360 · 2π · 5 = 5π/2.",
-        "solutionUz": "Yoy aylana uzunligining 90/360 qismi: 90/360 · 2π · 5 = 5π/2.",
-        "correct": "A"
+      "6-m2-hard-17f": {
+        "answer": "26",
+        "solutionEn": "A tangent is perpendicular to the radius at T, so OTP is a right triangle: OP² = 24² + 10² = 676, OP = 26.",
+        "solutionUz": "Urinma T nuqtadagi radiusga perpendikulyar, demak OTP to'g'ri burchakli: OP² = 24² + 10² = 676, OP = 26.",
+        "correct": "B"
       },
-      "6-m2-hard-18": {
-        "answer": "200",
-        "solutionEn": "The sale price is 60% of the original: 0.6p = 120, so p = 200.",
-        "solutionUz": "Chegirmali narx asl narxning 60% i: 0.6p = 120, demak p = 200.",
+      "6-m2-hard-18f": {
+        "answer": "8/9",
+        "solutionEn": "The group in the question has 36 students, and 32 of them fit. Probability = 32/36 = 8/9.",
+        "solutionUz": "Savoldagi guruhda 36 o'quvchi bor, ulardan 32 tasi mos keladi. Ehtimol = 32/36 = 8/9.",
         "correct": "D"
       },
       "6-m2-hard-19": {
@@ -2567,13 +2567,13 @@
         "solutionUz": "x² − 49 = x² − 7² — kvadratlar ayirmasi.",
         "correct": "C"
       },
-      "6-m2-easy-02": {
-        "answer": "3",
-        "solutionEn": "f(6) = 2 · 6 − 9 = 3.",
-        "solutionUz": "f(6) = 2 · 6 − 9 = 3.",
+      "6-m2-easy-02f": {
+        "answer": "−3",
+        "solutionEn": "The solution is the point where the lines cross: (−3, −2), so x = −3 and y = −2.",
+        "solutionUz": "Yechim — chiziqlar kesishgan nuqta: (−3, −2), demak x = −3 va y = −2.",
         "check": {
           "kind": "number",
-          "value": "3"
+          "value": "-3"
         }
       },
       "6-m2-easy-03": {
@@ -2582,10 +2582,10 @@
         "solutionUz": "Burchak koeffitsienti = (7 − 4)/(6 − 3) = 1. 4 = 1 · 3 + b dan b = 1.",
         "correct": "B"
       },
-      "6-m2-easy-04": {
-        "answer": "Between 50% and 56% of all voters in the city support the proposal.",
-        "solutionEn": "A random sample estimates the whole population, and the margin of error gives a range: 53 ± 3, that is 50% to 56%. In the sample itself the share is exactly 53%.",
-        "solutionUz": "Tasodifiy tanlanma butun aholini baholaydi, xato chegarasi esa oraliq beradi: 53 ± 3, ya'ni 50% dan 56% gacha. Tanlanmaning o'zida ulush aynan 53%.",
+      "6-m2-easy-04f": {
+        "answer": "14",
+        "solutionEn": "'At least 3' includes 3. Count the dots at 3 and above: 14.",
+        "solutionUz": "'Kamida 3' ga 3 ham kiradi. 3 va undan katta qiymatlardagi nuqtalar soni: 14.",
         "correct": "C"
       },
       "6-m2-easy-05": {
@@ -2618,13 +2618,13 @@
         "solutionUz": "Asos 1.2 = 1 + 0.2: har yili miqdor shu songa ko'paytiriladi, ya'ni 20% oshish.",
         "correct": "C"
       },
-      "6-m2-easy-09": {
-        "answer": "16π",
-        "solutionEn": "Area = πr² = π · 4² = 16π.",
-        "solutionUz": "Yuz = πr² = π · 4² = 16π.",
+      "6-m2-easy-09f": {
+        "answer": "114",
+        "solutionEn": "The two marked angles are on the same side of line t, between the parallel lines, so they add to 180°: x = 180 − 66 = 114.",
+        "solutionUz": "Belgilangan ikki burchak parallel chiziqlar orasida, t ning bir tomonida, yig'indisi 180°: x = 180 − 66 = 114.",
         "check": {
-          "kind": "pi",
-          "value": "16"
+          "kind": "number",
+          "value": "114"
         }
       },
       "6-m2-easy-10": {
@@ -2675,10 +2675,10 @@
           "value": "319/2"
         }
       },
-      "6-m2-easy-17": {
-        "answer": "3",
-        "solutionEn": "x = −b/(2a) = 6/2 = 3.",
-        "solutionUz": "x = −b/(2a) = 6/2 = 3.",
+      "6-m2-easy-17f": {
+        "answer": "4",
+        "solutionEn": "The graph has the value 1 at x = 0 and x = 4. Their sum is 4, twice the x-coordinate of the vertex.",
+        "solutionUz": "Grafik 1 qiymatni x = 0 va x = 4 da oladi. Yig'indi 4, ya'ni uch x koordinatasining ikki baravari.",
         "correct": "B"
       },
       "6-m2-easy-18": {

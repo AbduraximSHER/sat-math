@@ -12,7 +12,7 @@ const MAX_STATE = 400_000;
 
 /** Test attempts without the per-question review, which stays on the device. */
 export function slimAttempts(rows: ExamAttempt[]): ExamAttempt[] {
-  return rows.map((row) => ({ ...row, results: {} }));
+  return rows.map((row) => ({ ...row, results: {}, times: undefined }));
 }
 
 export type StoredState = { progress: Progress; exams: ExamAttempt[]; updated_at: number | null };

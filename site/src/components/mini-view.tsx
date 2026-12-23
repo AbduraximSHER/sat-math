@@ -8,6 +8,7 @@ import { KeyPanel, KeyStatus } from "@/components/lesson/practice-section";
 import { M, Pair, Prompt } from "@/components/text";
 import { useTeacherData } from "@/components/teacher-key";
 import type { Verdict } from "@/lib/answer-check";
+import { useFocusTime } from "@/lib/chrome";
 import type { MiniItem } from "@/lib/guide";
 import type { MiniKey } from "@/lib/keys";
 import { readItem, writeItem } from "@/lib/local-store";
@@ -64,6 +65,8 @@ export function MiniView({ items, review }: { items: MiniItem[]; review: Record<
   const answered = items.filter((item) => saved.answers[item.number]?.trim()).length;
   const remaining = saved.startedAt ? saved.startedAt + MINUTES * 60_000 - now : MINUTES * 60_000;
   const results = saved.results;
+  // Its own submit bar sits at the bottom until the answers are in.
+  useFocusTime(!results);
   const score = results ? items.filter((item) => results[item.number]?.result === "correct").length : 0;
 
   async function submit() {

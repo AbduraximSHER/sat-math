@@ -190,6 +190,11 @@ html:not([data-lang="both"]) .lang-both {
 html[data-focus="on"] .focus-hide {
   display: none !important;
 }
+/* The home page introduces itself to newcomers and gets out of the way of everyone else. */
+html[data-known="on"] .only-new,
+html:not([data-known="on"]) .only-known {
+  display: none !important;
+}
 @media (min-width: 64rem) {
   html[data-focus="on"] .app-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -197,6 +202,150 @@ html[data-focus="on"] .focus-hide {
 }
 html[data-focus="on"] .app-main {
   max-width: 76rem;
+}
+
+/* Phone navigation: a floating tab bar, the menu it grows into, and the pushed-aside page. */
+:root {
+  --drawer: min(84vw, 20rem);
+}
+.app-frame {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (max-width: 63.99rem) {
+  .app-frame[data-drawer="open"] {
+    transform: translateX(var(--drawer));
+  }
+  [data-app-header][data-reading="on"] .reading-hide {
+    display: none;
+  }
+}
+.tab-bar {
+  position: fixed;
+  inset-inline: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 30;
+  max-width: 420px;
+  margin-inline: auto;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: color-mix(in oklab, var(--raised) 86%, transparent);
+  box-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.28);
+  backdrop-filter: blur(16px) saturate(1.4);
+  transition:
+    max-width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms;
+}
+.tab-bar[data-compact="on"] {
+  max-width: 272px;
+}
+.tab-bar[data-away="on"] {
+  transform: translateY(150%);
+  opacity: 0;
+}
+.tab-marker {
+  position: absolute;
+  inset-block: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 5);
+  border-radius: 26px;
+  background: var(--selected);
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms;
+}
+.tab-item {
+  position: relative;
+  display: flex;
+  height: 52px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 26px;
+  color: var(--ink-muted);
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    height 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms;
+}
+.tab-item[aria-current="page"],
+.tab-item[data-active="on"] {
+  color: var(--on-selected);
+}
+.tab-label {
+  height: 15px;
+  overflow: hidden;
+  font-size: min(11.5px, 3.1vw);
+  font-weight: 600;
+  line-height: 15px;
+  white-space: nowrap;
+  transition:
+    height 220ms,
+    opacity 160ms;
+}
+.tab-bar[data-compact="on"] .tab-item {
+  height: 44px;
+}
+.tab-bar[data-compact="on"] .tab-label {
+  height: 0;
+  opacity: 0;
+}
+.tab-badge {
+  position: absolute;
+  top: -6px;
+  left: 13px;
+  min-width: 17px;
+  padding-inline: 4px;
+  border-radius: 9px;
+  background: var(--bad);
+  color: var(--surface);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+}
+.tab-bounce {
+  animation: tab-bounce 340ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes tab-bounce {
+  0% {
+    transform: scale(0.72);
+  }
+  55% {
+    transform: scale(1.16) translateY(-2px);
+  }
+  100% {
+    transform: none;
+  }
+}
+/* The menu opens out of the "Yana" button in the bar's right corner. */
+.tab-more {
+  position: fixed;
+  inset-inline: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 50;
+  max-width: 420px;
+  max-height: calc(100dvh - 24px);
+  margin-inline: auto;
+  padding: 10px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  outline: none;
+  background: var(--raised);
+  clip-path: inset(0 round 30px);
+  transition:
+    clip-path 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms;
+}
+.tab-more[data-starting-style],
+.tab-more[data-ending-style] {
+  clip-path: inset(calc(100% - 60px) 0 0 calc(80% - 4px) round 30px);
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

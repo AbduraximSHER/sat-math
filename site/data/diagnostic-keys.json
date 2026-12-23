@@ -1,0 +1,212 @@
+{
+  "d1-01": {
+    "answer": "3/4",
+    "solutionEn": "The common denominator is 4: 1/4 + 2/4 = 3/4.",
+    "solutionUz": "Umumiy maxraj 4: 1/4 + 2/4 = 3/4.",
+    "check": {
+      "kind": "number",
+      "value": "3/4"
+    }
+  },
+  "d1-02": {
+    "answer": "7.2",
+    "solutionEn": "12% = 12/100, and 12/100 · 60 = 7.2.",
+    "solutionUz": "12% = 12/100, va 12/100 · 60 = 7.2.",
+    "correct": "A"
+  },
+  "d1-03": {
+    "answer": "12",
+    "solutionEn": "Power of a power: multiply, 8 · 2 = 16. Then 16 + (−4) = 12.",
+    "solutionUz": "Darajaning darajasi: ko'paytiring, 8 · 2 = 16. Keyin 16 + (−4) = 12.",
+    "correct": "C"
+  },
+  "d1-04": {
+    "answer": "12",
+    "solutionEn": "Distribute: 3x − 3 = 6x − 39. Collect x: −3x = −36, so x = 12.",
+    "solutionUz": "Qavsni oching: 3x − 3 = 6x − 39. x larni bir tomonga yig'ing: −3x = −36, demak x = 12.",
+    "check": {
+      "kind": "number",
+      "value": "12"
+    }
+  },
+  "d1-05": {
+    "answer": "−3/2",
+    "solutionEn": "From (0, −4) to (−4, 2): slope = (6)/(−4) = −3/2.",
+    "solutionUz": "(0, −4) dan (−4, 2) gacha: burchak koeffitsienti = (6)/(−4) = −3/2.",
+    "correct": "B"
+  },
+  "d1-06": {
+    "answer": "−4",
+    "solutionEn": "Solve by elimination or substitution: x = −2, y = −2, so x + y = −4.",
+    "solutionUz": "Qo'shish yoki o'rniga qo'yish usuli bilan: x = −2, y = −2, demak x + y = −4.",
+    "correct": "A"
+  },
+  "d1-07": {
+    "answer": "(x − 9)(x + 9)",
+    "solutionEn": "x² − 81 = x² − 9² is a difference of squares.",
+    "solutionUz": "x² − 81 = x² − 9² — kvadratlar ayirmasi.",
+    "correct": "B"
+  },
+  "d1-08": {
+    "answer": "2/3",
+    "solutionEn": "Factor: (3x − 2)(x + 5) = 0. So 3x − 2 = 0 gives x = 2/3; the other solution, −5, is negative.",
+    "solutionUz": "Ko'paytuvchilarga ajrating: (3x − 2)(x + 5) = 0. 3x − 2 = 0 dan x = 2/3; ikkinchi yechim −5 manfiy.",
+    "check": {
+      "kind": "number",
+      "value": "2/3"
+    }
+  },
+  "d1-09": {
+    "answer": "324",
+    "solutionEn": "a = f(0) = 4 and b = 12/4 = 3. So f(4) = 4 · (3)^4 = 324.",
+    "solutionUz": "a = f(0) = 4 va b = 12/4 = 3. Demak f(4) = 4 · (3)^4 = 324.",
+    "correct": "C"
+  },
+  "d1-10": {
+    "answer": "25",
+    "solutionEn": "Old sum = 4 · 15 = 60. New sum = 5 · 17 = 85. Added number = 25.",
+    "solutionUz": "Eski yig'indi = 4 · 15 = 60. Yangi yig'indi = 5 · 17 = 85. Qo'shilgan son = 25.",
+    "check": {
+      "kind": "number",
+      "value": "25"
+    }
+  },
+  "d1-11": {
+    "answer": "84",
+    "solutionEn": "Slope = (48 − 8)/10 = 4, so y = 4x + 8. At x = 19: 4 · 19 + 8 = 84.",
+    "solutionUz": "Burchak koeffitsienti = (48 − 8)/10 = 4, demak y = 4x + 8. x = 19 da: 4 · 19 + 8 = 84.",
+    "correct": "C"
+  },
+  "d1-12": {
+    "answer": "3/4",
+    "solutionEn": "The group in the question has 20 students, and 15 of them fit. Probability = 15/20 = 3/4.",
+    "solutionUz": "Savoldagi guruhda 20 o'quvchi bor, ulardan 15 tasi mos keladi. Ehtimol = 15/20 = 3/4.",
+    "correct": "C"
+  },
+  "d1-13": {
+    "answer": "22",
+    "solutionEn": "The two marked angles are corresponding angles, so they are equal: 3x + 2 = 68. Then 3x = 66 and x = 22.",
+    "solutionUz": "Belgilangan ikki burchak mos burchaklar, ular teng: 3x + 2 = 68. Demak 3x = 66, x = 22.",
+    "correct": "C"
+  },
+  "d1-14": {
+    "answer": "29",
+    "solutionEn": "x is the hypotenuse: x² = 20² + 21² = 841, so x = 29.",
+    "solutionUz": "x — gipotenuza: x² = 20² + 21² = 841, demak x = 29.",
+    "check": {
+      "kind": "number",
+      "value": "29"
+    }
+  },
+  "d1-15": {
+    "answer": "53",
+    "solutionEn": "An inscribed angle is half of the central angle on the same arc: x = 106/2 = 53.",
+    "solutionUz": "Aylanaga ichki chizilgan burchak shu yoyga tiralgan markaziy burchakning yarmiga teng: x = 106/2 = 53.",
+    "correct": "B"
+  },
+  "d2-01": {
+    "answer": "5/4",
+    "solutionEn": "The common denominator is 4: 3/4 + 2/4 = 5/4.",
+    "solutionUz": "Umumiy maxraj 4: 3/4 + 2/4 = 5/4.",
+    "check": {
+      "kind": "number",
+      "value": "5/4"
+    }
+  },
+  "d2-02": {
+    "answer": "30",
+    "solutionEn": "25% = 25/100, and 25/100 · 120 = 30.",
+    "solutionUz": "25% = 25/100, va 25/100 · 120 = 30.",
+    "correct": "C"
+  },
+  "d2-03": {
+    "answer": "13",
+    "solutionEn": "Power of a power: multiply, 4 · 5 = 20. Then 20 + (−7) = 13.",
+    "solutionUz": "Darajaning darajasi: ko'paytiring, 4 · 5 = 20. Keyin 20 + (−7) = 13.",
+    "correct": "D"
+  },
+  "d2-04": {
+    "answer": "10",
+    "solutionEn": "Distribute: 5x + 15 = 7x − 5. Collect x: −2x = −20, so x = 10.",
+    "solutionUz": "Qavsni oching: 5x + 15 = 7x − 5. x larni bir tomonga yig'ing: −2x = −20, demak x = 10.",
+    "check": {
+      "kind": "number",
+      "value": "10"
+    }
+  },
+  "d2-05": {
+    "answer": "−3/2",
+    "solutionEn": "From (0, −2) to (−4, 4): slope = (6)/(−4) = −3/2.",
+    "solutionUz": "(0, −2) dan (−4, 4) gacha: burchak koeffitsienti = (6)/(−4) = −3/2.",
+    "correct": "D"
+  },
+  "d2-06": {
+    "answer": "16",
+    "solutionEn": "Solve by elimination or substitution: x = 8, y = 8, so x + y = 16.",
+    "solutionUz": "Qo'shish yoki o'rniga qo'yish usuli bilan: x = 8, y = 8, demak x + y = 16.",
+    "correct": "D"
+  },
+  "d2-07": {
+    "answer": "(x − 2)(x + 2)",
+    "solutionEn": "x² − 4 = x² − 2² is a difference of squares.",
+    "solutionUz": "x² − 4 = x² − 2² — kvadratlar ayirmasi.",
+    "correct": "B"
+  },
+  "d2-08": {
+    "answer": "5/2",
+    "solutionEn": "Factor: (2x − 5)(x + 4) = 0. So 2x − 5 = 0 gives x = 5/2; the other solution, −4, is negative.",
+    "solutionUz": "Ko'paytuvchilarga ajrating: (2x − 5)(x + 4) = 0. 2x − 5 = 0 dan x = 5/2; ikkinchi yechim −4 manfiy.",
+    "check": {
+      "kind": "number",
+      "value": "5/2"
+    }
+  },
+  "d2-09": {
+    "answer": "625",
+    "solutionEn": "a = f(0) = 1 and b = 5/1 = 5. So f(4) = 1 · (5)^4 = 625.",
+    "solutionUz": "a = f(0) = 1 va b = 5/1 = 5. Demak f(4) = 1 · (5)^4 = 625.",
+    "correct": "A"
+  },
+  "d2-10": {
+    "answer": "35",
+    "solutionEn": "Old sum = 6 · 14 = 84. New sum = 7 · 17 = 119. Added number = 35.",
+    "solutionUz": "Eski yig'indi = 6 · 14 = 84. Yangi yig'indi = 7 · 17 = 119. Qo'shilgan son = 35.",
+    "check": {
+      "kind": "number",
+      "value": "35"
+    }
+  },
+  "d2-11": {
+    "answer": "35",
+    "solutionEn": "Slope = (27 − 7)/10 = 2, so y = 2x + 7. At x = 14: 2 · 14 + 7 = 35.",
+    "solutionUz": "Burchak koeffitsienti = (27 − 7)/10 = 2, demak y = 2x + 7. x = 14 da: 2 · 14 + 7 = 35.",
+    "correct": "C"
+  },
+  "d2-12": {
+    "answer": "5/7",
+    "solutionEn": "The group in the question has 28 students, and 20 of them fit. Probability = 20/28 = 5/7.",
+    "solutionUz": "Savoldagi guruhda 28 o'quvchi bor, ulardan 20 tasi mos keladi. Ehtimol = 20/28 = 5/7.",
+    "correct": "B"
+  },
+  "d2-13": {
+    "answer": "22",
+    "solutionEn": "The two marked angles are corresponding angles, so they are equal: 4x − 27 = 61. Then 4x = 88 and x = 22.",
+    "solutionUz": "Belgilangan ikki burchak mos burchaklar, ular teng: 4x − 27 = 61. Demak 4x = 88, x = 22.",
+    "correct": "D"
+  },
+  "d2-14": {
+    "answer": "17",
+    "solutionEn": "x is the hypotenuse: x² = 8² + 15² = 289, so x = 17.",
+    "solutionUz": "x — gipotenuza: x² = 8² + 15² = 289, demak x = 17.",
+    "check": {
+      "kind": "number",
+      "value": "17"
+    }
+  },
+  "d2-15": {
+    "answer": "67",
+    "solutionEn": "An inscribed angle is half of the central angle on the same arc: x = 134/2 = 67.",
+    "solutionUz": "Aylanaga ichki chizilgan burchak shu yoyga tiralgan markaziy burchakning yarmiga teng: x = 134/2 = 67.",
+    "correct": "B"
+  }
+}
