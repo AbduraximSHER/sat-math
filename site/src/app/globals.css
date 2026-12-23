@@ -190,6 +190,11 @@ html:not([data-lang="both"]) .lang-both {
 html[data-focus="on"] .focus-hide {
   display: none !important;
 }
+/* The home page introduces itself to newcomers and gets out of the way of everyone else. */
+html[data-known="on"] .only-new,
+html:not([data-known="on"]) .only-known {
+  display: none !important;
+}
 @media (min-width: 64rem) {
   html[data-focus="on"] .app-grid {
     grid-template-columns: minmax(0, 1fr);

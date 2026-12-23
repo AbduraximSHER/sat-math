@@ -9,7 +9,7 @@ import { daysUntil, dueReviews } from "@/lib/study";
 
 export type PlanTask = {
   id: string;
-  kind: "review" | "weak" | "next" | "test";
+  kind: "diagnostic" | "review" | "gap" | "weak" | "next" | "test";
   title: string;
   detail: string;
   href: string;
@@ -50,9 +50,34 @@ export function nextLesson(progress: Progress, order: string[], titles: Record<s
   return order.find(open);
 }
 
+/** Solved bank questions after which a missed diagnostic lesson no longer counts as a gap. */
+const GAP_SOLVED = 8;
+
+/** Lessons missed in the diagnostic and not covered since, in teaching order. */
+export function openGaps(progress: Progress, order: string[]): string[] {
+  const skills = progress.diagnostic?.skills ?? {};
+  const solved = (code: string) => Object.values(progress.bank[code] ?? {}).filter((status) => status === "ok").length;
+  return order.filter((code) => skills[code] === 0 && !progress.done[code] && solved(code) < GAP_SOLVED);
+}
+
+/** Nothing answered and no lesson covered yet: we do not know where this student stands. */
+export function isNewcomer(progress: Progress): boolean {
+  return !progress.diagnostic && !progress.last && [progress.done, progress.bank, progress.sat, progress.review, progress.days].every((rows) => Object.keys(rows).length === 0);
+}
+
 export function dailyPlan({ progress, today, weak, order, titles, lastTestDay }: PlanInput): PlanTask[] {
   const left = progress.examDate ? daysUntil(progress.examDate, today) : null;
   const tasks: PlanTask[] = [];
+
+  if (isNewcomer(progress) && !lastTestDay)
+    tasks.push({
+      id: "diagnostic",
+      kind: "diagnostic",
+      title: "Diagnostika testi: 15 ta savol",
+      detail: "Qaysi darsdan boshlash kerakligini ko'rsatadi.",
+      href: "/diagnostika",
+      minutes: 20,
+    });
 
   const due = dueReviews(progress.review, today).length;
   const reviewCount = Math.min(due, reviewCap(left));
@@ -84,13 +109,26 @@ export function dailyPlan({ progress, today, weak, order, titles, lastTestDay }:
   });
 
   const weakCodes = new Set(weakLessons.map((row) => row.code));
+  const gap = openGaps(progress, order).find((code) => titles[code] && !weakCodes.has(code));
+  if (gap && weakLessons.length === 0) {
+    weakCodes.add(gap);
+    tasks.push({
+      id: "gap",
+      kind: "gap",
+      title: `${gap}-dars: ${titles[gap]}`,
+      detail: "Diagnostikada shu mavzuda xato bo'lgan. Darsni o'qib, mashq qiling.",
+      href: `/dars/${gap}`,
+      minutes: 20,
+    });
+  }
   const next = nextLesson(progress, order, titles, weakCodes);
-  if (next && (left === null || left > 7))
+  // After the diagnostic the first gap is the next lesson, until the student has a lesson of their own going.
+  if (next && (left === null || left > 7) && !(gap && !progress.last))
     tasks.push({
       id: "next",
       kind: "next",
       title: `Yangi dars: ${next}. ${titles[next]}`,
-      detail: progress.last === next ? "Davom eting: shu darsni ochgan edingiz." : "Oxirgi ochgan darsingizdan keyingi tugallanmagan dars.",
+      detail: progress.last === next ? "Davom eting: shu darsni ochgan edingiz." : !progress.last ? "Kursdagi birinchi tugallanmagan dars." : "Oxirgi ochgan darsingizdan keyingi tugallanmagan dars.",
       href: `/dars/${next}`,
       minutes: 15,
     });

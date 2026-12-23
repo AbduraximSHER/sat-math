@@ -30,7 +30,7 @@ async function post<T>(body: unknown): Promise<T> {
   return (await response.json()) as T;
 }
 
-function Choices({
+export function Choices({
   item,
   value,
   onPick,
@@ -106,7 +106,7 @@ function Choices({
   );
 }
 
-function GridInput({ item, value, onChange }: { item: ExamItem; value: string; onChange: (text: string) => void }) {
+export function GridInput({ item, value, onChange }: { item: ExamItem; value: string; onChange: (text: string) => void }) {
   return (
     <div className="mt-4 max-w-sm">
       <label className="text-sm font-semibold text-heading" htmlFor={`spr-${item.id}`}>

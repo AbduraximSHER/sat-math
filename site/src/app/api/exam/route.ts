@@ -1,38 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
-import { MAX_ANSWER_LENGTH, checkAnswer } from "@/lib/answer-check";
 import { exams, findForm, secondModule, type Domain, type ExamItem, type Route } from "@/lib/exam";
+import { grade, itemResult, readAnswers } from "@/lib/exam-grade";
+import type { ExamItemResult } from "@/lib/exam-history";
 import { examKeys, type ExamKey } from "@/lib/exam-keys";
 import { estimateScore, routeFor } from "@/lib/exam-score";
 import { NO_STORE } from "@/lib/teacher";
 
 export const dynamic = "force-dynamic";
 
-type Answers = Record<string, string>;
-export type ItemResult = {
-  result: "correct" | "incorrect" | "blank";
-  given: string;
-  answer: string;
-  solutionEn: string;
-  solutionUz: string;
-};
-
-function readAnswers(value: unknown): Answers {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
-  const out: Answers = {};
-  for (const [id, text] of Object.entries(value)) if (typeof text === "string") out[id] = text.slice(0, MAX_ANSWER_LENGTH + 1);
-  return out;
-}
-
-function grade(item: ExamItem, key: ExamKey, given: string): ItemResult["result"] {
-  if (!given.trim()) return "blank";
-  if (item.type === "mc") return given.trim().toUpperCase() === key.correct ? "correct" : "incorrect";
-  if (!key.check) return "incorrect";
-  const verdict = checkAnswer(key.check, given);
-  // The SAT accepts any equivalent value; an unreduced fraction still counts.
-  return verdict.result === "correct" || (verdict.result === "format" && verdict.hint === "simplify") ? "correct" : "incorrect";
-}
-
-function countCorrect(items: ExamItem[], keys: Record<string, ExamKey>, answers: Answers): number {
+function countCorrect(items: ExamItem[], keys: Record<string, ExamKey>, answers: Record<string, string>): number {
   return items.filter((item) => grade(item, keys[item.id], answers[item.id] ?? "") === "correct").length;
 }
 
@@ -63,7 +39,7 @@ export async function POST(request: NextRequest) {
 
   const m2 = readAnswers(body.m2);
   const m2Items = form.modules[secondModule(route)];
-  const results: Record<string, ItemResult> = {};
+  const results: Record<string, ExamItemResult> = {};
   const domains: Record<string, { correct: number; total: number }> = {};
   const skills: Record<string, { correct: number; total: number }> = {};
   let m2Correct = 0;
@@ -73,9 +49,9 @@ export async function POST(request: NextRequest) {
   ] as const) {
     for (const item of items) {
       const key = keys[item.id];
-      const given = answers[item.id] ?? "";
-      const result = grade(item, key, given);
-      results[item.id] = { result, given, answer: key.answer, solutionEn: key.solutionEn, solutionUz: key.solutionUz };
+      const row = itemResult(item, key, answers[item.id] ?? "");
+      const { result } = row;
+      results[item.id] = row;
       const domain = (domains[item.domain as Domain] ??= { correct: 0, total: 0 });
       const skill = (skills[item.skill] ??= { correct: 0, total: 0 });
       domain.total += 1;

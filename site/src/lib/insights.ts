@@ -10,7 +10,7 @@ export const WEAK_BELOW = 0.75;
 
 /**
  * Correct answers per lesson from everything this device knows: lesson bank
- * items, SAT-style practice and the last few practice tests. A bank item
+ * items, SAT-style practice, the diagnostic and the last few practice tests. A bank item
  * solved only after opening the solution counts as missed.
  */
 export function skillTotals(
@@ -30,6 +30,7 @@ export function skillTotals(
     const code = satSkill[id];
     if (code) add(code, status === "ok" ? 1 : 0, 1);
   }
+  for (const [code, right] of Object.entries(progress.diagnostic?.skills ?? {})) add(code, right, 1);
   for (const skills of examSkills) for (const [code, tally] of Object.entries(skills)) add(code, tally.correct, tally.total);
   return Object.entries(totals)
     .map(([code, row]) => ({ code, ...row, share: row.total ? row.correct / row.total : 0 }))

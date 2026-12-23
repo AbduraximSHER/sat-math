@@ -7,6 +7,7 @@ import {
   BookOpen,
   ChartColumn,
   ClipboardCheck,
+  Compass,
   Home,
   LayoutGrid,
   Printer,
@@ -39,6 +40,7 @@ const TABS: { id: PageTab; label: string; icon: LucideIcon }[] = [
 ];
 
 const MORE: { href: string; label: string; icon: LucideIcon }[] = [
+  { href: "/diagnostika", label: "Diagnostika", icon: Compass },
   { href: "/test", label: "To'liq test", icon: Timer },
   { href: "/mini", label: "Mini-test", icon: ClipboardCheck },
   { href: "/natijam", label: "Natijalarim", icon: ChartColumn },
@@ -101,7 +103,7 @@ function useScrollChrome(pathname: string) {
       const y = window.scrollY;
       bar.current = nextBar(bar.current, y, document.documentElement.scrollHeight - window.innerHeight);
       const header = document.querySelector<HTMLElement>("[data-app-header]");
-      const heading = document.querySelector<HTMLElement>("#main h1");
+      const heading = [...document.querySelectorAll<HTMLElement>("#main h1")].find((node) => node.offsetHeight > 0);
       const passed = Boolean(header && heading && heading.getBoundingClientRect().bottom < header.offsetHeight);
       const typing = Boolean(header?.querySelector(":focus-visible"));
       setChrome({ compact: bar.current.compact, title: bar.current.compact && passed && !typing ? (heading?.textContent ?? null) : null });
@@ -280,7 +282,7 @@ function MoreMenu({ open, setOpen, pathname }: { open: boolean; setOpen: (open: 
             {MORE.map(({ href, label, icon: Icon }) => {
               const active = pathname === href || pathname.startsWith(`${href}/`);
               return (
-                <li key={href}>
+                <li key={href} className="last:odd:col-span-2">
                   <Link
                     href={href}
                     onClick={() => {
