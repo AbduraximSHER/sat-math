@@ -71,7 +71,8 @@ function Board({ top }: { top: LiveView["top"] }) {
 function Show({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   return (
-    <div ref={ref} className="fixed inset-0 z-50 flex flex-col overflow-auto bg-[#0F1B14] p-6 text-white sm:p-8">
+    // No margin: the tab's list spacing would leave a strip of the page showing under the projector view.
+    <div ref={ref} className="fixed inset-0 z-50 m-0! flex flex-col overflow-auto bg-[#0F1B14] p-6 text-white sm:p-8">
       <div className="flex items-center gap-3">
         <b className="flex-1 text-2xl">{title}</b>
         <button type="button" className="btn h-9 border-white/30 bg-transparent text-white" onClick={() => void ref.current?.requestFullscreen?.().catch(() => undefined)}>

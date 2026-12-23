@@ -140,6 +140,8 @@ export async function liveCreate(database: D1, title: string, topic: string, cou
 export async function liveStep(database: D1, id: unknown, action: string) {
   const row = await liveById(database, id);
   if (!row) return false;
+  // A stopped quiz stays stopped, even when another window still shows its buttons.
+  if (row.state === "end") return true;
   const n = (JSON.parse(row.qs) as LiveQ[]).length;
   if (action === "next") {
     if (row.qi + 1 >= n) await database.prepare("UPDATE live_sessions SET state = 'end', ended_at = ? WHERE id = ?").bind(now(), row.id).run();
