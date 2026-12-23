@@ -73,6 +73,14 @@ Kamida 6 belgili PIN tanlang. PIN o'zgarsa, barcha qurilmalardan kalit qayta so'
 
 ### Admin panel
 
+### Claude ulanishi (faqat o'qish)
+
+`/mcp` — Claude kabi yordamchilar natijalarni o'qishi uchun MCP server. Vositalar: o'quvchilar ro'yxati, bitta o'quvchi natijasi, sinf hisoboti. O'zgartiradigan vosita yo'q.
+
+- **Ulash:** Claude → Connectors → Add custom connector → `https://sat-math.abenglish.workers.dev/mcp`. Admin paroli faqat saytning ruxsat sahifasida yoziladi.
+- **Uzish:** ruxsat sahifasidagi «Hamma ulanishni uzish» tugmasi yoki admin parolini almashtirish.
+- PIN, sinf kodi va shaxsiy xabarlar berilmaydi. Kod: `site/src/lib/mcp.ts`, `site/src/lib/mcp-tools.ts`.
+
 `/admin` — o'qituvchi uchun panel (Cloudflare D1 bazasida):
 
 - **Statistika**: sinflar, o'quvchilar, oxirgi 7 kunda faol bo'lganlar, testlar va o'rtacha ball, eng qiyin darslar.
