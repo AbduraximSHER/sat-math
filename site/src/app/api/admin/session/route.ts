@@ -16,7 +16,7 @@ import {
 } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { pinMatches, teacherPin } from "@/lib/teacher";
-import { clearFailures, lockedMinutes, recordFailure, throttleKey } from "@/lib/throttle";
+import { lockedMinutes, startAdminAttempt, throttleKey } from "@/lib/throttle";
 
 export const dynamic = "force-dynamic";
 
@@ -45,18 +45,19 @@ export async function POST(request: NextRequest) {
   const body = await readJson(request);
   if (!body) return json({ error: "json required" }, 400);
   const password = text(body.password, 200);
-  const guard = throttleKey(request, "admin");
-  if (body.action === "setup" || body.action === "login") {
-    const minutes = await lockedMinutes(database, guard);
-    if (minutes) return json({ error: "locked", minutes }, 429);
-  }
-
   if (body.action === "setup") {
+    const minutes = await lockedMinutes(database, throttleKey(request, "admin"));
+    if (minutes) return json({ error: "locked", minutes }, 429);
     if (await adminExists(database)) return json({ error: "already-set" }, 409);
     // When the site has a TEACHER_PIN, only someone who knows it may claim the admin account.
-    if (teacherPin() && !(await pinMatches(text(body.teacherPin, 128)))) {
-      await recordFailure(database, guard);
-      return json({ error: "teacher-pin" }, 401);
+    if (teacherPin()) {
+      const attempt = await startAdminAttempt(database, request);
+      if (!attempt.allowed) return json({ error: "locked", minutes: attempt.minutes }, 429);
+      if (!(await pinMatches(text(body.teacherPin, 128)))) {
+        const locked = await attempt.fail();
+        return locked ? json({ error: "locked", minutes: locked }, 429) : json({ error: "teacher-pin" }, 401);
+      }
+      await attempt.undo();
     }
     if (password.length < MIN_PASSWORD) return json({ error: "short" }, 400);
     if (!(await setupAdmin(database, password))) return json({ error: "already-set" }, 409);
@@ -66,12 +67,14 @@ export async function POST(request: NextRequest) {
   }
 
   if (body.action === "login") {
+    const attempt = await startAdminAttempt(database, request);
+    if (!attempt.allowed) return json({ error: "locked", minutes: attempt.minutes }, 429);
     if (!(await checkAdminPassword(database, password))) {
-      const minutes = await recordFailure(database, guard);
+      const minutes = await attempt.fail();
       await new Promise((resolve) => setTimeout(resolve, 800));
       return minutes ? json({ error: "locked", minutes }, 429) : json({ error: "wrong" }, 401);
     }
-    await clearFailures(database, guard);
+    await attempt.succeed();
     const response = json({ signedIn: true });
     await signInAdmin(database, response);
     return response;

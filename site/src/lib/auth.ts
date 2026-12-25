@@ -213,15 +213,28 @@ export async function joinOrSignIn(database: D1, code: string, name: string, pin
       .run();
     return { ok: true, studentId: row.id, created: false };
   }
-  if (!sameText(await hashSecret(pin, row.salt), row.pin_hash)) {
-    const failed = row.failed + 1;
-    await database
-      .prepare("UPDATE students SET failed = ?, locked_until = ? WHERE id = ?")
-      .bind(failed >= MAX_FAILED ? 0 : failed, failed >= MAX_FAILED ? now() + LOCK_MS : 0, row.id)
-      .run();
-    return failed >= MAX_FAILED ? { ok: false, error: "locked", minutes: LOCK_MS / 60_000 } : { ok: false, error: "wrong-pin" };
+  // Count this try before checking the PIN, in one statement: parallel requests
+  // each get their own number, and none passes once the lock has started.
+  const time = now();
+  const claimed = await database
+    .prepare(
+      `UPDATE students SET
+         failed = CASE WHEN failed + 1 >= ?1 THEN 0 ELSE failed + 1 END,
+         locked_until = CASE WHEN failed + 1 >= ?1 THEN ?2 ELSE 0 END
+       WHERE id = ?3 AND locked_until <= ?4 AND pin_hash IS NOT NULL
+       RETURNING locked_until, pin_hash, salt`,
+    )
+    .bind(MAX_FAILED, time + LOCK_MS, row.id, time)
+    .first<{ locked_until: number; pin_hash: string; salt: string }>();
+  if (!claimed) {
+    const current = await database.prepare("SELECT locked_until FROM students WHERE id = ?").bind(row.id).first<{ locked_until: number }>();
+    const left = (current?.locked_until ?? 0) - now();
+    return left > 0 ? { ok: false, error: "locked", minutes: Math.ceil(left / 60_000) } : { ok: false, error: "wrong-pin" };
   }
-  await database.prepare("UPDATE students SET failed = 0, last_seen = ? WHERE id = ?").bind(now(), row.id).run();
+  if (!sameText(await hashSecret(pin, claimed.salt), claimed.pin_hash)) {
+    return claimed.locked_until > 0 ? { ok: false, error: "locked", minutes: LOCK_MS / 60_000 } : { ok: false, error: "wrong-pin" };
+  }
+  await database.prepare("UPDATE students SET failed = 0, locked_until = 0, last_seen = ? WHERE id = ?").bind(now(), row.id).run();
   return { ok: true, studentId: row.id, created: false };
 }
 

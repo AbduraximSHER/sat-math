@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 import { checkAdminPassword, randomHex, sameText } from "@/lib/auth";
 import type { D1 } from "@/lib/db";
 import { TOOLS, ToolError } from "@/lib/mcp-tools";
-import { clearFailures, lockedMinutes, recordFailure, throttleKey } from "@/lib/throttle";
+import { startAdminAttempt } from "@/lib/throttle";
 
 /**
  * MCP server, so an assistant such as Claude can read student results.
@@ -67,12 +67,22 @@ async function keyedHash(database: D1): Promise<Keyed | null> {
   return async (token) => hex(await crypto.subtle.sign("HMAC", key, encoder.encode(token)));
 }
 
-function redirectAllowed(uri: string): boolean {
+const LOOPBACK = ["localhost", "127.0.0.1", "[::1]"];
+/** Claude's own sites, and any of their subdomains. */
+const TRUSTED = /^(?:[a-z0-9-]+\.)*claude\.(?:ai|com)$/;
+
+/**
+ * Codes go back only to Claude (https on claude.ai or claude.com) or to an app
+ * on this computer (loopback, RFC 8252). Any other return address could carry
+ * a code to someone who tricked the admin into approving it.
+ */
+export function redirectAllowed(uri: string): boolean {
   if (uri.length > 500) return false;
   try {
     const url = new URL(uri);
     if (url.hash || url.username || url.password) return false;
-    return url.protocol === "https:" || (url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname));
+    if (LOOPBACK.includes(url.hostname)) return url.protocol === "http:" || url.protocol === "https:";
+    return url.protocol === "https:" && TRUSTED.test(url.hostname);
   } catch {
     return false;
   }
@@ -80,8 +90,10 @@ function redirectAllowed(uri: string): boolean {
 
 /** Desktop apps open a new loopback port each time (RFC 8252), so only that may differ. */
 function redirectMatches(registered: string[], uri: string): boolean {
+  // Clients registered before the allowlist must not keep an address it refuses.
+  if (!redirectAllowed(uri)) return false;
   if (registered.includes(uri)) return true;
-  if (!redirectAllowed(uri) || !uri.startsWith("http:")) return false;
+  if (!uri.startsWith("http:")) return false;
   const portless = (value: string) => {
     const url = new URL(value);
     url.port = "";
@@ -105,7 +117,7 @@ async function register(request: Request, database: D1): Promise<Response> {
     // handled below
   }
   const uris = Array.isArray(body?.redirect_uris) ? body.redirect_uris.map(String) : [];
-  if (!uris.length || uris.length > 10 || !uris.every(redirectAllowed)) return oauthError("invalid_redirect_uri", "redirect_uris must be https or loopback http");
+  if (!uris.length || uris.length > 10 || !uris.every(redirectAllowed)) return oauthError("invalid_redirect_uri", "redirect_uris must be https on claude.ai or claude.com, or loopback");
   const time = Date.now();
   // Registrations that never led to a connection must not pile up.
   await database.prepare("DELETE FROM mcp_clients WHERE created_at < ? AND id NOT IN (SELECT client FROM mcp_tokens)").bind(time - 86_400_000).run();
@@ -155,16 +167,15 @@ async function authorize(request: Request, database: D1, keyed: Keyed, origin: s
   if (action === "deny") return back({ error: "access_denied" });
 
   // Same counter as the admin sign-in, so this page is no second chance to guess.
-  const guard = throttleKey(request as NextRequest, "admin");
-  const minutes = await lockedMinutes(database, guard);
-  if (minutes) return consent(`Juda ko'p urinish. ${minutes} daqiqadan keyin qayta urining.`, 429);
   const password = (source?.get("password") ?? "").trim().slice(0, 200);
   if (!password) return consent("Parolni yozing.", 400);
+  const attempt = await startAdminAttempt(database, request as NextRequest);
+  if (!attempt.allowed) return consent(`Juda ko'p urinish. ${attempt.minutes} daqiqadan keyin qayta urining.`, 429);
   if (!(await checkAdminPassword(database, password))) {
-    await recordFailure(database, guard);
+    await attempt.fail();
     return consent("Parol noto'g'ri.", 401);
   }
-  await clearFailures(database, guard);
+  await attempt.succeed();
   if (action === "disconnect") {
     await database.batch([database.prepare("DELETE FROM mcp_tokens"), database.prepare("DELETE FROM mcp_codes")]);
     return page("<h1>Hamma ulanish uzildi</h1><p>Qayta ulash uchun ilovada ulanishni yana boshlang.</p>");

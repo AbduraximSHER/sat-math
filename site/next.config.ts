@@ -6,11 +6,19 @@ import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 if (process.env.NODE_ENV === "development") initOpenNextCloudflareForDev();
 
 const securityHeaders = [
+  { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
 ];
+
+/**
+ * No script-src: Next.js pages run inline scripts. The MCP consent page sends its own,
+ * stricter policy, and on Workers (OpenNext) a header set here overrides a route's
+ * own header of the same name, so that page is left out.
+ */
+const contentSecurityPolicy = [{ key: "Content-Security-Policy", value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" }];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -20,6 +28,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      { source: "/((?!mcp/authorize).*)", headers: contentSecurityPolicy },
       {
         source: "/sw.js",
         headers: [

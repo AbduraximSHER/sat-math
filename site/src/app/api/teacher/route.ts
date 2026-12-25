@@ -3,7 +3,7 @@ import { checkAdminPassword, readJson, signInAdmin, text } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { canSeeKeys } from "@/lib/key-access";
 import { NO_STORE, clearTeacherCookie, pinMatches, setTeacherCookie, teacherPin } from "@/lib/teacher";
-import { clearFailures, lockedMinutes, recordFailure, throttleKey } from "@/lib/throttle";
+import { startAdminAttempt } from "@/lib/throttle";
 
 export const dynamic = "force-dynamic";
 
@@ -21,35 +21,33 @@ export async function GET(request: NextRequest) {
 /**
  * Open the key: { pin } holds the TEACHER_PIN or the admin password.
  * The admin password signs this browser in as admin, so the admin panel opens too.
- * Wrong tries are counted per address; too many wait 15 minutes.
+ * Wrong tries count against the admin sign-in's limits (per address and for all addresses).
  */
 export async function POST(request: NextRequest) {
   const body = await readJson(request);
   if (!body) return NextResponse.json({ error: "invalid json" }, { status: 400, headers: NO_STORE });
   const secret = text(body.pin, 200);
   const database = await db();
-  const key = throttleKey(request, "teacher");
-
-  if (database) {
-    const minutes = await lockedMinutes(database, key);
-    if (minutes) return NextResponse.json({ unlocked: false, error: "locked", minutes }, { status: 429, headers: NO_STORE });
-  }
+  // The admin password opens this too, so its tries share the admin counters.
+  const attempt = database ? await startAdminAttempt(database, request) : null;
+  if (attempt && !attempt.allowed)
+    return NextResponse.json({ unlocked: false, error: "locked", minutes: attempt.minutes }, { status: 429, headers: NO_STORE });
 
   if (secret && (await pinMatches(secret))) {
     const response = NextResponse.json({ unlocked: true }, { headers: NO_STORE });
     await setTeacherCookie(response);
-    if (database) await clearFailures(database, key);
+    if (attempt) await attempt.undo();
     return response;
   }
 
   if (secret && database && (await checkAdminPassword(database, secret))) {
     const response = NextResponse.json({ unlocked: true, admin: true }, { headers: NO_STORE });
     await signInAdmin(database, response);
-    await clearFailures(database, key);
+    if (attempt) await attempt.succeed();
     return response;
   }
 
-  const minutes = database ? await recordFailure(database, key) : 0;
+  const minutes = attempt ? await attempt.fail() : 0;
   await new Promise((resolve) => setTimeout(resolve, 700));
   return minutes
     ? NextResponse.json({ unlocked: false, error: "locked", minutes }, { status: 429, headers: NO_STORE })
