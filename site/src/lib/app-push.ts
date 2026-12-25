@@ -3,7 +3,8 @@ export type AppPush = { id: number; title: string; body: string; link: string; c
 
 /** A link the app may open: a path on this site or a full address on this site. */
 export function isPushLink(link: string): boolean {
-  return /^(\/|https:\/\/sat-math\.abenglish\.workers\.dev\/)[^\s<>"]{0,200}$/.test(link);
+  // "//host" and "/\host" leave the site, so a path must not start with either.
+  return /^(\/(?![/\\])|https:\/\/sat-math\.abenglish\.workers\.dev\/)[^\s<>"]{0,200}$/.test(link);
 }
 
 /** The newest few notifications after `since`, from the last week, oldest first. */

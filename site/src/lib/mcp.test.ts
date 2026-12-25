@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { beforeEach, describe, expect, it } from "vitest";
 import { changeAdminPassword, setupAdmin } from "@/lib/auth";
 import type { D1, D1Statement, D1Value } from "@/lib/db";
-import { handleMcp } from "@/lib/mcp";
+import { handleMcp, redirectAllowed } from "@/lib/mcp";
 import { TOOLS } from "@/lib/mcp-tools";
 
 // Loaded at run time: the bundled Node types predate node:sqlite.
@@ -111,6 +111,20 @@ describe("access", () => {
     expect(response.headers.get("location")).toBeNull();
     expect((await register(["javascript:alert(1)"])).status).toBe(400);
     expect((await register(["http://evil.example/"])).status).toBe(400);
+  });
+
+  it("sends codes back only to Claude or to this computer", async () => {
+    for (const uri of [CALLBACK, "https://claude.com/api/mcp/auth_callback", "https://app.claude.ai/cb", "http://localhost:6274/callback", "http://127.0.0.1:33418/cb", "http://[::1]:8080/cb", "https://localhost/cb"])
+      expect(redirectAllowed(uri), uri).toBe(true);
+    for (const uri of ["https://evil.example/cb", "https://claude.ai.evil.example/cb", "https://evilclaude.ai/cb", "http://claude.ai/cb", "https://claude.ai@evil.example/cb", "https://claude.ai./cb", "https://evil.example/https://claude.ai/", "http://evil.example/", "javascript:alert(1)"])
+      expect(redirectAllowed(uri), uri).toBe(false);
+    expect((await register(["https://evil.example/cb"])).status).toBe(400);
+    // A client registered before this rule cannot use an address it refuses.
+    sqlite.prepare("INSERT INTO mcp_clients (id, name, redirects, created_at) VALUES ('old', 'Eski', ?, ?)").run(JSON.stringify(["https://evil.example/cb"]), Date.now());
+    const fields = { client_id: "old", redirect_uri: "https://evil.example/cb", response_type: "code", code_challenge: CHALLENGE, code_challenge_method: "S256", state: "s1" };
+    const response = await post("/mcp/authorize", { ...fields, action: "allow", password: PASSWORD });
+    expect(response.status).toBe(400);
+    expect(response.headers.get("location")).toBeNull();
   });
 
   it("escapes the app name on the consent page", async () => {

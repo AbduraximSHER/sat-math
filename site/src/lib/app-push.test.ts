@@ -7,6 +7,10 @@ describe("app push", () => {
     expect(isPushLink("https://sat-math.abenglish.workers.dev/dars/1")).toBe(true);
     expect(isPushLink("https://evil.example/")).toBe(false);
     expect(isPushLink("javascript:alert(1)")).toBe(false);
+    expect(isPushLink("//evil.com")).toBe(false);
+    expect(isPushLink("//evil.com/mashq")).toBe(false);
+    expect(isPushLink("/\\evil.com")).toBe(false);
+    expect(isPushLink("/")).toBe(true);
   });
   it("returns newer, recent notifications oldest first, at most five", () => {
     const at = 1_000_000_000_000;
