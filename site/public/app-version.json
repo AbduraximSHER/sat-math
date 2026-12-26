@@ -1,7 +1,8 @@
 {
-  "code": 6,
-  "name": "2.2.1",
-  "url": "/downloads/sat-math.apk?v=2.2.1",
-  "sha256": "5a96c13b521373aec9a5f540db09f5279557494583b44b52b4b053a02abb34c4",
-  "notes": "Yangi: darslar ketma-ket ochiladi (oldingi dars o‘tilgach keyingisi). Xavfsizlik: yangi versiya faqat imzosi tekshirilgandan keyin o‘rnatiladi, kirish ma’lumotlari zaxira nusxaga chiqmaydi."
+  "code": 7,
+  "name": "2.2.2",
+  "url": "/downloads/sat-math.apk?v=2.2.2",
+  "sha256": "1cbe20d9d32a81adceffc55e72b8f0d2703191a6870ca1196f24fb9904186d0a",
+  "notes": "To‘liq amaliy testlar endi o‘qituvchi topshiriq qilib bergandan keyin ochiladi. Testlar ishlashi uchun shu versiyaga yangilang.",
+  "min_code": 7
 }
