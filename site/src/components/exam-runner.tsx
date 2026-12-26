@@ -20,12 +20,19 @@ function clock(ms: number): string {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
 }
 
+class LockedError extends Error {}
+
 async function post<T>(body: unknown): Promise<T> {
   const response = await fetch("/api/exam", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
+  if (response.status === 403) {
+    // The teacher has not opened this variant (lib/test-lock.ts): say so instead of "no internet".
+    const data = (await response.json().catch(() => ({}))) as { message?: string };
+    throw new LockedError(data.message ?? "Bu test hali sizga ochilmagan.");
+  }
   if (!response.ok) throw new Error(String(response.status));
   return (await response.json()) as T;
 }
@@ -287,8 +294,8 @@ export function ExamRunner({ form }: { form: number }) {
         setOutcome(attempt);
         window.scrollTo({ top: 0 });
       }
-    } catch {
-      setError("Yuborib bo'lmadi. Internetni tekshirib, qayta bosing. Javoblaringiz saqlangan.");
+    } catch (failure) {
+      setError(failure instanceof LockedError ? failure.message : "Yuborib bo'lmadi. Internetni tekshirib, qayta bosing. Javoblaringiz saqlangan.");
     } finally {
       submitting.current = false;
       setBusy(false);

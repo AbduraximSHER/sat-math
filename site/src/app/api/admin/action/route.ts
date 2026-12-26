@@ -5,6 +5,7 @@ import { exams } from "@/lib/exam";
 import { findLesson } from "@/lib/guide";
 import { satPractice } from "@/lib/sat-practice";
 import { isPushLink } from "@/lib/app-push";
+import { setTestLock } from "@/lib/test-lock";
 
 export const dynamic = "force-dynamic";
 
@@ -63,6 +64,12 @@ export async function POST(request: NextRequest) {
       if (start) await database.prepare("INSERT INTO class_gates (class_id, start) VALUES (?, ?) ON CONFLICT(class_id) DO UPDATE SET start = excluded.start").bind(classId, start).run();
       else await database.prepare("DELETE FROM class_gates WHERE class_id = ?").bind(classId).run();
       return json({ ok: true });
+    }
+    case "setTestLock": {
+      // Full practice tests open only through "test" assignments while this is on (lib/test-lock.ts).
+      if (typeof body.on !== "boolean") return json({ error: "on" }, 400);
+      await setTestLock(database, body.on);
+      return json({ ok: true, on: body.on });
     }
     case "newCode": {
       const code = await freshCode(database);

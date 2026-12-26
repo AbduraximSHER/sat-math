@@ -185,6 +185,10 @@ const SCHEMA = [
      lessons INTEGER NOT NULL,
      created_at INTEGER NOT NULL
    )`,
+  `CREATE TABLE IF NOT EXISTS settings (
+     key TEXT PRIMARY KEY,
+     value TEXT NOT NULL
+   )`,
   `CREATE INDEX IF NOT EXISTS live_code ON live_sessions(code, created_at)`,
   `CREATE INDEX IF NOT EXISTS att_student ON att_marks(student_id, at)`,
   `CREATE INDEX IF NOT EXISTS questions_student ON questions(student_id, created_at)`,

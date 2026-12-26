@@ -8,6 +8,7 @@ import { currentLesson, lessonWork } from "@/lib/gate";
 import { listReports } from "@/lib/reports";
 import { skillTotals } from "@/lib/insights";
 import { dayKey } from "@/lib/study";
+import { testLockOn } from "@/lib/test-lock";
 
 export const dynamic = "force-dynamic";
 
@@ -62,6 +63,7 @@ export async function GET(request: NextRequest) {
     .slice(0, 8);
 
   return json({
+    testLock: await testLockOn(database),
     stats: {
       classes: classes.results.length,
       students: students.results.length,

@@ -5,6 +5,9 @@ import type { ExamItemResult } from "@/lib/exam-history";
 import { examKeys, type ExamKey } from "@/lib/exam-keys";
 import { estimateScore, routeFor } from "@/lib/exam-score";
 import { NO_STORE } from "@/lib/teacher";
+import { currentStudent, isAdmin } from "@/lib/auth";
+import { db } from "@/lib/db";
+import { TEST_LOCK_MESSAGE, formOpen, testLockFor } from "@/lib/test-lock";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +32,16 @@ export async function POST(request: NextRequest) {
   const form = findForm(formNumber);
   const keys = examKeys(formNumber);
   if (!form || !keys) return NextResponse.json({ error: "unknown form" }, { status: 404, headers: NO_STORE });
+
+  // A variant opens only when the teacher gave it to the student's class (see lib/test-lock.ts).
+  const database = await db();
+  if (database) {
+    const signedIn = await currentStudent(request);
+    const lock = await testLockFor(database, await isAdmin(request), signedIn?.student.class_id ?? null);
+    if (!formOpen(lock, formNumber)) {
+      return NextResponse.json({ error: "locked", message: TEST_LOCK_MESSAGE, signedIn: Boolean(signedIn) }, { status: 403, headers: NO_STORE });
+    }
+  }
 
   const m1 = readAnswers(body.m1);
   const m1Correct = countCorrect(form.modules.m1, keys, m1);

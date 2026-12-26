@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowRight, ClipboardList } from "lucide-react";
+import { ArrowRight, ClipboardList, Lock } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ScoreTarget } from "@/components/score-target";
 import { readSession, useExamHistory } from "@/lib/exam-history";
+import { useTestLock } from "@/lib/account";
 
 const MONTHS = ["yan", "fev", "mar", "apr", "may", "iyun", "iyul", "avg", "sen", "okt", "noy", "dek"];
 const pad = (value: number) => String(value).padStart(2, "0");
@@ -15,11 +16,12 @@ function when(time: number): string {
 
 export function ExamList({ forms }: { forms: number[] }) {
   const history = useExamHistory();
+  const lock = useTestLock();
   const [open, setOpen] = useState<number | null>(null);
   useEffect(() => setOpen(readSession()?.form ?? null), []);
   const best = (form: number) => Math.max(0, ...history.filter((row) => row.form === form).map((row) => row.score.point));
   // Suggest the first variant this device has not taken yet, so a student doesn't repeat a test by accident.
-  const suggested = open === null ? forms.find((form) => !history.some((row) => row.form === form)) : undefined;
+  const suggested = open === null ? forms.find((form) => !lock.locked(form) && !history.some((row) => row.form === form)) : undefined;
   // History is newest first: compare each attempt with the one before it.
   const change = (index: number) => (index + 1 < history.length ? history[index].score.point - history[index + 1].score.point : null);
 
@@ -28,6 +30,15 @@ export function ExamList({ forms }: { forms: number[] }) {
       <div className="grid gap-3 sm:grid-cols-3">
         {forms.map((form) => {
           const top = best(form);
+          if (lock.locked(form)) {
+            return (
+              <div key={form} className="card flex flex-col gap-1 p-4 opacity-70" aria-disabled="true">
+                <Lock className="size-6 text-ink-muted" aria-hidden />
+                <span className="mt-1 font-semibold text-heading">{form}-variant</span>
+                <span className="text-sm text-ink-muted">O&apos;qituvchi topshiriq qilib bersa ochiladi</span>
+              </div>
+            );
+          }
           return (
             <Link key={form} href={`/test/${form}`} className="card group flex flex-col gap-1 p-4 hover:border-brand">
               <span className="flex items-start justify-between gap-2">

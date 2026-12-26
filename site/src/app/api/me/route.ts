@@ -1,13 +1,14 @@
 import type { NextRequest } from "next/server";
-import { STUDENT_COOKIE, clearCookie, currentStudent, endSession, joinOrSignIn, json, readJson, signInStudent, text, NO_DB } from "@/lib/auth";
+import { STUDENT_COOKIE, clearCookie, currentStudent, endSession, isAdmin, joinOrSignIn, json, readJson, signInStudent, text, NO_DB } from "@/lib/auth";
 import { assignmentStatus } from "@/lib/classroom";
 import { announcementsFor, assignmentsFor, gateFor, loadState, messagesFor, syncState, type StoredState } from "@/lib/class-data";
 import { db, type D1 } from "@/lib/db";
 import type { StudentRow } from "@/lib/auth";
+import { testLockFor } from "@/lib/test-lock";
 
 export const dynamic = "force-dynamic";
 
-async function view(database: D1, student: StudentRow, state: StoredState) {
+async function view(database: D1, student: StudentRow, state: StoredState, teacher = false) {
   const assignments = (await assignmentsFor(database, student.class_id)).map((row) => ({
     ...row,
     status: assignmentStatus(row, state.progress, state.exams),
@@ -19,16 +20,19 @@ async function view(database: D1, student: StudentRow, state: StoredState) {
     assignments,
     announcements: await announcementsFor(database, student.class_id),
     messages: await messagesFor(database, student.id, 5),
+    /** Which full practice tests this student may take (lib/test-lock.ts). */
+    testLock: await testLockFor(database, teacher, student.class_id),
   };
 }
 
 /** Who is signed in on this browser, their synced state, assignments and announcements. */
 export async function GET(request: NextRequest) {
   const signedIn = await currentStudent(request);
-  if (signedIn) return json(await view(signedIn.database, signedIn.student, await loadState(signedIn.database, signedIn.student.id)));
+  const teacher = await isAdmin(request);
+  if (signedIn) return json(await view(signedIn.database, signedIn.student, await loadState(signedIn.database, signedIn.student.id), teacher));
   const database = await db();
   if (!database) return json({ database: false, student: null, announcements: [] });
-  return json({ database: true, student: null, announcements: await announcementsFor(database, null) });
+  return json({ database: true, student: null, announcements: await announcementsFor(database, null), testLock: await testLockFor(database, teacher, null) });
 }
 
 /**
@@ -60,9 +64,11 @@ export async function POST(request: NextRequest) {
   if (body.action === "sync") {
     const signedIn = await currentStudent(request);
     if (!signedIn) return json({ error: "signed-out" }, 401);
-    const state = await syncState(signedIn.database, signedIn.student.id, body.progress, body.exams);
+    const teacher = await isAdmin(request);
+    const lock = await testLockFor(signedIn.database, teacher, signedIn.student.class_id);
+    const state = await syncState(signedIn.database, signedIn.student.id, body.progress, body.exams, lock);
     if (!state) return json({ error: "too-large" }, 413);
-    return json(await view(signedIn.database, signedIn.student, state));
+    return json(await view(signedIn.database, signedIn.student, state, teacher));
   }
 
   if (body.action === "read") {
