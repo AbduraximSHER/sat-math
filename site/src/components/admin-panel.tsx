@@ -820,23 +820,89 @@ function Report({ data, titles, act }: { data: Data; titles: Record<string, stri
 // ---------------------------------------------------------------------------
 // Assignments
 
+/** "YYYY-MM-DD" in Tashkent, `days` from today. */
+function dayFromNow(days: number): string {
+  return dayKey(Date.now() + days * 86_400_000);
+}
+
+type Kind = "lesson" | "sat" | "test";
+const KIND_LABEL: Record<Kind, string> = { lesson: "Dars savollari (bank)", sat: "SAT uslubidagi mavzu", test: "To'liq amaliy test" };
+
+/** Classes × test variants: which variant is open for which class. One tap opens or closes it. */
+function LockGrid({ data, forms, act }: { data: Data; forms: Option[]; act: Act }) {
+  return (
+    <section className="card overflow-x-auto p-4">
+      <h3 className="font-semibold text-heading">Qaysi sinfga qaysi variant ochiq</h3>
+      <p className="mt-1 text-sm text-ink-muted">🔒 ni bossangiz variant shu sinfga ochiladi (topshiriq bo&apos;lib qo&apos;shiladi), ✓ ni bossangiz yana yopiladi.</p>
+      <table className="mt-3 w-full min-w-[28rem] text-sm">
+        <thead>
+          <tr className="text-left text-ink-muted">
+            <th className="py-1 pr-2 font-semibold">Sinf</th>
+            {forms.map((form) => (
+              <th key={form.value} className="px-1 py-1 text-center font-semibold">
+                {form.value}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {data.classes.map((klass) => (
+            <tr key={klass.id} className="border-t border-line">
+              <td className="py-1.5 pr-2 font-semibold text-heading">{klass.name}</td>
+              {forms.map((form) => {
+                const given = klass.assignments.filter((row) => row.kind === "test" && row.ref === form.value);
+                const open = given.length > 0;
+                return (
+                  <td key={form.value} className="px-1 py-1 text-center">
+                    <button
+                      type="button"
+                      aria-label={`${klass.name}: ${form.label} ${open ? "ochiq, yopish" : "yopiq, ochish"}`}
+                      title={open ? "Ochiq — bosing, yopiladi" : "Yopiq — bosing, ochiladi"}
+                      className={`h-8 w-11 rounded-md border text-xs font-semibold ${open ? "border-good bg-good-bg text-good" : "border-line text-ink-muted hover:bg-hover"}`}
+                      onClick={async () => {
+                        if (!open) {
+                          await act({ type: "createAssignments", classIds: [klass.id], kind: "test", refs: [form.value] });
+                          return;
+                        }
+                        if (!window.confirm(`${klass.name}: ${form.label} yopilsinmi? Topshiriq o'chadi, natijalar qoladi.`)) return;
+                        for (const row of given) await act({ type: "deleteAssignment", id: row.id });
+                      }}
+                    >
+                      {open ? "✓" : "🔒"}
+                    </button>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  );
+}
+
 function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act: Act }) {
-  const [classId, setClassId] = useState<number>(data.classes[0]?.id ?? 0);
-  const [kind, setKind] = useState<"lesson" | "sat" | "test">("lesson");
+  const [classIds, setClassIds] = useState<number[]>(() => (data.classes[0] ? [data.classes[0].id] : []));
+  const [kind, setKind] = useState<Kind>("lesson");
   const choices = kind === "lesson" ? options.lessons : kind === "sat" ? options.topics : options.forms;
-  const [ref, setRef] = useState(choices[0]?.value ?? "");
+  const [refs, setRefs] = useState<string[]>([]);
+  const [query, setQuery] = useState("");
   const [target, setTarget] = useState(10);
   const [due, setDue] = useState("");
   const [open, setOpen] = useState<number | null>(null);
+  const [editDue, setEditDue] = useState<{ id: number; due: string } | null>(null);
+  const [filter, setFilter] = useState<"active" | "past" | "all">("active");
+  const [done, setDone] = useState("");
 
-  useEffect(() => setRef(choices[0]?.value ?? ""), [kind, choices]);
-  useEffect(() => {
-    if (!data.classes.some((row) => row.id === classId)) setClassId(data.classes[0]?.id ?? 0);
-  }, [data.classes, classId]);
+  const known = data.classes.map((row) => row.id);
+  const chosenClasses = classIds.filter((value) => known.includes(value));
+  const shown = query ? choices.filter((row) => row.label.toLowerCase().includes(query.toLowerCase())) : choices;
+  const [today] = useState(() => dayKey(Date.now()));
 
   if (!data.classes.length) return <p className="text-ink-muted">Avval «Sinflar» bo&apos;limida sinf yarating.</p>;
 
   const lockOn = data.testLock !== false;
+  const toggle = <T,>(list: T[], value: T) => (list.includes(value) ? list.filter((row) => row !== value) : [...list, value]);
   return (
     <div className="space-y-5">
       <label className="card flex items-start gap-3 p-4 text-sm">
@@ -860,108 +926,240 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
           </span>
         </span>
       </label>
+      {lockOn && <LockGrid data={data} forms={options.forms} act={act} />}
+
       <form
-        className="card grid gap-3 p-4 sm:grid-cols-2"
+        className="card space-y-4 p-4"
         onSubmit={async (event) => {
           event.preventDefault();
-          if (await act({ type: "createAssignment", classId, kind, ref, target, due })) setDue("");
+          if (!chosenClasses.length || !refs.length) return;
+          const ok = await act({ type: "createAssignments", classIds: chosenClasses, kind, refs, target, due });
+          if (ok) {
+            setDone(`${chosenClasses.length} ta sinfga ${refs.length} ta topshiriq berildi. O'quvchilar saytda va ilovada ko'radi.`);
+            setRefs([]);
+            setDue("");
+          }
         }}
       >
-        <label className="flex flex-col gap-1 text-sm">
-          <span className="font-semibold text-heading">Sinf</span>
-          <select value={classId} onChange={(event) => setClassId(Number(event.target.value))} className="field h-10">
+        <h3 className="font-semibold text-heading">Yangi topshiriq</h3>
+        <fieldset>
+          <legend className="text-sm font-semibold text-heading">Sinflar</legend>
+          <div className="mt-1 flex flex-wrap gap-1.5">
+            {data.classes.length > 1 && (
+              <button
+                type="button"
+                className={`rounded-full border px-3 py-1 text-sm ${chosenClasses.length === data.classes.length ? "border-selected bg-selected text-on-selected" : "border-line"}`}
+                onClick={() => setClassIds(chosenClasses.length === data.classes.length ? [] : known)}
+              >
+                Hammasi
+              </button>
+            )}
             {data.classes.map((row) => (
-              <option key={row.id} value={row.id}>
+              <label key={row.id} className={`cursor-pointer rounded-full border px-3 py-1 text-sm ${chosenClasses.includes(row.id) ? "border-selected bg-selected text-on-selected" : "border-line"}`}>
+                <input type="checkbox" className="sr-only" checked={chosenClasses.includes(row.id)} onChange={() => setClassIds(toggle(chosenClasses, row.id))} />
                 {row.name}
-              </option>
+              </label>
             ))}
-          </select>
-        </label>
-        <label className="flex flex-col gap-1 text-sm">
-          <span className="font-semibold text-heading">Turi</span>
-          <select value={kind} onChange={(event) => setKind(event.target.value as typeof kind)} className="field h-10">
-            <option value="lesson">Dars savollari (bank)</option>
-            <option value="sat">SAT uslubidagi mavzu</option>
-            <option value="test">To&apos;liq amaliy test</option>
-          </select>
-        </label>
-        <label className="flex flex-col gap-1 text-sm sm:col-span-2">
-          <span className="font-semibold text-heading">{kind === "lesson" ? "Dars" : kind === "sat" ? "Mavzu" : "Variant"}</span>
-          <select value={ref} onChange={(event) => setRef(event.target.value)} className="field h-10">
-            {choices.map((row) => (
-              <option key={row.value} value={row.value}>
-                {row.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        {kind !== "test" && (
+          </div>
+        </fieldset>
+        <div className="grid gap-3 sm:grid-cols-2">
           <label className="flex flex-col gap-1 text-sm">
-            <span className="font-semibold text-heading">Nechta to&apos;g&apos;ri javob</span>
-            <input type="number" min={1} max={kind === "sat" ? 18 : 100} value={target} onChange={(event) => setTarget(Number(event.target.value))} className="field h-10" />
+            <span className="font-semibold text-heading">Turi</span>
+            <select
+              value={kind}
+              onChange={(event) => {
+                setKind(event.target.value as Kind);
+                setRefs([]);
+                setQuery("");
+              }}
+              className="field h-10"
+            >
+              {(Object.keys(KIND_LABEL) as Kind[]).map((value) => (
+                <option key={value} value={value}>
+                  {KIND_LABEL[value]}
+                </option>
+              ))}
+            </select>
           </label>
-        )}
-        <label className="flex flex-col gap-1 text-sm">
-          <span className="font-semibold text-heading">Muddat (ixtiyoriy)</span>
-          <input type="date" value={due} onChange={(event) => setDue(event.target.value)} className="field h-10" />
-        </label>
-        <div className="sm:col-span-2">
-          <button type="submit" className="btn-primary">
+          {choices.length > 8 && (
+            <label className="flex flex-col gap-1 text-sm">
+              <span className="font-semibold text-heading">Qidirish</span>
+              <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={kind === "lesson" ? "Dars raqami yoki nomi" : "Mavzu nomi"} className="field h-10" />
+            </label>
+          )}
+        </div>
+        <fieldset>
+          <legend className="text-sm font-semibold text-heading">
+            {kind === "lesson" ? "Darslar" : kind === "sat" ? "Mavzular" : "Variantlar"}
+            {refs.length > 0 && <span className="ml-1 font-normal text-ink-muted">· {refs.length} ta tanlandi</span>}
+          </legend>
+          <div className={`mt-1 grid gap-1 ${kind === "test" ? "grid-cols-3 sm:grid-cols-6" : "max-h-64 overflow-y-auto rounded-lg border border-line p-2 sm:grid-cols-2"}`}>
+            {shown.map((row) => (
+              <label key={row.value} className="flex cursor-pointer items-start gap-2 rounded-md px-1.5 py-1 text-sm hover:bg-hover">
+                <input type="checkbox" className="mt-0.5 size-4 shrink-0" checked={refs.includes(row.value)} onChange={() => setRefs(toggle(refs, row.value))} />
+                <span>{row.label}</span>
+              </label>
+            ))}
+            {!shown.length && <p className="text-sm text-ink-muted">Mos narsa topilmadi.</p>}
+          </div>
+        </fieldset>
+        <div className="flex flex-wrap items-end gap-3">
+          {kind !== "test" && (
+            <label className="flex flex-col gap-1 text-sm">
+              <span className="font-semibold text-heading">Nechta to&apos;g&apos;ri javob</span>
+              <input type="number" min={1} max={kind === "sat" ? 18 : 100} value={target} onChange={(event) => setTarget(Number(event.target.value))} className="field h-10 w-28" />
+            </label>
+          )}
+          <label className="flex flex-col gap-1 text-sm">
+            <span className="font-semibold text-heading">Muddat (ixtiyoriy)</span>
+            <input type="date" value={due} min={today} onChange={(event) => setDue(event.target.value)} className="field h-10" />
+          </label>
+          <div className="flex flex-wrap gap-1">
+            {[
+              ["Ertaga", 1],
+              ["3 kun", 3],
+              ["1 hafta", 7],
+            ].map(([label, days]) => (
+              <button key={label} type="button" className="btn h-10 px-2 text-xs" onClick={() => setDue(dayFromNow(days as number))}>
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <button type="submit" className="btn-primary" disabled={!chosenClasses.length || !refs.length}>
             <Plus className="size-4" aria-hidden /> Topshiriq berish
+            {chosenClasses.length > 0 && refs.length > 0 && ` (${chosenClasses.length} sinf × ${refs.length})`}
           </button>
+          {done && (
+            <p role="status" className="text-sm text-good">
+              {done}
+            </p>
+          )}
         </div>
       </form>
 
-      {data.classes.map((klass) => (
-        <section key={klass.id}>
-          <h3 className="font-serif text-xl text-heading">{klass.name}</h3>
-          {klass.assignments.length === 0 ? (
-            <p className="mt-1 text-sm text-ink-muted">Topshiriq yo&apos;q.</p>
-          ) : (
-            <ul className="mt-2 space-y-2">
-              {klass.assignments.map((assignment) => {
-                const statuses = klass.students.map((student) => ({ student, status: assignment.statuses[student.id] }));
-                const doneCount = statuses.filter((row) => row.status?.complete).length;
-                const expanded = open === assignment.id;
-                return (
-                  <li key={assignment.id} className="card p-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button type="button" className="min-w-0 flex-1 text-left" onClick={() => setOpen(expanded ? null : assignment.id)} aria-expanded={expanded}>
-                        <span className="block font-semibold text-heading">{assignment.title}</span>
-                        <span className="text-xs text-ink-muted">
-                          {assignment.kind === "test" ? "topshirish" : `${assignment.target} ta to'g'ri`}
-                          {assignment.due && ` · muddat ${shortDay(assignment.due)}`} · {doneCount}/{klass.students.length} bajardi
+      <div className="flex flex-wrap gap-1" role="group" aria-label="Topshiriqlar filtri">
+        {(
+          [
+            ["active", "Faol"],
+            ["past", "Muddati o'tgan"],
+            ["all", "Hammasi"],
+          ] as const
+        ).map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={filter === value}
+            onClick={() => setFilter(value)}
+            className={`rounded-full border px-3 py-1 text-sm ${filter === value ? "border-selected bg-selected text-on-selected" : "border-line"}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {data.classes.map((klass) => {
+        const rows = klass.assignments.filter((row) => {
+          const past = Boolean(row.due && row.due < today);
+          return filter === "all" || (filter === "past" ? past : !past);
+        });
+        return (
+          <section key={klass.id}>
+            <h3 className="font-serif text-xl text-heading">{klass.name}</h3>
+            {rows.length === 0 ? (
+              <p className="mt-1 text-sm text-ink-muted">{klass.assignments.length ? "Bu ro'yxatda topshiriq yo'q." : "Topshiriq yo'q."}</p>
+            ) : (
+              <ul className="mt-2 space-y-2">
+                {rows.map((assignment) => {
+                  const statuses = klass.students.map((student) => ({ student, status: assignment.statuses[student.id] }));
+                  const left = statuses.filter((row) => !row.status?.complete).map((row) => row.student);
+                  const doneCount = statuses.length - left.length;
+                  const expanded = open === assignment.id;
+                  const past = Boolean(assignment.due && assignment.due < today);
+                  const remind = `📌 «${assignment.title}» topshirig'ini hali bajarmadingiz${assignment.due ? ` (muddat ${shortDay(assignment.due)})` : ""}. Iltimos, bajarib qo'ying!`;
+                  return (
+                    <li key={assignment.id} className="card p-3">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button type="button" className="min-w-0 flex-1 text-left" onClick={() => setOpen(expanded ? null : assignment.id)} aria-expanded={expanded}>
+                          <span className="block font-semibold text-heading">{assignment.title}</span>
+                          <span className="text-xs text-ink-muted">
+                            {assignment.kind === "test" ? "topshirish" : `${assignment.target} ta to'g'ri`}
+                            {assignment.due && <span className={past ? "text-bad" : undefined}>{` · muddat ${shortDay(assignment.due)}${past ? " (o'tgan)" : ""}`}</span>} · {doneCount}/
+                            {klass.students.length} bajardi
+                          </span>
+                        </button>
+                        <span className="h-2 w-24 overflow-hidden rounded-full bg-hover">
+                          <span className="block h-full rounded-full bg-good" style={{ width: `${klass.students.length ? (doneCount / klass.students.length) * 100 : 0}%` }} />
                         </span>
-                      </button>
-                      <span className="h-2 w-24 overflow-hidden rounded-full bg-hover">
-                        <span className="block h-full rounded-full bg-good" style={{ width: `${klass.students.length ? (doneCount / klass.students.length) * 100 : 0}%` }} />
-                      </span>
-                      <Link href={assignmentHref(assignment)} className="btn h-8 px-2 text-xs">
-                        Ochish
-                      </Link>
-                      <button type="button" className="btn h-8 px-2 text-xs text-bad" aria-label="O'chirish" onClick={() => act({ type: "deleteAssignment", id: assignment.id }, "Topshiriq o'chirilsinmi?")}>
-                        <Trash2 className="size-3.5" aria-hidden />
-                      </button>
-                    </div>
-                    {expanded && (
-                      <ul className="mt-3 grid gap-1 border-t border-line pt-3 text-sm sm:grid-cols-2">
-                        {statuses.map(({ student, status }) => (
-                          <li key={student.id} className="flex justify-between gap-2">
-                            <span className={status?.complete ? "text-good" : "text-ink"}>{student.name}</span>
-                            <span className="tabular-nums text-ink-muted">
-                              {assignment.kind === "test" ? (status?.score ?? "—") : `${status?.done ?? 0}/${status?.target ?? assignment.target}`}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </section>
-      ))}
+                        <Link href={assignmentHref(assignment)} className="btn h-8 px-2 text-xs">
+                          Ochish
+                        </Link>
+                        <button type="button" className="btn h-8 px-2 text-bad" aria-label="O'chirish" onClick={() => act({ type: "deleteAssignment", id: assignment.id }, "Topshiriq o'chirilsinmi?")}>
+                          <Trash2 className="size-3.5" aria-hidden />
+                        </button>
+                      </div>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {editDue?.id === assignment.id ? (
+                          <form
+                            className="flex flex-wrap items-center gap-1.5"
+                            onSubmit={async (event) => {
+                              event.preventDefault();
+                              if (await act({ type: "updateAssignment", id: assignment.id, due: editDue.due })) setEditDue(null);
+                            }}
+                          >
+                            <input type="date" value={editDue.due} onChange={(event) => setEditDue({ id: assignment.id, due: event.target.value })} className="field h-8" aria-label="Yangi muddat" />
+                            <button type="submit" className="btn-primary h-8 px-2 text-xs">
+                              Saqlash
+                            </button>
+                            <button type="button" className="btn h-8 px-2 text-xs" onClick={() => setEditDue(null)}>
+                              Bekor
+                            </button>
+                          </form>
+                        ) : (
+                          <button type="button" className="btn h-8 px-2 text-xs" onClick={() => setEditDue({ id: assignment.id, due: assignment.due ?? dayFromNow(3) })}>
+                            <Pencil className="size-3.5" aria-hidden /> Muddat
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          className="btn h-8 px-2 text-xs"
+                          disabled={!left.length}
+                          onClick={() =>
+                            act({ type: "sendMessage", studentIds: left.map((student) => student.id), text: remind }, `Hali bajarmagan ${left.length} ta o'quvchiga eslatma yuborilsinmi? Ular uni saytda va ilovada ko'radi.\n\n${remind}`)
+                          }
+                        >
+                          <Mail className="size-3.5" aria-hidden /> Bajarmaganlarga eslatma ({left.length})
+                        </button>
+                        <button
+                          type="button"
+                          className="btn h-8 px-2 text-xs"
+                          disabled={!left.length}
+                          onClick={() => void navigator.clipboard?.writeText(`📌 ${assignment.title}\nHali bajarmaganlar:\n${left.map((student, index) => `${index + 1}. ${student.name}`).join("\n")}`)}
+                        >
+                          <Copy className="size-3.5" aria-hidden /> Ro&apos;yxatni nusxalash
+                        </button>
+                      </div>
+                      {expanded && (
+                        <ul className="mt-3 grid gap-1 border-t border-line pt-3 text-sm sm:grid-cols-2">
+                          {statuses.map(({ student, status }) => (
+                            <li key={student.id} className="flex justify-between gap-2">
+                              <span className={status?.complete ? "text-good" : "text-ink"}>{student.name}</span>
+                              <span className="tabular-nums text-ink-muted">
+                                {assignment.kind === "test" ? (status?.score ?? "—") : `${status?.done ?? 0}/${status?.target ?? assignment.target}`}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+        );
+      })}
     </div>
   );
 }
@@ -1202,7 +1400,27 @@ function SettingsTab({ onSignedOut }: { onSignedOut: () => void }) {
 export function AdminPanel({ options }: { options: AdminOptions }) {
   const [session, setSession] = useState<Session | null>(null);
   const [data, setData] = useState<Data | null>(null);
-  const [tab, setTab] = useState<Tab>("classes");
+  // The open section survives a reload: #hash first, then the last one used on this device.
+  const [tab, setTabState] = useState<Tab>(() => {
+    if (typeof window === "undefined") return "classes";
+    const wanted = window.location.hash.slice(1) || (() => {
+      try {
+        return window.localStorage.getItem("sat-admin-tab") ?? "";
+      } catch {
+        return "";
+      }
+    })();
+    return TABS.some((row) => row.id === wanted) ? (wanted as Tab) : "classes";
+  });
+  const setTab = useCallback((next: Tab) => {
+    setTabState(next);
+    try {
+      window.localStorage.setItem("sat-admin-tab", next);
+    } catch {
+      /* private mode */
+    }
+    window.history.replaceState(null, "", `#${next}`);
+  }, []);
   const [error, setError] = useState("");
 
   const loadSession = useCallback(async () => {
