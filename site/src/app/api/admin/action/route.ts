@@ -1,10 +1,9 @@
 import type { NextRequest } from "next/server";
 import { NO_DB, classCode, cleanName, isAdmin, json, nameKey, readJson, text } from "@/lib/auth";
 import { db, now, type D1 } from "@/lib/db";
-import { exams } from "@/lib/exam";
 import { findLesson } from "@/lib/guide";
-import { satPractice } from "@/lib/sat-practice";
 import { isPushLink } from "@/lib/app-push";
+import { assignmentTitle, cleanDue, cleanTarget, planAssignments } from "@/lib/assignment-plan";
 import { setTestLock } from "@/lib/test-lock";
 
 export const dynamic = "force-dynamic";
@@ -17,20 +16,6 @@ async function freshCode(database: D1): Promise<string> {
     if (!(await database.prepare("SELECT 1 FROM classes WHERE code = ?").bind(code).first())) return code;
   }
   throw new Error("no free class code");
-}
-
-/** Describe what an assignment points at, or null when it points at nothing. */
-function assignmentTitle(kind: string, ref: string): string | null {
-  if (kind === "lesson") {
-    const found = findLesson(ref);
-    return found ? `${found.lesson.code}-dars: ${found.lesson.titleUz}` : null;
-  }
-  if (kind === "sat") {
-    const topic = satPractice.topics.find((row) => row.id === ref);
-    return topic ? `SAT savollari: ${topic.uz}` : null;
-  }
-  if (kind === "test") return exams.forms.some((row) => String(row.form) === ref) ? `To'liq test, ${ref}-variant` : null;
-  return null;
 }
 
 /** Every admin change goes through here: { type, ...fields }. */
@@ -118,12 +103,44 @@ export async function POST(request: NextRequest) {
       const ref = text(body.ref, 40);
       const title = assignmentTitle(kind, ref);
       if (!title) return json({ error: "ref" }, 400);
-      const target = kind === "test" ? 1 : Math.min(100, Math.max(1, Math.round(Number(body.target) || 10)));
-      const due = text(body.due, 10);
       await database
         .prepare("INSERT INTO assignments (class_id, kind, ref, target, title, due, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
-        .bind(id(body.classId), kind, ref, target, title, /^\d{4}-\d{2}-\d{2}$/.test(due) ? due : null, now())
+        .bind(id(body.classId), kind, ref, cleanTarget(kind, body.target), title, cleanDue(text(body.due, 10)), now())
         .run();
+      return json({ ok: true });
+    }
+    case "createAssignments": {
+      // Several classes × several lessons, topics or test variants in one go (lib/assignment-plan.ts).
+      const [known, existing] = await Promise.all([
+        database.prepare("SELECT id FROM classes").all<{ id: number }>(),
+        database.prepare("SELECT class_id, kind, ref FROM assignments WHERE kind = 'test'").all<{ class_id: number; kind: string; ref: string }>(),
+      ]);
+      const plan = planAssignments({
+        classIds: body.classIds,
+        known: known.results.map((row) => row.id),
+        kind: body.kind,
+        refs: body.refs,
+        target: body.target,
+        due: body.due,
+        existing: existing.results,
+      });
+      if ("error" in plan) return json({ error: plan.error }, 400);
+      const at = now();
+      if (plan.rows.length) {
+        await database.batch(
+          plan.rows.map((row) =>
+            database
+              .prepare("INSERT INTO assignments (class_id, kind, ref, target, title, due, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+              .bind(row.class_id, row.kind, row.ref, row.target, row.title, row.due, at),
+          ),
+        );
+      }
+      return json({ ok: true, made: plan.rows.length, skipped: plan.skipped });
+    }
+    case "updateAssignment": {
+      // Change the due date (an empty one removes it).
+      const result = await database.prepare("UPDATE assignments SET due = ? WHERE id = ?").bind(cleanDue(body.due), id(body.id)).run();
+      if (!result.meta?.changes) return json({ error: "not-found" }, 404);
       return json({ ok: true });
     }
     case "deleteAssignment":
