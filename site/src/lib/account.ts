@@ -7,6 +7,7 @@ import type { Gate } from "@/lib/gate";
 import { gateStore } from "@/lib/use-gate";
 import { historyStore, writeSession, type ExamAttempt } from "@/lib/exam-history";
 import { mergeProgress, normalizeProgress, progressStore, type Progress } from "@/lib/progress";
+import { formOpen, normalizeTestLock, type TestLock } from "@/lib/test-lock";
 
 export type Announcement = { id: number; class_id: number | null; text: string; created_at: number };
 export type Message = { id: number; text: string; created_at: number; read_at: number | null };
@@ -20,6 +21,8 @@ export type Me = {
   announcements: Announcement[];
   /** Private messages from the teacher, unread first. Only for signed-in students. */
   messages?: Message[];
+  /** Which full practice tests this visitor may take (lib/test-lock.ts). */
+  testLock?: TestLock;
 };
 export type Account = { loaded: boolean; me: Me | null; syncing: boolean; syncError: boolean };
 
@@ -154,4 +157,18 @@ export async function markRead(id: number): Promise<void> {
 
 export function syncNow(): Promise<void> {
   return pushNow();
+}
+
+/**
+ * Whether a full practice test variant is open to this visitor. Until the account has loaded
+ * the answer is unknown (ready: false); the server checks again when the test is graded.
+ */
+export function useTestLock(): { ready: boolean; signedIn: boolean; locked: (form: number) => boolean } {
+  const { loaded, me } = useAccount();
+  const lock = normalizeTestLock(me?.testLock);
+  return {
+    ready: loaded,
+    signedIn: Boolean(me?.student),
+    locked: (form: number) => Boolean(lock && !formOpen(lock, form)),
+  };
 }

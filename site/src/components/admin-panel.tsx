@@ -62,6 +62,8 @@ type ReportView = {
   target: { title: string; promptUz: string; promptEn: string; href: string } | null;
 };
 type Data = {
+  /** Full practice tests open only through "test" assignments (lib/test-lock.ts). */
+  testLock?: boolean;
   stats: {
     classes: number;
     students: number;
@@ -834,8 +836,30 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
 
   if (!data.classes.length) return <p className="text-ink-muted">Avval «Sinflar» bo&apos;limida sinf yarating.</p>;
 
+  const lockOn = data.testLock !== false;
   return (
     <div className="space-y-5">
+      <label className="card flex items-start gap-3 p-4 text-sm">
+        <input
+          type="checkbox"
+          className="mt-1 size-4"
+          checked={lockOn}
+          onChange={(event) =>
+            void act(
+              { type: "setTestLock", on: event.target.checked },
+              event.target.checked ? undefined : "Qulf o'chirilsinmi? Hamma o'quvchi va saytga kirgan har kim istalgan to'liq testni ishlay oladi.",
+            )
+          }
+        />
+        <span>
+          <span className="font-semibold text-heading">To&apos;liq amaliy testlar faqat topshiriq bilan ochiladi</span>
+          <span className="mt-1 block text-ink-muted">
+            {lockOn
+              ? "Yoqilgan. O'quvchi to'liq testni faqat siz uning sinfiga shu variantni «To'liq amaliy test» topshirig'i qilib bergandan keyin ishlaydi (saytda ham, ilovada ham). Topshiriqni o'chirsangiz, variant yana yopiladi. Dars savollari, SAT mavzulari va mini-test ochiq qoladi."
+              : "O'chirilgan. Istalgan to'liq testni hamma ishlay oladi."}
+          </span>
+        </span>
+      </label>
       <form
         className="card grid gap-3 p-4 sm:grid-cols-2"
         onSubmit={async (event) => {

@@ -23,7 +23,7 @@ export function AndroidAppLink() {
   if (!show) return null;
   return (
     <a
-      href="/downloads/sat-math.apk?v=2.2.1"
+      href="/downloads/sat-math.apk?v=2.2.2"
       download="sat-math.apk"
       className="android-promo no-print flex items-center gap-2.5 rounded-lg border border-line bg-surface px-3 py-2.5 text-ink hover:bg-hover"
     >

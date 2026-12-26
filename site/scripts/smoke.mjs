@@ -30,7 +30,7 @@ async function expectPage(path, status, text) {
 async function expectJson(label, request, check) {
   const response = await fetch(base + request.path, {
     method: request.method ?? "GET",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...request.headers },
     body: request.body ? JSON.stringify(request.body) : undefined,
   });
   const data = await response.json().catch(() => null);
@@ -121,10 +121,23 @@ await expectJson("keys: no grading specs leak", { path: "/api/keys?code=2.6" }, 
 await expectJson("diagnostic: grades 15 questions", { path: "/api/diagnostic", method: "POST", body: { form: 1, answers: {} } }, (r, d) =>
   r.status !== 200 ? `status ${r.status}` : Object.keys(d.results).length !== 15 ? "expected 15 results" : null,
 );
-await expectJson("exam: route step sends no answers", { path: "/api/exam", method: "POST", body: { form: 1, step: "route", m1: {} } }, (r, d) =>
+// Full tests open only through the teacher's "test" assignments (lib/test-lock.ts): a visitor is refused,
+// the teacher (admin session, set up here on the fresh local database) can take any variant.
+await expectJson("exam: closed to a visitor who is not signed in", { path: "/api/exam", method: "POST", body: { form: 1, step: "route", m1: {} } }, (r, d) =>
+  r.status === 403 && d?.error === "locked" && !("route" in (d ?? {})) ? null : `got ${r.status} ${JSON.stringify(d)}`,
+);
+const setup = await fetch(base + "/api/admin/session", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ action: "setup", password: "smoke-" + crypto.randomUUID() }),
+});
+const adminCookie = (setup.headers.get("set-cookie") ?? "").split(";")[0];
+if (!setup.ok || !adminCookie) failures.push(`admin setup for the exam checks: got ${setup.status}`);
+const asTeacher = { Cookie: adminCookie };
+await expectJson("exam: route step sends no answers", { path: "/api/exam", method: "POST", headers: asTeacher, body: { form: 1, step: "route", m1: {} } }, (r, d) =>
   r.ok && d?.route === "easy" && Object.keys(d).length === 1 ? null : `got ${r.status} ${JSON.stringify(d)}`,
 );
-await expectJson("exam: finish grades both modules", { path: "/api/exam", method: "POST", body: { form: 1, step: "finish", m1: {}, m2: {} } }, (r, d) =>
+await expectJson("exam: finish grades both modules", { path: "/api/exam", method: "POST", headers: asTeacher, body: { form: 1, step: "finish", m1: {}, m2: {} } }, (r, d) =>
   r.ok && Object.keys(d?.results ?? {}).length === 44 && d?.score?.point === 200 ? null : `got ${r.status} ${JSON.stringify(d).slice(0, 200)}`,
 );
 await expectJson("sat: topic without answers", { path: "/api/sat?topic=slope" }, (r, d) =>

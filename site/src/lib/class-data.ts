@@ -6,6 +6,7 @@ import { mergeAttempts, normalizeAttempts, type Assignment } from "@/lib/classro
 import type { ExamAttempt } from "@/lib/exam-history";
 import { mergeProgress, normalizeProgress, type Progress } from "@/lib/progress-data";
 import { satPractice } from "@/lib/sat-practice";
+import { keepOpenAttempts, type TestLock } from "@/lib/test-lock";
 
 export const satSkill: Record<string, string> = Object.fromEntries(satPractice.items.map((item) => [item.id, item.skill]));
 
@@ -40,10 +41,18 @@ export function parseState(row: { progress: string; exams: string; updated_at: n
 }
 
 /** Merge what the browser sends into what the server has, store it, and return the result. */
-export async function syncState(database: D1, studentId: number, progressIn: unknown, examsIn: unknown): Promise<StoredState | null> {
+export async function syncState(
+  database: D1,
+  studentId: number,
+  progressIn: unknown,
+  examsIn: unknown,
+  lock?: TestLock,
+): Promise<StoredState | null> {
   const stored = await loadState(database, studentId);
   const progress = mergeProgress(normalizeProgress(progressIn), stored.progress);
-  const exams = mergeAttempts(slimAttempts(normalizeAttempts(examsIn)), stored.exams);
+  // A test the teacher has not opened for this student is not taken into the account (lib/test-lock.ts).
+  const incoming = slimAttempts(normalizeAttempts(examsIn));
+  const exams = mergeAttempts(lock ? keepOpenAttempts(lock, incoming, stored.exams) : incoming, stored.exams);
   const progressText = JSON.stringify(progress);
   const examsText = JSON.stringify(exams);
   if (progressText.length + examsText.length > MAX_STATE) return null;
