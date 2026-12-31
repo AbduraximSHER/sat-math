@@ -26,6 +26,7 @@ export function levelOfId(id: string): LevelId {
 const FULL_EVIDENCE = 14;
 
 export type Stage = "new" | "starting" | "learning" | "solid" | "mastered";
+export const STAGE_LABEL_EN: Record<Stage, string> = { new: "Not started", starting: "Starting", learning: "Learning", solid: "Solid", mastered: "Mastered" };
 export const STAGE_LABEL: Record<Stage, string> = {
   new: "Boshlanmagan",
   starting: "Boshlang'ich",

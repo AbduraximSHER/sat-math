@@ -1,5 +1,8 @@
 "use client";
 
+import { useTitle } from "@/components/lesson-titles";
+import { T } from "@/components/t";
+import { useEn } from "@/components/prefs";
 import { ArrowRight, Check, Eye, PartyPopper, SkipForward } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -19,14 +22,14 @@ type Level = "all" | "oson" | "orta" | "sat" | "adaptive";
 type QueueItem = { code: string; item: BankItem };
 
 const MISTAKES = "xato";
-const LEVEL_OPTIONS: { id: Level; label: string }[] = [
-  { id: "adaptive", label: "Moslashuvchan" },
-  { id: "all", label: "Hammasi" },
-  { id: "oson", label: "Oson" },
-  { id: "orta", label: "O'rta" },
+const LEVEL_OPTIONS: { id: Level; label: React.ReactNode }[] = [
+  { id: "adaptive", label: <T uz="Moslashuvchan" en="Adaptive" /> },
+  { id: "all", label: <T uz="Hammasi" en="All" /> },
+  { id: "oson", label: <T uz="Oson" en="Easy" /> },
+  { id: "orta", label: <T uz="O'rta" en="Medium" /> },
   { id: "sat", label: "SAT" },
 ];
-const LEVEL_LABEL: Record<string, string> = { oson: "Oson", orta: "O'rta", sat: "SAT" };
+const LEVEL_LABEL: Record<string, React.ReactNode> = { oson: <T uz="Oson" en="Easy" />, orta: <T uz="O'rta" en="Medium" />, sat: "SAT" };
 
 /** Fetch each lesson's bank prompts once per page view. */
 function useBanks(codes: string[]) {
@@ -78,6 +81,8 @@ function buildQueue(source: string, level: Level, openOnly: boolean, banks: Reco
 }
 
 export function PracticeView({ units }: { units: IndexUnit[] }) {
+  const en = useEn();
+  const titleOf = useTitle();
   const router = useRouter();
   const params = useSearchParams();
   const progress = useProgress();
@@ -167,18 +172,18 @@ export function PracticeView({ units }: { units: IndexUnit[] }) {
     <div className="mt-6">
       <div className="no-print card space-y-3 p-3">
         <label className="flex flex-col gap-1 text-sm">
-          <span className="font-semibold text-heading">Qaysi savollar</span>
+          <span className="font-semibold text-heading"><T uz={"Qaysi savollar"} en={"Which questions"} /></span>
           <select
             value={source}
             onChange={(event) => choose(event.target.value)}
             className="h-10 rounded-md border border-line bg-surface px-2 text-ink"
           >
-            <option value={MISTAKES}>Xatolarim ({mistakeCount})</option>
+            <option value={MISTAKES}>{en ? "My mistakes" : "Xatolarim"} ({mistakeCount})</option>
             {units.map((unit) => (
-              <optgroup key={unit.code} label={`${unit.code}-bo'lim · ${unit.titleUz}`}>
+              <optgroup key={unit.code} label={(en ? `Unit ${unit.code} · ${titleOf("u" + unit.code, unit.titleUz)}` : `${unit.code}-bo'lim · ${unit.titleUz}`)}>
                 {unit.lessons.map((lesson) => (
                   <option key={lesson.code} value={lesson.code} disabled={locked(lesson.code)}>
-                    {lesson.code}. {lesson.titleUz}
+                    {lesson.code}. {titleOf(lesson.code, lesson.titleUz)}
                   </option>
                 ))}
               </optgroup>
@@ -187,11 +192,13 @@ export function PracticeView({ units }: { units: IndexUnit[] }) {
         </label>
         <details>
           <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-brand">
-            Daraja: {LEVEL_OPTIONS.find((option) => option.id === level)?.label}
-            {openOnly && source !== MISTAKES ? " · faqat yechilmaganlar" : ""}
+            <span>
+            <T uz={"Daraja:"} en={"Level:"} />{" "}{LEVEL_OPTIONS.find((option) => option.id === level)?.label}
+            {openOnly && source !== MISTAKES ? <T uz={" · faqat yechilmaganlar"} en={" · unsolved only"} /> : ""}
+            </span>
           </summary>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex flex-wrap gap-1" role="group" aria-label="Daraja">
+          <div className="flex flex-wrap gap-1" role="group" aria-label={(en ? "Level" : "Daraja")}>
             {LEVEL_OPTIONS.filter((option) => option.id !== "adaptive" || source !== MISTAKES).map((option) => (
               <button
                 key={option.id}
@@ -208,13 +215,13 @@ export function PracticeView({ units }: { units: IndexUnit[] }) {
           </div>
           {level === "adaptive" && source !== MISTAKES && (
             <span className="text-sm text-ink-muted" aria-live="polite">
-              Hozirgi daraja: <span className="font-semibold text-heading">{LEVEL_LABEL[adaptive.level]}</span>
+              <T uz={"Hozirgi daraja:"} en={"Current level:"} />{" "}<span className="font-semibold text-heading">{LEVEL_LABEL[adaptive.level]}</span>
             </span>
           )}
           {source !== MISTAKES && (
             <label className="ml-auto inline-flex items-center gap-2 text-sm text-ink">
               <input type="checkbox" checked={openOnly} onChange={(event) => setOpenOnly(event.target.checked)} className="size-4 accent-brand" />
-              Faqat yechilmaganlar
+              <T uz={"Faqat yechilmaganlar"} en={"Unsolved only"} />
             </label>
           )}
         </div>
@@ -222,28 +229,28 @@ export function PracticeView({ units }: { units: IndexUnit[] }) {
       </div>
 
       {failed ? (
-        <p className="card mt-6 p-6 text-center text-bad">Savollarni yuklab bo&apos;lmadi. Internetni tekshirib, sahifani yangilang.</p>
+        <p className="card mt-6 p-6 text-center text-bad"><T uz={"Savollarni yuklab bo'lmadi. Internetni tekshirib, sahifani yangilang."} en={"Could not load the questions. Check the internet and reload the page."} /></p>
       ) : queue === null ? (
-        <p className="mt-8 text-center text-ink-muted">Yuklanmoqda…</p>
+        <p className="mt-8 text-center text-ink-muted"><T uz={"Yuklanmoqda…"} en={"Loading…"} /></p>
       ) : !current ? (
         <div className="card mt-6 p-8 text-center">
           <PartyPopper className="mx-auto size-10 text-brand" aria-hidden />
           <p className="mt-3 font-serif text-2xl text-heading">
-            {total === 0 ? (source === MISTAKES ? "Xatolar ro'yxati bo'sh" : "Bu tanlovda savol qolmadi") : "Barakalla, hammasi tugadi!"}
+            {total === 0 ? (source === MISTAKES ? <T uz={"Xatolar ro'yxati bo'sh"} en={"No mistakes to review"} /> : <T uz={"Bu tanlovda savol qolmadi"} en={"No questions left in this selection"} />) : <T uz={"Barakalla, hammasi tugadi!"} en={"Well done, you finished them all!"} />}
           </p>
           {session.correct + session.wrong > 0 && (
             <p className="mt-2 text-ink-muted">
-              Shu safar: {session.correct} ta to&apos;g&apos;ri, {session.wrong} ta xato urinish.
+              <T uz={"Shu safar:"} en={"This time:"} />{" "}{session.correct}{" "}<T uz={"ta to'g'ri,"} en={"correct,"} />{" "}{session.wrong}{" "}<T uz={"ta xato urinish."} en={"wrong tries."} />
             </p>
           )}
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             {source !== MISTAKES && mistakeCount > 0 && (
               <button type="button" className="btn-primary" onClick={() => choose(MISTAKES)}>
-                Xatolarimni ishlash ({mistakeCount})
+                <T uz={"Xatolarimni ishlash ("} en={"Work on my mistakes ("} />{mistakeCount})
               </button>
             )}
             <Link href="/natijam" className="btn">
-              Natijalarim
+              <T uz={"Natijalarim"} en={"My results"} />
             </Link>
             {source !== MISTAKES && (
               <Link href={`/dars/${source}`} className="btn">
@@ -261,7 +268,7 @@ export function PracticeView({ units }: { units: IndexUnit[] }) {
             <span className="font-semibold tabular-nums text-ink">
               {position + 1}/{total}
             </span>
-            <span className="inline-flex items-center gap-1 text-good tabular-nums" title="Shu safar to'g'ri">
+            <span className="inline-flex items-center gap-1 text-good tabular-nums" title={(en ? "Correct this time" : "Shu safar to'g'ri")}>
               <Check className="size-4" aria-hidden /> {session.correct}
             </span>
           </div>
@@ -269,21 +276,21 @@ export function PracticeView({ units }: { units: IndexUnit[] }) {
           <article className="card mt-3 p-5">
             <div className="mb-2 flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wide">
               <Link href={`/dars/${current.code}#bank`} className="text-brand hover:underline">
-                Dars {current.code} · #{current.item.id}
+                <T uz={"Dars"} en={"Lesson"} />{" "}{current.code} · #{current.item.id}
               </Link>
               <span className="chip py-0">{LEVEL_LABEL[current.item.level] ?? current.item.level}</span>
               {status === "ok" && (
                 <span className="ml-auto inline-flex items-center gap-1 text-good">
-                  <Check className="size-3.5" aria-hidden /> yechilgan
+                  <Check className="size-3.5" aria-hidden />{" "}<T uz={"yechilgan"} en={"solved"} />
                 </span>
               )}
               {status === "seen" && (
                 <span className="ml-auto inline-flex items-center gap-1 text-warn">
-                  <Eye className="size-3.5" aria-hidden /> yechim ko&apos;rilgan
+                  <Eye className="size-3.5" aria-hidden />{" "}<T uz={"yechim ko'rilgan"} en={"solution viewed"} />
                 </span>
               )}
             </div>
-            <p className="mb-1 text-xs text-ink-muted">{titles[current.code]}</p>
+            <p className="mb-1 text-xs text-ink-muted">{titleOf(current.code, titles[current.code])}</p>
             <div className="text-lg">
               <Prompt en={current.item.promptEn} uz={current.item.promptUz} />
             </div>
@@ -291,11 +298,11 @@ export function PracticeView({ units }: { units: IndexUnit[] }) {
             <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
               {answered ? (
                 <button ref={nextButton} type="button" className="btn-primary" onClick={advance}>
-                  Keyingi savol <ArrowRight className="size-4" aria-hidden />
+                  <T uz={"Keyingi savol"} en={"Next question"} />{" "}<ArrowRight className="size-4" aria-hidden />
                 </button>
               ) : (
                 <button type="button" className="btn" onClick={advance}>
-                  <SkipForward className="size-4" aria-hidden /> O&apos;tkazib yuborish
+                  <SkipForward className="size-4" aria-hidden />{" "}<T uz={"O'tkazib yuborish"} en={"Skip"} />
                 </button>
               )}
             </div>

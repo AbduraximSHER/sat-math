@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/t";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ExamResults } from "@/components/exam-results";
@@ -19,11 +20,11 @@ export function ExamPage({ form }: { form: number }) {
     if (attempt) return <ExamResults attempt={attempt} />;
     return (
       <p className="card mt-6 p-6 text-center text-ink-muted">
-        Bu natija shu qurilmada topilmadi. <Link href="/test" className="text-brand underline">Variantlar ro&apos;yxati</Link>
+        <T uz={"Bu natija shu qurilmada topilmadi."} en={"This result was not found on this device."} />{" "}<Link href="/test" className="text-brand underline"><T uz={"Variantlar ro'yxati"} en={"All versions"} /></Link>
       </p>
     );
   }
-  if (!lock.ready) return <p className="mt-8 text-ink-muted">Yuklanmoqda…</p>;
+  if (!lock.ready) return <p className="mt-8 text-ink-muted"><T uz={"Yuklanmoqda…"} en={"Loading…"} /></p>;
   if (lock.locked(form)) {
     return (
       <div className="card mt-6 space-y-3 p-6 text-center">
@@ -33,16 +34,16 @@ export function ExamPage({ form }: { form: number }) {
         <p className="font-semibold text-heading">{lock.hold ? HOLD_MESSAGE : TEST_LOCK_MESSAGE}</p>
         {!lock.signedIn && (
           <p className="text-sm text-ink-muted">
-            Sinfingizdagi o&apos;quvchi bo&apos;lsangiz, avval{" "}
+            <T uz={"Sinfingizdagi o'quvchi bo'lsangiz, avval"} en={"If you are a student in a class, first"} />{" "}
             <Link href="/kirish" className="text-brand underline">
-              kiring
+              <T uz={"kiring"} en={"sign in"} />
             </Link>
             .
           </p>
         )}
         <p className="text-sm">
           <Link href="/test" className="text-brand underline">
-            Variantlar ro&apos;yxati
+            <T uz={"Variantlar ro'yxati"} en={"All versions"} />
           </Link>
         </p>
       </div>

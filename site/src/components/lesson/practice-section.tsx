@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/t";
 import { M, Prompt } from "@/components/text";
 import { useTeacherData } from "@/components/teacher-key";
 import type { Practice } from "@/lib/guide";
@@ -11,7 +12,7 @@ export function KeyPanel({ answer, en, uz }: { answer: string; en: string; uz: s
   return (
     <div className="mt-3 rounded-lg border border-gold/30 bg-key-bg p-3">
       <p className="font-semibold text-heading">
-        <span className="mr-1.5 text-xs font-bold tracking-widest text-gold">KALIT</span>
+        <span className="mr-1.5 text-xs font-bold tracking-widest text-gold"><T uz={"KALIT"} en={"KEY"} /></span>
         <M>{answer}</M>
       </p>
       <p lang="en" className="lang-en mt-1 text-[0.95rem] leading-relaxed">
@@ -25,9 +26,9 @@ export function KeyPanel({ answer, en, uz }: { answer: string; en: string; uz: s
 }
 
 export function KeyStatus({ state }: { state: "off" | "loading" | "ready" | "error" }) {
-  if (state === "loading") return <p className="no-print mt-3 text-sm text-ink-muted">Kalit yuklanmoqda…</p>;
+  if (state === "loading") return <p className="no-print mt-3 text-sm text-ink-muted"><T uz={"Kalit yuklanmoqda…"} en={"Loading the key…"} /></p>;
   if (state === "error")
-    return <p className="no-print mt-3 text-sm text-bad">Kalitni yuklab bo&apos;lmadi. Internetni tekshirib, qayta oching.</p>;
+    return <p className="no-print mt-3 text-sm text-bad"><T uz={"Kalitni yuklab bo'lmadi. Internetni tekshirib, qayta oching."} en={"Could not load the key. Check the internet and open it again."} /></p>;
   return null;
 }
 
@@ -36,8 +37,7 @@ export function PracticeSection({ code, items }: { code: string; items: Practice
   return (
     <>
       <p className="mb-4 text-sm text-ink-muted">
-        Darsning yakuniy beshtasi: birinchi ikkitasi sinfda, qolgani uyga. Javoblar faqat kalit ochiq bo&apos;lganda
-        yuklanadi.
+        <T uz={"Darsning yakuniy beshtasi: birinchi ikkitasi sinfda, qolgani uyga. Javoblar faqat kalit ochiq bo'lganda yuklanadi."} en={"The last five of the lesson: the first two in class, the rest as homework. Answers load only while the key is open."} />
       </p>
       <ol className="space-y-3">
         {items.map((item, index) => {
@@ -51,7 +51,7 @@ export function PracticeSection({ code, items }: { code: string; items: Practice
                 <Prompt en={item.promptEn} uz={item.promptUz} />
                 {item.gloss && (
                   <p className="mt-1.5 text-sm italic text-ink-muted">
-                    So&apos;zlar: <M>{item.gloss}</M>
+                    <T uz={"So'zlar:"} en={"Words:"} />{" "}<M>{item.gloss}</M>
                   </p>
                 )}
                 {key && <KeyPanel answer={key.answer} en={key.solutionEn} uz={key.solutionUz} />}

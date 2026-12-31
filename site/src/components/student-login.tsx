@@ -1,5 +1,6 @@
 "use client";
 
+import { useEn } from "@/components/prefs";
 import { T } from "@/components/t";
 import { CloudCheck, LogOut, RefreshCw } from "lucide-react";
 import Link from "next/link";
@@ -24,6 +25,7 @@ const ERRORS_EN: Record<string, string> = {
 };
 
 export function StudentLogin() {
+  const en = useEn();
   const { loaded, me, syncing, syncError } = useAccount();
   const [code, setCode] = useState("");
   const [name, setName] = useState("");
@@ -32,11 +34,11 @@ export function StudentLogin() {
   const [error, setError] = useState<React.ReactNode>("");
   const [welcome, setWelcome] = useState("");
 
-  if (!loaded) return <p className="mt-8 text-ink-muted">Yuklanmoqda…</p>;
+  if (!loaded) return <p className="mt-8 text-ink-muted"><T uz={"Yuklanmoqda…"} en={"Loading…"} /></p>;
   if (me && !me.database) {
     return (
       <p className="card mt-6 p-6 text-ink-muted">
-        Sinf tizimi hali ulanmagan. Hozircha natijalar shu qurilmada saqlanadi: <Link href="/natijam" className="text-brand underline">Natijalarim</Link>.
+        <T uz={"Sinf tizimi hali ulanmagan. Hozircha natijalar shu qurilmada saqlanadi:"} en={"The class system is not connected yet. For now results are saved on this device:"} />{" "}<Link href="/natijam" className="text-brand underline"><T uz={"Natijalarim"} en={"My results"} /></Link>.
       </p>
     );
   }
@@ -49,16 +51,16 @@ export function StudentLogin() {
           <div className="min-w-0 flex-1">
             <p className="font-serif text-2xl text-heading">{me.student.name}</p>
             <p className="text-sm text-ink-muted">
-              {me.student.className} · sinf kodi <span className="font-mono font-semibold text-ink">{me.student.classCode}</span>
+              {me.student.className}{" "}<T uz={"· sinf kodi"} en={"· class code"} />{" "}<span className="font-mono font-semibold text-ink">{me.student.classCode}</span>
             </p>
             <p className={`mt-2 flex items-center gap-1.5 text-sm ${syncError ? "text-bad" : "text-good"}`}>
               <CloudCheck className="size-4" aria-hidden />
-              {syncing ? "Saqlanmoqda…" : syncError ? "Saqlab bo'lmadi, internet qaytganda yana urinadi." : "Natijalar akkauntda saqlanadi va o'qituvchiga ko'rinadi."}
+              {syncing ? <T uz={"Saqlanmoqda…"} en={"Saving…"} /> : syncError ? <T uz={"Saqlab bo'lmadi, internet qaytganda yana urinadi."} en={"Could not save; it will retry when you are online."} /> : <T uz={"Natijalar akkauntda saqlanadi va o'qituvchiga ko'rinadi."} en={"Results are saved to your account and your teacher can see them."} />}
             </p>
           </div>
           <div className="flex gap-2">
             <button type="button" className="btn" onClick={() => void syncNow()} disabled={syncing}>
-              <RefreshCw className="size-4" aria-hidden /> Saqlash
+              <RefreshCw className="size-4" aria-hidden />{" "}<T uz={"Saqlash"} en={"Save"} />
             </button>
             <button
               type="button"
@@ -71,13 +73,12 @@ export function StudentLogin() {
               }}
               disabled={busy}
             >
-              <LogOut className="size-4" aria-hidden /> Chiqish
+              <LogOut className="size-4" aria-hidden />{" "}<T uz={"Chiqish"} en={"Sign out"} />
             </button>
           </div>
         </div>
         <p className="text-xs leading-relaxed text-ink-muted">
-          Chiqqaningizda natijalar shu qurilmadan o&apos;chiriladi, lekin akkauntda qoladi: istalgan qurilmada sinf kodi, ism va PIN bilan
-          kirsangiz, hammasi qaytadi.
+          <T uz={"Chiqqaningizda natijalar shu qurilmadan o'chiriladi, lekin akkauntda qoladi: istalgan qurilmada sinf kodi, ism va PIN bilan kirsangiz, hammasi qaytadi."} en={"When you sign out, results are removed from this device but stay in your account: sign in on any device with the class code, name and PIN and everything returns."} />
         </p>
         <MessagesPanel />
         <AssignmentsPanel />
@@ -98,7 +99,7 @@ export function StudentLogin() {
         window.location.assign(next);
         return;
       }
-      setWelcome(result.created ? "Sinfga qo'shildingiz! PIN'ni eslab qoling." : "Xush kelibsiz! Natijalaringiz qurilmaga yuklandi.");
+      setWelcome(result.created ? (en ? "You joined the class! Remember your PIN." : "Sinfga qo'shildingiz! PIN'ni eslab qoling.") : (en ? "Welcome back! Your results were loaded onto this device." : "Xush kelibsiz! Natijalaringiz qurilmaga yuklandi."));
     }
     else if (result.error === "locked")
       setError(<T uz={`Juda ko'p noto'g'ri urinish. ${result.minutes ?? 10} daqiqadan keyin qayta urining.`} en={`Too many wrong tries. Try again in ${result.minutes ?? 10} minutes.`} />);
@@ -112,7 +113,7 @@ export function StudentLogin() {
         <input
           value={code}
           onChange={(event) => setCode(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6))}
-          placeholder="masalan K7M2QP"
+          placeholder={(en ? "for example K7M2QP" : "masalan K7M2QP")}
           autoCapitalize="characters"
           autoComplete="off"
           spellCheck={false}

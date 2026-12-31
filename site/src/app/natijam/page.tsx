@@ -1,3 +1,4 @@
+import { T } from "@/components/t";
 import { SavedWhere } from "@/components/saved-where";
 import type { Metadata } from "next";
 import { DiagnosticCard } from "@/components/diagnostic-card";
@@ -23,35 +24,36 @@ export default function ResultsPage() {
   }));
   const satSkill = Object.fromEntries(satPractice.items.map((item) => [item.id, item.skill]));
   const titles = Object.fromEntries(allLessons().map(({ lesson }) => [lesson.code, lesson.titleUz]));
+  const titlesEn = Object.fromEntries(allLessons().map(({ lesson }) => [lesson.code, lesson.titleEn]));
   const order = allLessons().map(({ lesson }) => lesson.code);
   return (
     <div className="reading mx-auto max-w-3xl">
-      <p className="text-sm font-bold tracking-wide text-brand">O&apos;QUVCHI UCHUN</p>
-      <h1 className="mt-1 font-serif text-[2.1rem] leading-tight text-heading sm:text-[2.5rem]">Natijalarim</h1>
+      <p className="text-sm font-bold tracking-wide text-brand"><T uz={"O'QUVCHI UCHUN"} en={"FOR STUDENTS"} /></p>
+      <h1 className="mt-1 font-serif text-[2.1rem] leading-tight text-heading sm:text-[2.5rem]"><T uz={"Natijalarim"} en={"My results"} /></h1>
       <p className="prose-text mt-2 text-ink-muted">
-        <SavedWhere /> Sinfsiz boshqa qurilmaga o&apos;tkazish uchun pastdagi «Ko&apos;chirish» kodidan foydalaning.
+        <SavedWhere />{" "}<T uz={"Sinfsiz boshqa qurilmaga o'tkazish uchun pastdagi «Ko'chirish» kodidan foydalaning."} en={"To move them to another device without a class, use the transfer code below."} />
       </p>
-      <TodayPlan satSkill={satSkill} titles={titles} order={order} />
+      <TodayPlan satSkill={satSkill} titles={titles} titlesEn={titlesEn} order={order} />
       <DiagnosticCard />
       <StudyToday planHref="#reja" />
 
       <section className="mt-10" aria-labelledby="ozlashtirish">
         <h2 id="ozlashtirish" className="font-serif text-2xl text-heading">
-          Darslar bo&apos;yicha o&apos;zlashtirish
+          <T uz={"Darslar bo'yicha o'zlashtirish"} en={"Mastery by lesson"} />
         </h2>
         <MasteryList titles={titles} />
       </section>
 
       <section className="mt-10" aria-labelledby="zaif">
         <h2 id="zaif" className="font-serif text-2xl text-heading">
-          Zaif mavzular
+          <T uz={"Zaif mavzular"} en={"Weak topics"} />
         </h2>
         <WeakSkills satSkill={satSkill} titles={titles} />
       </section>
 
       <section className="mt-10 scroll-mt-20" id="reja" aria-labelledby="reja-title">
         <h2 id="reja-title" className="font-serif text-2xl text-heading">
-          Reja: kunlik maqsad, imtihon sanasi va maqsad bali
+          <T uz={"Reja: kunlik maqsad, imtihon sanasi va maqsad bali"} en={"Plan: daily goal, exam date and target score"} />
         </h2>
         <StudyPlan />
       </section>

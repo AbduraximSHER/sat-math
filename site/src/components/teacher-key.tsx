@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/t";
+import { useEn } from "@/components/prefs";
 import { Dialog } from "@base-ui/react/dialog";
 import { KeyRound, Lock, LockOpen } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -37,6 +39,7 @@ export async function toggleKeys(): Promise<void> {
 }
 
 export function KeyToggle({ compact = false }: { compact?: boolean }) {
+  const en = useEn();
   const { showKeys } = usePrefs();
   const { me } = useAccount();
   // A signed-in student has no use for the answer-key lock.
@@ -46,18 +49,19 @@ export function KeyToggle({ compact = false }: { compact?: boolean }) {
       type="button"
       onClick={() => void toggleKeys()}
       aria-pressed={showKeys}
-      title="Javob kaliti (K)"
+      title={(en ? "Answer key (K)" : "Javob kaliti (K)")}
       className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-sm font-semibold transition-colors ${
         showKeys ? "border-gold bg-key-bg text-gold" : "border-line bg-surface text-ink hover:bg-hover"
       }`}
     >
       {showKeys ? <LockOpen className="size-4" aria-hidden /> : <Lock className="size-4" aria-hidden />}
-      <span className={compact ? "sr-only" : "hidden md:inline"}>{showKeys ? "Kalit ochiq" : "Kalit yopiq"}</span>
+      <span className={compact ? "sr-only" : "hidden md:inline"}>{showKeys ? <T uz={"Kalit ochiq"} en={"Key open"} /> : <T uz={"Kalit yopiq"} en={"Key closed"} />}</span>
     </button>
   );
 }
 
 export function PinDialog() {
+  const en = useEn();
   const open = useSyncExternalStore(pinStore.subscribe, pinStore.get, pinStore.getServer);
   const [pin, setPin] = useState("");
   const [state, setState] = useState<"idle" | "busy" | "wrong" | "locked" | "error">("idle");
@@ -111,11 +115,10 @@ export function PinDialog() {
           <form onSubmit={submit}>
             <div className="flex items-center gap-2 text-heading">
               <KeyRound className="size-5" aria-hidden />
-              <Dialog.Title className="font-serif text-xl">Javob kaliti o&apos;qituvchi uchun</Dialog.Title>
+              <Dialog.Title className="font-serif text-xl"><T uz={"Javob kaliti o'qituvchi uchun"} en={"The answer key is for the teacher"} /></Dialog.Title>
             </div>
             <Dialog.Description className="mt-2 text-sm leading-relaxed text-ink-muted">
-              Javoblar va yechimlar faqat o&apos;qituvchiga ochiladi. Admin parolini (yoki o&apos;qituvchi PIN-kodini) kiriting.
-              O&apos;quvchilar javoblarini kalitsiz ham tekshira oladi: har savol ostidagi «Tekshirish» tugmasi bor.
+              <T uz={"Javoblar va yechimlar faqat o'qituvchiga ochiladi. Admin parolini (yoki o'qituvchi PIN-kodini) kiriting. O'quvchilar javoblarini kalitsiz ham tekshira oladi: har savol ostidagi «Tekshirish» tugmasi bor."} en={"Answers and solutions open only for the teacher. Enter the admin password (or the teacher PIN). Students can check their answers without the key: each question has a “Check” button."} />
             </Dialog.Description>
             <input
               ref={input}
@@ -127,18 +130,18 @@ export function PinDialog() {
                 if (state !== "busy") setState("idle");
               }}
               className="field mt-4 text-lg tracking-widest"
-              aria-label="Admin paroli yoki PIN"
+              aria-label={(en ? "Admin password or PIN" : "Admin paroli yoki PIN")}
               aria-invalid={state === "wrong"}
             />
             <p role="status" className="mt-2 min-h-5 text-sm text-bad">
-              {state === "wrong" && "Parol yoki PIN noto'g'ri. Qayta urinib ko'ring."}
-              {state === "locked" && `Juda ko'p noto'g'ri urinish. ${minutes} daqiqadan keyin qayta urinib ko'ring.`}
-              {state === "error" && "Server bilan bog'lanib bo'lmadi."}
+              {state === "wrong" && <T uz={"Parol yoki PIN noto'g'ri. Qayta urinib ko'ring."} en={"Wrong password or PIN. Try again."} />}
+              {state === "locked" && <T uz={`Juda ko'p noto'g'ri urinish. ${minutes} daqiqadan keyin qayta urinib ko'ring.`} en={`Too many wrong tries. Try again in ${minutes} minutes.`} />}
+              {state === "error" && <T uz={"Server bilan bog'lanib bo'lmadi."} en={"Could not reach the server."} />}
             </p>
             <div className="mt-3 flex justify-end gap-2">
-              <Dialog.Close className="btn">Bekor qilish</Dialog.Close>
+              <Dialog.Close className="btn"><T uz={"Bekor qilish"} en={"Cancel"} /></Dialog.Close>
               <button type="submit" className="btn-primary" disabled={!pin || state === "busy"}>
-                {state === "busy" ? "Tekshirilmoqda…" : "Ochish"}
+                {state === "busy" ? <T uz={"Tekshirilmoqda…"} en={"Checking…"} /> : <T uz={"Ochish"} en={"Open"} />}
               </button>
             </div>
           </form>

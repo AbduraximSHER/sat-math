@@ -82,6 +82,9 @@ function isDark(theme: Theme): boolean {
   return theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
 }
 
+/** Whether the interface is in English: only while the EN button is on. */
+export const useEn = () => usePrefs().lang === "en";
+
 /** Mirror the stored prefs onto <html>; CSS does the rest. */
 function applyToDocument(): void {
   const prefs = prefsStore.get();

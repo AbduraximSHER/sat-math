@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/t";
+import { useEn } from "@/components/prefs";
 import { ArrowLeft, ArrowRight, Check, PartyPopper, Shuffle } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -15,11 +17,11 @@ type Item = SatItem;
 type Level = 0 | 1 | 2 | 3;
 
 const MISTAKES = "xato";
-const LEVELS: { id: Level; label: string }[] = [
-  { id: 0, label: "Hammasi" },
-  { id: 1, label: "Oson" },
-  { id: 2, label: "O'rta" },
-  { id: 3, label: "Qiyin" },
+const LEVELS: { id: Level; label: React.ReactNode }[] = [
+  { id: 0, label: <T uz="Hammasi" en="All" /> },
+  { id: 1, label: <T uz="Oson" en="Easy" /> },
+  { id: 2, label: <T uz="O'rta" en="Medium" /> },
+  { id: 3, label: <T uz="Qiyin" en="Hard" /> },
 ];
 
 const solvedIn = (progress: Progress, topic: string) =>
@@ -44,8 +46,8 @@ function TopicGrid({ topics, domains }: { topics: TopicInfo[]; domains: DomainIn
         <Link href={`/mashq/sat?rejim=${MISTAKES}`} className="card flex items-center gap-3 p-4 hover:border-brand">
           <span className="font-serif text-3xl tabular-nums text-bad">{mistakes}</span>
           <span>
-            <span className="block font-semibold text-heading">SAT xatolarim</span>
-            <span className="text-sm text-ink-muted">Noto&apos;g&apos;ri javob berilgan savollarni qayta yeching.</span>
+            <span className="block font-semibold text-heading"><T uz={"SAT xatolarim"} en={"My SAT mistakes"} /></span>
+            <span className="text-sm text-ink-muted"><T uz={"Noto'g'ri javob berilgan savollarni qayta yeching."} en={"Solve the questions you got wrong again."} /></span>
           </span>
           <ArrowRight className="ml-auto size-4 text-ink-muted" aria-hidden />
         </Link>
@@ -57,12 +59,12 @@ function TopicGrid({ topics, domains }: { topics: TopicInfo[]; domains: DomainIn
         return (
           <section key={domain.id}>
             <div className="flex flex-wrap items-baseline gap-x-3">
-              <h2 className="font-serif text-xl text-heading">{domain.uz}</h2>
-              <span lang="en" className="text-sm text-ink-muted">
+              <h2 className="font-serif text-xl text-heading"><T uz={domain.uz} en={domain.en} /></h2>
+              <span lang="en" className="lang-both text-sm text-ink-muted">
                 {domain.en}
               </span>
               <Link href={`/mashq/sat?bolim=${domain.id}`} className="ml-auto inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
-                <Shuffle className="size-3.5" aria-hidden /> Aralash ({solved}/{total})
+                <Shuffle className="size-3.5" aria-hidden />{" "}<T uz={"Aralash ("} en={"Mixed ("} />{solved}/{total})
               </Link>
             </div>
             <ul className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -72,8 +74,8 @@ function TopicGrid({ topics, domains }: { topics: TopicInfo[]; domains: DomainIn
                   <li key={topic.id}>
                     <Link href={`/mashq/sat?mavzu=${topic.id}`} className="card flex items-center gap-3 px-3 py-2.5 hover:border-brand">
                       <span className="min-w-0 flex-1">
-                        <span className="block font-semibold text-heading">{topic.uz}</span>
-                        <span lang="en" className="block truncate text-xs text-ink-muted">
+                        <span className="block font-semibold text-heading"><T uz={topic.uz} en={topic.en} /></span>
+                        <span lang="en" className="lang-both block truncate text-xs text-ink-muted">
                           {topic.en}
                         </span>
                       </span>
@@ -94,6 +96,7 @@ function TopicGrid({ topics, domains }: { topics: TopicInfo[]; domains: DomainIn
 
 /** One question at a time: pick A to D, check, read the solution, go on. */
 function Drill({ source, title, topics }: { source: string; title: string; topics: TopicInfo[] }) {
+  const en = useEn();
   const router = useRouter();
   const [items, setItems] = useState<Item[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -103,7 +106,7 @@ function Drill({ source, title, topics }: { source: string; title: string; topic
   const [position, setPosition] = useState(0);
   const [session, setSession] = useState({ correct: 0, wrong: 0 });
   const isMistakes = source === MISTAKES;
-  const topicName = useMemo(() => Object.fromEntries(topics.map((topic) => [topic.id, topic.uz])), [topics]);
+  const topicName = useMemo(() => Object.fromEntries(topics.map((topic) => [topic.id, en ? topic.en : topic.uz])), [en, topics]);
 
   useEffect(() => {
     let alive = true;
@@ -151,7 +154,7 @@ function Drill({ source, title, topics }: { source: string; title: string; topic
       <div className="card space-y-3 p-3">
         <div className="flex flex-wrap items-center gap-2">
           <Link href="/mashq/sat" className="btn h-8 px-2 text-sm">
-            <ArrowLeft className="size-4" aria-hidden /> Mavzular
+            <ArrowLeft className="size-4" aria-hidden />{" "}<T uz={"Mavzular"} en={"Topics"} />
           </Link>
           <span className="font-semibold text-heading">{title}</span>
           <span className="ml-auto">
@@ -159,7 +162,7 @@ function Drill({ source, title, topics }: { source: string; title: string; topic
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex flex-wrap gap-1" role="group" aria-label="Daraja">
+          <div className="flex flex-wrap gap-1" role="group" aria-label={(en ? "Level" : "Daraja")}>
             {LEVELS.map((option) => (
               <button
                 key={option.id}
@@ -177,38 +180,38 @@ function Drill({ source, title, topics }: { source: string; title: string; topic
           {!isMistakes && (
             <label className="ml-auto inline-flex items-center gap-2 text-sm text-ink">
               <input type="checkbox" checked={openOnly} onChange={(event) => setOpenOnly(event.target.checked)} className="size-4 accent-brand" />
-              Faqat yechilmaganlar
+              <T uz={"Faqat yechilmaganlar"} en={"Unsolved only"} />
             </label>
           )}
         </div>
       </div>
 
       {failed ? (
-        <p className="card mt-6 p-6 text-center text-bad">Savollarni yuklab yoki tekshirib bo&apos;lmadi. Internetni tekshirib, sahifani yangilang.</p>
+        <p className="card mt-6 p-6 text-center text-bad"><T uz={"Savollarni yuklab yoki tekshirib bo'lmadi. Internetni tekshirib, sahifani yangilang."} en={"Could not load or check the questions. Check the internet and reload the page."} /></p>
       ) : items === null ? (
-        <p className="mt-8 text-center text-ink-muted">Yuklanmoqda…</p>
+        <p className="mt-8 text-center text-ink-muted"><T uz={"Yuklanmoqda…"} en={"Loading…"} /></p>
       ) : !current ? (
         <div className="card mt-6 p-8 text-center">
           <PartyPopper className="mx-auto size-10 text-brand" aria-hidden />
           <p className="mt-3 font-serif text-2xl text-heading">
-            {queue.length === 0 ? (isMistakes ? "SAT xatolari ro'yxati bo'sh" : "Bu tanlovda savol qolmadi") : "Barakalla, hammasi tugadi!"}
+            {queue.length === 0 ? (isMistakes ? <T uz={"SAT xatolari ro'yxati bo'sh"} en={"No SAT mistakes to review"} /> : <T uz={"Bu tanlovda savol qolmadi"} en={"No questions left in this selection"} />) : <T uz={"Barakalla, hammasi tugadi!"} en={"Well done, you finished them all!"} />}
           </p>
           {session.correct + session.wrong > 0 && (
             <p className="mt-2 text-ink-muted">
-              Shu safar: {session.correct} ta to&apos;g&apos;ri, {session.wrong} ta xato.
+              <T uz={"Shu safar:"} en={"This time:"} />{" "}{session.correct}{" "}<T uz={"ta to'g'ri,"} en={"correct,"} />{" "}{session.wrong}{" "}<T uz={"ta xato."} en={"wrong."} />
             </p>
           )}
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             <Link href="/mashq/sat" className="btn-primary">
-              Boshqa mavzu
+              <T uz={"Boshqa mavzu"} en={"Another topic"} />
             </Link>
             {!isMistakes && session.wrong > 0 && (
               <button type="button" className="btn" onClick={() => router.push(`/mashq/sat?rejim=${MISTAKES}`)}>
-                Xatolarimni ishlash
+                <T uz={"Xatolarimni ishlash"} en={"Work on my mistakes"} />
               </button>
             )}
             <Link href="/test" className="btn">
-              To&apos;liq test
+              <T uz={"To'liq test"} en={"Full test"} />
             </Link>
           </div>
         </div>
@@ -221,7 +224,7 @@ function Drill({ source, title, topics }: { source: string; title: string; topic
             <span className="font-semibold tabular-nums text-ink">
               {position + 1}/{queue.length}
             </span>
-            <span className="inline-flex items-center gap-1 text-good tabular-nums" title="Shu safar to'g'ri">
+            <span className="inline-flex items-center gap-1 text-good tabular-nums" title={(en ? "Correct this time" : "Shu safar to'g'ri")}>
               <Check className="size-4" aria-hidden /> {session.correct}
             </span>
           </div>
@@ -235,7 +238,7 @@ function Drill({ source, title, topics }: { source: string; title: string; topic
             badge={
               progressStore.get().sat[current.id] === "ok" && (
                 <span className="ml-auto inline-flex items-center gap-1 text-good">
-                  <Check className="size-3.5" aria-hidden /> oldin yechilgan
+                  <Check className="size-3.5" aria-hidden />{" "}<T uz={"oldin yechilgan"} en={"solved before"} />
                 </span>
               )
             }
@@ -247,14 +250,15 @@ function Drill({ source, title, topics }: { source: string; title: string; topic
 }
 
 export function SatPracticeView({ topics, domains }: { topics: TopicInfo[]; domains: DomainInfo[] }) {
+  const en = useEn();
   const params = useSearchParams();
   const topic = topics.find((row) => row.id === params.get("mavzu"));
   const domain = domains.find((row) => row.id === params.get("bolim"));
   const lesson = params.get("dars");
-  if (params.get("rejim") === MISTAKES) return <Drill key="xato" source={MISTAKES} title="SAT xatolarim" topics={topics} />;
-  if (topic) return <Drill key={topic.id} source={`topic=${topic.id}`} title={topic.uz} topics={topics} />;
-  if (domain) return <Drill key={domain.id} source={`domain=${domain.id}`} title={`${domain.uz} · aralash`} topics={topics} />;
+  if (params.get("rejim") === MISTAKES) return <Drill key="xato" source={MISTAKES} title={(en ? "My SAT mistakes" : "SAT xatolarim")} topics={topics} />;
+  if (topic) return <Drill key={topic.id} source={`topic=${topic.id}`} title={en ? topic.en : topic.uz} topics={topics} />;
+  if (domain) return <Drill key={domain.id} source={`domain=${domain.id}`} title={(en ? `${domain.en} · mixed` : `${domain.uz} · aralash`)} topics={topics} />;
   if (lesson && /^\d\.\d{1,2}$/.test(lesson))
-    return <Drill key={`dars-${lesson}`} source={`skill=${lesson}`} title={`${lesson}-dars bo'yicha SAT savollari`} topics={topics} />;
+    return <Drill key={`dars-${lesson}`} source={`skill=${lesson}`} title={(en ? `SAT questions for lesson ${lesson}` : `${lesson}-dars bo'yicha SAT savollari`)} topics={topics} />;
   return <TopicGrid topics={topics} domains={domains} />;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/t";
 import { CheckCircle2, Circle } from "lucide-react";
 import { useEffect } from "react";
 import { rememberLesson, setLessonDone, useProgress } from "@/lib/progress";
@@ -22,7 +23,7 @@ export function DoneToggle({ code }: { code: string }) {
       }`}
     >
       {done ? <CheckCircle2 className="size-4" aria-hidden /> : <Circle className="size-4" aria-hidden />}
-      {done ? "Dars o'tildi" : "O'tildi deb belgilash"}
+      {done ? <T uz={"Dars o'tildi"} en={"Lesson done"} /> : <T uz={"O'tildi deb belgilash"} en={"Mark as done"} />}
     </button>
   );
 }

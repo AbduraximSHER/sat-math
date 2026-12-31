@@ -1,3 +1,4 @@
+import { T } from "@/components/t";
 import type { Metadata } from "next";
 import { HoldGate } from "@/components/hold-gate";
 import { ReviewView } from "@/components/review-view";
@@ -15,11 +16,10 @@ export default function ReviewPage() {
   const topics = Object.fromEntries(satPractice.topics.map((topic) => [topic.id, topic.uz]));
   return (
     <div className="reading mx-auto max-w-3xl">
-      <p className="text-sm font-bold tracking-wide text-brand">O&apos;QUVCHI UCHUN</p>
-      <h1 className="mt-1 font-serif text-[2.1rem] leading-tight text-heading sm:text-[2.5rem]">Takrorlash</h1>
+      <p className="text-sm font-bold tracking-wide text-brand"><T uz={"O'QUVCHI UCHUN"} en={"FOR STUDENTS"} /></p>
+      <h1 className="mt-1 font-serif text-[2.1rem] leading-tight text-heading sm:text-[2.5rem]"><T uz={"Takrorlash"} en={"Review"} /></h1>
       <p className="prose-text mt-2 text-ink-muted">
-        Xato qilingan yoki yechimi ochilgan savol ertasi kuni shu yerga qaytadi. To&apos;g&apos;ri yechsangiz, 3 kundan keyin, keyin 7
-        kundan keyin yana chiqadi. Uch marta ketma-ket to&apos;g&apos;ri bo&apos;lsa, ro&apos;yxatdan chiqadi: endi u esda qolgan.
+        <T uz={"Xato qilingan yoki yechimi ochilgan savol ertasi kuni shu yerga qaytadi. To'g'ri yechsangiz, 3 kundan keyin, keyin 7 kundan keyin yana chiqadi. Uch marta ketma-ket to'g'ri bo'lsa, ro'yxatdan chiqadi: endi u esda qolgan."} en={"A question you got wrong, or whose solution you opened, comes back here the next day. If you solve it, it returns after 3 days, then after 7. Three correct in a row removes it: you know it now."} />
       </p>
       <HoldGate>
         <ReviewView titles={titles} topics={topics} />

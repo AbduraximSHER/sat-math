@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/t";
+import { useEn } from "@/components/prefs";
 import { Check, CircleAlert, Minus, RotateCcw, Send, Timer, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -40,6 +42,7 @@ function clock(ms: number): string {
 }
 
 export function MiniView({ items, review }: { items: MiniItem[]; review: Record<number, { code: string; title: string }> }) {
+  const en = useEn();
   const [saved, setSaved] = useState<Saved>({ answers: {} });
   const [now, setNow] = useState(() => Date.now());
   const [busy, setBusy] = useState(false);
@@ -95,8 +98,8 @@ export function MiniView({ items, review }: { items: MiniItem[]; review: Record<
 
   return (
     <article className="reading mx-auto max-w-3xl">
-      <p className="text-sm font-bold tracking-wide text-brand">ARALASH TAKRORLASH</p>
-      <h1 className="mt-1 font-serif text-[2.3rem] leading-tight text-heading">Mini-test</h1>
+      <p className="text-sm font-bold tracking-wide text-brand"><T uz={"ARALASH TAKRORLASH"} en={"MIXED REVIEW"} /></p>
+      <h1 className="mt-1 font-serif text-[2.3rem] leading-tight text-heading"><T uz={"Mini-test"} en={"Mini test"} /></h1>
       <div className="mt-4">
         <Pair
           en="Twenty original questions, 35 minutes. This is not a scored practice test and it does not predict a scaled score. It shows which topic still wobbles. Type each answer; the site checks them all when you submit."
@@ -114,33 +117,33 @@ export function MiniView({ items, review }: { items: MiniItem[]; review: Record<
               </span>
             </div>
             <div className="min-w-0 flex-1">
-              <h2 className="font-serif text-2xl text-heading">Natija</h2>
+              <h2 className="font-serif text-2xl text-heading"><T uz={"Natija"} en={"Result"} /></h2>
               <p className="text-sm text-ink-muted">
                 {score === 20
-                  ? "Hammasi to'g'ri. Keyingi qadam — SAT uslubidagi bank savollari."
-                  : "Noto'g'ri javoblar qaysi darsni takrorlash kerakligini ko'rsatadi."}
+                  ? <T uz={"Hammasi to'g'ri. Keyingi qadam — SAT uslubidagi bank savollari."} en={"All correct. Next step — the SAT-style questions."} />
+                  : <T uz={"Noto'g'ri javoblar qaysi darsni takrorlash kerakligini ko'rsatadi."} en={"Wrong answers show which lesson to review."} />}
               </p>
             </div>
             <button
               type="button"
               className="btn"
               onClick={() => {
-                if (window.confirm("Javoblarni o'chirib, testni qaytadan boshlaysizmi?")) update({ answers: {} });
+                if (window.confirm((en ? "Clear the answers and start the test again?" : "Javoblarni o'chirib, testni qaytadan boshlaysizmi?"))) update({ answers: {} });
               }}
             >
-              <RotateCcw className="size-4" aria-hidden /> Qaytadan
+              <RotateCcw className="size-4" aria-hidden />{" "}<T uz={"Qaytadan"} en={"Restart"} />
             </button>
           </div>
           {weak.length > 0 && (
             <div className="p-5">
-              <p className="text-xs font-bold tracking-widest text-ink-muted">TAKRORLASH UCHUN</p>
+              <p className="text-xs font-bold tracking-widest text-ink-muted"><T uz={"TAKRORLASH UCHUN"} en={"TO REVIEW"} /></p>
               <ul className="mt-2 grid gap-2 sm:grid-cols-2">
                 {weak.map(({ item, lesson }) => (
                   <li key={item.number}>
                     <Link href={lesson ? `/dars/${lesson.code}` : "/"} className="flex items-center gap-2 rounded-lg border border-line px-3 py-2 text-sm hover:border-brand">
                       <span className="font-semibold text-bad">{item.number}.</span>
-                      <span className="min-w-0 flex-1 truncate">{item.domain}</span>
-                      {lesson && <span className="shrink-0 text-xs font-semibold text-brand">Dars {lesson.code} →</span>}
+                      <span className="min-w-0 flex-1 truncate">{en ? ({ Daraja: "Exponents", "O'rta": "Averages" }[item.domain] ?? item.domain) : item.domain}</span>
+                      {lesson && <span className="shrink-0 text-xs font-semibold text-brand"><T uz={"Dars"} en={"Lesson"} />{" "}{lesson.code} →</span>}
                     </Link>
                   </li>
                 ))}
@@ -154,11 +157,11 @@ export function MiniView({ items, review }: { items: MiniItem[]; review: Record<
         <div className="card mt-8 flex flex-wrap items-center gap-4 p-5">
           <Timer className="size-8 text-brand" aria-hidden />
           <div className="min-w-0 flex-1">
-            <p className="font-semibold text-heading">Tayyormisiz?</p>
-            <p className="text-sm text-ink-muted">Vaqt 35 daqiqa. Javoblar shu brauzerda saqlanib boradi.</p>
+            <p className="font-semibold text-heading"><T uz={"Tayyormisiz?"} en={"Ready?"} /></p>
+            <p className="text-sm text-ink-muted"><T uz={"Vaqt 35 daqiqa. Javoblar shu brauzerda saqlanib boradi."} en={"35 minutes. Answers are saved in this browser."} /></p>
           </div>
           <button type="button" className="btn-primary" onClick={() => update({ ...saved, startedAt: Date.now() })}>
-            Boshlash
+            <T uz={"Boshlash"} en={"Start"} />
           </button>
         </div>
       )}
@@ -173,25 +176,25 @@ export function MiniView({ items, review }: { items: MiniItem[]; review: Record<
                 <span className="inline-flex size-7 items-center justify-center rounded-full bg-surface-2 text-sm font-bold text-heading">
                   {item.number}
                 </span>
-                <span className="chip">{item.domain}</span>
+                <span className="chip">{en ? ({ Daraja: "Exponents", "O'rta": "Averages" }[item.domain] ?? item.domain) : item.domain}</span>
                 {result?.result === "correct" && (
                   <span className="ml-auto inline-flex items-center gap-1 text-good">
-                    <Check className="size-4" aria-hidden /> To&apos;g&apos;ri
+                    <Check className="size-4" aria-hidden />{" "}<T uz={"To'g'ri"} en={"Correct"} />
                   </span>
                 )}
                 {result?.result === "incorrect" && (
                   <span className="ml-auto inline-flex items-center gap-1 text-bad">
-                    <X className="size-4" aria-hidden /> Noto&apos;g&apos;ri
+                    <X className="size-4" aria-hidden />{" "}<T uz={"Noto'g'ri"} en={"Wrong"} />
                   </span>
                 )}
                 {result?.result === "blank" && (
                   <span className="ml-auto inline-flex items-center gap-1 text-ink-muted">
-                    <Minus className="size-4" aria-hidden /> Javobsiz
+                    <Minus className="size-4" aria-hidden />{" "}<T uz={"Javobsiz"} en={"No answer"} />
                   </span>
                 )}
                 {result?.result === "format" && (
                   <span className="ml-auto inline-flex items-center gap-1 text-warn">
-                    <CircleAlert className="size-4" aria-hidden /> Shakl
+                    <CircleAlert className="size-4" aria-hidden />{" "}<T uz={"Shakl"} en={"Form"} />
                   </span>
                 )}
               </div>
@@ -219,8 +222,8 @@ export function MiniView({ items, review }: { items: MiniItem[]; review: Record<
                   update({ ...saved, answers, results: undefined, solutions: undefined, startedAt: saved.startedAt ?? Date.now() });
                 }}
                 disabled={Boolean(results)}
-                placeholder="Javob"
-                aria-label={`${item.number}-savol javobi`}
+                placeholder={(en ? "Answer" : "Javob")}
+                aria-label={(en ? `Answer to question ${item.number}` : `${item.number}-savol javobi`)}
                 autoComplete="off"
                 autoCapitalize="off"
                 spellCheck={false}
@@ -242,17 +245,17 @@ export function MiniView({ items, review }: { items: MiniItem[]; review: Record<
       {!results && (
         <div className="no-print sticky bottom-3 z-20 mt-6">
           <div className="card flex flex-wrap items-center gap-3 p-3 shadow-lg">
-            <span className="text-sm font-semibold text-ink tabular-nums">{answered}/20 javob</span>
+            <span className="text-sm font-semibold text-ink tabular-nums">{answered}<T uz={"/20 javob"} en={"/20 answered"} /></span>
             {saved.startedAt && (
               <span className={`inline-flex items-center gap-1 text-sm tabular-nums ${remaining <= 0 ? "font-semibold text-bad" : "text-ink-muted"}`}>
                 <Timer className="size-4" aria-hidden />
-                {remaining > 0 ? clock(remaining) : "Vaqt tugadi"}
+                {remaining > 0 ? clock(remaining) : <T uz={"Vaqt tugadi"} en={"Time is up"} />}
               </span>
             )}
-            {error && <span className="text-sm text-bad">Yuborib bo&apos;lmadi. Qayta urining.</span>}
+            {error && <span className="text-sm text-bad"><T uz={"Yuborib bo'lmadi. Qayta urining."} en={"Could not send. Try again."} /></span>}
             <button type="button" className="btn-primary ml-auto" disabled={busy || answered === 0} onClick={submit}>
               <Send className="size-4" aria-hidden />
-              {busy ? "Tekshirilmoqda…" : "Topshirish"}
+              {busy ? <T uz={"Tekshirilmoqda…"} en={"Checking…"} /> : <T uz={"Topshirish"} en={"Submit"} />}
             </button>
           </div>
         </div>

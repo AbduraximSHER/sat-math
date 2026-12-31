@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/t";
+import { useEn } from "@/components/prefs";
 import { Calculator, ExternalLink, Sigma, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -61,6 +63,7 @@ function Panel({
   hidden?: boolean;
   children: React.ReactNode;
 }) {
+  const en = useEn();
   useEffect(() => {
     if (hidden) return;
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && onClose();
@@ -82,7 +85,7 @@ function Panel({
           type="button"
           onClick={onClose}
           className="btn size-8 px-0"
-          aria-label="Yopish"
+          aria-label={(en ? "Close" : "Yopish")}
         >
           <X className="size-4" aria-hidden />
         </button>
@@ -133,6 +136,7 @@ export function ReferenceSheet() {
 
 /** Calculator and reference sheet buttons, with their side panels. Both are allowed on every SAT Math question. */
 export function ExamTools() {
+  const en = useEn();
   const [open, setOpen] = useState<"calc" | "ref" | null>(null);
   const [loaded, setLoaded] = useState(false);
   return (
@@ -143,26 +147,26 @@ export function ExamTools() {
           onClick={() => setOpen(open === "calc" ? null : "calc")}
           aria-pressed={open === "calc"}
           className="btn h-9 px-2.5 text-sm"
-          title="Desmos kalkulyatori"
+          title={(en ? "Desmos calculator" : "Desmos kalkulyatori")}
         >
           <Calculator className="size-4" aria-hidden />
-          <span className="hidden sm:inline">Kalkulyator</span>
+          <span className="hidden sm:inline"><T uz={"Kalkulyator"} en={"Calculator"} /></span>
         </button>
         <button
           type="button"
           onClick={() => setOpen(open === "ref" ? null : "ref")}
           aria-pressed={open === "ref"}
           className="btn h-9 px-2.5 text-sm"
-          title="Formulalar varag'i"
+          title={(en ? "Formula sheet" : "Formulalar varag'i")}
         >
           <Sigma className="size-4" aria-hidden />
-          <span className="hidden sm:inline">Formulalar</span>
+          <span className="hidden sm:inline"><T uz={"Formulalar"} en={"Formulas"} /></span>
         </button>
       </div>
       {/* The calculator stays mounted once opened, so its work survives closing the panel. */}
       {(open === "calc" || loaded) && (
         <Panel
-          title="Desmos kalkulyatori"
+          title={(en ? "Desmos calculator" : "Desmos kalkulyatori")}
           onClose={() => setOpen(null)}
           wide
           hidden={open !== "calc"}
@@ -170,7 +174,7 @@ export function ExamTools() {
           <div className="flex h-full flex-col">
             <iframe
               src={DESMOS}
-              title="Desmos graphing calculator"
+              title={(en ? "Desmos graphing calculator" : "Desmos graphing calculator")}
               className="min-h-0 w-full flex-1 border-0 bg-white"
               onLoad={() => setLoaded(true)}
               allow="clipboard-write"
@@ -181,15 +185,14 @@ export function ExamTools() {
               rel="noreferrer"
               className="flex items-center gap-1.5 border-t border-line px-4 py-2 text-xs text-ink-muted hover:text-ink"
             >
-              <ExternalLink className="size-3.5" aria-hidden /> Kalkulyator
-              ko&apos;rinmasa, yangi oynada oching
+              <ExternalLink className="size-3.5" aria-hidden />{" "}<T uz={"Kalkulyator ko'rinmasa, yangi oynada oching"} en={"If the calculator does not appear, open it in a new window"} />
             </a>
           </div>
         </Panel>
       )}
       {open === "ref" && (
         <Panel
-          title="Formulalar varag'i (Reference)"
+          title={(en ? "Formula sheet (Reference)" : "Formulalar varag'i (Reference)")}
           onClose={() => setOpen(null)}
         >
           <ReferenceSheet />
