@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HoldGate } from "@/components/hold-gate";
 import { ReviewView } from "@/components/review-view";
 import { allLessons } from "@/lib/guide";
 import { satPractice } from "@/lib/sat-practice";
@@ -20,7 +21,9 @@ export default function ReviewPage() {
         Xato qilingan yoki yechimi ochilgan savol ertasi kuni shu yerga qaytadi. To&apos;g&apos;ri yechsangiz, 3 kundan keyin, keyin 7
         kundan keyin yana chiqadi. Uch marta ketma-ket to&apos;g&apos;ri bo&apos;lsa, ro&apos;yxatdan chiqadi: endi u esda qolgan.
       </p>
-      <ReviewView titles={titles} topics={topics} />
+      <HoldGate>
+        <ReviewView titles={titles} topics={topics} />
+      </HoldGate>
     </div>
   );
 }

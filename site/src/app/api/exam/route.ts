@@ -7,7 +7,7 @@ import { estimateScore, routeFor } from "@/lib/exam-score";
 import { NO_STORE } from "@/lib/teacher";
 import { currentStudent, isAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { TEST_LOCK_MESSAGE, formOpen, testLockFor } from "@/lib/test-lock";
+import { HOLD_MESSAGE, TEST_LOCK_MESSAGE, formOpen, testLockFor } from "@/lib/test-lock";
 
 export const dynamic = "force-dynamic";
 
@@ -39,7 +39,10 @@ export async function POST(request: NextRequest) {
     const signedIn = await currentStudent(request);
     const lock = await testLockFor(database, await isAdmin(request), signedIn?.student.class_id ?? null);
     if (!formOpen(lock, formNumber)) {
-      return NextResponse.json({ error: "locked", message: TEST_LOCK_MESSAGE, signedIn: Boolean(signedIn) }, { status: 403, headers: NO_STORE });
+      return NextResponse.json(
+        { error: "locked", hold: Boolean(lock.hold), message: lock.hold ? HOLD_MESSAGE : TEST_LOCK_MESSAGE, signedIn: Boolean(signedIn) },
+        { status: 403, headers: NO_STORE },
+      );
     }
   }
 

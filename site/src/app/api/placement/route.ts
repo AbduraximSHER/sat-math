@@ -2,6 +2,8 @@ import type { NextRequest } from "next/server";
 import { currentStudent, json, readJson } from "@/lib/auth";
 import { readAnswers } from "@/lib/exam-grade";
 import { gradePlacement, placementState, savePlacement } from "@/lib/placement-store";
+import { holdBlocks, holdResponse } from "@/lib/hold";
+import { HOLD_MESSAGE } from "@/lib/test-lock";
 
 export const dynamic = "force-dynamic";
 
@@ -13,13 +15,15 @@ export const dynamic = "force-dynamic";
  *       Visitors who are not signed in can take it; their result stays on their device.
  */
 export async function GET(request: NextRequest) {
+  const hold = await holdBlocks(request);
   const signedIn = await currentStudent(request);
-  if (!signedIn) return json({ signedIn: false });
+  if (!signedIn) return json({ signedIn: false, ...(hold ? { hold: true, message: HOLD_MESSAGE } : {}) });
   const state = await placementState(signedIn.database, signedIn.student.id);
-  return json({ signedIn: true, name: signedIn.student.name, latest: state.latest, canTake: state.canTake });
+  return json({ signedIn: true, name: signedIn.student.name, latest: state.latest, canTake: hold ? false : state.canTake, ...(hold ? { hold: true, message: HOLD_MESSAGE } : {}) });
 }
 
 export async function POST(request: NextRequest) {
+  if (await holdBlocks(request)) return holdResponse();
   const body = await readJson(request);
   if (!body) return json({ error: "json required" }, 400);
   const answers = readAnswers(body.answers);

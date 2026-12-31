@@ -17,6 +17,7 @@ export default function SignInPage() {
         O&apos;qituvchingiz bergan sinf kodi bilan kiring. Natijalar, test ballari va topshiriqlar akkauntda saqlanadi: boshqa qurilmada
         ham davom ettirasiz.
       </p>
+      <p className="prose-text mt-2 text-ink-muted">Darslar va testlar faqat sinfga kirgan o&apos;quvchiga ko&apos;rinadi.</p>
       <StudentLogin />
     </div>
   );

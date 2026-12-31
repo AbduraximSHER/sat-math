@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HoldGate } from "@/components/hold-gate";
 import { Suspense } from "react";
 import { M } from "@/components/text";
 import { WorksheetControls, WorksheetKey } from "@/components/worksheet-controls";
@@ -38,6 +39,7 @@ export default async function WorksheetPage({ searchParams }: { searchParams: Se
   }));
 
   return (
+    <HoldGate>
     <article className="reading mx-auto max-w-3xl">
       <div className="no-print">
         <p className="text-sm font-bold tracking-wide text-brand">CHOP ETISH UCHUN</p>
@@ -101,5 +103,6 @@ export default async function WorksheetPage({ searchParams }: { searchParams: Se
 
       <WorksheetKey sections={sections.map(({ code, items }) => ({ code, ids: items.map((item) => item.id) }))} />
     </article>
+    </HoldGate>
   );
 }

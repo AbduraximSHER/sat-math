@@ -82,7 +82,15 @@ export function StudentLogin() {
     setError("");
     const result = await signIn(code.trim().toUpperCase(), name, pin);
     setBusy(false);
-    if (result.ok) setWelcome(result.created ? "Sinfga qo'shildingiz! PIN'ni eslab qoling." : "Xush kelibsiz! Natijalaringiz qurilmaga yuklandi.");
+    if (result.ok) {
+      // Sent here from a lesson or test page (middleware.ts): go back to it.
+      const next = new URLSearchParams(window.location.search).get("next") ?? "";
+      if (/^\/[a-z]/.test(next) && !next.startsWith("//")) {
+        window.location.assign(next);
+        return;
+      }
+      setWelcome(result.created ? "Sinfga qo'shildingiz! PIN'ni eslab qoling." : "Xush kelibsiz! Natijalaringiz qurilmaga yuklandi.");
+    }
     else if (result.error === "locked") setError(`Juda ko'p noto'g'ri urinish. ${result.minutes ?? 10} daqiqadan keyin qayta urining.`);
     else setError(ERRORS[result.error] ?? ERRORS.network);
   }

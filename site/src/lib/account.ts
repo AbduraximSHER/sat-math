@@ -23,6 +23,8 @@ export type Me = {
   messages?: Message[];
   /** Which full practice tests this visitor may take (lib/test-lock.ts). */
   testLock?: TestLock;
+  /** True for the teacher's own browser (admin session). */
+  teacher?: boolean;
 };
 export type Account = { loaded: boolean; me: Me | null; syncing: boolean; syncError: boolean };
 
@@ -163,12 +165,25 @@ export function syncNow(): Promise<void> {
  * Whether a full practice test variant is open to this visitor. Until the account has loaded
  * the answer is unknown (ready: false); the server checks again when the test is graded.
  */
-export function useTestLock(): { ready: boolean; signedIn: boolean; locked: (form: number) => boolean } {
+export function useTestLock(): { ready: boolean; signedIn: boolean; hold: boolean; locked: (form: number) => boolean } {
   const { loaded, me } = useAccount();
   const lock = normalizeTestLock(me?.testLock);
   return {
     ready: loaded,
     signedIn: Boolean(me?.student),
+    hold: Boolean(lock?.hold),
     locked: (form: number) => Boolean(lock && !formOpen(lock, form)),
   };
+}
+
+/** Whether the teacher keeps every test and assignment closed for this visitor (never for the teacher). */
+export function useHold(): { ready: boolean; on: boolean } {
+  const { loaded, me } = useAccount();
+  return { ready: loaded, on: Boolean(normalizeTestLock(me?.testLock)?.hold) };
+}
+
+/** A signed-in student or the teacher. Visitors who are not signed in see no lessons or tests. */
+export function useSignedIn(): { ready: boolean; signedIn: boolean } {
+  const { loaded, me } = useAccount();
+  return { ready: loaded, signedIn: Boolean(me?.student || me?.teacher || (me && me.database === false)) };
 }

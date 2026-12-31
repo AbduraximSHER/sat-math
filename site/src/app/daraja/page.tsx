@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HoldGate } from "@/components/hold-gate";
 import { PlacementView } from "@/components/placement-view";
 import { allLessons } from "@/lib/guide";
 
@@ -14,7 +15,9 @@ export default function PlacementPage() {
     <div className="reading mx-auto max-w-3xl">
       <p className="text-sm font-bold tracking-wide text-brand">O&apos;QUVCHI UCHUN</p>
       <h1 className="mt-1 font-serif text-[2.1rem] leading-tight text-heading sm:text-[2.5rem]">Daraja aniqlash testi</h1>
-      <PlacementView lessons={lessons} />
+      <HoldGate>
+        <PlacementView lessons={lessons} />
+      </HoldGate>
     </div>
   );
 }

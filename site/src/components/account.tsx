@@ -1,6 +1,7 @@
 "use client";
 
 import { CheckCircle2, ClipboardList, Mail, Megaphone, UserRound, X } from "lucide-react";
+import { HOLD_MESSAGE } from "@/lib/test-lock";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { loadAccount, markRead, useAccount, type AssignmentView } from "@/lib/account";
@@ -125,6 +126,18 @@ function AssignmentRow({ row }: { row: AssignmentView }) {
 export function AssignmentsPanel() {
   const { me } = useAccount();
   if (!me?.student) return null;
+  if (me.testLock?.hold) {
+    return (
+      <section className="mt-6" aria-labelledby="topshiriqlar">
+        <h3 id="topshiriqlar" className="font-serif text-xl text-heading">
+          Topshiriqlar · {me.student.className}
+        </h3>
+        <p className="card mt-3 p-4 text-sm text-ink" role="status">
+          🔒 {HOLD_MESSAGE}
+        </p>
+      </section>
+    );
+  }
   const rows = [...(me.assignments ?? [])].sort((a, b) => Number(a.status.complete) - Number(b.status.complete));
   return (
     <section className="mt-6" aria-labelledby="topshiriqlar">

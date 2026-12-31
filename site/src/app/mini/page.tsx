@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HoldGate } from "@/components/hold-gate";
 import { MiniView } from "@/components/mini-view";
 import { findLesson, guide } from "@/lib/guide";
 
@@ -36,5 +37,9 @@ export default function MiniPage() {
   const review = Object.fromEntries(
     Object.entries(REVIEW).map(([number, code]) => [number, { code, title: findLesson(code)?.lesson.titleUz ?? "" }]),
   );
-  return <MiniView items={guide.mini} review={review} />;
+  return (
+    <HoldGate>
+      <MiniView items={guide.mini} review={review} />
+    </HoldGate>
+  );
 }
