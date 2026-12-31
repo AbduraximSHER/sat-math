@@ -4,6 +4,7 @@ import { ArrowRight, ClipboardList, Lock } from "lucide-react";
 import { HoldNotice } from "@/components/hold-gate";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { SavedWhere } from "@/components/saved-where";
 import { ScoreTarget } from "@/components/score-target";
 import { readSession, useExamHistory } from "@/lib/exam-history";
 import { useTestLock } from "@/lib/account";
@@ -29,18 +30,18 @@ export function ExamList({ forms }: { forms: number[] }) {
   return (
     <div className="mt-6 space-y-6">
       {lock.hold && <HoldNotice className="" />}
+      {forms.some((form) => lock.locked(form)) && (
+        <p className="card flex items-start gap-3 p-4 text-sm text-ink-muted">
+          <Lock className="mt-0.5 size-5 shrink-0" aria-hidden />
+          <span>
+            <span className="block font-semibold text-heading">{forms.filter((form) => lock.locked(form)).join(", ")}-variant yopiq</span>
+            {lock.hold ? "Hozircha yopiq." : "O'qituvchi topshiriq qilib bersa, shu yerda ochiladi."}
+          </span>
+        </p>
+      )}
       <div className="grid gap-3 sm:grid-cols-3">
-        {forms.map((form) => {
+        {forms.filter((form) => !lock.locked(form)).map((form) => {
           const top = best(form);
-          if (lock.locked(form)) {
-            return (
-              <div key={form} className="card flex flex-col gap-1 p-4 opacity-70" aria-disabled="true">
-                <Lock className="size-6 text-ink-muted" aria-hidden />
-                <span className="mt-1 font-semibold text-heading">{form}-variant</span>
-                <span className="text-sm text-ink-muted">{lock.hold ? "Hozircha yopiq" : "O'qituvchi topshiriq qilib bersa ochiladi"}</span>
-              </div>
-            );
-          }
           return (
             <Link key={form} href={`/test/${form}`} className="card group flex flex-col gap-1 p-4 hover:border-brand">
               <span className="flex items-start justify-between gap-2">
@@ -63,7 +64,7 @@ export function ExamList({ forms }: { forms: number[] }) {
       <section>
         <h2 className="font-serif text-xl text-heading">Oldingi natijalar</h2>
         {history.length === 0 ? (
-          <p className="mt-2 text-sm text-ink-muted">Hali test topshirilmagan. Natijalar shu qurilmada saqlanadi.</p>
+          <p className="mt-2 text-sm text-ink-muted">Hali test topshirilmagan. <SavedWhere /></p>
         ) : (
           <>
             <ScoreTarget score={Math.max(...history.map((row) => row.score.point))} className="mt-2" />

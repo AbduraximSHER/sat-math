@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { BankSection } from "@/components/lesson/bank-section";
 import { DoneToggle } from "@/components/lesson/done-toggle";
 import { ExampleCard } from "@/components/lesson/example-card";
+import { Fold } from "@/components/lesson/fold";
 import { LessonGate } from "@/components/lesson/lesson-gate";
 import { LessonEmbeds } from "@/components/lesson/lesson-embeds";
 import { LessonVideos } from "@/components/lesson/lesson-videos";
@@ -237,9 +238,9 @@ export default async function LessonPage({ params }: { params: Promise<{ code: s
           <PracticeSection code={lesson.code} items={lesson.practice} />
         </Section>
 
-        <Section id="bank" title="100 mashq banki">
+        <Fold id="bank" title="100 mashq banki">
           <BankSection code={lesson.code} items={lesson.bank} />
-        </Section>
+        </Fold>
 
         <nav className="no-print mt-12 grid gap-3 sm:grid-cols-2" aria-label="Darslar orasida">
           {near.prev ? (

@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/t";
 import { CalendarClock, Flame, RotateCcw, Target } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -36,7 +37,7 @@ export function StudyToday({ planHref = "/natijam#reja" }: { planHref?: string }
     <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
       <div className="card flex flex-col gap-1 p-4">
         <span className="flex items-center gap-1.5 text-sm font-semibold text-heading">
-          <Target className="size-4 text-brand" aria-hidden /> Bugungi maqsad
+          <Target className="size-4 text-brand" aria-hidden /> <T uz="Bugungi maqsad" en="Today's goal" />
         </span>
         <span className="font-serif text-3xl tabular-nums text-heading">
           {done}
@@ -51,47 +52,47 @@ export function StudyToday({ planHref = "/natijam#reja" }: { planHref?: string }
         >
           <div className={`h-full rounded-full ${share >= 1 ? "bg-good" : "bg-brand"}`} style={{ width: `${share * 100}%` }} />
         </div>
-        <span className="text-xs text-ink-muted">{share >= 1 ? "Bajarildi, barakalla!" : `Yana ${progress.goal - done} ta savol`}</span>
+        <span className="text-xs text-ink-muted"><T uz={share >= 1 ? "Bajarildi, barakalla!" : `Yana ${progress.goal - done} ta savol`} en={share >= 1 ? "Done, well done!" : `${progress.goal - done} more questions`} /></span>
       </div>
 
       <div className="card flex flex-col gap-1 p-4">
         <span className="flex items-center gap-1.5 text-sm font-semibold text-heading">
-          <Flame className={`size-4 ${days ? "text-warn" : "text-ink-muted"}`} aria-hidden /> Ketma-ket
+          <Flame className={`size-4 ${days ? "text-warn" : "text-ink-muted"}`} aria-hidden /> <T uz="Ketma-ket" en="Streak" />
         </span>
         <span className="font-serif text-3xl tabular-nums text-heading">
-          {days} <span className="text-lg text-ink-muted">kun</span>
+          {days} <span className="text-lg text-ink-muted"><T uz="kun" en="days" /></span>
         </span>
-        <span className="text-xs text-ink-muted">{days ? "Maqsad bajarilgan kunlar ketma-ket." : "Bugun maqsadni bajarib, seriyani boshlang."}</span>
+        <span className="text-xs text-ink-muted"><T uz={days ? "Maqsad bajarilgan kunlar ketma-ket." : "Bugun maqsadni bajarib, seriyani boshlang."} en={days ? "Days in a row you met your goal." : "Meet today's goal to start a streak."} /></span>
       </div>
 
       <Link href="/takrorlash" className="card group flex flex-col gap-1 p-4 hover:border-brand">
         <span className="flex items-center gap-1.5 text-sm font-semibold text-heading">
-          <RotateCcw className="size-4 text-brand" aria-hidden /> Takrorlash
+          <RotateCcw className="size-4 text-brand" aria-hidden /> <T uz="Takrorlash" en="Review" />
         </span>
         <span className={`font-serif text-3xl tabular-nums ${due ? "text-bad" : "text-heading"}`}>{due}</span>
-        <span className="text-xs text-ink-muted">{due ? "savol bugun takrorlanadi →" : "Bugun takrorlash yo'q."}</span>
+        <span className="text-xs text-ink-muted"><T uz={due ? "savol bugun takrorlanadi →" : "Bugun takrorlash yo'q."} en={due ? "questions to review today →" : "Nothing to review today."} /></span>
       </Link>
 
       <Link href={planHref} className="card group flex flex-col gap-1 p-4 hover:border-brand">
         <span className="flex items-center gap-1.5 text-sm font-semibold text-heading">
-          <CalendarClock className="size-4 text-brand" aria-hidden /> SAT kuni
+          <CalendarClock className="size-4 text-brand" aria-hidden /> <T uz="SAT kuni" en="SAT day" />
         </span>
         {left === null ? (
           <>
-            <span className="font-serif text-xl text-ink-muted">belgilanmagan</span>
-            <span className="text-xs text-ink-muted">Imtihon sanasini kiriting →</span>
+            <span className="font-serif text-xl text-ink-muted"><T uz="belgilanmagan" en="not set" /></span>
+            <span className="text-xs text-ink-muted"><T uz="Imtihon sanasini kiriting →" en="Enter your exam date →" /></span>
           </>
         ) : left >= 0 ? (
           <>
             <span className="font-serif text-3xl tabular-nums text-heading">
-              {left} <span className="text-lg text-ink-muted">kun</span>
+              {left} <span className="text-lg text-ink-muted"><T uz="kun" en="days" /></span>
             </span>
-            <span className="text-xs text-ink-muted">{formatDay(progress.examDate!)} gacha</span>
+            <span className="text-xs text-ink-muted"><T uz={`${formatDay(progress.examDate!)} gacha`} en={`until ${progress.examDate}`} /></span>
           </>
         ) : (
           <>
-            <span className="font-serif text-xl text-heading">o&apos;tdi</span>
-            <span className="text-xs text-ink-muted">Yangi sanani kiriting →</span>
+            <span className="font-serif text-xl text-heading"><T uz="o'tdi" en="passed" /></span>
+            <span className="text-xs text-ink-muted"><T uz="Yangi sanani kiriting →" en="Enter a new date →" /></span>
           </>
         )}
       </Link>

@@ -19,6 +19,7 @@ export const TEST_LOCK_KEY = "test_lock";
  */
 export const HOLD_KEY = "hold";
 export const HOLD_MESSAGE = "Test ishlamoqchi bo'lsangiz, sizga faqat o'qituvchi ruxsat bersagina ochiladi.";
+export const HOLD_MESSAGE_EN = "Tests open only when your teacher allows you to take them.";
 export const TEST_LOCK_MESSAGE =
   "Bu test hali sizga ochilmagan. O'qituvchingiz uni topshiriq qilib bersa, shu yerda ochiladi.";
 

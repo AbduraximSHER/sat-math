@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { KeyPanel, KeyStatus, type LessonKeyData } from "@/components/lesson/practice-section";
 import { MasteryLine } from "@/components/mastery-view";
+import { SavedWhere } from "@/components/saved-where";
 import { usePrefs } from "@/components/prefs";
 import { Prompt } from "@/components/text";
 import { useTeacherData } from "@/components/teacher-key";
@@ -59,7 +60,7 @@ export function BankSection({ code, items }: { code: string; items: BankItem[] }
       <p className="mb-4 text-sm leading-relaxed text-ink-muted">
         Har bir savolning javobi SymPy bilan tekshirilgan. Javobni yozing va <strong>Tekshirish</strong> ni bosing: sayt
         to&apos;g&apos;ri yoki noto&apos;g&apos;ri ekanini aytadi. Ikki marta noto&apos;g&apos;ri yozilsa, shu savolning yechimini ochish
-        mumkin. Natijalar shu brauzerda saqlanadi.
+        mumkin. <SavedWhere />
       </p>
 
       <div className="no-print card mb-4 space-y-3 p-3">

@@ -15,6 +15,8 @@ export type PlanTask = {
   href: string;
   minutes: number;
   count?: number;
+  /** The same title and detail for the English interface. */
+  en: { title: string; detail: string };
 };
 
 export type PlanInput = {
@@ -25,6 +27,7 @@ export type PlanInput = {
   /** Lesson codes in teaching order. */
   order: string[];
   titles: Record<string, string>;
+  titlesEn?: Record<string, string>;
   /** Day (YYYY-MM-DD) of the newest finished practice test, if any. */
   lastTestDay: string | null;
 };
@@ -65,7 +68,7 @@ export function isNewcomer(progress: Progress): boolean {
   return !progress.diagnostic && !progress.last && [progress.done, progress.bank, progress.sat, progress.review, progress.days].every((rows) => Object.keys(rows).length === 0);
 }
 
-export function dailyPlan({ progress, today, weak, order, titles, lastTestDay }: PlanInput): PlanTask[] {
+export function dailyPlan({ progress, today, weak, order, titles, titlesEn = titles, lastTestDay }: PlanInput): PlanTask[] {
   const left = progress.examDate ? daysUntil(progress.examDate, today) : null;
   const tasks: PlanTask[] = [];
 
@@ -75,6 +78,7 @@ export function dailyPlan({ progress, today, weak, order, titles, lastTestDay }:
       kind: "diagnostic",
       title: "Diagnostika testi: 15 ta savol",
       detail: "Qaysi darsdan boshlash kerakligini ko'rsatadi.",
+      en: { title: "Diagnostic test: 15 questions", detail: "Shows which lesson to start with." },
       href: "/diagnostika",
       minutes: 20,
     });
@@ -87,6 +91,10 @@ export function dailyPlan({ progress, today, weak, order, titles, lastTestDay }:
       kind: "review",
       title: `Takrorlash: ${reviewCount} ta savol`,
       detail: due > reviewCount ? `Jami ${due} ta navbatda; bugun eng eskilari.` : "Oldin xato qilgan savollaringiz qaytib keldi.",
+      en: {
+        title: `Review: ${reviewCount} questions`,
+        detail: due > reviewCount ? `${due} waiting; the oldest today.` : "Questions you missed before are back.",
+      },
       href: "/takrorlash",
       minutes: Math.max(2, Math.round(reviewCount * 0.75)),
       count: reviewCount,
@@ -102,6 +110,7 @@ export function dailyPlan({ progress, today, weak, order, titles, lastTestDay }:
       kind: "weak",
       title: `${row.code}-dars: ${titles[row.code]}`,
       detail: `Zaif mavzu (${Math.round(row.share * 100)}%). Moslashuvchan mashq: ${count} ta savol.`,
+      en: { title: `Lesson ${row.code}: ${titlesEn[row.code]}`, detail: `Weak topic (${Math.round(row.share * 100)}%). Adaptive practice: ${count} questions.` },
       href: `/mashq?dars=${row.code}&daraja=moslashuvchan`,
       minutes: Math.round(count * 1.5),
       count,
@@ -117,6 +126,7 @@ export function dailyPlan({ progress, today, weak, order, titles, lastTestDay }:
       kind: "gap",
       title: `${gap}-dars: ${titles[gap]}`,
       detail: "Diagnostikada shu mavzuda xato bo'lgan. Darsni o'qib, mashq qiling.",
+      en: { title: `Lesson ${gap}: ${titlesEn[gap]}`, detail: "The diagnostic showed a mistake here. Read the lesson and practise." },
       href: `/dars/${gap}`,
       minutes: 20,
     });
@@ -129,6 +139,10 @@ export function dailyPlan({ progress, today, weak, order, titles, lastTestDay }:
       kind: "next",
       title: `Yangi dars: ${next}. ${titles[next]}`,
       detail: progress.last === next ? "Davom eting: shu darsni ochgan edingiz." : !progress.last ? "Kursdagi birinchi tugallanmagan dars." : "Oxirgi ochgan darsingizdan keyingi tugallanmagan dars.",
+      en: {
+        title: `New lesson: ${next}. ${titlesEn[next]}`,
+        detail: progress.last === next ? "Carry on: you opened this lesson." : !progress.last ? "The first unfinished lesson in the course." : "The next unfinished lesson after your last one.",
+      },
       href: `/dars/${next}`,
       minutes: 15,
     });
@@ -141,6 +155,7 @@ export function dailyPlan({ progress, today, weak, order, titles, lastTestDay }:
       kind: "test",
       title: "To'liq amaliy test",
       detail: sinceTest === null ? "Hali test topshirmagansiz: ballingizni baholab ko'ring." : `Oxirgi test ${sinceTest} kun oldin edi.`,
+      en: { title: "Full practice test", detail: sinceTest === null ? "You have not taken one yet: estimate your score." : `Your last test was ${sinceTest} days ago.` },
       href: "/test",
       minutes: 70,
     });

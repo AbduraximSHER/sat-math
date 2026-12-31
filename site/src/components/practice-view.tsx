@@ -185,6 +185,11 @@ export function PracticeView({ units }: { units: IndexUnit[] }) {
             ))}
           </select>
         </label>
+        <details>
+          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-brand">
+            Daraja: {LEVEL_OPTIONS.find((option) => option.id === level)?.label}
+            {openOnly && source !== MISTAKES ? " · faqat yechilmaganlar" : ""}
+          </summary>
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex flex-wrap gap-1" role="group" aria-label="Daraja">
             {LEVEL_OPTIONS.filter((option) => option.id !== "adaptive" || source !== MISTAKES).map((option) => (
@@ -213,6 +218,7 @@ export function PracticeView({ units }: { units: IndexUnit[] }) {
             </label>
           )}
         </div>
+        </details>
       </div>
 
       {failed ? (

@@ -22,10 +22,13 @@ export default function PracticePage() {
       <p className="text-sm font-bold tracking-wide text-brand">O&apos;QUVCHI UCHUN</p>
       <h1 className="mt-1 font-serif text-[2.1rem] leading-tight text-heading sm:text-[2.5rem]">Mashq rejimi</h1>
       <PracticeTabs active="bank" />
-      <p className="prose-text mt-3 text-ink-muted">
-        Savollar bittadan chiqadi. Javob yozing, <kbd className="rounded border border-line px-1">Enter</kbd> bosing. Ikki marta
-        xato bo&apos;lsa, yechimni ochish mumkin. Xato qilingan savollar «Xatolarim» ro&apos;yxatiga tushadi.
-      </p>
+      <details className="mt-3 text-ink-muted">
+        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-brand">Qanday ishlaydi?</summary>
+        <p className="prose-text">
+          Savollar bittadan chiqadi. Javob yozing va <strong>Tekshirish</strong> tugmasini bosing. Ikki marta xato bo&apos;lsa, yechimni
+          ochish mumkin. Xato qilingan savollar «Xatolarim» ro&apos;yxatiga tushadi.
+        </p>
+      </details>
       <HoldGate>
         <Suspense fallback={<p className="mt-8 text-ink-muted">Yuklanmoqda…</p>}>
           <PracticeView units={units} />

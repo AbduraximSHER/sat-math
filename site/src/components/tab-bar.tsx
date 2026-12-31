@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/t";
 import { Dialog } from "@base-ui/react/dialog";
 import { Menu } from "@base-ui/react/menu";
 import {
@@ -33,21 +34,21 @@ import { badgeText, cleanPlaces, nextBar, TAB_ROOT, tabOf, tapTab, type BarState
 
 type PageTab = Exclude<TabId, "more">;
 
-const TABS: { id: PageTab; label: string; icon: LucideIcon }[] = [
-  { id: "home", label: "Bosh", icon: Home },
-  { id: "lessons", label: "Darslar", icon: BookOpen },
-  { id: "practice", label: "Mashq", icon: Target },
-  { id: "review", label: "Takrorlash", icon: RotateCcw },
+const TABS: { id: PageTab; label: string; en: string; icon: LucideIcon }[] = [
+  { id: "home", label: "Bosh", en: "Home", icon: Home },
+  { id: "lessons", label: "Darslar", en: "Lessons", icon: BookOpen },
+  { id: "practice", label: "Mashq", en: "Practice", icon: Target },
+  { id: "review", label: "Takrorlash", en: "Review", icon: RotateCcw },
 ];
 
-const MORE: { href: string; label: string; icon: LucideIcon }[] = [
-  { href: "/diagnostika", label: "Diagnostika", icon: Compass },
-  { href: "/test", label: "To'liq test", icon: Timer },
-  { href: "/mini", label: "Mini-test", icon: ClipboardCheck },
-  { href: "/natijam", label: "Natijalarim", icon: ChartColumn },
-  { href: "/formulalar", label: "Formulalar", icon: Sigma },
-  { href: "/lugat", label: "Atamalar", icon: BookA },
-  { href: "/varaq", label: "Mashq varag'i", icon: Printer },
+const MORE: { href: string; label: string; en: string; icon: LucideIcon }[] = [
+  { href: "/diagnostika", label: "Diagnostika", en: "Diagnostic", icon: Compass },
+  { href: "/test", label: "To'liq test", en: "Full test", icon: Timer },
+  { href: "/mini", label: "Mini-test", en: "Mini test", icon: ClipboardCheck },
+  { href: "/natijam", label: "Natijalarim", en: "My results", icon: ChartColumn },
+  { href: "/formulalar", label: "Formulalar", en: "Formulas", icon: Sigma },
+  { href: "/lugat", label: "Atamalar", en: "Glossary", icon: BookA },
+  { href: "/varaq", label: "Mashq varag'i", en: "Worksheet", icon: Printer },
 ];
 
 const STORE = "sat-tab-places";
@@ -241,7 +242,7 @@ function TabLink({
             </span>
           )}
         </span>
-        <span className="tab-label">{tab.label}</span>
+        <span className="tab-label"><T uz={tab.label} en={tab.en} /></span>
         {badge > 0 && <span className="sr-only">, bugun {badge} ta savol</span>}
       </Link>
       {shortcuts.length > 0 && (
@@ -280,7 +281,7 @@ function MoreMenu({ open, setOpen, pathname }: { open: boolean; setOpen: (open: 
         <Dialog.Popup className="tab-more no-print lg:hidden">
           <Dialog.Title className="sr-only">Yana</Dialog.Title>
           <ul className="grid grid-cols-2 gap-2">
-            {MORE.map(({ href, label, icon: Icon }) => {
+            {MORE.map(({ href, label, en, icon: Icon }) => {
               const active = pathname === href || pathname.startsWith(`${href}/`);
               return (
                 <li key={href} className="last:odd:col-span-2">
@@ -296,7 +297,7 @@ function MoreMenu({ open, setOpen, pathname }: { open: boolean; setOpen: (open: 
                     }`}
                   >
                     <Icon className={`size-5 shrink-0 ${active ? "" : "text-brand"}`} aria-hidden />
-                    {label}
+                    <T uz={label} en={en} />
                   </Link>
                 </li>
               );
@@ -312,7 +313,7 @@ function MoreMenu({ open, setOpen, pathname }: { open: boolean; setOpen: (open: 
               className="flex h-12 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-line bg-surface px-4 text-left text-ink-muted hover:bg-hover"
             >
               <Search className="size-5 shrink-0" aria-hidden />
-              <span className="truncate">Dars yoki atama qidirish</span>
+              <span className="truncate"><T uz="Dars yoki atama qidirish" en="Search lessons or terms" /></span>
             </button>
             <Dialog.Close className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-selected text-on-selected">
               <X className="size-5" aria-hidden />
@@ -419,7 +420,7 @@ export function TabBar({ units }: { units: IndexUnit[] }) {
               }}
             >
               <LayoutGrid key={moreTaps} size={21} strokeWidth={current === "more" ? 2.5 : 2} className={moreTaps > 0 ? "tab-bounce" : ""} aria-hidden />
-              <span className="tab-label">Yana</span>
+              <span className="tab-label"><T uz="Yana" en="More" /></span>
             </button>
           </li>
         </ul>

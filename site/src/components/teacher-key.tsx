@@ -4,6 +4,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { KeyRound, Lock, LockOpen } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { prefsStore, setShowKeys, usePrefs } from "@/components/prefs";
+import { useAccount } from "@/lib/account";
 import { createStore } from "@/lib/local-store";
 
 /** Whether the PIN dialog is open. Not persisted. */
@@ -37,6 +38,9 @@ export async function toggleKeys(): Promise<void> {
 
 export function KeyToggle({ compact = false }: { compact?: boolean }) {
   const { showKeys } = usePrefs();
+  const { me } = useAccount();
+  // A signed-in student has no use for the answer-key lock.
+  if (me?.student && !me.teacher) return null;
   return (
     <button
       type="button"
