@@ -6,9 +6,9 @@ import { db } from "@/lib/db";
  *
  * A visitor who is not signed in (no valid student or admin session) is sent to the sign-in page
  * from every lesson and test page, and the APIs that hand out lesson and test questions answer 401.
- * The home page, the sign-in page, the admin panel and the app's own endpoints stay open.
+ * The home page, the sign-in page, the admin panel and the app's own endpoints (lesson videos included) stay open.
  */
-const PAGES = /^\/(dars|darslar|test|mashq|takrorlash|mini|varaq|diagnostika|daraja|formulalar|lugat|video|natijam)(\/|$)/;
+const PAGES = /^\/(dars|darslar|test|mashq|takrorlash|mini|varaq|diagnostika|daraja|formulalar|lugat|natijam)(\/|$)/;
 const APIS = /^\/(api\/(bank|sat|diagnostic|placement)(\/|$)|search-index\.json$)/;
 
 async function sha256(text: string): Promise<string> {
@@ -54,8 +54,8 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/(dars|darslar|test|mashq|takrorlash|mini|varaq|diagnostika|daraja|formulalar|lugat|video|natijam)/:path*",
-    "/(dars|darslar|test|mashq|takrorlash|mini|varaq|diagnostika|daraja|formulalar|lugat|video|natijam)",
+    "/(dars|darslar|test|mashq|takrorlash|mini|varaq|diagnostika|daraja|formulalar|lugat|natijam)/:path*",
+    "/(dars|darslar|test|mashq|takrorlash|mini|varaq|diagnostika|daraja|formulalar|lugat|natijam)",
     "/api/(bank|sat|diagnostic|placement)/:path*",
     "/api/(bank|sat|diagnostic|placement)",
     "/search-index.json",

@@ -67,7 +67,7 @@ for (const [label, path, body] of [
   ["placement", "/api/placement", { answers: {} }],
   ["search index", "/search-index.json", null],
 ]) {
-  await expectJson(`visitor: no ${label}`, { path, method: body ? "POST" : "GET", body: body ?? undefined }, (r) => (r.status === 401 ? null : `got ${r.status}`));
+  await expectJson(`visitor: no ${label}`, { path, method: body ? "POST" : "GET", body: body ?? undefined, visitor: true }, (r) => (r.status === 401 ? null : `got ${r.status}`));
 }
 await expectJson("visitor: mini-test closed while everything is closed", { path: "/api/check", method: "POST", visitor: true, body: { mini: true, answers: {} } }, (r, d) =>
   r.status === 403 && d?.hold === true ? null : `got ${r.status}`,
@@ -145,7 +145,7 @@ await expectJson("bank: prompts without answers", { path: "/api/bank?code=1.9" }
 await expectJson("check: mini-test", { path: "/api/check", method: "POST", body: { mini: true, answers: { 1: "11/10", 19: "48π" } } }, (r, d) =>
   r.ok && d?.results?.["1"]?.result === "correct" && d?.results?.["19"]?.result === "correct" ? null : `got ${r.status}`,
 );
-await expectJson("keys: worksheet answers are the teacher's", { path: "/api/keys?codes=1.7,1.8" }, (r, d) =>
+await expectJson("keys: worksheet answers are the teacher's", { visitor: true, path: "/api/keys?codes=1.7,1.8" }, (r, d) =>
   r.status === 401 && !d?.answers ? null : `got ${r.status}`,
 );
 await expectJson("keys: no grading specs leak", { path: "/api/keys?code=2.6" }, (r, d) => {
