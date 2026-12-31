@@ -1,3 +1,4 @@
+import { T } from "@/components/t";
 import { Clock, PlayCircle } from "lucide-react";
 import type { LessonVideo } from "@/lib/videos";
 
@@ -16,13 +17,13 @@ export function LessonVideos({ videos }: { videos: LessonVideo[] }) {
             aria-label={`Video dars: ${video.title}`}
           >
             <source src={video.src} type="video/mp4" />
-            Brauzeringiz videoni ko&apos;rsata olmaydi. <a href={video.src}>Faylni yuklab oling</a>.
+            <T uz={"Brauzeringiz videoni ko'rsata olmaydi."} en={"Your browser cannot play the video."} />{" "}<a href={video.src}><T uz={"Faylni yuklab oling"} en={"Download the file"} /></a>.
           </video>
           <figcaption className="p-4">
             <p className="flex flex-wrap items-center gap-2 font-semibold text-heading">
               <PlayCircle className="size-4 text-brand" aria-hidden /> {video.title}
               <span className="chip">
-                <Clock className="size-3.5" aria-hidden /> {video.minutes} daqiqa
+                <Clock className="size-3.5" aria-hidden /> {video.minutes}{" "}<T uz={"daqiqa"} en={"minutes"} />
               </span>
             </p>
             <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{video.blurb}</p>

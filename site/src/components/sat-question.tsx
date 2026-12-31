@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/t";
+import { useEn } from "@/components/prefs";
 import { ArrowRight, Check, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -21,7 +23,7 @@ export type SatItem = {
 
 type Checked = { result: "correct" | "incorrect"; correct: string; answer: string; solutionEn: string; solutionUz: string };
 
-export const SAT_LEVEL_LABEL = ["", "Oson", "O'rta", "Qiyin"];
+export const SAT_LEVEL_LABEL: React.ReactNode[] = ["", <T key="1" uz="Oson" en="Easy" />, <T key="2" uz="O'rta" en="Medium" />, <T key="3" uz="Qiyin" en="Hard" />];
 
 function ChoiceButton({ choice, picked, checked, onPick }: { choice: Choice; picked: boolean; checked: Checked | null; onPick: () => void }) {
   const isRight = checked?.correct === choice.letter;
@@ -80,7 +82,7 @@ export function SatQuestion({
   badge,
   onChecked,
   onNext,
-  nextLabel = "Keyingi savol",
+  nextLabel,
 }: {
   item: SatItem;
   label: string;
@@ -89,6 +91,7 @@ export function SatQuestion({
   onNext: () => void;
   nextLabel?: string;
 }) {
+  const en = useEn();
   const [picked, setPicked] = useState("");
   const [checked, setChecked] = useState<Checked | null>(null);
   const [busy, setBusy] = useState(false);
@@ -150,7 +153,7 @@ export function SatQuestion({
       <div className="text-lg">
         <Prompt en={item.promptEn} uz={item.promptUz} />
       </div>
-      <div className="mt-4 space-y-2" role="radiogroup" aria-label="Javob variantlari">
+      <div className="mt-4 space-y-2" role="radiogroup" aria-label={(en ? "Answer options" : "Javob variantlari")}>
         {item.choices.map((choice) => (
           <ChoiceButton
             key={choice.letter}
@@ -164,7 +167,7 @@ export function SatQuestion({
 
       {error && (
         <p role="alert" className="mt-3 text-sm text-bad">
-          Tekshirib bo&apos;lmadi. Internet aloqasini tekshirib, qayta bosing.
+          <T uz={"Tekshirib bo'lmadi. Internet aloqasini tekshirib, qayta bosing."} en={"Could not check. Check your connection and press again."} />
         </p>
       )}
 
@@ -173,17 +176,17 @@ export function SatQuestion({
           <p role="status" className={`flex items-center gap-1.5 font-semibold ${checked.result === "correct" ? "text-good" : "text-bad"}`}>
             {checked.result === "correct" ? (
               <>
-                <Check className="size-4" aria-hidden /> To&apos;g&apos;ri!
+                <Check className="size-4" aria-hidden />{" "}<T uz={"To'g'ri!"} en={"Correct!"} />
               </>
             ) : (
               <>
-                <X className="size-4" aria-hidden /> Xato. To&apos;g&apos;ri javob: {checked.correct}
+                <X className="size-4" aria-hidden />{" "}<T uz={"Xato. To'g'ri javob:"} en={"Wrong. The right answer:"} />{" "}{checked.correct}
               </>
             )}
           </p>
           <div className="mt-2 rounded-lg border border-gold/30 bg-key-bg p-3">
             <p className="font-semibold text-heading">
-              <span className="mr-1.5 text-xs font-bold tracking-widest text-gold">YECHIM</span>
+              <span className="mr-1.5 text-xs font-bold tracking-widest text-gold"><T uz={"YECHIM"} en={"SOLUTION"} /></span>
               <M>{checked.answer}</M>
             </p>
             <p lang="uz" className="lang-uz mt-1 text-[0.95rem] leading-relaxed text-uz">
@@ -198,7 +201,7 @@ export function SatQuestion({
           </div>
           {checked.result !== "correct" && (
             <Link href={`/dars/${item.skill}`} className="mt-2 inline-block text-sm font-semibold text-brand hover:underline">
-              Mavzuni takrorlash: {item.skill}-dars →
+              <T uz={"Mavzuni takrorlash:"} en={"Review the topic:"} />{" "}<T uz={`${item.skill}-dars →`} en={`lesson ${item.skill} →`} />
             </Link>
           )}
         </div>
@@ -207,21 +210,21 @@ export function SatQuestion({
       <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4">
         {checked ? (
           <button ref={nextButton} type="button" className="btn-primary" onClick={onNext}>
-            {nextLabel} <ArrowRight className="size-4" aria-hidden />
+            {nextLabel ?? (en ? "Next question" : "Keyingi savol")} <ArrowRight className="size-4" aria-hidden />
           </button>
         ) : (
           <>
             <button type="button" className="btn-primary" onClick={() => void check()} disabled={!picked || busy}>
-              {busy ? "…" : "Tekshirish"}
+              {busy ? "…" : <T uz={"Tekshirish"} en={"Check"} />}
             </button>
             <button type="button" className="btn" onClick={onNext}>
-              O&apos;tkazib yuborish
+              <T uz={"O'tkazib yuborish"} en={"Skip"} />
             </button>
           </>
         )}
         <span className="ml-auto hidden text-xs text-ink-muted sm:inline">
-          <kbd className="rounded border border-line px-1">A</kbd>–<kbd className="rounded border border-line px-1">D</kbd> tanlash,{" "}
-          <kbd className="rounded border border-line px-1">Enter</kbd> tekshirish
+          <kbd className="rounded border border-line px-1">A</kbd>–<kbd className="rounded border border-line px-1">D</kbd>{" "}<T uz={"tanlash,"} en={"select,"} />{" "}
+          <kbd className="rounded border border-line px-1">Enter</kbd>{" "}<T uz={"tekshirish"} en={"check"} />
         </span>
       </div>
     </article>

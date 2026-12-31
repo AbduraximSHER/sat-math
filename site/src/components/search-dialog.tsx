@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/t";
+import { useEn } from "@/components/prefs";
 import { Dialog } from "@base-ui/react/dialog";
 import { BookOpen, FileText, Languages, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -22,26 +24,32 @@ function loadIndex(): Promise<SearchEntry[]> {
 }
 
 const ICONS = { lesson: BookOpen, term: Languages, page: FileText };
-const KIND_LABEL = { lesson: "Dars", term: "Atama", page: "Sahifa" };
+const KIND_LABEL = {
+  lesson: <T uz="Dars" en="Lesson" />,
+  term: <T uz="Atama" en="Term" />,
+  page: <T uz="Sahifa" en="Page" />,
+};
 
 /** On phones the search lives in the tab bar's menu, within reach of the thumb. */
 export function SearchButton() {
+  const en = useEn();
   return (
     <button
       type="button"
       onClick={openSearch}
-      title="Qidirish (/ yoki Ctrl K)"
+      title={(en ? "Search (/ or Ctrl K)" : "Qidirish (/ yoki Ctrl K)")}
       className="hidden h-9 items-center gap-2 rounded-lg sm:inline-flex border border-line bg-surface px-2.5 text-sm text-ink-muted transition-colors hover:bg-hover md:w-56"
     >
       <Search className="size-4" aria-hidden />
-      <span className="hidden md:inline">Dars yoki atama…</span>
+      <span className="hidden md:inline"><T uz={"Dars yoki atama…"} en={"Lesson or term…"} /></span>
       <kbd className="ml-auto hidden rounded border border-line px-1.5 font-sans text-[0.7rem] md:inline">/</kbd>
-      <span className="sr-only md:hidden">Qidirish</span>
+      <span className="sr-only md:hidden"><T uz={"Qidirish"} en={"Search"} /></span>
     </button>
   );
 }
 
 export function SearchDialog() {
+  const en = useEn();
   const open = useSyncExternalStore(searchOpen.subscribe, searchOpen.get, searchOpen.getServer);
   const [entries, setEntries] = useState<SearchEntry[]>([]);
   const [query, setQuery] = useState("");
@@ -89,7 +97,7 @@ export function SearchDialog() {
           initialFocus={input}
           className="fixed top-[8vh] left-1/2 z-50 flex max-h-[80vh] w-[min(94vw,40rem)] -translate-x-1/2 flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
         >
-          <Dialog.Title className="sr-only">Qidirish</Dialog.Title>
+          <Dialog.Title className="sr-only"><T uz={"Qidirish"} en={"Search"} /></Dialog.Title>
           <div className="flex items-center gap-3 border-b border-line px-4">
             <Search className="size-5 shrink-0 text-ink-muted" aria-hidden />
             <input
@@ -100,7 +108,7 @@ export function SearchDialog() {
                 setActive(0);
               }}
               onKeyDown={onKeyDown}
-              placeholder="slope, burchak koeffitsienti, 2.6, foiz…"
+              placeholder={(en ? "slope, 2.6, percent…" : "slope, burchak koeffitsienti, 2.6, foiz…")}
               className="h-14 w-full bg-transparent text-lg text-ink outline-none placeholder:text-ink-muted/70"
               role="combobox"
               aria-expanded={results.length > 0}
@@ -112,12 +120,12 @@ export function SearchDialog() {
           <ul ref={list} id="search-results" role="listbox" className="overflow-y-auto p-2">
             {query && results.length === 0 && (
               <li className="px-3 py-6 text-center text-sm text-ink-muted">
-                Hech narsa topilmadi. Inglizcha yoki o&apos;zbekcha nomini sinab ko&apos;ring.
+                <T uz={"Hech narsa topilmadi. Inglizcha yoki o'zbekcha nomini sinab ko'ring."} en={"Nothing found. Try the English or Uzbek name."} />
               </li>
             )}
             {!query && (
               <li className="px-3 py-6 text-center text-sm text-ink-muted">
-                Dars nomi, raqami (2.6) yoki atama yozing. Har ikki tilda qidiradi.
+                <T uz={"Dars nomi, raqami (2.6) yoki atama yozing. Har ikki tilda qidiradi."} en={"Type a lesson name, its number (2.6) or a term. Searches both languages."} />
               </li>
             )}
             {results.map((entry, index) => {

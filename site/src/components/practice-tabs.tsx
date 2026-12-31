@@ -1,13 +1,14 @@
+import { T } from "@/components/t";
 import Link from "next/link";
 
 /** Switch between the lesson banks and the SAT-style question set. */
 export function PracticeTabs({ active }: { active: "bank" | "sat" }) {
   const tabs = [
-    { id: "bank", href: "/mashq", label: "Dars savollari", hint: "javob yoziladi" },
-    { id: "sat", href: "/mashq/sat", label: "SAT uslubida", hint: "A–D variantli" },
+    { id: "bank", href: "/mashq", label: <T uz="Dars savollari" en="Lesson questions" />, hint: <T uz="javob yoziladi" en="typed answer" /> },
+    { id: "sat", href: "/mashq/sat", label: <T uz="SAT uslubida" en="SAT style" />, hint: <T uz="A–D variantli" en="multiple choice A–D" /> },
   ] as const;
   return (
-    <nav aria-label="Mashq turi" className="mt-4 grid grid-cols-2 gap-1 rounded-lg border border-line bg-surface p-1">
+    <nav aria-label="Mashq turi · Practice type" className="mt-4 grid grid-cols-2 gap-1 rounded-lg border border-line bg-surface p-1">
       {tabs.map((tab) => (
         <Link
           key={tab.id}

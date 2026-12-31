@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/t";
+import { useEn } from "@/components/prefs";
 import { Search, X } from "lucide-react";
 import { Fragment, useMemo, useState } from "react";
 import { fold, slug } from "@/lib/search";
@@ -21,6 +23,7 @@ function Highlight({ text, needle }: { text: string; needle: string }) {
 }
 
 export function GlossaryView({ rows }: { rows: Row[] }) {
+  const en = useEn();
   const [query, setQuery] = useState("");
   const needle = fold(query);
   const filtered = useMemo(
@@ -30,18 +33,18 @@ export function GlossaryView({ rows }: { rows: Row[] }) {
 
   return (
     <article className="reading mx-auto max-w-3xl">
-      <p className="text-sm font-bold tracking-wide text-brand">LUG&apos;AT</p>
-      <h1 className="mt-1 font-serif text-[2.3rem] leading-tight text-heading">Atamalar</h1>
+      <p className="text-sm font-bold tracking-wide text-brand"><T uz={"LUG'AT"} en={"GLOSSARY"} /></p>
+      <h1 className="mt-1 font-serif text-[2.3rem] leading-tight text-heading"><T uz={"Atamalar"} en={"Terms"} /></h1>
       <p className="prose-text mt-3">
-        Shu so&apos;zlar butun kursda bir xil. Darsda yangi atama kerak bo&apos;lsa, avval shu ro&apos;yxatdan qidiring.
+        <T uz={"Shu so'zlar butun kursda bir xil. Darsda yangi atama kerak bo'lsa, avval shu ro'yxatdan qidiring."} en={"These words mean the same across the whole course. If a lesson has a new term, look it up here first."} />
       </p>
       <div className="no-print relative mt-6">
         <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted" aria-hidden />
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="slope, burchak koeffitsienti, foiz…"
-          aria-label="Atama qidirish"
+          placeholder={(en ? "slope, percent…" : "slope, burchak koeffitsienti, foiz…")}
+          aria-label={(en ? "Search terms" : "Atama qidirish")}
           className="field h-11 pl-9"
         />
         {query && (
@@ -49,22 +52,22 @@ export function GlossaryView({ rows }: { rows: Row[] }) {
             type="button"
             onClick={() => setQuery("")}
             className="absolute top-1/2 right-2 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-ink-muted hover:bg-hover"
-            aria-label="Tozalash"
+            aria-label={(en ? "Clear" : "Tozalash")}
           >
             <X className="size-4" aria-hidden />
           </button>
         )}
       </div>
       <p className="mt-3 text-sm text-ink-muted" aria-live="polite">
-        {filtered.length} ta atama
+        {filtered.length}{" "}<T uz={"ta atama"} en={"terms"} />
       </p>
       <div className="mt-3 overflow-hidden rounded-xl border border-line">
         <table className="w-full border-collapse text-[0.95rem]">
           <thead>
             <tr className="bg-selected text-left text-on-selected">
-              <th className="px-3 py-2 font-semibold">English</th>
-              <th className="px-3 py-2 font-semibold">O&apos;zbekcha</th>
-              <th className="hidden px-3 py-2 font-semibold sm:table-cell">Eslatma</th>
+              <th className="px-3 py-2 font-semibold"><T uz={"English"} en={"English"} /></th>
+              <th className="px-3 py-2 font-semibold"><T uz={"O'zbekcha"} en={"Uzbek"} /></th>
+              <th className="hidden px-3 py-2 font-semibold sm:table-cell"><T uz={"Eslatma"} en={"Note"} /></th>
             </tr>
           </thead>
           <tbody>
@@ -85,7 +88,7 @@ export function GlossaryView({ rows }: { rows: Row[] }) {
       </div>
       {filtered.length === 0 && (
         <p className="mt-6 rounded-xl border border-dashed border-line p-4 text-ink-muted">
-          Bu so&apos;z lug&apos;atda yo&apos;q. Yozilishini tekshiring yoki inglizcha nomini yozing.
+          <T uz={"Bu so'z lug'atda yo'q. Yozilishini tekshiring yoki inglizcha nomini yozing."} en={"This word is not in the glossary. Check the spelling or type its English name."} />
         </p>
       )}
     </article>

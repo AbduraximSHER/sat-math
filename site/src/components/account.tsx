@@ -1,5 +1,6 @@
 "use client";
 
+import { useEn } from "@/components/prefs";
 import { T } from "@/components/t";
 import { CheckCircle2, ClipboardList, Lock, Mail, Megaphone, UserRound, X } from "lucide-react";
 import { HOLD_MESSAGE, HOLD_MESSAGE_EN } from "@/lib/test-lock";
@@ -18,6 +19,7 @@ export function AccountBoot() {
 
 /** Header button: the student's name when signed in, otherwise "Kirish". */
 export function AccountButton() {
+  const en = useEn();
   const { me } = useAccount();
   if (me && !me.database) return null;
   const student = me?.student;
@@ -25,7 +27,7 @@ export function AccountButton() {
     <Link
       href="/kirish"
       className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 text-sm font-semibold text-ink hover:bg-hover"
-      title={student ? `${student.name} · ${student.className}` : "Sinfga kirish"}
+      title={student ? `${student.name} · ${student.className}` : (en ? "Join your class" : "Sinfga kirish")}
     >
       <UserRound className="size-4" aria-hidden />
       <span className="hidden max-w-[9rem] truncate sm:inline">{student ? student.name.split(" ")[0] : <T uz="Kirish" en="Sign in" />}</span>
@@ -37,6 +39,7 @@ const DISMISSED = "sat-dismissed-notes";
 
 /** The newest announcements for everyone, or for the student's class. Each can be hidden on this device. */
 export function AnnouncementBar() {
+  const en = useEn();
   const { me } = useAccount();
   const [hidden, setHidden] = useState<number[]>([]);
   useEffect(() => {
@@ -73,7 +76,7 @@ export function AnnouncementBar() {
           <button
             type="button"
             className="text-ink-muted hover:text-ink"
-            aria-label="Yashirish"
+            aria-label={(en ? "Hide" : "Yashirish")}
             onClick={() => {
               const next = [...hidden, note.id].slice(-50);
               setHidden(next);

@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/t";
+import { useEn } from "@/components/prefs";
 import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Clock, Eye, EyeOff, Grid3x3, Strikethrough, TriangleAlert, Undo2, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -52,9 +54,10 @@ export function Choices({
   striking: boolean;
   onStrike: (letter: string) => void;
 }) {
+  const en = useEn();
   return (
     <>
-      <div className="mt-4 space-y-2" role="radiogroup" aria-label="Javob variantlari">
+      <div className="mt-4 space-y-2" role="radiogroup" aria-label={(en ? "Answer options" : "Javob variantlari")}>
         {(item.choices ?? []).map((choice) => {
           const picked = value === choice.letter;
           const crossed = struck.includes(choice.letter);
@@ -96,7 +99,7 @@ export function Choices({
                   type="button"
                   onClick={() => onStrike(choice.letter)}
                   aria-pressed={crossed}
-                  aria-label={crossed ? `${choice.letter} variantini qaytarish` : `${choice.letter} variantini chizib tashlash`}
+                  aria-label={crossed ? (en ? `Bring back option ${choice.letter}` : `${choice.letter} variantini qaytarish`) : (en ? `Cross out option ${choice.letter}` : `${choice.letter} variantini chizib tashlash`)}
                   className="btn w-11 shrink-0 justify-center px-0 text-xs"
                 >
                   {crossed ? <Undo2 className="size-4" aria-hidden /> : <X className="size-4" aria-hidden />}
@@ -107,17 +110,18 @@ export function Choices({
         })}
       </div>
       <span id={`struck-${item.id}`} hidden>
-        chizib tashlangan
+        <T uz={"chizib tashlangan"} en={"crossed out"} />
       </span>
     </>
   );
 }
 
 export function GridInput({ item, value, onChange }: { item: ExamItem; value: string; onChange: (text: string) => void }) {
+  const en = useEn();
   return (
     <div className="mt-4 max-w-sm">
       <label className="text-sm font-semibold text-heading" htmlFor={`spr-${item.id}`}>
-        Javobingiz
+        <T uz={"Javobingiz"} en={"Your answer"} />
       </label>
       <input
         id={`spr-${item.id}`}
@@ -127,14 +131,14 @@ export function GridInput({ item, value, onChange }: { item: ExamItem; value: st
         autoCapitalize="off"
         spellCheck={false}
         maxLength={12}
-        placeholder="masalan 3/4 yoki -2.5"
+        placeholder={(en ? "for example 3/4 or -2.5" : "masalan 3/4 yoki -2.5")}
         className="field mt-1 h-11 text-lg"
       />
       <p className="mt-1.5 text-sm text-ink-muted">
-        Ko&apos;rinishi: <span className="font-serif text-base text-heading">{value.trim() ? <M>{value.trim()}</M> : "—"}</span>
+        <T uz={"Ko'rinishi:"} en={"Preview:"} />{" "}<span className="font-serif text-base text-heading">{value.trim() ? <M>{value.trim()}</M> : "—"}</span>
       </p>
       <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-        Kasr (3/4) yoki o&apos;nli kasr (0.75) yozing. Aralash son (1 1/2) qabul qilinmaydi. Manfiy son uchun «-» belgisi.
+        <T uz={"Kasr (3/4) yoki o'nli kasr (0.75) yozing. Aralash son (1 1/2) qabul qilinmaydi. Manfiy son uchun «-» belgisi."} en={"Type a fraction (3/4) or a decimal (0.75). Mixed numbers (1 1/2) are not accepted. Use “-” for negative numbers."} />
       </p>
     </div>
   );
@@ -142,6 +146,7 @@ export function GridInput({ item, value, onChange }: { item: ExamItem; value: st
 
 /** One full practice test: module 1, routing, module 2, results. */
 export function ExamRunner({ form }: { form: number }) {
+  const en = useEn();
   const data = findForm(form)!;
   const [session, setSession] = useState<ExamSession | null>(null);
   const [resumable, setResumable] = useState<ExamSession | null>(null);
@@ -295,7 +300,7 @@ export function ExamRunner({ form }: { form: number }) {
         window.scrollTo({ top: 0 });
       }
     } catch (failure) {
-      setError(failure instanceof LockedError ? failure.message : "Yuborib bo'lmadi. Internetni tekshirib, qayta bosing. Javoblaringiz saqlangan.");
+      setError(failure instanceof LockedError ? failure.message : (en ? "Could not send. Check the internet and press again. Your answers are saved." : "Yuborib bo'lmadi. Internetni tekshirib, qayta bosing. Javoblaringiz saqlangan."));
     } finally {
       submitting.current = false;
       setBusy(false);
@@ -312,22 +317,21 @@ export function ExamRunner({ form }: { form: number }) {
   if (!session) {
     return (
       <div className="card mt-6 space-y-4 p-6">
-        <h2 className="font-serif text-2xl text-heading">Boshlashdan oldin</h2>
+        <h2 className="font-serif text-2xl text-heading"><T uz={"Boshlashdan oldin"} en={"Before you start"} /></h2>
         <ul className="list-disc space-y-1.5 pl-5 leading-relaxed text-ink">
-          <li>Ikki modul, har birida 22 ta savol va {exams.minutes} daqiqa vaqt. Jami 44 savol, 70 daqiqa.</li>
+          <li><T uz={"Ikki modul, har birida 22 ta savol va"} en={"Two modules, each with 22 questions and"} />{" "}{exams.minutes}{" "}<T uz={"daqiqa vaqt. Jami 44 savol, 70 daqiqa."} en={"minutes. 44 questions and 70 minutes in total."} /></li>
           <li>
-            Har modulda 16 ta test (A–D) va 6 ta javob yoziladigan savol. Javobni istalgan vaqt o&apos;zgartirish, savolni belgilab
-            qo&apos;yib keyin qaytish mumkin.
+            <T uz={"Har modulda 16 ta test (A–D) va 6 ta javob yoziladigan savol. Javobni istalgan vaqt o'zgartirish, savolni belgilab qo'yib keyin qaytish mumkin."} en={"Each module has 16 multiple-choice (A–D) and 6 typed-answer questions. You can change an answer at any time, or flag a question and come back."} />
           </li>
           <li>
-            2-modul 1-modul natijasiga qarab tanlanadi: yaxshi ishlasangiz qiyinroq modul chiqadi va yuqori ball olish imkoni ochiladi.
+            <T uz={"2-modul 1-modul natijasiga qarab tanlanadi: yaxshi ishlasangiz qiyinroq modul chiqadi va yuqori ball olish imkoni ochiladi."} en={"Module 2 is chosen by your module 1 result: do well and you get a harder module with a chance of a higher score."} />
           </li>
-          <li>Desmos kalkulyatori va formulalar varag&apos;i hamma savolda ochiq, xuddi haqiqiy SAT&apos;dagidek.</li>
+          <li><T uz={"Desmos kalkulyatori va formulalar varag'i hamma savolda ochiq, xuddi haqiqiy SAT'dagidek."} en={"The Desmos calculator and the formula sheet are open on every question, as on the real SAT."} /></li>
           <li>
-            «Chizish» tugmasi bilan noto&apos;g&apos;ri deb bilgan variantlarni chizib tashlash, ko&apos;z belgisi bilan vaqtni yashirish mumkin.
+            <T uz={"«Chizish» tugmasi bilan noto'g'ri deb bilgan variantlarni chizib tashlash, ko'z belgisi bilan vaqtni yashirish mumkin."} en={"Use the cross-out button to strike options you think are wrong, and the eye icon to hide the time."} />
           </li>
-          <li>Vaqt tugasa, modul o&apos;zi topshiriladi. Javob berilmagan savol xato hisoblanadi, shuning uchun hech birini bo&apos;sh qoldirmang.</li>
-          <li>Natija taxminiy ball bo&apos;ladi (200–800 shkalasida), har bir savolning yechimi bilan.</li>
+          <li><T uz={"Vaqt tugasa, modul o'zi topshiriladi. Javob berilmagan savol xato hisoblanadi, shuning uchun hech birini bo'sh qoldirmang."} en={"When time runs out the module is submitted. An unanswered question counts as wrong, so don't leave any blank."} /></li>
+          <li><T uz={"Natija taxminiy ball bo'ladi (200–800 shkalasida), har bir savolning yechimi bilan."} en={"The result is an estimated score (200–800) with a solution for every question."} /></li>
         </ul>
         <div className="flex flex-wrap gap-2">
           {resumable && (
@@ -336,14 +340,14 @@ export function ExamRunner({ form }: { form: number }) {
                 setSession(resumable);
                 setNow(Date.now());
               }}>
-              Davom ettirish ({resumable.phase === "m1" ? "1" : "2"}-modul)
+              <T uz={"Davom ettirish ("} en={"Continue ("} />{resumable.phase === "m1" ? "1" : "2"}-modul)
             </button>
           )}
           <button type="button" className={resumable ? "btn" : "btn-primary"} onClick={start}>
-            {resumable ? "Boshidan boshlash" : "Testni boshlash"}
+            {resumable ? <T uz={"Boshidan boshlash"} en={"Start over"} /> : <T uz={"Testni boshlash"} en={"Start the test"} />}
           </button>
           <Link href="/test" className="btn">
-            Variantlar ro&apos;yxati
+            <T uz={"Variantlar ro'yxati"} en={"All versions"} />
           </Link>
         </div>
       </div>
@@ -352,7 +356,7 @@ export function ExamRunner({ form }: { form: number }) {
 
   const answered = items.filter((row) => (answers[row.id] ?? "").trim()).length;
   const lowTime = left < 5 * 60 * 1000;
-  const moduleLabel = session.phase === "m1" ? "1-modul" : `2-modul · ${session.route === "hard" ? "qiyinroq" : "osonroq"}`;
+  const moduleLabel = session.phase === "m1" ? "1-modul" : (en ? `Module 2 · ${session.route === "hard" ? "qiyinroq" : "osonroq"}` : `2-modul · ${session.route === "hard" ? "qiyinroq" : "osonroq"}`);
 
   const grid = (
     <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-11">
@@ -365,7 +369,7 @@ export function ExamRunner({ form }: { form: number }) {
             key={row.id}
             type="button"
             onClick={() => go(index)}
-            aria-label={`${index + 1}-savol${done ? ", javob berilgan" : ""}${flagged ? ", belgilangan" : ""}`}
+            aria-label={`${index + 1}-savol${done ? (en ? ", answered" : ", javob berilgan") : ""}${flagged ? ", belgilangan" : ""}`}
             className={`relative h-9 rounded-md border text-sm font-semibold tabular-nums ${
               current ? "ring-2 ring-brand" : ""
             } ${done ? "border-selected bg-selected text-on-selected" : "border-dashed border-line bg-surface text-ink"}`}
@@ -387,9 +391,9 @@ export function ExamRunner({ form }: { form: number }) {
             type="button"
             onClick={() => setClockHidden(false)}
             className="btn ml-auto h-8 px-2 text-xs"
-            aria-label="Vaqtni ko'rsatish"
+            aria-label={(en ? "Show time" : "Vaqtni ko'rsatish")}
           >
-            <Eye className="size-4" aria-hidden /> Vaqt
+            <Eye className="size-4" aria-hidden />{" "}<T uz={"Vaqt"} en={"Time"} />
           </button>
         ) : (
           <span className="ml-auto inline-flex items-center gap-1">
@@ -398,7 +402,7 @@ export function ExamRunner({ form }: { form: number }) {
                 lowTime ? "bg-bad-bg text-bad" : "text-ink"
               }`}
               role="timer"
-              aria-label="Qolgan vaqt"
+              aria-label={(en ? "Time left" : "Qolgan vaqt")}
             >
               <Clock className="size-4" aria-hidden /> {clock(left)}
             </span>
@@ -407,8 +411,8 @@ export function ExamRunner({ form }: { form: number }) {
                 type="button"
                 onClick={() => setClockHidden(true)}
                 className="grid size-8 place-items-center rounded-md text-ink-muted hover:bg-hover"
-                aria-label="Vaqtni yashirish"
-                title="Vaqtni yashirish (oxirgi 5 daqiqada o'zi chiqadi)"
+                aria-label={(en ? "Hide time" : "Vaqtni yashirish")}
+                title={(en ? "Hide time (it returns in the last 5 minutes)" : "Vaqtni yashirish (oxirgi 5 daqiqada o'zi chiqadi)")}
               >
                 <EyeOff className="size-4" aria-hidden />
               </button>
@@ -426,33 +430,33 @@ export function ExamRunner({ form }: { form: number }) {
 
       {reviewing ? (
         <section className="card mt-4 p-5">
-          <h2 className="font-serif text-2xl text-heading">{moduleLabel}: tekshiruv</h2>
+          <h2 className="font-serif text-2xl text-heading">{moduleLabel}<T uz={": tekshiruv"} en={": check your work"} /></h2>
           <p className="mt-1 text-ink-muted">
-            {answered} / {items.length} savolga javob berilgan.
-            {answered < items.length && " Bo'sh savollar xato hisoblanadi, ularga qaytib, taxmin bo'lsa ham javob yozing."}
+            {answered} / {items.length}{" "}<T uz={"savolga javob berilgan."} en={"questions answered."} />
+            {answered < items.length && <T uz={" Bo'sh savollar xato hisoblanadi, ularga qaytib, taxmin bo'lsa ham javob yozing."} en={" Blank questions count as wrong; go back and answer them, even with a guess."} />}
           </p>
           <div className="mt-4">{grid}</div>
           <p className="mt-3 flex flex-wrap gap-4 text-xs text-ink-muted">
             <span className="inline-flex items-center gap-1.5">
-              <span className="size-3 rounded bg-selected" /> javob bor
+              <span className="size-3 rounded bg-selected" />{" "}<T uz={"javob bor"} en={"answered"} />
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="size-3 rounded border border-dashed border-line" /> bo&apos;sh
+              <span className="size-3 rounded border border-dashed border-line" />{" "}<T uz={"bo'sh"} en={"blank"} />
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="size-2.5 rounded-full bg-bad" /> belgilangan
+              <span className="size-2.5 rounded-full bg-bad" />{" "}<T uz={"belgilangan"} en={"flagged"} />
             </span>
           </p>
           <div className="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">
             <button type="button" className="btn" onClick={() => setReviewing(false)}>
-              <ArrowLeft className="size-4" aria-hidden /> Savollarga qaytish
+              <ArrowLeft className="size-4" aria-hidden />{" "}<T uz={"Savollarga qaytish"} en={"Back to questions"} />
             </button>
             <button type="button" className="btn-primary" onClick={() => void finishModule()} disabled={busy}>
-              {busy ? "Yuborilmoqda…" : session.phase === "m1" ? "1-modulni topshirish" : "Testni yakunlash"}
+              {busy ? <T uz={"Yuborilmoqda…"} en={"Sending…"} /> : session.phase === "m1" ? <T uz={"1-modulni topshirish"} en={"Submit module 1"} /> : <T uz={"Testni yakunlash"} en={"Finish the test"} />}
             </button>
           </div>
           {session.phase === "m1" && (
-            <p className="mt-2 text-xs text-ink-muted">Topshirgandan keyin 1-modulga qaytib bo&apos;lmaydi. 2-modul uchun vaqt yangidan boshlanadi.</p>
+            <p className="mt-2 text-xs text-ink-muted"><T uz={"Topshirgandan keyin 1-modulga qaytib bo'lmaydi. 2-modul uchun vaqt yangidan boshlanadi."} en={"After submitting you cannot return to module 1. Module 2 starts with fresh time."} /></p>
           )}
         </section>
       ) : (
@@ -466,7 +470,7 @@ export function ExamRunner({ form }: { form: number }) {
                 ) : (
                   <Bookmark className="size-4" aria-hidden />
                 )}
-                Keyinroq ko&apos;rish
+                <T uz={"Keyinroq ko'rish"} en={"Flagged"} />
               </button>
               {item.type === "mc" ? (
                 <button
@@ -474,12 +478,12 @@ export function ExamRunner({ form }: { form: number }) {
                   onClick={() => setStriking((on) => !on)}
                   aria-pressed={striking}
                   className={`btn ml-auto h-8 px-2 text-xs ${striking ? "border-selected bg-hover" : ""}`}
-                  title="Noto'g'ri deb bilgan variantlarni chizib tashlang"
+                  title={(en ? "Cross out options you think are wrong" : "Noto'g'ri deb bilgan variantlarni chizib tashlang")}
                 >
-                  <Strikethrough className="size-4" aria-hidden /> Chizish
+                  <Strikethrough className="size-4" aria-hidden />{" "}<T uz={"Chizish"} en={"Cross out"} />
                 </button>
               ) : (
-                <span className="ml-auto text-xs text-ink-muted">Javobni yozing</span>
+                <span className="ml-auto text-xs text-ink-muted"><T uz={"Javobni yozing"} en={"Type the answer"} /></span>
               )}
             </div>
             <div className="text-lg">
@@ -504,19 +508,19 @@ export function ExamRunner({ form }: { form: number }) {
 
       {!reviewing && (
         <div className="mt-4 flex items-center gap-2">
-          <button type="button" className="btn" onClick={() => go(session.index - 1)} disabled={session.index === 0} aria-label="Oldingi savol">
-            <ArrowLeft className="size-4" aria-hidden /> <span className="hidden sm:inline">Oldingi</span>
+          <button type="button" className="btn" onClick={() => go(session.index - 1)} disabled={session.index === 0} aria-label={(en ? "Previous question" : "Oldingi savol")}>
+            <ArrowLeft className="size-4" aria-hidden /> <span className="hidden sm:inline"><T uz={"Oldingi"} en={"Back"} /></span>
           </button>
           <button type="button" className="btn mx-auto" onClick={() => setShowGrid((open) => !open)} aria-expanded={showGrid}>
             <Grid3x3 className="size-4" aria-hidden /> {session.index + 1} / {items.length}
           </button>
           {session.index < items.length - 1 ? (
-            <button type="button" className="btn-primary" onClick={() => go(session.index + 1)} aria-label="Keyingi savol">
-              <span className="hidden sm:inline">Keyingi</span> <ArrowRight className="size-4" aria-hidden />
+            <button type="button" className="btn-primary" onClick={() => go(session.index + 1)} aria-label={(en ? "Next question" : "Keyingi savol")}>
+              <span className="hidden sm:inline"><T uz={"Keyingi"} en={"Next"} /></span> <ArrowRight className="size-4" aria-hidden />
             </button>
           ) : (
             <button type="button" className="btn-primary" onClick={() => setReviewing(true)}>
-              Tekshiruvga o&apos;tish <ArrowRight className="size-4" aria-hidden />
+              <T uz={"Tekshiruvga o'tish"} en={"Go to review"} />{" "}<ArrowRight className="size-4" aria-hidden />
             </button>
           )}
         </div>
@@ -525,7 +529,7 @@ export function ExamRunner({ form }: { form: number }) {
         <div className="card mt-3 p-4">
           {grid}
           <button type="button" className="btn mt-3 h-8 text-xs" onClick={() => (setReviewing(true), setShowGrid(false))}>
-            Modul tekshiruviga o&apos;tish
+            <T uz={"Modul tekshiruviga o'tish"} en={"Go to module review"} />
           </button>
         </div>
       )}

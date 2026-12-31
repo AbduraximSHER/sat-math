@@ -1,5 +1,7 @@
 "use client";
 
+import { EnglishTitles } from "@/components/lesson-titles";
+import { useEn } from "@/components/prefs";
 import { T } from "@/components/t";
 import { Dialog } from "@base-ui/react/dialog";
 import { SignedInOnly } from "@/components/hold-gate";
@@ -8,7 +10,7 @@ import { AccountBoot, AccountButton, AnnouncementBar } from "@/components/accoun
 import { AndroidAppLink } from "@/components/android-app-link";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { cycleLang, prefsStore, PrefsEffects, setFocus, setLang, setTheme, stepFont, usePrefs, type Lang } from "@/components/prefs";
 import { openSearch, SearchButton, SearchDialog } from "@/components/search-dialog";
 import { openShortcuts, SettingsMenu, ShortcutsDialog } from "@/components/settings-menu";
@@ -25,10 +27,10 @@ export type IndexUnit = {
   lessons: { code: string; titleEn: string; titleUz: string }[];
 };
 
-const LANGS: { id: Lang; label: string; title: string }[] = [
-  { id: "both", label: "UZ+EN", title: "Ikkala til" },
-  { id: "uz", label: "UZ", title: "Faqat o'zbekcha" },
-  { id: "en", label: "EN", title: "Faqat inglizcha" },
+const LANGS: { id: Lang; label: string; title: string; titleEn: string }[] = [
+  { id: "both", label: "UZ+EN", title: "Ikkala til", titleEn: "Both languages" },
+  { id: "uz", label: "UZ", title: "Faqat o'zbekcha", titleEn: "Uzbek only" },
+  { id: "en", label: "EN", title: "Faqat inglizcha", titleEn: "English only" },
 ];
 
 const LINKS = [
@@ -57,15 +59,16 @@ export function LogoMark({ className = "size-7" }: { className?: string }) {
 }
 
 function LangSwitch() {
+  const en = useEn();
   const { lang } = usePrefs();
   return (
-    <div className="flex h-9 rounded-lg border border-line bg-surface p-0.5" role="group" aria-label="Til">
+    <div className="flex h-9 rounded-lg border border-line bg-surface p-0.5" role="group" aria-label={(en ? "Language" : "Til")}>
       {LANGS.map((item) => (
         <button
           key={item.id}
           type="button"
           onClick={() => setLang(item.id)}
-          title={item.title}
+          title={lang === "en" ? item.titleEn : item.title}
           aria-pressed={lang === item.id}
           className={`rounded-md px-2 text-xs font-bold tracking-wide sm:px-2.5 ${
             lang === item.id ? "bg-selected text-on-selected" : "text-ink-muted hover:text-ink"
@@ -162,13 +165,14 @@ function useOpenFoldsForPrint() {
 
 /** On a phone, the page title takes the place of the header buttons while the reader scrolls down. */
 function HeaderTitle() {
+  const en = useEn();
   const title = useChrome((chrome) => chrome.title);
   if (!title) return null;
   return (
     <button
       type="button"
       onClick={scrollToTop}
-      title="Sahifa boshiga"
+      title={(en ? "Back to top" : "Sahifa boshiga")}
       className="min-w-0 flex-1 animate-in truncate py-1.5 text-left font-serif text-lg text-heading duration-200 fade-in slide-in-from-bottom-2 lg:hidden"
     >
       {title}
@@ -177,6 +181,11 @@ function HeaderTitle() {
 }
 
 export function Shell({ units, children }: { units: IndexUnit[]; children: React.ReactNode }) {
+  const englishTitles = useMemo(
+    () => Object.fromEntries(units.flatMap((unit) => [[`u${unit.code}`, unit.titleEn], ...unit.lessons.map((lesson) => [lesson.code, lesson.titleEn])])),
+    [units],
+  );
+  const en = useEn();
   const pathname = usePathname();
   const drawer = useChrome((chrome) => chrome.drawer);
   const reading = useChrome((chrome) => chrome.title !== null);
@@ -192,7 +201,7 @@ export function Shell({ units, children }: { units: IndexUnit[]; children: React
         href="#main"
         className="sr-only z-50 rounded-lg bg-selected px-4 py-2 text-on-selected focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
       >
-        Asosiy matnga o&apos;tish
+        <T uz={"Asosiy matnga o'tish"} en={"Skip to main content"} />
       </a>
       <div className="app-frame" data-drawer={drawer ? "open" : "closed"}>
       <header
@@ -205,12 +214,12 @@ export function Shell({ units, children }: { units: IndexUnit[]; children: React
             type="button"
             onClick={() => setDrawer(true)}
             className="menu-button inline-flex size-9 items-center justify-center rounded-lg border border-line bg-surface text-ink hover:bg-hover lg:hidden"
-            aria-label="Darslar ro'yxati"
+            aria-label={(en ? "Lesson list" : "Darslar ro'yxati")}
           >
             <Menu className="size-5" aria-hidden />
           </button>
           <HeaderTitle />
-          <Link href="/" className="reading-hide flex items-center gap-2.5 max-[379px]:hidden" aria-label="SAT Math, bosh sahifa">
+          <Link href="/" className="reading-hide flex items-center gap-2.5 max-[379px]:hidden" aria-label={(en ? "SAT Math, home" : "SAT Math, bosh sahifa")}>
             <LogoMark />
             <span className="hidden font-serif text-xl leading-none text-heading sm:inline">SAT Math</span>
           </Link>
@@ -233,14 +242,14 @@ export function Shell({ units, children }: { units: IndexUnit[]; children: React
         </aside>
         <main id="main" className="app-main mx-auto w-full max-w-[70rem] px-4 pt-8 pb-32 sm:px-6 lg:px-10 lg:pb-16">
           <AnnouncementBar />
-          {children}
+          <EnglishTitles value={englishTitles}>{children}</EnglishTitles>
           <footer className="no-print mt-16 border-t border-line pt-6 text-sm leading-relaxed text-ink-muted">
             <T
               uz="Original darslar va savollar. College Board bilan bog'liq emas. Har bir kalit javob SymPy bilan qayta hisoblangan."
               en="Original lessons and questions. Not affiliated with College Board. Every key answer is re-checked with SymPy."
             />{" "}
             <Link href="/admin" className="underline hover:text-ink">
-              Admin panel
+              <T uz={"Admin panel"} en={"Admin panel"} />
             </Link>
           </footer>
         </main>
@@ -257,7 +266,7 @@ export function Shell({ units, children }: { units: IndexUnit[]; children: React
               <Dialog.Title className="font-serif text-lg text-heading"><T uz="Darslar" en="Lessons" /></Dialog.Title>
               <Dialog.Close className="inline-flex size-9 items-center justify-center rounded-lg border border-line bg-surface hover:bg-hover">
                 <X className="size-4" aria-hidden />
-                <span className="sr-only">Yopish</span>
+                <span className="sr-only"><T uz={"Yopish"} en={"Close"} /></span>
               </Dialog.Close>
             </div>
             <Nav units={units} pathname={pathname} onNavigate={() => setDrawer(false)} />
@@ -274,6 +283,7 @@ export function Shell({ units, children }: { units: IndexUnit[]; children: React
 }
 
 function Nav({ units, pathname, onNavigate }: { units: IndexUnit[]; pathname: string; onNavigate?: () => void }) {
+  const en = useEn();
   const progress = useProgress();
   const { locked } = useGate();
   const box = useRef<HTMLElement>(null);
@@ -294,7 +304,7 @@ function Nav({ units, pathname, onNavigate }: { units: IndexUnit[]; pathname: st
   }, [pathname]);
 
   return (
-    <nav ref={box} className="space-y-5 text-sm" aria-label="Sayt bo'limlari">
+    <nav ref={box} className="space-y-5 text-sm" aria-label={(en ? "Site sections" : "Sayt bo'limlari")}>
       <ul className="space-y-0.5">
         {LINKS.map(({ href, label, en, icon: Icon }) => {
           const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -368,7 +378,7 @@ function Nav({ units, pathname, onNavigate }: { units: IndexUnit[]; pathname: st
                       {done && (
                         <CheckCircle2
                           className={`mt-0.5 size-4 shrink-0 ${active ? "" : "text-good"}`}
-                          aria-label="o'tilgan"
+                          aria-label={(en ? "done" : "o'tilgan")}
                         />
                       )}
                     </Link>

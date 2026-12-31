@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/t";
 import { useEffect, useRef } from "react";
 
 /** A long lesson section that stays folded until the reader opens it or follows a link to it. */
@@ -26,8 +27,8 @@ export function Fold({ id, title, children }: { id: string; title: React.ReactNo
     <details ref={box} id={id} className="group mt-10 scroll-mt-20">
       <summary className="card flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 hover:border-brand">
         <h2 className="font-serif text-2xl text-heading">{title}</h2>
-        <span className="no-print shrink-0 text-sm text-brand group-open:hidden">ochish</span>
-        <span className="no-print hidden shrink-0 text-sm text-brand group-open:inline">yopish</span>
+        <span className="no-print shrink-0 text-sm text-brand group-open:hidden"><T uz={"ochish"} en={"open"} /></span>
+        <span className="no-print hidden shrink-0 text-sm text-brand group-open:inline"><T uz={"yopish"} en={"close"} /></span>
       </summary>
       <div className="mt-4">{children}</div>
     </details>

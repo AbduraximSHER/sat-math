@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/t";
+import { useEn } from "@/components/prefs";
 import { Dialog } from "@base-ui/react/dialog";
 import { Popover } from "@base-ui/react/popover";
 import { Keyboard, Minus, Monitor, Moon, Plus, Settings2, Sun } from "lucide-react";
@@ -17,10 +19,10 @@ import { createStore } from "@/lib/local-store";
 const shortcutsOpen = createStore<boolean>(() => false, () => undefined, false);
 export const openShortcuts = () => shortcutsOpen.set(true);
 
-const THEMES: { id: Theme; label: string; icon: typeof Sun }[] = [
-  { id: "system", label: "Tizim", icon: Monitor },
-  { id: "light", label: "Yorug'", icon: Sun },
-  { id: "dark", label: "Qorong'i", icon: Moon },
+const THEMES: { id: Theme; label: React.ReactNode; icon: typeof Sun }[] = [
+  { id: "system", label: <T uz="Tizim" en="System" />, icon: Monitor },
+  { id: "light", label: <T uz="Yorug'" en="Light" />, icon: Sun },
+  { id: "dark", label: <T uz="Qorong'i" en="Dark" />, icon: Moon },
 ];
 
 function Switch({ checked, onChange, label, hint }: { checked: boolean; onChange: (value: boolean) => void; label: string; hint: string }) {
@@ -54,21 +56,22 @@ function Switch({ checked, onChange, label, hint }: { checked: boolean; onChange
 }
 
 export function SettingsMenu() {
+  const en = useEn();
   const prefs = usePrefs();
   return (
     <Popover.Root>
       <Popover.Trigger
-        title="Sozlamalar"
+        title={(en ? "Settings" : "Sozlamalar")}
         className="inline-flex size-9 items-center justify-center rounded-lg border border-line bg-surface text-ink transition-colors hover:bg-hover"
       >
         <Settings2 className="size-4" aria-hidden />
-        <span className="sr-only">Sozlamalar</span>
+        <span className="sr-only"><T uz={"Sozlamalar"} en={"Settings"} /></span>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner side="bottom" align="end" sideOffset={8} className="z-50">
           <Popover.Popup className="w-[min(92vw,19rem)] rounded-xl border border-line bg-surface p-4 shadow-xl outline-none">
-            <Popover.Title className="text-xs font-bold tracking-widest text-ink-muted">KO&apos;RINISH</Popover.Title>
-            <div className="mt-2 grid grid-cols-3 gap-1 rounded-lg border border-line bg-surface-2 p-1" role="radiogroup" aria-label="Mavzu">
+            <Popover.Title className="text-xs font-bold tracking-widest text-ink-muted"><T uz={"KO'RINISH"} en={"APPEARANCE"} /></Popover.Title>
+            <div className="mt-2 grid grid-cols-3 gap-1 rounded-lg border border-line bg-surface-2 p-1" role="radiogroup" aria-label={(en ? "Theme" : "Mavzu")}>
               {THEMES.map(({ id, label, icon: Icon }) => (
                 <button
                   key={id}
@@ -86,20 +89,20 @@ export function SettingsMenu() {
               ))}
             </div>
 
-            <p className="mt-4 text-xs font-bold tracking-widest text-ink-muted">SHRIFT HAJMI</p>
+            <p className="mt-4 text-xs font-bold tracking-widest text-ink-muted"><T uz={"SHRIFT HAJMI"} en={"TEXT SIZE"} /></p>
             <div className="mt-2 flex items-center gap-2">
-              <button type="button" className="btn size-9 px-0" onClick={() => stepFont(-1)} aria-label="Kichikroq">
+              <button type="button" className="btn size-9 px-0" onClick={() => stepFont(-1)} aria-label={(en ? "Smaller" : "Kichikroq")}>
                 <Minus className="size-4" aria-hidden />
               </button>
               <button
                 type="button"
                 className="flex-1 rounded-lg border border-line py-1.5 text-center text-sm font-semibold text-ink hover:bg-hover"
                 onClick={() => stepFont(0)}
-                title="Asl hajm"
+                title={(en ? "Default size" : "Asl hajm")}
               >
                 {Math.round(prefs.fontScale * 100)}%
               </button>
-              <button type="button" className="btn size-9 px-0" onClick={() => stepFont(1)} aria-label="Kattaroq">
+              <button type="button" className="btn size-9 px-0" onClick={() => stepFont(1)} aria-label={(en ? "Larger" : "Kattaroq")}>
                 <Plus className="size-4" aria-hidden />
               </button>
             </div>
@@ -108,19 +111,19 @@ export function SettingsMenu() {
               <Switch
                 checked={prefs.focus}
                 onChange={setFocus}
-                label="Ekran rejimi"
-                hint="Yon panelni yashiradi, matnni kengaytiradi. Proyektor uchun."
+                label={(en ? "Screen mode" : "Ekran rejimi")}
+                hint={(en ? "Hides the side panel and widens the text. For a projector." : "Yon panelni yashiradi, matnni kengaytiradi. Proyektor uchun.")}
               />
               <Switch
                 checked={prefs.answerMode}
                 onChange={setAnswerMode}
-                label="Javob yozish maydoni"
-                hint="Bank savollari ostida javobni tekshirish qatori."
+                label={(en ? "Answer field" : "Javob yozish maydoni")}
+                hint={(en ? "A checking row under each practice question." : "Bank savollari ostida javobni tekshirish qatori.")}
               />
             </div>
             <button type="button" onClick={openShortcuts} className="btn mt-3 w-full">
               <Keyboard className="size-4" aria-hidden />
-              Tezkor tugmalar
+              <T uz={"Tezkor tugmalar"} en={"Shortcuts"} />
             </button>
           </Popover.Popup>
         </Popover.Positioner>
@@ -129,15 +132,15 @@ export function SettingsMenu() {
   );
 }
 
-const SHORTCUTS: [string, string][] = [
-  ["/  yoki  Ctrl K", "Qidirish"],
-  ["←  →", "Oldingi / keyingi dars"],
-  ["K", "Javob kalitini ochish / yopish"],
-  ["L", "Til: ikkalasi → o'zbekcha → inglizcha"],
-  ["F", "Ekran rejimi"],
-  ["+  −  0", "Shriftni kattalashtirish, kichraytirish, asl holi"],
-  ["T", "Yorug' / qorong'i mavzu"],
-  ["?", "Shu ro'yxat"],
+const SHORTCUTS: [string, React.ReactNode][] = [
+  ["/  ·  Ctrl K", <T key="a" uz="Qidirish" en="Search" />],
+  ["←  →", <T key="a" uz="Oldingi / keyingi dars" en="Previous / next lesson" />],
+  ["K", <T key="a" uz="Javob kalitini ochish / yopish" en="Open / close the answer key" />],
+  ["L", <T key="a" uz="Til: ikkalasi → o'zbekcha → inglizcha" en="Language: both → Uzbek → English" />],
+  ["F", <T key="a" uz="Ekran rejimi" en="Screen mode" />],
+  ["+  −  0", <T key="a" uz="Shriftni kattalashtirish, kichraytirish, asl holi" en="Larger, smaller or default text" />],
+  ["T", <T key="a" uz="Yorug' / qorong'i mavzu" en="Light / dark theme" />],
+  ["?", <T key="a" uz="Shu ro'yxat" en="This list" />],
 ];
 
 export function ShortcutsDialog() {
@@ -147,7 +150,7 @@ export function ShortcutsDialog() {
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px]" />
         <Dialog.Popup className="fixed top-1/2 left-1/2 z-50 w-[min(92vw,26rem)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-line bg-surface p-6 shadow-2xl">
-          <Dialog.Title className="font-serif text-xl text-heading">Tezkor tugmalar</Dialog.Title>
+          <Dialog.Title className="font-serif text-xl text-heading"><T uz={"Tezkor tugmalar"} en={"Shortcuts"} /></Dialog.Title>
           <dl className="mt-4 space-y-2">
             {SHORTCUTS.map(([keys, action]) => (
               <div key={keys} className="flex items-center justify-between gap-4 text-sm">
@@ -160,7 +163,7 @@ export function ShortcutsDialog() {
               </div>
             ))}
           </dl>
-          <Dialog.Close className="btn mt-5 w-full">Yopish</Dialog.Close>
+          <Dialog.Close className="btn mt-5 w-full"><T uz={"Yopish"} en={"Close"} /></Dialog.Close>
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>

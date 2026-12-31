@@ -1,5 +1,6 @@
 "use client";
 
+import { useEn } from "@/components/prefs";
 import { T } from "@/components/t";
 import { CalendarClock, Flame, RotateCcw, Target } from "lucide-react";
 import Link from "next/link";
@@ -9,6 +10,7 @@ import { addDays, dayKey, daysUntil, dueReviews, streak } from "@/lib/study";
 
 const MONTHS = ["yan", "fev", "mar", "apr", "may", "iyun", "iyul", "avg", "sen", "okt", "noy", "dek"];
 const WEEKDAYS = ["Ya", "Du", "Se", "Ch", "Pa", "Ju", "Sh"];
+const WEEKDAYS_EN = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
 export function formatDay(day: string): string {
   const [year, month, date] = day.split("-").map(Number);
@@ -24,6 +26,7 @@ export function useToday(): string | null {
 
 /** Today's goal, streak, reviews due and the exam countdown, in one row of cards. */
 export function StudyToday({ planHref = "/natijam#reja" }: { planHref?: string }) {
+  const en = useEn();
   const progress = useProgress();
   const today = useToday();
   if (!today) return <div className="mt-4 h-[7.5rem]" aria-hidden />;
@@ -48,7 +51,7 @@ export function StudyToday({ planHref = "/natijam#reja" }: { planHref?: string }
           role="progressbar"
           aria-valuenow={done}
           aria-valuemax={progress.goal}
-          aria-label="Bugun yechilgan savollar"
+          aria-label={(en ? "Questions solved today" : "Bugun yechilgan savollar")}
         >
           <div className={`h-full rounded-full ${share >= 1 ? "bg-good" : "bg-brand"}`} style={{ width: `${share * 100}%` }} />
         </div>
@@ -102,6 +105,7 @@ export function StudyToday({ planHref = "/natijam#reja" }: { planHref?: string }
 
 /** Goal and exam date settings, and the last two weeks of work. */
 export function StudyPlan() {
+  const en = useEn();
   const progress = useProgress();
   const today = useToday();
   const [goalText, setGoalText] = useState<string | null>(null);
@@ -113,7 +117,7 @@ export function StudyPlan() {
     <div className="card mt-4 space-y-5 p-5">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <label className="flex flex-col gap-1 text-sm">
-          <span className="font-semibold text-heading">Kunlik maqsad (savol)</span>
+          <span className="font-semibold text-heading"><T uz={"Kunlik maqsad (savol)"} en={"Daily goal (questions)"} /></span>
           <input
             type="number"
             min={1}
@@ -127,10 +131,10 @@ export function StudyPlan() {
             }}
             className="field h-10"
           />
-          <span className="text-xs text-ink-muted">Dars savollari, SAT savollari va test javoblari hisoblanadi. 10–20 ta yaxshi boshlanish.</span>
+          <span className="text-xs text-ink-muted"><T uz={"Dars savollari, SAT savollari va test javoblari hisoblanadi. 10–20 ta yaxshi boshlanish."} en={"Lesson questions, SAT questions and test answers all count. 10–20 is a good start."} /></span>
         </label>
         <label className="flex flex-col gap-1 text-sm">
-          <span className="font-semibold text-heading">SAT imtihon sanasi</span>
+          <span className="font-semibold text-heading"><T uz={"SAT imtihon sanasi"} en={"SAT exam date"} /></span>
           <span className="flex gap-2">
             <input
               type="date"
@@ -141,21 +145,21 @@ export function StudyPlan() {
             />
             {progress.examDate && (
               <button type="button" className="btn h-10 shrink-0" onClick={() => setExamDate(null)}>
-                Tozalash
+                <T uz={"Tozalash"} en={"Clear"} />
               </button>
             )}
           </span>
-          <span className="text-xs text-ink-muted">Ro&apos;yxatdan o&apos;tgan sanangizni kiriting: bosh sahifada kunlar sanog&apos;i chiqadi.</span>
+          <span className="text-xs text-ink-muted"><T uz={"Ro'yxatdan o'tgan sanangizni kiriting: bosh sahifada kunlar sanog'i chiqadi."} en={"Enter your registered date: a countdown appears on the home page."} /></span>
         </label>
         <label className="flex flex-col gap-1 text-sm">
-          <span className="font-semibold text-heading">SAT Math maqsad bali</span>
+          <span className="font-semibold text-heading"><T uz={"SAT Math maqsad bali"} en={"SAT Math target score"} /></span>
           <input
             type="number"
             min={200}
             max={800}
             step={10}
             inputMode="numeric"
-            placeholder="masalan, 700"
+            placeholder={(en ? "for example 700" : "masalan, 700")}
             value={targetText ?? (progress.target ? String(progress.target) : "")}
             onChange={(event) => setTargetText(event.target.value)}
             onBlur={() => {
@@ -164,20 +168,20 @@ export function StudyPlan() {
             }}
             className="field h-10"
           />
-          <span className="text-xs text-ink-muted">200 dan 800 gacha. Har test natijasida maqsadgacha qancha qolgani ko&apos;rinadi.</span>
+          <span className="text-xs text-ink-muted"><T uz={"200 dan 800 gacha. Har test natijasida maqsadgacha qancha qolgani ko'rinadi."} en={"From 200 to 800. Each test result shows how far you are."} /></span>
         </label>
       </div>
 
       {today && (
         <div>
-          <p className="text-sm font-semibold text-heading">Oxirgi 14 kun</p>
-          <div className="mt-2 flex h-28 items-end gap-1" aria-label="Oxirgi 14 kunda yechilgan savollar">
+          <p className="text-sm font-semibold text-heading"><T uz={"Oxirgi 14 kun"} en={"Last 14 days"} /></p>
+          <div className="mt-2 flex h-28 items-end gap-1" aria-label={(en ? "Questions solved in the last 14 days" : "Oxirgi 14 kunda yechilgan savollar")}>
             {week.map((day) => {
               const count = progress.days[day] ?? 0;
               const [year, month, date] = day.split("-").map(Number);
-              const weekday = WEEKDAYS[new Date(year, month - 1, date).getDay()];
+              const weekday = (en ? WEEKDAYS_EN : WEEKDAYS)[new Date(year, month - 1, date).getDay()];
               return (
-                <div key={day} className="flex h-full flex-1 flex-col items-center justify-end gap-1" title={`${formatDay(day)}: ${count} ta`}>
+                <div key={day} className="flex h-full flex-1 flex-col items-center justify-end gap-1" title={en ? `${day}: ${count}` : `${formatDay(day)}: ${count} ta`}>
                   <span className="text-[0.65rem] tabular-nums text-ink-muted">{count || ""}</span>
                   <div
                     className={`w-full rounded-t ${count >= progress.goal ? "bg-good" : count ? "bg-brand/60" : "bg-hover"}`}

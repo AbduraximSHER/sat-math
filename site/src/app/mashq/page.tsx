@@ -1,3 +1,4 @@
+import { T } from "@/components/t";
 import type { Metadata } from "next";
 import { HoldGate } from "@/components/hold-gate";
 import { Suspense } from "react";
@@ -19,18 +20,17 @@ export default function PracticePage() {
   }));
   return (
     <div className="reading mx-auto max-w-3xl">
-      <p className="text-sm font-bold tracking-wide text-brand">O&apos;QUVCHI UCHUN</p>
-      <h1 className="mt-1 font-serif text-[2.1rem] leading-tight text-heading sm:text-[2.5rem]">Mashq rejimi</h1>
+      <p className="text-sm font-bold tracking-wide text-brand"><T uz={"O'QUVCHI UCHUN"} en={"FOR STUDENTS"} /></p>
+      <h1 className="mt-1 font-serif text-[2.1rem] leading-tight text-heading sm:text-[2.5rem]"><T uz={"Mashq rejimi"} en={"Practice"} /></h1>
       <PracticeTabs active="bank" />
       <details className="mt-3 text-ink-muted">
-        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-brand">Qanday ishlaydi?</summary>
+        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-brand"><T uz={"Qanday ishlaydi?"} en={"How does it work?"} /></summary>
         <p className="prose-text">
-          Savollar bittadan chiqadi. Javob yozing va <strong>Tekshirish</strong> tugmasini bosing. Ikki marta xato bo&apos;lsa, yechimni
-          ochish mumkin. Xato qilingan savollar «Xatolarim» ro&apos;yxatiga tushadi.
+          <T uz={"Savollar bittadan chiqadi. Javob yozing va"} en={"Questions come one at a time. Type your answer and press"} />{" "}<strong><T uz={"Tekshirish"} en={"Check"} /></strong>{" "}<T uz={"tugmasini bosing. Ikki marta xato bo'lsa, yechimni ochish mumkin. Xato qilingan savollar «Xatolarim» ro'yxatiga tushadi."} en={". After two wrong tries you can open the solution. Questions you miss go to “My mistakes”."} />
         </p>
       </details>
       <HoldGate>
-        <Suspense fallback={<p className="mt-8 text-ink-muted">Yuklanmoqda…</p>}>
+        <Suspense fallback={<p className="mt-8 text-ink-muted"><T uz={"Yuklanmoqda…"} en={"Loading…"} /></p>}>
           <PracticeView units={units} />
         </Suspense>
       </HoldGate>

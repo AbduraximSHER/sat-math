@@ -1,5 +1,8 @@
 "use client";
 
+import { useTitle } from "@/components/lesson-titles";
+import { T } from "@/components/t";
+import { useEn } from "@/components/prefs";
 import { ArrowRight, CalendarCheck, Check, SkipForward } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -17,6 +20,8 @@ const STEP_LABEL = (step: number) => `${step + 1}-takrorlash · ${REVIEW_DAYS[st
 
 /** Today's spaced review: lesson bank and SAT-style questions that are due, one at a time. */
 export function ReviewView({ titles, topics }: { titles: Record<string, string>; topics: Record<string, string> }) {
+  const titleOf = useTitle();
+  const en = useEn();
   const [cards, setCards] = useState<Card[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [position, setPosition] = useState(0);
@@ -96,27 +101,27 @@ export function ReviewView({ titles, topics }: { titles: Record<string, string>;
     [card],
   );
 
-  if (failed) return <p className="card mt-6 p-6 text-center text-bad">Savollarni yuklab bo&apos;lmadi. Internetni tekshirib, sahifani yangilang.</p>;
-  if (cards === null) return <p className="mt-8 text-center text-ink-muted">Yuklanmoqda…</p>;
+  if (failed) return <p className="card mt-6 p-6 text-center text-bad"><T uz={"Savollarni yuklab bo'lmadi. Internetni tekshirib, sahifani yangilang."} en={"Could not load the questions. Check the internet and reload the page."} /></p>;
+  if (cards === null) return <p className="mt-8 text-center text-ink-muted"><T uz={"Yuklanmoqda…"} en={"Loading…"} /></p>;
 
   if (!card) {
     return (
       <div className="card mt-6 p-8 text-center">
         <CalendarCheck className="mx-auto size-10 text-brand" aria-hidden />
-        <p className="mt-3 font-serif text-2xl text-heading">{total ? "Bugungi takrorlash tugadi!" : "Bugun takrorlash yo'q"}</p>
+        <p className="mt-3 font-serif text-2xl text-heading">{total ? <T uz={"Bugungi takrorlash tugadi!"} en={"Today's review is done!"} /> : <T uz={"Bugun takrorlash yo'q"} en={"Nothing to review today"} />}</p>
         <p className="mt-2 text-ink-muted">
-          {session.correct + session.wrong > 0 && `Shu safar: ${session.correct} ta to'g'ri, ${session.wrong} ta xato. `}
-          {upcoming > 0 ? `Yana ${upcoming} ta savol keyingi kunlarda qaytadi.` : "Xato qilingan savollar ertasi kuni shu yerga keladi."}
+          {session.correct + session.wrong > 0 && <T uz={`Shu safar: ${session.correct} ta to'g'ri, ${session.wrong} ta xato. `} en={`This time: ${session.correct} correct, ${session.wrong} wrong. `} />}
+          {upcoming > 0 ? <T uz={`Yana ${upcoming} ta savol keyingi kunlarda qaytadi.`} en={`${upcoming} more questions return in the coming days.`} /> : <T uz={"Xato qilingan savollar ertasi kuni shu yerga keladi."} en={"Questions you miss come here the next day."} />}
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           <Link href="/mashq/sat" className="btn-primary">
-            SAT savollari
+            <T uz={"SAT savollari"} en={"SAT questions"} />
           </Link>
           <Link href="/mashq" className="btn">
-            Dars savollari
+            <T uz={"Dars savollari"} en={"Lesson questions"} />
           </Link>
           <Link href="/natijam" className="btn">
-            Natijalarim
+            <T uz={"Natijalarim"} en={"My results"} />
           </Link>
         </div>
       </div>
@@ -132,22 +137,22 @@ export function ReviewView({ titles, topics }: { titles: Record<string, string>;
         <span className="font-semibold tabular-nums text-ink">
           {position + 1}/{total}
         </span>
-        <span className="inline-flex items-center gap-1 text-good tabular-nums" title="Shu safar to'g'ri">
+        <span className="inline-flex items-center gap-1 text-good tabular-nums" title={(en ? "Correct this time" : "Shu safar to'g'ri")}>
           <Check className="size-4" aria-hidden /> {session.correct}
         </span>
       </div>
 
       {card.kind === "sat" ? (
-        <SatQuestion key={card.key} item={card.item} label={`SAT · ${topics[card.item.topic] ?? card.item.topic}`} badge={header} onChecked={onSat} onNext={advance} />
+        <SatQuestion key={card.key} item={card.item} label={(en ? `SAT · ${topics[card.item.topic] ?? card.item.topic}` : `SAT · ${topics[card.item.topic] ?? card.item.topic}`)} badge={header} onChecked={onSat} onNext={advance} />
       ) : (
         <article key={card.key} className="card mt-3 p-5">
           <div className="mb-2 flex flex-wrap items-center gap-2 text-xs font-semibold">
             <Link href={`/dars/${card.code}#bank`} className="text-brand hover:underline">
-              Dars {card.code} · #{card.item.id}
+              <T uz={"Dars"} en={"Lesson"} />{" "}{card.code} · #{card.item.id}
             </Link>
             {header}
           </div>
-          <p className="mb-1 text-xs text-ink-muted">{titles[card.code]}</p>
+          <p className="mb-1 text-xs text-ink-muted">{titleOf(card.code, titles[card.code])}</p>
           <div className="text-lg">
             <Prompt en={card.item.promptEn} uz={card.item.promptUz} />
           </div>
@@ -155,11 +160,11 @@ export function ReviewView({ titles, topics }: { titles: Record<string, string>;
           <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
             {answered ? (
               <button type="button" className="btn-primary" onClick={advance}>
-                Keyingi savol <ArrowRight className="size-4" aria-hidden />
+                <T uz={"Keyingi savol"} en={"Next question"} />{" "}<ArrowRight className="size-4" aria-hidden />
               </button>
             ) : (
               <button type="button" className="btn" onClick={advance}>
-                <SkipForward className="size-4" aria-hidden /> O&apos;tkazib yuborish
+                <SkipForward className="size-4" aria-hidden />{" "}<T uz={"O'tkazib yuborish"} en={"Skip"} />
               </button>
             )}
           </div>

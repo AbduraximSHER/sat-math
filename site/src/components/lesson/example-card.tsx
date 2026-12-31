@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/t";
+import { useEn } from "@/components/prefs";
 import { Eye, ListOrdered, StepForward } from "lucide-react";
 import { useState } from "react";
 import { M, Prompt } from "@/components/text";
@@ -7,6 +9,7 @@ import type { Example } from "@/lib/guide";
 
 /** A worked example. In step mode the class sees one step at a time, then the answer. */
 export function ExampleCard({ example, index, id }: { example: Example; index: number; id: string }) {
+  const en = useEn();
   const sat = example.kind === "sat";
   const total = example.steps.length;
   const [stepMode, setStepMode] = useState(false);
@@ -22,9 +25,9 @@ export function ExampleCard({ example, index, id }: { example: Example; index: n
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-serif text-2xl text-heading">
-          Misol {index + 1}
+          <T uz={"Misol"} en={"Example"} />{" "}{index + 1}
           <span className="ml-2 align-middle text-sm font-sans font-bold tracking-wide text-ink-muted">
-            {sat ? "SAT USLUBI" : "FOUNDATION"}
+            {sat ? <T uz={"SAT USLUBI"} en={"SAT STYLE"} /> : "FOUNDATION"}
           </span>
         </h2>
         <button
@@ -35,10 +38,10 @@ export function ExampleCard({ example, index, id }: { example: Example; index: n
           }}
           aria-pressed={stepMode}
           className="no-print btn h-8 text-xs"
-          title="Sinfda qadamlarni birma-bir ochish"
+          title={(en ? "Reveal the steps one at a time in class" : "Sinfda qadamlarni birma-bir ochish")}
         >
           <ListOrdered className="size-3.5" aria-hidden />
-          {stepMode ? "Hammasini ko'rsatish" : "Qadamma-qadam"}
+          {stepMode ? <T uz={"Hammasini ko'rsatish"} en={"Show all"} /> : <T uz={"Qadamma-qadam"} en={"Step by step"} />}
         </button>
       </div>
 
@@ -46,7 +49,7 @@ export function ExampleCard({ example, index, id }: { example: Example; index: n
         <Prompt en={example.promptEn} uz={example.promptUz} />
         {example.gloss && (
           <p className="mt-2 text-sm italic text-ink-muted">
-            So&apos;zlar: <M>{example.gloss}</M>
+            <T uz={"So'zlar:"} en={"Words:"} />{" "}<M>{example.gloss}</M>
           </p>
         )}
         {example.choices.length > 0 && (
@@ -97,18 +100,18 @@ export function ExampleCard({ example, index, id }: { example: Example; index: n
         <div className="no-print mt-4 flex flex-wrap gap-2">
           <button type="button" className="btn-primary" onClick={() => setShown(shown + 1)}>
             <StepForward className="size-4" aria-hidden />
-            Keyingi qadam ({shown + 1}/{total})
+            <T uz={"Keyingi qadam ("} en={"Next step ("} />{shown + 1}/{total})
           </button>
           <button type="button" className="btn" onClick={() => setShown(total)}>
             <Eye className="size-4" aria-hidden />
-            Javobgacha ochish
+            <T uz={"Javobgacha ochish"} en={"Show to the answer"} />
           </button>
         </div>
       )}
 
       {visible === total && (
         <p className="mt-5 rounded-lg bg-surface px-4 py-2.5 font-semibold text-heading ring-1 ring-line">
-          Javob: <M>{example.answer}</M>
+          <T uz={"Javob:"} en={"Answer:"} />{" "}<M>{example.answer}</M>
         </p>
       )}
     </section>

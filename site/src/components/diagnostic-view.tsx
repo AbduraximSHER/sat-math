@@ -1,5 +1,8 @@
 "use client";
 
+import { useTitle } from "@/components/lesson-titles";
+import { T } from "@/components/t";
+import { useEn } from "@/components/prefs";
 import { ArrowLeft, ArrowRight, BookOpen, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -55,6 +58,7 @@ export function BlockBars({ form, skills }: { form: number; skills: Record<strin
 }
 
 function Result({ lessons, onAgain }: { lessons: Lesson[]; onAgain: () => void }) {
+  const titleOf = useTitle();
   const progress = useProgress();
   const [detail, setDetail] = useState<Detail | null>(null);
   const done = progress.diagnostic!;
@@ -78,7 +82,7 @@ function Result({ lessons, onAgain }: { lessons: Lesson[]; onAgain: () => void }
             {correct}
             <span className="text-2xl text-ink-muted">/{values.length}</span>
           </p>
-          <p className="text-ink-muted">to&apos;g&apos;ri javob</p>
+          <p className="text-ink-muted"><T uz={"to'g'ri javob"} en={"correct answers"} /></p>
         </div>
         <div className="mt-5">
           <BlockBars form={done.form} skills={done.skills} />
@@ -86,30 +90,30 @@ function Result({ lessons, onAgain }: { lessons: Lesson[]; onAgain: () => void }
         <div className="mt-6 border-t border-line pt-5">
           {first ? (
             <>
-              <h2 className="font-serif text-xl text-heading">Shu darsdan boshlang</h2>
-              <p className="mt-1 text-ink-muted">Bu — xato qilgan mavzularingizning kurs tartibidagi birinchisi. Keyingilari shunga tayanadi.</p>
+              <h2 className="font-serif text-xl text-heading"><T uz={"Shu darsdan boshlang"} en={"Start with this lesson"} /></h2>
+              <p className="mt-1 text-ink-muted"><T uz={"Bu — xato qilgan mavzularingizning kurs tartibidagi birinchisi. Keyingilari shunga tayanadi."} en={"It is the first of the topics you missed, in course order. The later ones build on it."} /></p>
               <Link href={`/dars/${first}`} className="btn-primary mt-3 min-h-11 px-4 text-base">
-                <BookOpen className="size-5 shrink-0" aria-hidden /> {first}. {titles.get(first)}
+                <BookOpen className="size-5 shrink-0" aria-hidden /> {first}. {titleOf(first, titles.get(first) ?? "")}
               </Link>
             </>
           ) : (
             <>
-              <h2 className="font-serif text-xl text-heading">{missed.length ? "Zaif mavzular yopildi" : "Hamma mavzu mustahkam"}</h2>
-              <p className="mt-1 text-ink-muted">Endi to&apos;liq amaliy test ishlab, taxminiy ballingizni bilib oling.</p>
+              <h2 className="font-serif text-xl text-heading">{missed.length ? <T uz={"Zaif mavzular yopildi"} en={"Weak topics covered"} /> : <T uz={"Hamma mavzu mustahkam"} en={"Every topic is solid"} />}</h2>
+              <p className="mt-1 text-ink-muted"><T uz={"Endi to'liq amaliy test ishlab, taxminiy ballingizni bilib oling."} en={"Now take a full practice test to find your estimated score."} /></p>
               <Link href="/test" className="btn-primary mt-3 h-11 px-4 text-base">
-                To&apos;liq test <ArrowRight className="size-5" aria-hidden />
+                <T uz={"To'liq test"} en={"Full test"} />{" "}<ArrowRight className="size-5" aria-hidden />
               </Link>
             </>
           )}
           {gaps.length > 1 && (
             <div className="mt-5">
-              <p className="text-sm font-semibold text-heading">Undan keyin</p>
+              <p className="text-sm font-semibold text-heading"><T uz={"Undan keyin"} en={"After that"} /></p>
               <ol className="mt-2 divide-y divide-line rounded-lg border border-line">
                 {gaps.slice(1).map((code) => (
                   <li key={code}>
                     <Link href={`/dars/${code}`} className="flex min-h-11 items-center gap-3 px-3 py-2 hover:bg-hover">
                       <span className="w-9 shrink-0 font-semibold tabular-nums text-brand">{code}</span>
-                      <span className="min-w-0 flex-1 leading-snug text-ink">{titles.get(code)}</span>
+                      <span className="min-w-0 flex-1 leading-snug text-ink">{titleOf(code, titles.get(code) ?? "")}</span>
                       <ArrowRight className="size-4 shrink-0 text-ink-muted" aria-hidden />
                     </Link>
                   </li>
@@ -119,13 +123,13 @@ function Result({ lessons, onAgain }: { lessons: Lesson[]; onAgain: () => void }
           )}
         </div>
         <p className="mt-5 text-xs leading-relaxed text-ink-muted">
-          Har mavzudan bittadan savol: bu ball emas, boshlash nuqtasi. Darslarni o&apos;qib, mashq qilganingizda tavsiya o&apos;zi yangilanadi.
+          <T uz={"Har mavzudan bittadan savol: bu ball emas, boshlash nuqtasi. Darslarni o'qib, mashq qilganingizda tavsiya o'zi yangilanadi."} en={"One question per topic: this is not a score, it is a starting point. The advice updates as you read lessons and practise."} />
         </p>
       </section>
 
       {detail && (
         <section>
-          <h2 className="font-serif text-xl text-heading">Savollar va yechimlar</h2>
+          <h2 className="font-serif text-xl text-heading"><T uz={"Savollar va yechimlar"} en={"Questions and solutions"} /></h2>
           <ul className="mt-3 space-y-1.5">
             {items.map((item) => detail.results[item.id] && <Review key={item.id} item={item} result={detail.results[item.id]} number={String(item.number)} />)}
           </ul>
@@ -134,10 +138,10 @@ function Result({ lessons, onAgain }: { lessons: Lesson[]; onAgain: () => void }
 
       <div className="flex flex-wrap gap-2">
         <Link href="/" className="btn">
-          Bugungi reja
+          <T uz={"Bugungi reja"} en={"Today's plan"} />
         </Link>
         <button type="button" className="btn" onClick={onAgain}>
-          <RotateCcw className="size-4" aria-hidden /> Boshqa variantni topshirish
+          <RotateCcw className="size-4" aria-hidden />{" "}<T uz={"Boshqa variantni topshirish"} en={"Take another version"} />
         </button>
       </div>
     </div>
@@ -145,6 +149,7 @@ function Result({ lessons, onAgain }: { lessons: Lesson[]; onAgain: () => void }
 }
 
 export function DiagnosticView({ lessons }: { lessons: Lesson[] }) {
+  const en = useEn();
   const progress = useProgress();
   const [ready, setReady] = useState(false);
   const [saved, setSaved] = useState<Session | null>(null);
@@ -201,17 +206,17 @@ export function DiagnosticView({ lessons }: { lessons: Lesson[] }) {
     return (
       <div className="card mt-6 p-5 sm:p-6">
         <p className="prose-text">
-          Kasrdan geometriyagacha 15 ta savol, har mavzudan bittadan. Natijada qaysi darsdan boshlash kerakligi chiqadi.
+          <T uz={"Kasrdan geometriyagacha 15 ta savol, har mavzudan bittadan. Natijada qaysi darsdan boshlash kerakligi chiqadi."} en={"15 questions from fractions to geometry, one per topic. The result shows which lesson to start with."} />
         </p>
         <ul className="mt-4 list-disc space-y-1.5 pl-5 leading-relaxed text-ink">
-          <li>Taxminan 20 daqiqa. Vaqt cheklanmagan.</li>
-          <li>Bilmasangiz, «Bilmayman» ni bosing. Taxmin qilmang: tavsiya shunda aniqroq bo&apos;ladi.</li>
-          <li>Yarmida to&apos;xtasangiz, javoblar shu qurilmada saqlanadi.</li>
+          <li><T uz={"Taxminan 20 daqiqa. Vaqt cheklanmagan."} en={"About 20 minutes. No time limit."} /></li>
+          <li><T uz={"Bilmasangiz, «Bilmayman» ni bosing. Taxmin qilmang: tavsiya shunda aniqroq bo'ladi."} en={"If you don't know, press “I don't know”. Don't guess: the advice is more accurate that way."} /></li>
+          <li><T uz={"Yarmida to'xtasangiz, javoblar shu qurilmada saqlanadi."} en={"If you stop halfway, your answers are saved on this device."} /></li>
         </ul>
         <div className="mt-5 flex flex-wrap gap-2">
           {saved && (
             <button type="button" className="btn-primary h-11 px-4 text-base" onClick={() => store(saved)}>
-              Davom ettirish ({saved.index + 1}/15)
+              <T uz={"Davom ettirish ("} en={"Continue ("} />{saved.index + 1}/15)
             </button>
           )}
           <button
@@ -219,7 +224,7 @@ export function DiagnosticView({ lessons }: { lessons: Lesson[] }) {
             className={`${saved ? "btn" : "btn-primary"} h-11 px-4 text-base`}
             onClick={() => store({ form: nextForm(progress.diagnostic?.form), index: 0, answers: {} })}
           >
-            {saved ? "Boshidan" : "Boshlash"}
+            {saved ? <T uz={"Boshidan"} en={"Start over"} /> : <T uz={"Boshlash"} en={"Start"} />}
           </button>
           {progress.diagnostic && (
             <button
@@ -230,7 +235,7 @@ export function DiagnosticView({ lessons }: { lessons: Lesson[] }) {
                 setSaved(null);
               }}
             >
-              Oldingi natija
+              <T uz={"Oldingi natija"} en={"Previous result"} />
             </button>
           )}
         </div>
@@ -252,7 +257,7 @@ export function DiagnosticView({ lessons }: { lessons: Lesson[] }) {
   return (
     <div className="mt-5">
       <div className="flex items-center gap-3">
-        <div className="h-2 flex-1 overflow-hidden rounded-full bg-hover" role="progressbar" aria-valuemin={0} aria-valuemax={items.length} aria-valuenow={session.index + 1} aria-label="Savollar">
+        <div className="h-2 flex-1 overflow-hidden rounded-full bg-hover" role="progressbar" aria-valuemin={0} aria-valuemax={items.length} aria-valuenow={session.index + 1} aria-label={(en ? "Questions" : "Savollar")}>
           <div className="h-full rounded-full bg-brand transition-[width]" style={{ width: `${((session.index + 1) / items.length) * 100}%` }} />
         </div>
         <span className="text-sm font-semibold tabular-nums text-ink-muted">
@@ -272,24 +277,24 @@ export function DiagnosticView({ lessons }: { lessons: Lesson[] }) {
       </article>
       {error && (
         <p role="alert" className="mt-3 rounded-lg border border-bad/40 bg-bad-bg px-3 py-2 text-sm text-bad">
-          Yuborib bo&apos;lmadi. Internetni tekshirib, qayta bosing. Javoblaringiz saqlangan.
+          <T uz={"Yuborib bo'lmadi. Internetni tekshirib, qayta bosing. Javoblaringiz saqlangan."} en={"Could not send. Check the internet and press again. Your answers are saved."} />
         </p>
       )}
       <div className="mt-4 flex items-center gap-2">
         <button
           type="button"
           className="btn size-11 px-0"
-          aria-label="Oldingi savol"
+          aria-label={(en ? "Previous question" : "Oldingi savol")}
           disabled={session.index === 0 || busy}
           onClick={() => store({ ...session, index: session.index - 1 })}
         >
           <ArrowLeft className="size-5" aria-hidden />
         </button>
         <button type="button" className="btn ml-auto h-11 px-4 text-base" disabled={busy} onClick={() => forward({ ...session.answers, [item.id]: "" })}>
-          Bilmayman
+          <T uz={"Bilmayman"} en={"I don't know"} />
         </button>
         <button type="button" className="btn-primary h-11 px-5 text-base" disabled={busy || !value.trim()} onClick={() => forward(session.answers)}>
-          {busy ? "Tekshirilmoqda…" : isLast ? "Yakunlash" : "Keyingisi"}
+          {busy ? <T uz={"Tekshirilmoqda…"} en={"Checking…"} /> : isLast ? <T uz={"Yakunlash"} en={"Finish"} /> : <T uz={"Keyingisi"} en={"Next"} />}
           {!isLast && <ArrowRight className="size-5" aria-hidden />}
         </button>
       </div>

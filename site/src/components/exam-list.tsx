@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/t";
+import { useEn } from "@/components/prefs";
 import { ArrowRight, ClipboardList, Lock } from "lucide-react";
 import { HoldNotice } from "@/components/hold-gate";
 import Link from "next/link";
@@ -17,6 +19,7 @@ function when(time: number): string {
 }
 
 export function ExamList({ forms }: { forms: number[] }) {
+  const en = useEn();
   const history = useExamHistory();
   const lock = useTestLock();
   const [open, setOpen] = useState<number | null>(null);
@@ -34,8 +37,10 @@ export function ExamList({ forms }: { forms: number[] }) {
         <p className="card flex items-start gap-3 p-4 text-sm text-ink-muted">
           <Lock className="mt-0.5 size-5 shrink-0" aria-hidden />
           <span>
-            <span className="block font-semibold text-heading">{forms.filter((form) => lock.locked(form)).join(", ")}-variant yopiq</span>
-            {lock.hold ? "Hozircha yopiq." : "O'qituvchi topshiriq qilib bersa, shu yerda ochiladi."}
+            <span className="block font-semibold text-heading">
+              <T uz={`${forms.filter((form) => lock.locked(form)).join(", ")}-variant yopiq`} en={`Closed: version ${forms.filter((form) => lock.locked(form)).join(", ")}`} />
+            </span>
+            {lock.hold ? <T uz={"Hozircha yopiq."} en={"Closed for now."} /> : <T uz={"O'qituvchi topshiriq qilib bersa, shu yerda ochiladi."} en={"Opens here when your teacher assigns it."} />}
           </span>
         </p>
       )}
@@ -46,14 +51,14 @@ export function ExamList({ forms }: { forms: number[] }) {
             <Link key={form} href={`/test/${form}`} className="card group flex flex-col gap-1 p-4 hover:border-brand">
               <span className="flex items-start justify-between gap-2">
                 <ClipboardList className="size-6 text-brand" aria-hidden />
-                {suggested === form && <span className="rounded-full bg-say-bg px-2 py-0.5 text-xs font-semibold text-brand">Keyingisi shu</span>}
+                {suggested === form && <span className="rounded-full bg-say-bg px-2 py-0.5 text-xs font-semibold text-brand"><T uz={"Keyingisi shu"} en={"Next up"} /></span>}
               </span>
               <span className="mt-1 font-semibold text-heading">{form}-variant</span>
               <span className="text-sm text-ink-muted">
-                {open === form ? "Tugallanmagan — davom ettirish" : top ? `Eng yaxshi natija: ${top}` : "44 savol · 70 daqiqa"}
+                {open === form ? <T uz={"Tugallanmagan — davom ettirish"} en={"Unfinished — continue"} /> : top ? <T uz={`Eng yaxshi natija: ${top}`} en={`Best result: ${top}`} /> : <T uz={"44 savol · 70 daqiqa"} en={"44 questions · 70 minutes"} />}
               </span>
               <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand">
-                {open === form ? "Davom ettirish" : "Boshlash"}
+                {open === form ? <T uz={"Davom ettirish"} en={"Continue"} /> : <T uz={"Boshlash"} en={"Start"} />}
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
               </span>
             </Link>
@@ -62,9 +67,9 @@ export function ExamList({ forms }: { forms: number[] }) {
       </div>
 
       <section>
-        <h2 className="font-serif text-xl text-heading">Oldingi natijalar</h2>
+        <h2 className="font-serif text-xl text-heading"><T uz={"Oldingi natijalar"} en={"Previous results"} /></h2>
         {history.length === 0 ? (
-          <p className="mt-2 text-sm text-ink-muted">Hali test topshirilmagan. <SavedWhere /></p>
+          <p className="mt-2 text-sm text-ink-muted"><T uz={"Hali test topshirilmagan."} en={"No tests taken yet."} />{" "}<SavedWhere /></p>
         ) : (
           <>
             <ScoreTarget score={Math.max(...history.map((row) => row.score.point))} className="mt-2" />
@@ -79,7 +84,7 @@ export function ExamList({ forms }: { forms: number[] }) {
                         {row.form}-variant · {row.score.raw}/44 · {when(row.finishedAt)}
                       </span>
                       {delta !== null && delta !== 0 && (
-                        <span className={`ml-auto text-sm font-semibold tabular-nums ${delta > 0 ? "text-good" : "text-bad"}`} title="Oldingi testga nisbatan">
+                        <span className={`ml-auto text-sm font-semibold tabular-nums ${delta > 0 ? "text-good" : "text-bad"}`} title={(en ? "Compared with the previous test" : "Oldingi testga nisbatan")}>
                           {delta > 0 ? `+${delta}` : `−${-delta}`}
                         </span>
                       )}

@@ -189,10 +189,10 @@ export default function HomePage() {
         </details>
         {steps("mt-4 hidden gap-3 sm:grid sm:grid-cols-2")}
         <p className="mt-3 hidden text-sm text-ink-muted sm:block">
-          Klaviatura: <kbd className="rounded border border-line px-1">←</kbd> <kbd className="rounded border border-line px-1">→</kbd>{" "}
-          darslar orasida, <kbd className="rounded border border-line px-1">K</kbd> kalit,{" "}
-          <kbd className="rounded border border-line px-1">F</kbd> ekran rejimi, <kbd className="rounded border border-line px-1">/</kbd> qidirish,{" "}
-          <kbd className="rounded border border-line px-1">?</kbd> hammasi.
+          <T uz={"Klaviatura:"} en={"Keyboard:"} />{" "}<kbd className="rounded border border-line px-1">←</kbd> <kbd className="rounded border border-line px-1">→</kbd>{" "}
+          <T uz={"darslar orasida,"} en={"between lessons,"} />{" "}<kbd className="rounded border border-line px-1">K</kbd>{" "}<T uz={"kalit,"} en={"key,"} />{" "}
+          <kbd className="rounded border border-line px-1">F</kbd>{" "}<T uz={"ekran rejimi,"} en={"screen mode,"} />{" "}<kbd className="rounded border border-line px-1">/</kbd>{" "}<T uz={"qidirish,"} en={"search,"} />{" "}
+          <kbd className="rounded border border-line px-1">?</kbd>{" "}<T uz={"hammasi."} en={"all shortcuts."} />
         </p>
       </section>
 

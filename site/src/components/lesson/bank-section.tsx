@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/t";
+import { useEn } from "@/components/prefs";
 import { Check, ChevronLeft, ChevronRight, Eye, Printer, RotateCcw, Target } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -18,9 +20,10 @@ type Level = "all" | "oson" | "orta" | "sat";
 type Status = "all" | "open" | "solved";
 const NO_RESULTS: Record<string, BankStatus> = {};
 
-export const LEVEL_LABEL: Record<string, string> = { oson: "Oson", orta: "O'rta", sat: "SAT" };
+export const LEVEL_LABEL: Record<string, React.ReactNode> = { oson: <T uz="Oson" en="Easy" />, orta: <T uz="O'rta" en="Medium" />, sat: "SAT" };
 
 export function BankSection({ code, items }: { code: string; items: BankItem[] }) {
+  const en = useEn();
   const { answerMode } = usePrefs();
   const progress = useProgress();
   const results = progress.bank[code] ?? NO_RESULTS;
@@ -58,14 +61,12 @@ export function BankSection({ code, items }: { code: string; items: BankItem[] }
   return (
     <>
       <p className="mb-4 text-sm leading-relaxed text-ink-muted">
-        Har bir savolning javobi SymPy bilan tekshirilgan. Javobni yozing va <strong>Tekshirish</strong> ni bosing: sayt
-        to&apos;g&apos;ri yoki noto&apos;g&apos;ri ekanini aytadi. Ikki marta noto&apos;g&apos;ri yozilsa, shu savolning yechimini ochish
-        mumkin. <SavedWhere />
+        <T uz={"Har bir savolning javobi SymPy bilan tekshirilgan. Javobni yozing va"} en={"Every answer is checked with SymPy. Type your answer and press"} />{" "}<strong><T uz={"Tekshirish"} en={"Check"} /></strong>{" "}<T uz={"ni bosing: sayt to'g'ri yoki noto'g'ri ekanini aytadi. Ikki marta noto'g'ri yozilsa, shu savolning yechimini ochish mumkin."} en={": the site tells you if it is right. After two wrong tries you can open the solution."} />{" "}<SavedWhere />
       </p>
 
       <div className="no-print card mb-4 space-y-3 p-3">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex flex-wrap gap-1" role="group" aria-label="Daraja">
+          <div className="flex flex-wrap gap-1" role="group" aria-label={(en ? "Level" : "Daraja")}>
             {(["all", "oson", "orta", "sat"] as Level[]).map((option) => (
               <button
                 key={option}
@@ -79,7 +80,7 @@ export function BankSection({ code, items }: { code: string; items: BankItem[] }
                   level === option ? "border-selected bg-selected text-on-selected" : "border-line bg-surface text-ink hover:bg-hover"
                 }`}
               >
-                {option === "all" ? "Hammasi" : LEVEL_LABEL[option]}
+                {option === "all" ? <T uz={"Hammasi"} en={"All"} /> : LEVEL_LABEL[option]}
                 <span className="ml-1 opacity-70">{counts[option]}</span>
               </button>
             ))}
@@ -90,42 +91,42 @@ export function BankSection({ code, items }: { code: string; items: BankItem[] }
               setStatus(event.target.value as Status);
               setPage(0);
             }}
-            aria-label="Holat"
+            aria-label={(en ? "Status" : "Holat")}
             className="h-8 rounded-md border border-line bg-surface px-2 text-sm text-ink"
           >
-            <option value="all">Barcha savollar</option>
-            <option value="open">Yechilmaganlar</option>
-            <option value="solved">Yechilganlar</option>
+            <option value="all">{en ? "All questions" : "Barcha savollar"}</option>
+            <option value="open">{en ? "Unsolved" : "Yechilmaganlar"}</option>
+            <option value="solved">{en ? "Solved" : "Yechilganlar"}</option>
           </select>
           <Link href={`/mashq?dars=${encodeURIComponent(code)}`} className="btn ml-auto h-8 text-xs">
             <Target className="size-3.5" aria-hidden />
-            Bittadan yechish
+            <T uz={"Bittadan yechish"} en={"Solve one by one"} />
           </Link>
-          <Link href={`/mashq?dars=${encodeURIComponent(code)}&daraja=moslashuvchan`} className="btn h-8 text-xs" title="Savol darajasi javoblaringizga qarab o'zgaradi">
+          <Link href={`/mashq?dars=${encodeURIComponent(code)}&daraja=moslashuvchan`} className="btn h-8 text-xs" title={(en ? "The level changes with your answers" : "Savol darajasi javoblaringizga qarab o'zgaradi")}>
             <Target className="size-3.5" aria-hidden />
-            Moslashuvchan mashq
+            <T uz={"Moslashuvchan mashq"} en={"Adaptive practice"} />
           </Link>
           <Link href={`/varaq?dars=${encodeURIComponent(code)}${level === "all" ? "" : `&daraja=${level}`}`} className="btn h-8 text-xs">
             <Printer className="size-3.5" aria-hidden />
-            Varaq qilish
+            <T uz={"Varaq qilish"} en={"Make a worksheet"} />
           </Link>
         </div>
         <div className="flex items-center gap-3">
           <div className="h-2 flex-1 overflow-hidden rounded-full bg-hover" aria-hidden>
             <div className="h-full rounded-full bg-good transition-[width]" style={{ width: `${solved}%` }} />
           </div>
-          <span className="text-sm font-semibold text-ink tabular-nums">{solved}/100 yechildi</span>
+          <span className="text-sm font-semibold text-ink tabular-nums">{solved}<T uz={"/100 yechildi"} en={"/100 solved"} /></span>
           {solved > 0 && (
             <button
               type="button"
               onClick={() => {
-                if (window.confirm("Shu darsdagi bank natijalarini o'chirasizmi?")) resetBank(code);
+                if (window.confirm((en ? "Delete this lesson's practice results?" : "Shu darsdagi bank natijalarini o'chirasizmi?"))) resetBank(code);
               }}
               className="inline-flex items-center gap-1 text-xs text-ink-muted hover:text-ink"
-              title="Natijalarni tozalash"
+              title={(en ? "Clear results" : "Natijalarni tozalash")}
             >
               <RotateCcw className="size-3.5" aria-hidden />
-              <span className="sr-only sm:not-sr-only">Tozalash</span>
+              <span className="sr-only sm:not-sr-only"><T uz={"Tozalash"} en={"Clear"} /></span>
             </button>
           )}
         </div>
@@ -133,7 +134,7 @@ export function BankSection({ code, items }: { code: string; items: BankItem[] }
       </div>
 
       {filtered.length === 0 ? (
-        <p className="card p-6 text-center text-ink-muted">Bu tanlovda savol qolmadi.</p>
+        <p className="card p-6 text-center text-ink-muted"><T uz={"Bu tanlovda savol qolmadi."} en={"No questions left in this selection."} /></p>
       ) : (
         <ol className="space-y-3">
           {pageItems.map((item) => {
@@ -146,13 +147,13 @@ export function BankSection({ code, items }: { code: string; items: BankItem[] }
                   <span className="chip py-0">{LEVEL_LABEL[item.level] ?? item.level}</span>
                   {state === "ok" && (
                     <span className="ml-auto inline-flex items-center gap-1 text-good">
-                      <Check className="size-3.5" aria-hidden /> yechilgan
+                      <Check className="size-3.5" aria-hidden />{" "}<T uz={"yechilgan"} en={"solved"} />
                     </span>
                   )}
-                  {state === "no" && <span className="ml-auto text-bad">urinib ko&apos;rilgan</span>}
+                  {state === "no" && <span className="ml-auto text-bad"><T uz={"urinib ko'rilgan"} en={"attempted"} /></span>}
                   {state === "seen" && (
                     <span className="ml-auto inline-flex items-center gap-1 text-warn">
-                      <Eye className="size-3.5" aria-hidden /> yechim ko&apos;rilgan
+                      <Eye className="size-3.5" aria-hidden />{" "}<T uz={"yechim ko'rilgan"} en={"solution viewed"} />
                     </span>
                   )}
                 </div>
@@ -167,8 +168,8 @@ export function BankSection({ code, items }: { code: string; items: BankItem[] }
       <KeyStatus state={keys.state} />
 
       {pageCount > 1 && (
-        <nav className="no-print mt-5 flex flex-wrap items-center justify-center gap-1.5" aria-label="Sahifalar">
-          <button type="button" className="btn size-9 px-0" disabled={current === 0} onClick={() => goTo(current - 1)} aria-label="Oldingi sahifa">
+        <nav className="no-print mt-5 flex flex-wrap items-center justify-center gap-1.5" aria-label={(en ? "Pages" : "Sahifalar")}>
+          <button type="button" className="btn size-9 px-0" disabled={current === 0} onClick={() => goTo(current - 1)} aria-label={(en ? "Previous page" : "Oldingi sahifa")}>
             <ChevronLeft className="size-4" aria-hidden />
           </button>
           {Array.from({ length: pageCount }, (_, index) => (
@@ -189,7 +190,7 @@ export function BankSection({ code, items }: { code: string; items: BankItem[] }
             className="btn size-9 px-0"
             disabled={current >= pageCount - 1}
             onClick={() => goTo(current + 1)}
-            aria-label="Keyingi sahifa"
+            aria-label={(en ? "Next page" : "Keyingi sahifa")}
           >
             <ChevronRight className="size-4" aria-hidden />
           </button>

@@ -28,7 +28,7 @@ export function HoldNotice({ className = "mt-6" }: { className?: string }) {
  */
 export function HoldGate({ children }: { children: React.ReactNode }) {
   const hold = useHold();
-  if (!hold.ready) return <p className="mt-8 text-ink-muted">Yuklanmoqda…</p>;
+  if (!hold.ready) return <p className="mt-8 text-ink-muted"><T uz={"Yuklanmoqda…"} en={"Loading…"} /></p>;
   if (hold.on) return <HoldNotice />;
   return <>{children}</>;
 }

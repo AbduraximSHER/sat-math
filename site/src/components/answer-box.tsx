@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/t";
+import { useEn } from "@/components/prefs";
 import { BookOpen, Check, CircleAlert, Lightbulb, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -39,14 +41,14 @@ function FeedbackLine({ feedback }: { feedback: Feedback }) {
   if (feedback.result === "correct") {
     return (
       <p role="status" className="flex items-center gap-1.5 text-sm font-semibold text-good">
-        <Check className="size-4" aria-hidden /> To&apos;g&apos;ri! <span className="font-normal text-ink-muted">Correct.</span>
+        <Check className="size-4" aria-hidden />{" "}<T uz={"To'g'ri!"} en={"Correct!"} />{" "}<span className="font-normal text-ink-muted">Correct.</span>
       </p>
     );
   }
   if (feedback.result === "incorrect") {
     return (
       <p role="status" className="flex items-center gap-1.5 text-sm font-semibold text-bad">
-        <X className="size-4" aria-hidden /> Hali emas. Yana urinib ko&apos;ring.
+        <X className="size-4" aria-hidden />{" "}<T uz={"Hali emas. Yana urinib ko'ring."} en={"Not yet. Try again."} />
         <span className="font-normal text-ink-muted">Not yet.</span>
       </p>
     );
@@ -54,7 +56,7 @@ function FeedbackLine({ feedback }: { feedback: Feedback }) {
   if (feedback.result === "error") {
     return (
       <p role="status" className="text-sm text-bad">
-        Tekshirib bo&apos;lmadi. Internet aloqasini tekshiring.
+        <T uz={"Tekshirib bo'lmadi. Internet aloqasini tekshiring."} en={"Could not check. Check your internet connection."} />
       </p>
     );
   }
@@ -73,7 +75,7 @@ export function SolutionPanel({ solution }: { solution: Solution }) {
   return (
     <div className="mt-3 rounded-lg border border-gold/30 bg-key-bg p-3">
       <p className="font-semibold text-heading">
-        <span className="mr-1.5 text-xs font-bold tracking-widest text-gold">YECHIM</span>
+        <span className="mr-1.5 text-xs font-bold tracking-widest text-gold"><T uz={"YECHIM"} en={"SOLUTION"} /></span>
         <M>{solution.answer}</M>
       </p>
       <p lang="uz" className="lang-uz mt-1 text-[0.95rem] leading-relaxed text-uz">
@@ -83,7 +85,7 @@ export function SolutionPanel({ solution }: { solution: Solution }) {
         <M>{solution.solutionEn}</M>
       </p>
       <p className="mt-2 text-xs text-ink-muted">
-        Yechimni o&apos;qing, keyin javobni o&apos;zingiz yozing. Bu savol «Xatolarim» ro&apos;yxatida qoladi, keyinroq yana yeching.
+        <T uz={"Yechimni o'qing, keyin javobni o'zingiz yozing. Bu savol «Xatolarim» ro'yxatida qoladi, keyinroq yana yeching."} en={"Read the solution, then type the answer yourself. The question stays in “My mistakes”; solve it again later."} />
       </p>
     </div>
   );
@@ -104,6 +106,7 @@ export function AnswerBox({
   autoFocus?: boolean;
   onResult?: (verdict: Verdict) => void;
 }) {
+  const en = useEn();
   const progress = useProgress();
   const pathname = usePathname();
   const status = progress.bank[code]?.[id];
@@ -181,8 +184,8 @@ export function AnswerBox({
             setValue(event.target.value);
             setFeedback(null);
           }}
-          placeholder={status === "ok" ? "Yechilgan — yana sinash mumkin" : "Javobingiz"}
-          aria-label={`#${id} javobi`}
+          placeholder={status === "ok" ? (en ? "Solved — you can try again" : "Yechilgan — yana sinash mumkin") : (en ? "Your answer" : "Javobingiz")}
+          aria-label={(en ? `Answer to #${id}` : `#${id} javobi`)}
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
@@ -193,13 +196,13 @@ export function AnswerBox({
           }`}
         />
         <button type="submit" className="btn-primary h-10 shrink-0 px-4" disabled={busy}>
-          {busy ? "…" : "Tekshirish"}
+          {busy ? "…" : <T uz={"Tekshirish"} en={"Check"} />}
         </button>
       </form>
       {feedback && <FeedbackLine feedback={feedback} />}
       {feedback?.result === "incorrect" && left > 0 && status !== "ok" && (
         <p className="text-xs text-ink-muted">
-          Yana {left} ta urinishdan keyin yechimni ko&apos;rish mumkin bo&apos;ladi.
+          <T uz={"Yana"} en={"After"} />{" "}{left}{" "}<T uz={"ta urinishdan keyin yechimni ko'rish mumkin bo'ladi."} en={"more tries you can see the solution."} />
         </p>
       )}
       {feedback?.result === "incorrect" && status !== "ok" && !solution && (
@@ -209,13 +212,13 @@ export function AnswerBox({
             target={onLesson ? undefined : "_blank"}
             className="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline"
           >
-            <BookOpen className="size-3.5" aria-hidden /> {code}-darsdagi tez-tez uchraydigan xatolarni ko&apos;ring
+            <BookOpen className="size-3.5" aria-hidden /> <T uz={`${code}-darsdagi tez-tez uchraydigan xatolarni ko'ring`} en={`See the common mistakes in lesson ${code}`} />
           </Link>
         </p>
       )}
       {canReveal && (
         <button type="button" className="btn h-8 text-xs" onClick={reveal} disabled={busy}>
-          <Lightbulb className="size-3.5" aria-hidden /> Yechimni ko&apos;rish
+          <Lightbulb className="size-3.5" aria-hidden />{" "}<T uz={"Yechimni ko'rish"} en={"Show solution"} />
         </button>
       )}
       {solution && <SolutionPanel solution={solution} />}

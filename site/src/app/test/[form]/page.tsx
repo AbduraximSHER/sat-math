@@ -1,3 +1,4 @@
+import { T } from "@/components/t";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -23,9 +24,9 @@ export default async function ExamFormPage({ params }: { params: Promise<{ form:
   if (!findForm(number)) notFound();
   return (
     <div className="mx-auto max-w-3xl">
-      <p className="text-sm font-bold tracking-wide text-brand">TO&apos;LIQ AMALIY TEST</p>
+      <p className="text-sm font-bold tracking-wide text-brand"><T uz={"TO'LIQ AMALIY TEST"} en={"FULL PRACTICE TEST"} /></p>
       <h1 className="mt-1 font-serif text-[2rem] leading-tight text-heading">{number}-variant</h1>
-      <Suspense fallback={<p className="mt-8 text-ink-muted">Yuklanmoqda…</p>}>
+      <Suspense fallback={<p className="mt-8 text-ink-muted"><T uz={"Yuklanmoqda…"} en={"Loading…"} /></p>}>
         <ExamPage form={number} />
       </Suspense>
     </div>

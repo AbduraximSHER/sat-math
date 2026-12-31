@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/t";
+import { useEn } from "@/components/prefs";
 import { Clock, ExternalLink, Languages, PlayCircle } from "lucide-react";
 import { useState } from "react";
 import type { LessonEmbed } from "@/lib/videos";
@@ -19,6 +21,7 @@ export function LessonEmbeds({ videos }: { videos: LessonEmbed[] }) {
 }
 
 function EmbedCard({ video }: { video: LessonEmbed }) {
+  const en = useEn();
   const [playing, setPlaying] = useState(false);
   const watchUrl = `https://www.youtube.com/watch?v=${video.youtubeId}`;
 
@@ -28,7 +31,7 @@ function EmbedCard({ video }: { video: LessonEmbed }) {
         {playing ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&cc_load_policy=1`}
-            title={`Video dars: ${video.title}`}
+            title={(en ? `Video lesson: ${video.title}` : `Video dars: ${video.title}`)}
             className="absolute inset-0 size-full"
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
@@ -39,7 +42,7 @@ function EmbedCard({ video }: { video: LessonEmbed }) {
             type="button"
             onClick={() => setPlaying(true)}
             className="group absolute inset-0 size-full"
-            aria-label={`Videoni ko'rish: ${video.title}`}
+            aria-label={(en ? `Watch the video: ${video.title}` : `Videoni ko'rish: ${video.title}`)}
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- YouTube thumbnail, loaded lazily */}
             <img
@@ -60,16 +63,16 @@ function EmbedCard({ video }: { video: LessonEmbed }) {
           <PlayCircle className="size-4 text-brand" aria-hidden /> {video.title}
           {video.minutes > 0 && (
             <span className="chip">
-              <Clock className="size-3.5" aria-hidden /> {video.minutes} daqiqa
+              <Clock className="size-3.5" aria-hidden /> {video.minutes}{" "}<T uz={"daqiqa"} en={"minutes"} />
             </span>
           )}
           <span className="chip">
-            <Languages className="size-3.5" aria-hidden /> inglizcha · {video.channel}
+            <Languages className="size-3.5" aria-hidden />{" "}<T uz={"inglizcha ·"} en={"English ·"} />{" "}{video.channel}
           </span>
         </p>
         <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{video.blurb}</p>
         <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
-          <span className="font-semibold text-ink">Kalit so&apos;zlar:</span> {video.terms}
+          <span className="font-semibold text-ink"><T uz={"Kalit so'zlar:"} en={"Key words:"} /></span> {video.terms}
         </p>
         <a
           href={watchUrl}
@@ -77,7 +80,7 @@ function EmbedCard({ video }: { video: LessonEmbed }) {
           rel="noopener noreferrer"
           className="mt-2 inline-flex items-center gap-1 text-sm text-brand hover:underline"
         >
-          YouTube&apos;da ochish <ExternalLink className="size-3.5" aria-hidden />
+          <T uz={"YouTube'da ochish"} en={"Open on YouTube"} />{" "}<ExternalLink className="size-3.5" aria-hidden />
         </a>
       </figcaption>
     </figure>

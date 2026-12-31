@@ -1,5 +1,6 @@
 "use client";
 
+import { useEn } from "@/components/prefs";
 import { T } from "@/components/t";
 import { Dialog } from "@base-ui/react/dialog";
 import { Menu } from "@base-ui/react/menu";
@@ -210,6 +211,7 @@ function TabLink({
   shortcuts: Shortcut[];
   onTap: () => void;
 }) {
+  const en = useEn();
   const [menu, setMenu] = useState(false);
   const [taps, setTaps] = useState(0);
   const link = useRef<HTMLAnchorElement>(null);
@@ -251,7 +253,7 @@ function TabLink({
             <Menu.Positioner anchor={link} side="top" align="center" sideOffset={14} collisionPadding={12} className="z-50">
               <Menu.Popup
                 finalFocus={link}
-                aria-label={`${tab.label}: tezkor o'tish`}
+                aria-label={(en ? `${tab.label}: quick links` : `${tab.label}: tezkor o'tish`)}
                 className="min-w-56 origin-bottom rounded-2xl border border-line bg-surface p-1.5 shadow-xl outline-none transition-[transform,opacity] duration-200 data-[ending-style]:scale-90 data-[ending-style]:opacity-0 data-[starting-style]:scale-90 data-[starting-style]:opacity-0"
               >
                 {shortcuts.map(({ label, icon: ItemIcon, run }) => (
@@ -279,7 +281,7 @@ function MoreMenu({ open, setOpen, pathname }: { open: boolean; setOpen: (open: 
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-40 bg-black/45 transition-opacity duration-200 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 lg:hidden" />
         <Dialog.Popup className="tab-more no-print lg:hidden">
-          <Dialog.Title className="sr-only">Yana</Dialog.Title>
+          <Dialog.Title className="sr-only"><T uz={"Yana"} en={"More"} /></Dialog.Title>
           <ul className="grid grid-cols-2 gap-2">
             {MORE.map(({ href, label, en, icon: Icon }) => {
               const active = pathname === href || pathname.startsWith(`${href}/`);
@@ -317,7 +319,7 @@ function MoreMenu({ open, setOpen, pathname }: { open: boolean; setOpen: (open: 
             </button>
             <Dialog.Close className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-selected text-on-selected">
               <X className="size-5" aria-hidden />
-              <span className="sr-only">Yopish</span>
+              <span className="sr-only"><T uz={"Yopish"} en={"Close"} /></span>
             </Dialog.Close>
           </div>
         </Dialog.Popup>
@@ -327,6 +329,7 @@ function MoreMenu({ open, setOpen, pathname }: { open: boolean; setOpen: (open: 
 }
 
 export function TabBar({ units }: { units: IndexUnit[] }) {
+  const en = useEn();
   const pathname = usePathname();
   const router = useRouter();
   const progress = useProgress();
@@ -357,14 +360,14 @@ export function TabBar({ units }: { units: IndexUnit[] }) {
   const go = (url: string) => () => router.push(url);
   const shortcuts: Partial<Record<PageTab, Shortcut[]>> = {
     lessons: [
-      ...(last ? [{ label: `Oxirgi dars: ${last}`, icon: BookOpen, run: go(`/dars/${last}`) }] : []),
-      ...(next && next !== last ? [{ label: `Keyingi dars: ${next}`, icon: ClipboardCheck, run: go(`/dars/${next}`) }] : []),
-      { label: "Dars qidirish", icon: Search, run: openSearch },
+      ...(last ? [{ label: (en ? `Last lesson: ${last}` : `Oxirgi dars: ${last}`), icon: BookOpen, run: go(`/dars/${last}`) }] : []),
+      ...(next && next !== last ? [{ label: (en ? `Next lesson: ${next}` : `Keyingi dars: ${next}`), icon: ClipboardCheck, run: go(`/dars/${next}`) }] : []),
+      { label: (en ? "Search lessons" : "Dars qidirish"), icon: Search, run: openSearch },
     ],
     practice: [
-      { label: "Moslashuvchan mashq", icon: Target, run: go(`/mashq?${last ? `dars=${last}&` : ""}daraja=moslashuvchan`) },
-      { label: "SAT uslubida", icon: ClipboardCheck, run: go("/mashq/sat") },
-      { label: "Xatolarim", icon: RotateCcw, run: go("/mashq?rejim=xato") },
+      { label: (en ? "Adaptive practice" : "Moslashuvchan mashq"), icon: Target, run: go(`/mashq?${last ? `dars=${last}&` : ""}daraja=moslashuvchan`) },
+      { label: (en ? "SAT style" : "SAT uslubida"), icon: ClipboardCheck, run: go("/mashq/sat") },
+      { label: (en ? "My mistakes" : "Xatolarim"), icon: RotateCcw, run: go("/mashq?rejim=xato") },
     ],
   };
 
@@ -384,7 +387,7 @@ export function TabBar({ units }: { units: IndexUnit[] }) {
   return (
     <>
       <nav
-        aria-label="Asosiy bo'limlar"
+        aria-label={(en ? "Main sections" : "Asosiy bo'limlar")}
         data-compact={compact ? "on" : "off"}
         data-away={away ? "on" : "off"}
         inert={away}

@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/t";
+import { useEn } from "@/components/prefs";
 import { Check, ChevronDown, Eye, Minus, RotateCcw, X } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -14,8 +16,9 @@ import { ScoreTarget } from "@/components/score-target";
 type Filter = "all" | "wrong";
 
 function Mark({ result }: { result: ExamItemResult["result"] }) {
-  if (result === "correct") return <Check className="size-4 text-good" aria-label="to'g'ri" />;
-  if (result === "blank") return <Minus className="size-4 text-warn" aria-label="bo'sh" />;
+  const en = useEn();
+  if (result === "correct") return <Check className="size-4 text-good" aria-label={(en ? "correct" : "to'g'ri")} />;
+  if (result === "blank") return <Minus className="size-4 text-warn" aria-label={(en ? "blank" : "bo'sh")} />;
   return <X className="size-4 text-bad" aria-label="xato" />;
 }
 
@@ -28,12 +31,13 @@ function givenText(item: ExamItem, given: string): string {
 
 /** Before the answer shows, a missed question can be tried once more. */
 function Retry({ item, answer, onDone }: { item: ExamItem; answer: string; onDone: (verdict: boolean | null) => void }) {
+  const en = useEn();
   const [given, setGiven] = useState("");
   return (
     <div className="mt-3 rounded-lg border border-line-brand bg-say-bg p-3">
-      <p className="text-sm font-semibold text-heading">Javobni ko&apos;rishdan oldin yana bir bor yechib ko&apos;ring</p>
+      <p className="text-sm font-semibold text-heading"><T uz={"Javobni ko'rishdan oldin yana bir bor yechib ko'ring"} en={"Try it once more before you look at the answer"} /></p>
       {item.type === "mc" && item.choices ? (
-        <div className="mt-2 grid gap-1.5 sm:grid-cols-2" role="radiogroup" aria-label="Javob variantlari">
+        <div className="mt-2 grid gap-1.5 sm:grid-cols-2" role="radiogroup" aria-label={(en ? "Answer options" : "Javob variantlari")}>
           {item.choices.map((choice) => (
             <button
               key={choice.letter}
@@ -57,17 +61,17 @@ function Retry({ item, answer, onDone }: { item: ExamItem; answer: string; onDon
             if (event.key === "Enter" && given.trim()) onDone(sameAnswer(item, given, answer));
           }}
           inputMode="text"
-          aria-label="Javobingiz"
-          placeholder="Javobingiz"
+          aria-label={(en ? "Your answer" : "Javobingiz")}
+          placeholder={(en ? "Your answer" : "Javobingiz")}
           className="mt-2 h-10 w-48 rounded-md border border-line bg-surface px-3 text-base"
         />
       )}
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" className="btn-primary h-9 px-3 text-sm" disabled={!given.trim()} onClick={() => onDone(sameAnswer(item, given, answer))}>
-          Tekshirish
+          <T uz={"Tekshirish"} en={"Check"} />
         </button>
         <button type="button" className="btn h-9 px-3 text-sm" onClick={() => onDone(null)}>
-          <Eye className="size-4" aria-hidden /> Javobni ko&apos;rsatish
+          <Eye className="size-4" aria-hidden />{" "}<T uz={"Javobni ko'rsatish"} en={"Show answer"} />
         </button>
       </div>
     </div>
@@ -75,6 +79,7 @@ function Retry({ item, answer, onDone }: { item: ExamItem; answer: string; onDon
 }
 
 export function Review({ item, result, number, seconds }: { item: ExamItem; result: ExamItemResult; number: string; seconds?: number }) {
+  const en = useEn();
   const [open, setOpen] = useState(false);
   // null: not tried again yet; "shown": answer revealed without a second try; true/false: the second try.
   const [retry, setRetry] = useState<boolean | "shown" | null>(result.result === "correct" ? "shown" : null);
@@ -85,7 +90,7 @@ export function Review({ item, result, number, seconds }: { item: ExamItem; resu
         <span className="w-7 shrink-0 text-right text-sm font-semibold tabular-nums text-heading">{number}</span>
         <span className="min-w-0 flex-1 truncate text-sm text-ink-muted">{item.promptUz}</span>
         {seconds ? (
-          <span className={`shrink-0 text-xs tabular-nums ${seconds >= PACE_SECONDS * 1.5 ? "font-semibold text-warn" : "text-ink-muted"}`} title="Shu savolga ketgan vaqt">
+          <span className={`shrink-0 text-xs tabular-nums ${seconds >= PACE_SECONDS * 1.5 ? "font-semibold text-warn" : "text-ink-muted"}`} title={(en ? "Time spent on this question" : "Shu savolga ketgan vaqt")}>
             {clockText(seconds)}
           </span>
         ) : null}
@@ -110,18 +115,18 @@ export function Review({ item, result, number, seconds }: { item: ExamItem; resu
             <>
               {retry !== "shown" && (
                 <p className={`mt-3 text-sm font-semibold ${retry ? "text-good" : "text-bad"}`}>
-                  {retry ? "Ikkinchi urinishda to'g'ri! Yechimni baribir o'qib chiqing." : "Bu safar ham xato. Yechimni diqqat bilan o'qing."}
+                  {retry ? <T uz={"Ikkinchi urinishda to'g'ri! Yechimni baribir o'qib chiqing."} en={"Correct on the second try! Read the solution anyway."} /> : <T uz={"Bu safar ham xato. Yechimni diqqat bilan o'qing."} en={"Wrong again. Read the solution carefully."} />}
                 </p>
               )}
               <p className="mt-3 text-sm">
-                <span className="text-ink-muted">Testdagi javobingiz: </span>
+                <span className="text-ink-muted"><T uz={"Testdagi javobingiz:"} en={"Your answer in the test:"} />{" "}</span>
                 <span className={result.result === "correct" ? "font-semibold text-good" : "font-semibold text-bad"}>
                   <M>{givenText(item, result.given)}</M>
                 </span>
               </p>
               <div className="mt-2 rounded-lg border border-gold/30 bg-key-bg p-3">
                 <p className="font-semibold text-heading">
-                  <span className="mr-1.5 text-xs font-bold tracking-widest text-gold">JAVOB</span>
+                  <span className="mr-1.5 text-xs font-bold tracking-widest text-gold"><T uz={"JAVOB"} en={"ANSWER"} /></span>
                   <M>{result.answer}</M>
                 </p>
                 <p lang="uz" className="lang-uz mt-1 text-[0.95rem] leading-relaxed text-uz">
@@ -144,16 +149,17 @@ export function Review({ item, result, number, seconds }: { item: ExamItem; resu
 
 /** Where the minutes went, and what to change next time. */
 function TimeReport({ summary, label }: { summary: TimeSummary; label: (id: string) => string | null }) {
+  const en = useEn();
   const { average, averageCorrect, averageMissed, slowest, rushed } = summary;
   const tiles = [
-    { name: "O'rtacha", value: average },
-    { name: "To'g'ri javoblarda", value: averageCorrect },
-    { name: "Xato va bo'shlarda", value: averageMissed },
+    { name: (en ? "Average" : "O'rtacha"), value: average },
+    { name: (en ? "On correct answers" : "To'g'ri javoblarda"), value: averageCorrect },
+    { name: (en ? "On wrong and blank" : "Xato va bo'shlarda"), value: averageMissed },
   ];
   return (
     <section className="card p-5">
-      <h2 className="font-serif text-xl text-heading">Vaqt</h2>
-      <p className="mt-1 text-sm text-ink-muted">Bir savolga ketgan vaqt. SAT sur&apos;ati: savoliga {clockText(PACE_SECONDS)}.</p>
+      <h2 className="font-serif text-xl text-heading"><T uz={"Vaqt"} en={"Time"} /></h2>
+      <p className="mt-1 text-sm text-ink-muted"><T uz={"Bir savolga ketgan vaqt. SAT sur'ati: savoliga"} en={"Time spent per question. The SAT pace is per question"} />{" "}{clockText(PACE_SECONDS)}.</p>
       <dl className="mt-3 grid grid-cols-3 gap-2">
         {tiles.map((tile) => (
           <div key={tile.name} className="flex flex-col rounded-lg bg-surface-2 px-3 py-2">
@@ -164,7 +170,7 @@ function TimeReport({ summary, label }: { summary: TimeSummary; label: (id: stri
       </dl>
       {slowest.length > 0 && (
         <div className="mt-4 text-sm">
-          <p className="font-semibold text-heading">Eng ko&apos;p vaqt olgan savollar</p>
+          <p className="font-semibold text-heading"><T uz={"Eng ko'p vaqt olgan savollar"} en={"Questions that took the most time"} /></p>
           <ul className="mt-1.5 space-y-1">
             {slowest.map((row) => (
               <li key={row.id} className="flex items-center gap-2">
@@ -174,12 +180,12 @@ function TimeReport({ summary, label }: { summary: TimeSummary; label: (id: stri
               </li>
             ))}
           </ul>
-          <p className="mt-2 leading-relaxed text-ink-muted">Savol 2 daqiqada yechilmasa, belgilab qo&apos;ying va oxirida qayting.</p>
+          <p className="mt-2 leading-relaxed text-ink-muted"><T uz={"Savol 2 daqiqada yechilmasa, belgilab qo'ying va oxirida qayting."} en={"If a question is not solved in 2 minutes, flag it and come back at the end."} /></p>
         </div>
       )}
       {rushed > 0 && (
         <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-          {rushed} ta xato javob 20 soniyadan tez berilgan. Bunday savollarda shartni ikki marta o&apos;qing.
+          {rushed}{" "}<T uz={"ta xato javob 20 soniyadan tez berilgan. Bunday savollarda shartni ikki marta o'qing."} en={"wrong answers were given in under 20 seconds. Read such questions twice."} />
         </p>
       )}
     </section>
@@ -188,6 +194,7 @@ function TimeReport({ summary, label }: { summary: TimeSummary; label: (id: stri
 
 /** Score, domain breakdown and a question-by-question review of one finished test. */
 export function ExamResults({ attempt }: { attempt: ExamAttempt }) {
+  const en = useEn();
   const form = findForm(attempt.form);
   const [filter, setFilter] = useState<Filter>("wrong");
   const second = secondModule(attempt.route);
@@ -206,7 +213,7 @@ export function ExamResults({ attempt }: { attempt: ExamAttempt }) {
   if (!form) return null;
   const modules: [string, ExamItem[]][] = [
     ["1-modul", form.modules.m1],
-    [`2-modul (${attempt.route === "hard" ? "qiyinroq" : "osonroq"})`, form.modules[second]],
+    [(en ? `Module 2 (${attempt.route === "hard" ? "qiyinroq" : "osonroq"})` : `2-modul (${attempt.route === "hard" ? "qiyinroq" : "osonroq"})`), form.modules[second]],
   ];
   const wrongCount = Object.values(attempt.results).filter((row) => row.result !== "correct").length;
   const minutes = Math.round(attempt.seconds / 60);
@@ -214,35 +221,34 @@ export function ExamResults({ attempt }: { attempt: ExamAttempt }) {
   return (
     <div className="mt-6 space-y-6">
       <section className="card p-6 text-center">
-        <p className="text-sm font-bold tracking-wide text-brand">TAXMINIY SAT MATH BALL</p>
+        <p className="text-sm font-bold tracking-wide text-brand"><T uz={"TAXMINIY SAT MATH BALL"} en={"ESTIMATED SAT MATH SCORE"} /></p>
         <p className="mt-1 font-serif text-6xl tabular-nums text-heading">{attempt.score.point}</p>
         <p className="mt-1 text-ink-muted">
-          oraliq {attempt.score.low}–{attempt.score.high} · 44 dan {attempt.score.raw} ta to&apos;g&apos;ri · {minutes} daqiqa
+          <T uz={"oraliq"} en={"range"} />{" "}{attempt.score.low}–{attempt.score.high}{" "}<T uz={"· 44 dan"} en={"· out of 44"} />{" "}{attempt.score.raw}{" "}<T uz={"ta to'g'ri ·"} en={"correct ·"} />{" "}{minutes}{" "}<T uz={"daqiqa"} en={"minutes"} />
         </p>
         <ScoreTarget score={attempt.score.point} className="mt-3 justify-center" />
         <div className="mx-auto mt-4 grid max-w-md grid-cols-2 gap-3 text-sm">
           <div className="rounded-lg bg-surface-2 p-3">
-            <p className="text-ink-muted">1-modul</p>
+            <p className="text-ink-muted"><T uz={"1-modul"} en={"Module 1"} /></p>
             <p className="font-serif text-2xl tabular-nums text-heading">{attempt.m1Correct}/22</p>
           </div>
           <div className="rounded-lg bg-surface-2 p-3">
-            <p className="text-ink-muted">2-modul · {attempt.route === "hard" ? "qiyinroq" : "osonroq"}</p>
+            <p className="text-ink-muted"><T uz={"2-modul ·"} en={"Module 2 ·"} />{" "}{attempt.route === "hard" ? "qiyinroq" : "osonroq"}</p>
             <p className="font-serif text-2xl tabular-nums text-heading">{attempt.m2Correct}/22</p>
           </div>
         </div>
         {attempt.route === "easy" && (
           <p className="mx-auto mt-3 max-w-lg text-sm text-ink-muted">
-            1-modulda {exams.hardThreshold} tadan kam to&apos;g&apos;ri javob bo&apos;lgani uchun osonroq 2-modul chiqdi. Haqiqiy SAT&apos;da ham bu
-            holda ball taxminan 600 dan oshmaydi: avval 1-modulni mustahkamlang.
+            <T uz={"1-modulda"} en={"In module 1 there were fewer than"} />{" "}{exams.hardThreshold}{" "}<T uz={"tadan kam to'g'ri javob bo'lgani uchun osonroq 2-modul chiqdi. Haqiqiy SAT'da ham bu holda ball taxminan 600 dan oshmaydi: avval 1-modulni mustahkamlang."} en={"correct answers, so the easier module 2 appeared. On the real SAT the score then rarely goes above about 600: strengthen module 1 first."} />
           </p>
         )}
         <p className="mx-auto mt-3 max-w-lg text-xs text-ink-muted">
-          Ball taxminiy: College Board aniq jadvalini e&apos;lon qilmaydi, haqiqiy testda har savol o&apos;z og&apos;irligiga ega.
+          <T uz={"Ball taxminiy: College Board aniq jadvalini e'lon qilmaydi, haqiqiy testda har savol o'z og'irligiga ega."} en={"The score is an estimate: College Board does not publish an exact table, and on the real test each question has its own weight."} />
         </p>
       </section>
 
       <section className="card p-5">
-        <h2 className="font-serif text-xl text-heading">Bo&apos;limlar bo&apos;yicha</h2>
+        <h2 className="font-serif text-xl text-heading"><T uz={"Bo'limlar bo'yicha"} en={"By section"} /></h2>
         <ul className="mt-3 space-y-3">
           {(Object.keys(exams.domains) as Domain[]).map((domain) => {
             const tally = attempt.domains[domain] ?? { correct: 0, total: 0 };
@@ -250,7 +256,7 @@ export function ExamResults({ attempt }: { attempt: ExamAttempt }) {
             return (
               <li key={domain}>
                 <div className="flex justify-between text-sm">
-                  <span className="font-semibold text-heading">{exams.domains[domain].uz}</span>
+                  <span className="font-semibold text-heading"><T uz={exams.domains[domain].uz} en={exams.domains[domain].en} /></span>
                   <span className="tabular-nums text-ink-muted">
                     {tally.correct}/{tally.total}
                   </span>
@@ -267,7 +273,7 @@ export function ExamResults({ attempt }: { attempt: ExamAttempt }) {
         </ul>
         {weakest.length > 0 && (
           <div className="mt-5 border-t border-line pt-4">
-            <p className="text-sm font-semibold text-heading">Birinchi navbatda takrorlang</p>
+            <p className="text-sm font-semibold text-heading"><T uz={"Birinchi navbatda takrorlang"} en={"Review these first"} /></p>
             <ul className="mt-2 space-y-1.5">
               {weakest.map(([skill, tally]) => (
                 <li key={skill} className="flex flex-wrap items-center gap-2 text-sm">
@@ -275,13 +281,13 @@ export function ExamResults({ attempt }: { attempt: ExamAttempt }) {
                     {skill}-dars · {tally.correct}/{tally.total}
                   </span>
                   <Link href={`/dars/${skill}`} className="chip hover:border-brand">
-                    Dars
+                    <T uz={"Dars"} en={"Lesson"} />
                   </Link>
                   <Link href={`/mashq?dars=${skill}`} className="chip hover:border-brand">
-                    Dars savollari
+                    <T uz={"Dars savollari"} en={"Lesson questions"} />
                   </Link>
                   <Link href={`/mashq/sat?dars=${skill}`} className="chip hover:border-brand">
-                    SAT uslubida
+                    <T uz={"SAT uslubida"} en={"SAT style"} />
                   </Link>
                 </li>
               ))}
@@ -296,19 +302,19 @@ export function ExamResults({ attempt }: { attempt: ExamAttempt }) {
           label={(id) => {
             const index = modules.findIndex(([, items]) => items.some((item) => item.id === id));
             const item = modules[index]?.[1].find((row) => row.id === id);
-            return item ? `${index + 1}-modul, ${item.number}-savol · ${item.skill}-dars` : null;
+            return item ? (en ? `Module ${index + 1}, question ${item.number} · lesson ${item.skill}` : `${index + 1}-modul, ${item.number}-savol · ${item.skill}-dars`) : null;
           }}
         />
       )}
 
       <section>
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="font-serif text-xl text-heading">Savollar tahlili</h2>
-          <div className="ml-auto flex gap-1" role="group" aria-label="Filtr">
+          <h2 className="font-serif text-xl text-heading"><T uz={"Savollar tahlili"} en={"Question review"} /></h2>
+          <div className="ml-auto flex gap-1" role="group" aria-label={(en ? "Filter" : "Filtr")}>
             {(
               [
-                ["wrong", `Xato va bo'sh (${wrongCount})`],
-                ["all", "Hammasi"],
+                ["wrong", (en ? `Wrong and blank (${wrongCount})` : `Xato va bo'sh (${wrongCount})`)],
+                ["all", (en ? "All" : "Hammasi")],
               ] as const
             ).map(([id, label]) => (
               <button
@@ -337,7 +343,7 @@ export function ExamResults({ attempt }: { attempt: ExamAttempt }) {
                   ))}
                 </ul>
               ) : (
-                <p className="text-sm text-good">Bu modulda xato yo&apos;q.</p>
+                <p className="text-sm text-good"><T uz={"Bu modulda xato yo'q."} en={"No mistakes in this module."} /></p>
               )}
             </div>
           );
@@ -346,10 +352,10 @@ export function ExamResults({ attempt }: { attempt: ExamAttempt }) {
 
       <div className="flex flex-wrap gap-2">
         <Link href="/test" className="btn-primary">
-          <RotateCcw className="size-4" aria-hidden /> Boshqa variant
+          <RotateCcw className="size-4" aria-hidden />{" "}<T uz={"Boshqa variant"} en={"Another version"} />
         </Link>
         <Link href="/natijam" className="btn">
-          Natijalarim
+          <T uz={"Natijalarim"} en={"My results"} />
         </Link>
       </div>
     </div>
