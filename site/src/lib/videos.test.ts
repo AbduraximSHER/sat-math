@@ -26,3 +26,25 @@ describe("lesson videos", () => {
     }
   });
 });
+
+describe("embedded lesson videos", async () => {
+  const { LESSON_EMBEDS, hasVideos } = await import("./videos");
+  const { allLessons } = await import("./guide");
+  const codes = new Set(allLessons().map(({ lesson }) => lesson.code));
+
+  it("points at real lessons with valid YouTube ids and Uzbek notes", () => {
+    const ids = new Set<string>();
+    for (const [code, list] of Object.entries(LESSON_EMBEDS)) {
+      expect(codes.has(code), `lesson ${code} exists`).toBe(true);
+      expect(hasVideos(code)).toBe(true);
+      for (const video of list) {
+        expect(video.youtubeId).toMatch(/^[\w-]{11}$/);
+        expect(ids.has(video.youtubeId), `${video.youtubeId} used once`).toBe(false);
+        ids.add(video.youtubeId);
+        expect(video.blurb.length).toBeGreaterThan(40);
+        expect(video.terms).toContain("—");
+        expect(video.minutes).toBeGreaterThanOrEqual(0);
+      }
+    }
+  });
+});
