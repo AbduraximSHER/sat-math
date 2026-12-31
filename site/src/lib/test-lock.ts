@@ -23,6 +23,8 @@ export const HOLD_MESSAGE_EN = "Tests open only when your teacher allows you to 
 export const TEST_LOCK_MESSAGE =
   "Bu test hali sizga ochilmagan. O'qituvchingiz uni topshiriq qilib bersa, shu yerda ochiladi.";
 
+export const TEST_LOCK_MESSAGE_EN = "This test is not open to you yet. It opens here once your teacher assigns it to you.";
+
 /** What a browser or the app needs to know: is the lock on for this visitor, and which variants are open. */
 export type TestLock = { on: boolean; forms: number[]; hold?: boolean };
 

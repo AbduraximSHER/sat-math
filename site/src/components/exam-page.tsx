@@ -7,7 +7,7 @@ import { ExamResults } from "@/components/exam-results";
 import { ExamRunner } from "@/components/exam-runner";
 import { useExamHistory } from "@/lib/exam-history";
 import { useTestLock } from "@/lib/account";
-import { HOLD_MESSAGE, TEST_LOCK_MESSAGE } from "@/lib/test-lock";
+import { HOLD_MESSAGE, HOLD_MESSAGE_EN, TEST_LOCK_MESSAGE, TEST_LOCK_MESSAGE_EN } from "@/lib/test-lock";
 
 /** /test/N runs the test; /test/N?natija=<time> reopens a saved result. */
 export function ExamPage({ form }: { form: number }) {
@@ -31,7 +31,7 @@ export function ExamPage({ form }: { form: number }) {
         <p className="text-3xl" aria-hidden>
           🔒
         </p>
-        <p className="font-semibold text-heading">{lock.hold ? HOLD_MESSAGE : TEST_LOCK_MESSAGE}</p>
+        <p className="font-semibold text-heading">{lock.hold ? <T uz={HOLD_MESSAGE} en={HOLD_MESSAGE_EN} /> : <T uz={TEST_LOCK_MESSAGE} en={TEST_LOCK_MESSAGE_EN} />}</p>
         {!lock.signedIn && (
           <p className="text-sm text-ink-muted">
             <T uz={"Sinfingizdagi o'quvchi bo'lsangiz, avval"} en={"If you are a student in a class, first"} />{" "}

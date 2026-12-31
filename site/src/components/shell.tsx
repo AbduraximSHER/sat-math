@@ -1,5 +1,6 @@
 "use client";
 
+import { TitleEn } from "@/components/title-en";
 import { EnglishTitles } from "@/components/lesson-titles";
 import { useEn } from "@/components/prefs";
 import { T } from "@/components/t";
@@ -242,7 +243,10 @@ export function Shell({ units, children }: { units: IndexUnit[]; children: React
         </aside>
         <main id="main" className="app-main mx-auto w-full max-w-[70rem] px-4 pt-8 pb-32 sm:px-6 lg:px-10 lg:pb-16">
           <AnnouncementBar />
-          <EnglishTitles value={englishTitles}>{children}</EnglishTitles>
+          <EnglishTitles value={englishTitles}>
+            <TitleEn />
+            {children}
+          </EnglishTitles>
           <footer className="no-print mt-16 border-t border-line pt-6 text-sm leading-relaxed text-ink-muted">
             <T
               uz="Original darslar va savollar. College Board bilan bog'liq emas. Har bir kalit javob SymPy bilan qayta hisoblangan."

@@ -50,7 +50,7 @@ export function PracticeSection({ code, items }: { code: string; items: Practice
               <div className="min-w-0 flex-1">
                 <Prompt en={item.promptEn} uz={item.promptUz} />
                 {item.gloss && (
-                  <p className="mt-1.5 text-sm italic text-ink-muted">
+                  <p className="lang-uz mt-1.5 text-sm italic text-ink-muted">
                     <T uz={"So'zlar:"} en={"Words:"} />{" "}<M>{item.gloss}</M>
                   </p>
                 )}

@@ -5,6 +5,9 @@ import { useCallback, useEffect, useState } from "react";
 
 type Cert = { ok: boolean; error?: string; name?: string; lessons?: number; date?: string };
 
+/** English for the messages of /api/cert. */
+const CERT_ERROR_EN: Record<string, string> = { "Kod 10 belgidan iborat.": "The code has 10 characters.", "Bunday sertifikat topilmadi.": "No certificate with this code was found." };
+
 export function CertCheck() {
   const en = useEn();
   const [code, setCode] = useState("");
@@ -35,7 +38,7 @@ export function CertCheck() {
         <input value={code} onChange={(event) => setCode(event.target.value)} maxLength={10} placeholder="ABCDE23456" className="field h-11 flex-1 uppercase tracking-widest" autoComplete="off" />
         <button type="submit" className="btn-primary h-11" disabled={busy}><T uz={"Tekshirish"} en={"Check"} /></button>
       </form>
-      {result && !result.ok && <p className="font-semibold text-bad">{result.error ?? <T uz={"Topilmadi."} en={"Not found."} />}</p>}
+      {result && !result.ok && <p className="font-semibold text-bad">{result.error ? <T uz={result.error} en={CERT_ERROR_EN[result.error] ?? result.error} /> : <T uz={"Topilmadi."} en={"Not found."} />}</p>}
       {result?.ok && (
         <dl className="space-y-2">
           <p className="font-semibold text-good"><T uz={"✓ Sertifikat haqiqiy"} en={"✓ The certificate is genuine"} /></p>

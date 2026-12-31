@@ -1,3 +1,5 @@
+import { T } from "@/components/t";
+import { SAY_EN } from "@/lib/content-en";
 import { Fragment, type ReactNode } from "react";
 import type { Block } from "@/lib/guide";
 import { mathParts } from "@/lib/math-text";
@@ -39,7 +41,7 @@ export function Blocks({ items, uz = false }: { items: Block[]; uz?: boolean }) 
               className="rounded-r-lg border-l-4 border-brand bg-say-bg px-4 py-3 text-[0.97rem] leading-relaxed"
             >
               <span className="mb-1 block text-[0.7rem] font-bold tracking-widest text-brand">AYTING · SAY</span>
-              <M>{block.text}</M>
+              {SAY_EN[block.text] ? <T uz={<M>{block.text}</M>} en={<M>{SAY_EN[block.text]}</M>} /> : <M>{block.text}</M>}
             </blockquote>
           );
         }

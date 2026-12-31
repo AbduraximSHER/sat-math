@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/t";
+import { useEn } from "@/components/prefs";
 import {
   ChartColumn,
   Copy,
@@ -36,8 +38,8 @@ import { levelInfo, type PlacementRecord } from "@/lib/placement";
 import { classCsv, classReport, csvName, longDay, reportText } from "@/lib/report";
 import { dayKey } from "@/lib/study";
 
-type Option = { value: string; label: string };
-export type AdminOptions = { lessons: Option[]; topics: Option[]; forms: Option[]; titles: Record<string, string> };
+type Option = { value: string; label: string; labelEn?: string };
+export type AdminOptions = { lessons: Option[]; topics: Option[]; forms: Option[]; titles: Record<string, string>; titlesEn?: Record<string, string> };
 
 type Session = { database: boolean; setup: boolean; signedIn: boolean; needsTeacherPin?: boolean };
 type StudentView = {
@@ -93,15 +95,15 @@ type Data = {
 type PushView = { id: number; title: string; body: string; link: string; created_at: number };
 type Tab = "stats" | "classes" | "lesson" | "report" | "tasks" | "notes" | "errors" | "settings";
 
-const TABS: { id: Tab; label: string; icon: typeof School }[] = [
-  { id: "stats", label: "Statistika", icon: ChartColumn },
-  { id: "classes", label: "Sinflar", icon: School },
-  { id: "lesson", label: "Darsda", icon: Zap },
-  { id: "report", label: "Hisobot", icon: FileText },
-  { id: "tasks", label: "Topshiriqlar", icon: ClipboardList },
-  { id: "notes", label: "E'lonlar", icon: Megaphone },
-  { id: "errors", label: "Xatolar", icon: Flag },
-  { id: "settings", label: "Sozlamalar", icon: Settings },
+const TABS: { id: Tab; label: string; labelEn: string; icon: typeof School }[] = [
+  { id: "stats", label: "Statistika", labelEn: "Statistics", icon: ChartColumn },
+  { id: "classes", label: "Sinflar", labelEn: "Classes", icon: School },
+  { id: "lesson", label: "Darsda", labelEn: "In class", icon: Zap },
+  { id: "report", label: "Hisobot", labelEn: "Report", icon: FileText },
+  { id: "tasks", label: "Topshiriqlar", labelEn: "Assignments", icon: ClipboardList },
+  { id: "notes", label: "E'lonlar", labelEn: "Announcements", icon: Megaphone },
+  { id: "errors", label: "Xatolar", labelEn: "Reports", icon: Flag },
+  { id: "settings", label: "Sozlamalar", labelEn: "Settings", icon: Settings },
 ];
 
 async function call<T = Record<string, unknown>>(url: string, body?: unknown, method = body ? "POST" : "GET"): Promise<{ ok: boolean; status: number; data: T }> {
@@ -115,15 +117,16 @@ async function call<T = Record<string, unknown>>(url: string, body?: unknown, me
   return { ok: response.ok, status: response.status, data };
 }
 
-function ago(time: number | null): string {
-  if (!time) return "hech qachon";
+function ago(time: number | null, en: boolean): string {
+  if (!time) return en ? "never" : "hech qachon";
   const minutes = Math.round((Date.now() - time) / 60_000);
-  if (minutes < 2) return "hozir";
-  if (minutes < 60) return `${minutes} daqiqa oldin`;
+  if (minutes < 2) return en ? "now" : "hozir";
+  if (minutes < 60) return en ? `${minutes} min ago` : `${minutes} daqiqa oldin`;
   const hours = Math.round(minutes / 60);
-  if (hours < 24) return `${hours} soat oldin`;
+  if (hours < 24) return en ? `${hours} h ago` : `${hours} soat oldin`;
   const days = Math.round(hours / 24);
-  return days < 30 ? `${days} kun oldin` : new Date(time).toLocaleDateString("en-GB");
+  if (days >= 30) return new Date(time).toLocaleDateString("en-GB");
+  return en ? `${days} d ago` : `${days} kun oldin`;
 }
 
 const percent = (share: number) => `${Math.round(share * 100)}%`;
@@ -147,6 +150,7 @@ function downloadCsv(klass: ClassView, titles: Record<string, string>) {
 // Sign-in screens
 
 function Gate({ session, onDone }: { session: Session; onDone: () => void }) {
+  const en = useEn();
   const [password, setPassword] = useState("");
   const [again, setAgain] = useState("");
   const [teacherPin, setTeacherPin] = useState("");
@@ -157,8 +161,8 @@ function Gate({ session, onDone }: { session: Session; onDone: () => void }) {
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     setError("");
-    if (setup && password !== again) return setError("Parollar bir xil emas.");
-    if (setup && password.length < 8) return setError("Parol kamida 8 belgidan iborat bo'lsin.");
+    if (setup && password !== again) return setError((en ? "The passwords do not match." : "Parollar bir xil emas."));
+    if (setup && password.length < 8) return setError((en ? "The password needs at least 8 characters." : "Parol kamida 8 belgidan iborat bo'lsin."));
     setBusy(true);
     const result = await call("/api/admin/session", { action: setup ? "setup" : "login", password, teacherPin });
     setBusy(false);
@@ -166,34 +170,33 @@ function Gate({ session, onDone }: { session: Session; onDone: () => void }) {
     const { error: code, minutes } = result.data as { error?: string; minutes?: number };
     setError(
       code === "locked"
-        ? `Juda ko'p noto'g'ri urinish. ${minutes ?? 15} daqiqadan keyin qayta urinib ko'ring.`
+        ? (en ? `Too many wrong tries. Try again in ${minutes ?? 15} minutes.` : `Juda ko'p noto'g'ri urinish. ${minutes ?? 15} daqiqadan keyin qayta urinib ko'ring.`)
         : code === "wrong"
-        ? "Parol noto'g'ri."
+        ? (en ? "Wrong password." : "Parol noto'g'ri.")
         : code === "teacher-pin"
-          ? "O'qituvchi PIN'i noto'g'ri."
+          ? (en ? "Wrong teacher PIN." : "O'qituvchi PIN'i noto'g'ri.")
           : code === "already-set"
-            ? "Admin paroli allaqachon o'rnatilgan. Sahifani yangilang."
-            : "Xatolik. Qayta urinib ko'ring.",
+            ? (en ? "The admin password is already set. Reload the page." : "Admin paroli allaqachon o'rnatilgan. Sahifani yangilang.")
+            : (en ? "Something went wrong. Try again." : "Xatolik. Qayta urinib ko'ring."),
     );
   }
 
   return (
     <form onSubmit={submit} className="card mt-6 max-w-md space-y-4 p-5">
-      <h2 className="font-serif text-2xl text-heading">{setup ? "Admin parolini o'rnating" : "Admin sifatida kirish"}</h2>
+      <h2 className="font-serif text-2xl text-heading">{setup ? <T uz={"Admin parolini o'rnating"} en={"Set the admin password"} /> : <T uz={"Admin sifatida kirish"} en={"Sign in as admin"} />}</h2>
       {setup && (
         <p className="text-sm leading-relaxed text-ink-muted">
-          Bu birinchi kirish. Tanlagan parolingiz bilan keyin faqat siz kirasiz. Uni xavfsiz joyda saqlang: tiklash uchun Cloudflare panelida
-          bazadagi admin yozuvini o&apos;chirish kerak bo&apos;ladi.
+          <T uz={"Bu birinchi kirish. Tanlagan parolingiz bilan keyin faqat siz kirasiz. Uni xavfsiz joyda saqlang: tiklash uchun Cloudflare panelida bazadagi admin yozuvini o'chirish kerak bo'ladi."} en={"This is the first sign-in. Afterwards only you can get in with the password you choose. Keep it somewhere safe: to reset it you have to delete the admin record in the database from the Cloudflare panel."} />
         </p>
       )}
       {setup && session.needsTeacherPin && (
         <label className="flex flex-col gap-1 text-sm">
-          <span className="font-semibold text-heading">O&apos;qituvchi PIN&apos;i (saytda o&apos;rnatilgan)</span>
+          <span className="font-semibold text-heading"><T uz={"O'qituvchi PIN'i (saytda o'rnatilgan)"} en={"Teacher PIN (set on the site)"} /></span>
           <input type="password" value={teacherPin} onChange={(event) => setTeacherPin(event.target.value)} className="field h-11" required />
         </label>
       )}
       <label className="flex flex-col gap-1 text-sm">
-        <span className="font-semibold text-heading">Parol</span>
+        <span className="font-semibold text-heading"><T uz={"Parol"} en={"Password"} /></span>
         <input
           type="password"
           value={password}
@@ -205,7 +208,7 @@ function Gate({ session, onDone }: { session: Session; onDone: () => void }) {
       </label>
       {setup && (
         <label className="flex flex-col gap-1 text-sm">
-          <span className="font-semibold text-heading">Parolni takrorlang</span>
+          <span className="font-semibold text-heading"><T uz={"Parolni takrorlang"} en={"Repeat the password"} /></span>
           <input type="password" value={again} onChange={(event) => setAgain(event.target.value)} autoComplete="new-password" className="field h-11" required />
         </label>
       )}
@@ -215,7 +218,7 @@ function Gate({ session, onDone }: { session: Session; onDone: () => void }) {
         </p>
       )}
       <button type="submit" className="btn-primary w-full" disabled={busy}>
-        {busy ? "…" : setup ? "Parolni saqlash va kirish" : "Kirish"}
+        {busy ? "…" : setup ? <T uz={"Parolni saqlash va kirish"} en={"Save password and sign in"} /> : <T uz={"Kirish"} en={"Sign in"} />}
       </button>
     </form>
   );
@@ -225,12 +228,13 @@ function Gate({ session, onDone }: { session: Session; onDone: () => void }) {
 // Statistics
 
 function Stats({ data, titles }: { data: Data; titles: Record<string, string> }) {
+  const en = useEn();
   const tiles = [
-    ["Sinflar", data.stats.classes],
-    ["O'quvchilar", data.stats.students],
-    ["Shu hafta faol", data.stats.activeWeek],
-    ["Topshirilgan testlar", data.stats.tests],
-    ["O'rtacha test balli", data.stats.averageScore ?? "—"],
+    [(en ? "Classes" : "Sinflar"), data.stats.classes],
+    [(en ? "Students" : "O'quvchilar"), data.stats.students],
+    [(en ? "Active this week" : "Shu hafta faol"), data.stats.activeWeek],
+    [(en ? "Tests taken" : "Topshirilgan testlar"), data.stats.tests],
+    [(en ? "Average test score" : "O'rtacha test balli"), data.stats.averageScore ?? "—"],
   ] as const;
   const allStudents = data.classes.flatMap((klass) => klass.students.map((student) => ({ ...student, className: klass.name })));
   const topToday = [...allStudents].sort((a, b) => b.summary.today - a.summary.today).filter((row) => row.summary.today > 0).slice(0, 5);
@@ -245,8 +249,8 @@ function Stats({ data, titles }: { data: Data; titles: Record<string, string> })
         ))}
       </div>
       <section className="card p-5">
-        <h3 className="font-serif text-xl text-heading">Eng qiyin darslar</h3>
-        <p className="text-sm text-ink-muted">Barcha o&apos;quvchilar javoblari bo&apos;yicha, kamida 5 ta javob bor darslar.</p>
+        <h3 className="font-serif text-xl text-heading"><T uz={"Eng qiyin darslar"} en={"Hardest lessons"} /></h3>
+        <p className="text-sm text-ink-muted"><T uz={"Barcha o'quvchilar javoblari bo'yicha, kamida 5 ta javob bor darslar."} en={"From all students' answers, lessons with at least 5 answers."} /></p>
         {data.stats.hardest.length ? (
           <ul className="mt-3 space-y-2">
             {data.stats.hardest.map((row) => (
@@ -265,11 +269,11 @@ function Stats({ data, titles }: { data: Data; titles: Record<string, string> })
             ))}
           </ul>
         ) : (
-          <p className="mt-3 text-sm text-ink-muted">Hali yetarli javob yo&apos;q.</p>
+          <p className="mt-3 text-sm text-ink-muted"><T uz={"Hali yetarli javob yo'q."} en={"Not enough answers yet."} /></p>
         )}
       </section>
       <section className="card p-5">
-        <h3 className="font-serif text-xl text-heading">Bugun eng faollar</h3>
+        <h3 className="font-serif text-xl text-heading"><T uz={"Bugun eng faollar"} en={"Most active today"} /></h3>
         {topToday.length ? (
           <ol className="mt-3 space-y-1 text-sm">
             {topToday.map((row) => (
@@ -277,12 +281,12 @@ function Stats({ data, titles }: { data: Data; titles: Record<string, string> })
                 <span>
                   {row.name} <span className="text-ink-muted">· {row.className}</span>
                 </span>
-                <span className="tabular-nums text-heading">{row.summary.today} ta savol</span>
+                <span className="tabular-nums text-heading">{row.summary.today}{" "}<T uz={"ta savol"} en={"questions"} /></span>
               </li>
             ))}
           </ol>
         ) : (
-          <p className="mt-2 text-sm text-ink-muted">Bugun hali hech kim savol yechmagan.</p>
+          <p className="mt-2 text-sm text-ink-muted"><T uz={"Bugun hali hech kim savol yechmagan."} en={"Nobody has solved a question today."} /></p>
         )}
       </section>
     </div>
@@ -305,47 +309,48 @@ type Detail = {
 
 /** The student's placement test: level, stages, where to start, and a retake switch. */
 function PlacementCard({ id, placement, titles, act, onChange }: { id: number; placement: NonNullable<Detail["placement"]>; titles: Record<string, string>; act: Act; onChange: () => void }) {
+  const en = useEn();
   const latest = placement.latest;
   const allow = async (value: boolean) => {
     if (await act({ type: "allowPlacementRetake", studentId: id, allow: value })) onChange();
   };
   return (
     <div>
-      <p className="text-sm font-semibold text-heading">Daraja aniqlash testi</p>
+      <p className="text-sm font-semibold text-heading"><T uz={"Daraja aniqlash testi"} en={"Level test"} /></p>
       {!latest ? (
-        <p className="mt-1 text-sm text-ink-muted">Hali topshirmagan. Havola: /daraja (sinfga kirgan holda).</p>
+        <p className="mt-1 text-sm text-ink-muted"><T uz={"Hali topshirmagan. Havola: /daraja (sinfga kirgan holda)."} en={"Not taken yet. Link: /daraja (signed in to a class)."} /></p>
       ) : (
         <div className="mt-2 space-y-3 rounded-lg border border-line p-3 text-sm">
           <div className="flex items-baseline justify-between gap-2">
             <p className="font-serif text-xl text-heading">
-              {latest.outcome.level}-daraja · {levelInfo(latest.outcome.level).uz}
+              {latest.outcome.level}<T uz={"-daraja ·"} en={"-level ·"} />{" "}{levelInfo(latest.outcome.level).uz}
             </p>
             <span className="text-xs text-ink-muted">{new Date(latest.at).toLocaleDateString("en-GB")}</span>
           </div>
           <LevelSteps level={latest.outcome.level} />
           <StageRows outcome={latest.outcome} />
           <p>
-            <span className="text-ink-muted">Boshlash darsi: </span>
+            <span className="text-ink-muted"><T uz={"Boshlash darsi:"} en={"Starting lesson:"} />{" "}</span>
             {latest.outcome.start ? (
               <Link href={`/dars/${latest.outcome.start}`} className="font-semibold text-brand hover:underline">
                 {latest.outcome.start}. {titles[latest.outcome.start]}
               </Link>
             ) : (
-              "hamma bosqichdan o'tdi, to'liq testlar"
+              <T uz={"hamma bosqichdan o'tdi, to'liq testlar"} en={"passed every stage, full tests"} />
             )}
           </p>
           {latest.outcome.review.length > 0 && (
             <p>
-              <span className="text-ink-muted">Takrorlash: </span>
+              <span className="text-ink-muted"><T uz={"Takrorlash:"} en={"Review:"} />{" "}</span>
               {latest.outcome.review.join(", ")}
             </p>
           )}
           {placement.history.length > 1 && (
             <p className="text-xs text-ink-muted">
-              Oldingi urinishlar:{" "}
+              <T uz={"Oldingi urinishlar:"} en={"Earlier attempts:"} />{" "}
               {placement.history
                 .slice(1)
-                .map((row) => `${row.level}-daraja (${new Date(row.at).toLocaleDateString("en-GB")})`)
+                .map((row) => (en ? `level ${row.level} (${new Date(row.at).toLocaleDateString("en-GB")})` : `${row.level}-daraja (${new Date(row.at).toLocaleDateString("en-GB")})`))
                 .join(", ")}
             </p>
           )}
@@ -354,14 +359,14 @@ function PlacementCard({ id, placement, titles, act, onChange }: { id: number; p
       {latest &&
         (placement.retake ? (
           <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
-            <span className="text-good">Qayta topshirishga ruxsat berilgan.</span>
+            <span className="text-good"><T uz={"Qayta topshirishga ruxsat berilgan."} en={"A retake is allowed."} /></span>
             <button type="button" className="btn h-8" onClick={() => void allow(false)}>
-              Bekor qilish
+              <T uz={"Bekor qilish"} en={"Cancel"} />
             </button>
           </div>
         ) : (
           <button type="button" className="btn mt-2 h-8" onClick={() => void allow(true)}>
-            <RefreshCw className="size-3.5" aria-hidden /> Qayta topshirishga ruxsat
+            <RefreshCw className="size-3.5" aria-hidden />{" "}<T uz={"Qayta topshirishga ruxsat"} en={"Allow a retake"} />
           </button>
         ))}
     </div>
@@ -372,6 +377,7 @@ const minutes = (sec: number) => (sec >= 3600 ? `${Math.floor(sec / 3600)} soat 
 
 /** The last 14 days in the app, today last, as bars; green where the student met their minutes goal. */
 function AppTimeCard({ app }: { app: NonNullable<Detail["app"]> }) {
+  const en = useEn();
   const bySec = Object.fromEntries(app.days.map((row) => [row.day, row.sec]));
   const days = Array.from({ length: 14 }, (_, index) => {
     const key = new Date(Date.now() + 5 * 3_600_000 - (13 - index) * 86_400_000).toISOString().slice(0, 10);
@@ -380,12 +386,12 @@ function AppTimeCard({ app }: { app: NonNullable<Detail["app"]> }) {
   const top = Math.max(60, app.goal * 60, ...days.map((row) => row.sec));
   return (
     <div>
-      <p className="text-sm font-semibold text-heading">Ilovada o&apos;qish vaqti</p>
-      <p className="text-xs text-ink-muted">Faqat SAT Math ilovasi ochiq turgan vaqt. Telefonning boshqa ilovalari hisoblanmaydi.</p>
+      <p className="text-sm font-semibold text-heading"><T uz={"Ilovada o'qish vaqti"} en={"Study time in the app"} /></p>
+      <p className="text-xs text-ink-muted"><T uz={"Faqat SAT Math ilovasi ochiq turgan vaqt. Telefonning boshqa ilovalari hisoblanmaydi."} en={"Only time with the SAT Math app open. Other apps on the phone are not counted."} /></p>
       <div className="mt-2 grid grid-cols-3 gap-2 text-center text-sm">
         {[
-          ["Bugun", minutes(app.today)],
-          ["Bu hafta", minutes(app.week)],
+          [(en ? "Today" : "Bugun"), minutes(app.today)],
+          [(en ? "This week" : "Bu hafta"), minutes(app.week)],
           ["30 kun", minutes(app.month)],
         ].map(([label, value]) => (
           <div key={label} className="rounded-lg bg-surface-2 p-2">
@@ -404,12 +410,13 @@ function AppTimeCard({ app }: { app: NonNullable<Detail["app"]> }) {
           </div>
         ))}
       </div>
-      {app.goal > 0 && <p className="mt-1 text-xs text-ink-muted">Kunlik maqsad: {app.goal} daqiqa</p>}
+      {app.goal > 0 && <p className="mt-1 text-xs text-ink-muted"><T uz={"Kunlik maqsad:"} en={"Daily goal:"} />{" "}{app.goal}{" "}<T uz={"daqiqa"} en={"minutes"} /></p>}
     </div>
   );
 }
 
 function StudentDrawer({ id, titles, act, onClose }: { id: number; titles: Record<string, string>; act: Act; onClose: () => void }) {
+  const en = useEn();
   const [detail, setDetail] = useState<Detail | null>(null);
   const [message, setMessage] = useState("");
   const load = useCallback(() => {
@@ -425,32 +432,32 @@ function StudentDrawer({ id, titles, act, onClose }: { id: number; titles: Recor
   const top = s ? Math.max(1, s.goal, ...s.activity) : 1;
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/40" onClick={onClose}>
-      <aside role="dialog" aria-label="O'quvchi" className="h-full w-full max-w-xl overflow-y-auto bg-surface p-5 shadow-2xl" onClick={(event) => event.stopPropagation()}>
+      <aside role="dialog" aria-label={(en ? "Student" : "O'quvchi")} className="h-full w-full max-w-xl overflow-y-auto bg-surface p-5 shadow-2xl" onClick={(event) => event.stopPropagation()}>
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="font-serif text-2xl text-heading">{detail?.student.name ?? "…"}</p>
             {detail && (
               <p className="text-sm text-ink-muted">
-                {detail.student.class_name} · oxirgi faollik {ago(detail.student.last_seen)}
+                {detail.student.class_name}{" "}<T uz={"· oxirgi faollik"} en={"· last active"} />{" "}{ago(detail.student.last_seen, en)}
               </p>
             )}
           </div>
-          <button type="button" className="btn size-9 px-0" onClick={onClose} aria-label="Yopish">
+          <button type="button" className="btn size-9 px-0" onClick={onClose} aria-label={(en ? "Close" : "Yopish")}>
             <X className="size-4" aria-hidden />
           </button>
         </div>
         {!detail || !s ? (
-          <p className="mt-6 text-ink-muted">Yuklanmoqda…</p>
+          <p className="mt-6 text-ink-muted"><T uz={"Yuklanmoqda…"} en={"Loading…"} /></p>
         ) : (
           <div className="mt-5 space-y-6">
             <div className="grid grid-cols-3 gap-2 text-center text-sm">
               {[
-                ["Bugun", `${s.today}/${s.goal}`],
-                ["Seriya", `${s.streak} kun`],
-                ["Takrorlash", s.reviewsDue],
-                ["Bank yechilgan", s.bankSolved],
-                ["SAT to'g'ri", `${s.satCorrect}/${s.satAnswered}`],
-                ["Eng yaxshi test", s.bestScore ?? "—"],
+                [(en ? "Today" : "Bugun"), `${s.today}/${s.goal}`],
+                [(en ? "Streak" : "Seriya"), (en ? `${s.streak} days` : `${s.streak} kun`)],
+                [(en ? "Review" : "Takrorlash"), s.reviewsDue],
+                [(en ? "Practice solved" : "Bank yechilgan"), s.bankSolved],
+                [(en ? "SAT correct" : "SAT to'g'ri"), `${s.satCorrect}/${s.satAnswered}`],
+                [(en ? "Best test" : "Eng yaxshi test"), s.bestScore ?? "—"],
               ].map(([label, value]) => (
                 <div key={label} className="rounded-lg bg-surface-2 p-2">
                   <p className="font-serif text-xl tabular-nums text-heading">{value}</p>
@@ -460,18 +467,18 @@ function StudentDrawer({ id, titles, act, onClose }: { id: number; titles: Recor
             </div>
             {(s.examDate || s.scoreTarget) && (
               <p className="text-sm text-ink-muted">
-                {s.examDate && <>SAT sanasi: {s.examDate}</>}
+                {s.examDate && <><T uz={"SAT sanasi:"} en={"SAT date:"} />{" "}{s.examDate}</>}
                 {s.examDate && s.scoreTarget && " · "}
                 {s.scoreTarget && (
                   <>
-                    Maqsad bali: {s.scoreTarget}
-                    {s.bestScore !== null && (s.bestScore >= s.scoreTarget ? " (erishgan)" : ` (yana ${s.scoreTarget - s.bestScore} ball)`)}
+                    <T uz={"Maqsad bali:"} en={"Target score:"} />{" "}{s.scoreTarget}
+                    {s.bestScore !== null && (s.bestScore >= s.scoreTarget ? " (erishgan)" : <T uz={` (yana ${s.scoreTarget - s.bestScore} ball)`} en={` (${s.scoreTarget - s.bestScore} points to go)`} />)}
                   </>
                 )}
               </p>
             )}
             <div>
-              <p className="text-sm font-semibold text-heading">Oxirgi 14 kun</p>
+              <p className="text-sm font-semibold text-heading"><T uz={"Oxirgi 14 kun"} en={"Last 14 days"} /></p>
               <div className="mt-2 flex h-20 items-end gap-1">
                 {s.activity.map((count, index) => (
                   <div key={index} className="flex h-full flex-1 flex-col justify-end" title={`${count} ta`}>
@@ -483,13 +490,13 @@ function StudentDrawer({ id, titles, act, onClose }: { id: number; titles: Recor
             {detail.placement && <PlacementCard id={id} placement={detail.placement} titles={titles} act={act} onChange={load} />}
             {detail.app && detail.app.days.length > 0 && <AppTimeCard app={detail.app} />}
             <div>
-              <p className="text-sm font-semibold text-heading">Testlar</p>
+              <p className="text-sm font-semibold text-heading"><T uz={"Testlar"} en={"Tests"} /></p>
               {detail.exams.length ? (
                 <ul className="mt-2 divide-y divide-line rounded-lg border border-line text-sm">
                   {detail.exams.map((row) => (
                     <li key={row.finishedAt} className="flex justify-between px-3 py-2">
                       <span>
-                        {row.form}-variant · {new Date(row.finishedAt).toLocaleDateString("en-GB")}
+                        {row.form}<T uz={"-variant ·"} en={"-variant ·"} />{" "}{new Date(row.finishedAt).toLocaleDateString("en-GB")}
                       </span>
                       <span className="font-semibold tabular-nums text-heading">
                         {row.score.point} <span className="font-normal text-ink-muted">({row.score.raw}/44)</span>
@@ -498,12 +505,12 @@ function StudentDrawer({ id, titles, act, onClose }: { id: number; titles: Recor
                   ))}
                 </ul>
               ) : (
-                <p className="mt-1 text-sm text-ink-muted">Hali test topshirilmagan.</p>
+                <p className="mt-1 text-sm text-ink-muted"><T uz={"Hali test topshirilmagan."} en={"No tests taken yet."} /></p>
               )}
             </div>
             <div>
-              <p className="text-sm font-semibold text-heading">Shaxsiy xabarlar</p>
-              <p className="text-xs text-ink-muted">Faqat shu o&apos;quvchi ko&apos;radi: saytga kirganida sahifa tepasida chiqadi.</p>
+              <p className="text-sm font-semibold text-heading"><T uz={"Shaxsiy xabarlar"} en={"Private messages"} /></p>
+              <p className="text-xs text-ink-muted"><T uz={"Faqat shu o'quvchi ko'radi: saytga kirganida sahifa tepasida chiqadi."} en={"Only this student sees it: it shows at the top of the page when they open the site."} /></p>
               <form
                 className="mt-2 flex flex-col gap-2"
                 onSubmit={async (event) => {
@@ -520,12 +527,12 @@ function StudentDrawer({ id, titles, act, onClose }: { id: number; titles: Recor
                   maxLength={1000}
                   rows={2}
                   className="field py-2 text-sm"
-                  placeholder="masalan: 2.6-darsdagi xatolaringizni ko'rib chiqing"
-                  aria-label="Xabar matni"
+                  placeholder={(en ? "for example: review your mistakes in lesson 2.6" : "masalan: 2.6-darsdagi xatolaringizni ko'rib chiqing")}
+                  aria-label={(en ? "Message text" : "Xabar matni")}
                   required
                 />
                 <button type="submit" className="btn-primary self-start">
-                  <Send className="size-4" aria-hidden /> Yuborish
+                  <Send className="size-4" aria-hidden />{" "}<T uz={"Yuborish"} en={"Send"} />
                 </button>
               </form>
               {detail.messages.length > 0 && (
@@ -535,15 +542,15 @@ function StudentDrawer({ id, titles, act, onClose }: { id: number; titles: Recor
                       <div className="min-w-0 flex-1">
                         <p className="whitespace-pre-line text-ink">{row.text}</p>
                         <p className="mt-0.5 text-xs text-ink-muted">
-                          {ago(row.created_at)} · {row.read_at ? <span className="text-good">o&apos;qildi {ago(row.read_at)}</span> : "hali o'qilmagan"}
+                          {ago(row.created_at, en)} · {row.read_at ? <span className="text-good"><T uz={"o'qildi"} en={"read"} />{" "}{ago(row.read_at, en)}</span> : <T uz={"hali o'qilmagan"} en={"not read yet"} />}
                         </p>
                       </div>
                       <button
                         type="button"
                         className="btn h-7 px-1.5 text-bad"
-                        aria-label="Xabarni o'chirish"
+                        aria-label={(en ? "Delete the message" : "Xabarni o'chirish")}
                         onClick={async () => {
-                          if (await act({ type: "deleteMessage", id: row.id }, "Xabar o'chirilsinmi?")) load();
+                          if (await act({ type: "deleteMessage", id: row.id }, (en ? "Delete this message?" : "Xabar o'chirilsinmi?"))) load();
                         }}
                       >
                         <Trash2 className="size-3.5" aria-hidden />
@@ -554,7 +561,7 @@ function StudentDrawer({ id, titles, act, onClose }: { id: number; titles: Recor
               )}
             </div>
             <div>
-              <p className="text-sm font-semibold text-heading">Darslar bo&apos;yicha</p>
+              <p className="text-sm font-semibold text-heading"><T uz={"Darslar bo'yicha"} en={"By lesson"} /></p>
               {detail.lessons.length ? (
                 <ul className="mt-2 space-y-1 text-sm">
                   {[...detail.lessons]
@@ -570,7 +577,7 @@ function StudentDrawer({ id, titles, act, onClose }: { id: number; titles: Recor
                     ))}
                 </ul>
               ) : (
-                <p className="mt-1 text-sm text-ink-muted">Hali javob yo&apos;q.</p>
+                <p className="mt-1 text-sm text-ink-muted"><T uz={"Hali javob yo'q."} en={"No answers yet."} /></p>
               )}
             </div>
           </div>
@@ -584,6 +591,7 @@ function StudentDrawer({ id, titles, act, onClose }: { id: number; titles: Recor
 // Classes
 
 function Classes({ data, titles, lessons, act }: { data: Data; titles: Record<string, string>; lessons: Option[]; act: Act }) {
+  const en = useEn();
   const [name, setName] = useState("");
   const [open, setOpen] = useState<number | null>(null);
   const [copied, setCopied] = useState("");
@@ -597,50 +605,50 @@ function Classes({ data, titles, lessons, act }: { data: Data; titles: Record<st
         }}
       >
         <label className="flex min-w-[14rem] flex-1 flex-col gap-1 text-sm">
-          <span className="font-semibold text-heading">Yangi sinf nomi</span>
-          <input value={name} onChange={(event) => setName(event.target.value)} placeholder="masalan 11-A yoki Kechki guruh" className="field h-10" required minLength={2} />
+          <span className="font-semibold text-heading"><T uz={"Yangi sinf nomi"} en={"New class name"} /></span>
+          <input value={name} onChange={(event) => setName(event.target.value)} placeholder={(en ? "for example 11-A or Evening group" : "masalan 11-A yoki Kechki guruh")} className="field h-10" required minLength={2} />
         </label>
         <button type="submit" className="btn-primary h-10">
-          <Plus className="size-4" aria-hidden /> Sinf yaratish
+          <Plus className="size-4" aria-hidden />{" "}<T uz={"Sinf yaratish"} en={"Create class"} />
         </button>
       </form>
 
-      {data.classes.length === 0 && <p className="text-ink-muted">Hali sinf yo&apos;q. Sinf yarating va o&apos;quvchilarga uning kodini bering.</p>}
+      {data.classes.length === 0 && <p className="text-ink-muted"><T uz={"Hali sinf yo'q. Sinf yarating va o'quvchilarga uning kodini bering."} en={"No classes yet. Create one and give students its code."} /></p>}
 
       {data.classes.map((klass) => (
         <section key={klass.id} className="card p-4">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="font-serif text-xl text-heading">{klass.name}</h3>
-            <span className="text-sm text-ink-muted">{klass.students.length} o&apos;quvchi</span>
+            <span className="text-sm text-ink-muted">{klass.students.length}{" "}<T uz={"o'quvchi"} en={"students"} /></span>
             <div className="ml-auto flex flex-wrap items-center gap-1.5">
-              <span className="rounded-md bg-surface-2 px-2 py-1 font-mono text-lg font-bold tracking-widest text-heading" title="Sinf kodi">
+              <span className="rounded-md bg-surface-2 px-2 py-1 font-mono text-lg font-bold tracking-widest text-heading" title={(en ? "Class code" : "Sinf kodi")}>
                 {klass.code}
               </span>
               <button
                 type="button"
                 className="btn h-8 px-2 text-xs"
                 onClick={async () => {
-                  await navigator.clipboard.writeText(`${window.location.origin}/kirish — sinf kodi: ${klass.code}`).catch(() => undefined);
+                  await navigator.clipboard.writeText((en ? `${window.location.origin}/kirish — class code: ${klass.code}` : `${window.location.origin}/kirish — sinf kodi: ${klass.code}`)).catch(() => undefined);
                   setCopied(klass.code);
                   window.setTimeout(() => setCopied(""), 1500);
                 }}
               >
-                <Copy className="size-3.5" aria-hidden /> {copied === klass.code ? "Nusxalandi" : "Nusxa"}
+                <Copy className="size-3.5" aria-hidden /> {copied === klass.code ? <T uz={"Nusxalandi"} en={"Copied"} /> : <T uz={"Nusxa"} en={"Copy"} />}
               </button>
               {klass.students.length > 0 && (
-                <button type="button" className="btn h-8 px-2 text-xs" title="Jadvalni Excel uchun yuklab olish" onClick={() => downloadCsv(klass, titles)}>
-                  <Download className="size-3.5" aria-hidden /> CSV
+                <button type="button" className="btn h-8 px-2 text-xs" title={(en ? "Download the table for Excel" : "Jadvalni Excel uchun yuklab olish")} onClick={() => downloadCsv(klass, titles)}>
+                  <Download className="size-3.5" aria-hidden />{" "}<T uz={"CSV"} en={"CSV"} />
                 </button>
               )}
-              <button type="button" className="btn h-8 px-2 text-xs" title="Yangi kod" onClick={() => act({ type: "newCode", id: klass.id }, "Eski kod ishlamay qoladi. Yangi kod yaratilsinmi?")}>
+              <button type="button" className="btn h-8 px-2 text-xs" title={(en ? "New code" : "Yangi kod")} onClick={() => act({ type: "newCode", id: klass.id }, (en ? "The old code will stop working. Create a new one?" : "Eski kod ishlamay qoladi. Yangi kod yaratilsinmi?"))}>
                 <RefreshCw className="size-3.5" aria-hidden />
               </button>
               <button
                 type="button"
                 className="btn h-8 px-2 text-xs"
-                title="Nomini o'zgartirish"
+                title={(en ? "Rename" : "Nomini o'zgartirish")}
                 onClick={() => {
-                  const next = window.prompt("Sinfning yangi nomi", klass.name);
+                  const next = window.prompt((en ? "New name of the class" : "Sinfning yangi nomi"), klass.name);
                   if (next) void act({ type: "renameClass", id: klass.id, name: next });
                 }}
               >
@@ -649,8 +657,8 @@ function Classes({ data, titles, lessons, act }: { data: Data; titles: Record<st
               <button
                 type="button"
                 className="btn h-8 px-2 text-xs text-bad"
-                title="Sinfni o'chirish"
-                onClick={() => act({ type: "deleteClass", id: klass.id }, `«${klass.name}» sinfi, undagi barcha o'quvchilar va ularning natijalari o'chiriladi. Davom etilsinmi?`)}
+                title={(en ? "Delete class" : "Sinfni o'chirish")}
+                onClick={() => act({ type: "deleteClass", id: klass.id }, (en ? `Class “${klass.name}”, all its students and their results will be deleted. Continue?` : `«${klass.name}» sinfi, undagi barcha o'quvchilar va ularning natijalari o'chiriladi. Davom etilsinmi?`))}
               >
                 <Trash2 className="size-3.5" aria-hidden />
               </button>
@@ -658,12 +666,12 @@ function Classes({ data, titles, lessons, act }: { data: Data; titles: Record<st
           </div>
 
           <label className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-            <span className="font-semibold text-heading">Darslar ketma-ket ochilsin</span>
+            <span className="font-semibold text-heading"><T uz={"Darslar ketma-ket ochilsin"} en={"Open lessons one by one"} /></span>
             <select value={klass.gate ?? ""} onChange={(event) => void act({ type: "setGate", id: klass.id, start: event.target.value })} className="field h-9 max-w-full">
-              <option value="">Yo&apos;q, hammasi ochiq</option>
+              <option value="">{en ? "No, all open" : "Yo'q, hammasi ochiq"}</option>
               {lessons.map((lesson) => (
                 <option key={lesson.value} value={lesson.value}>
-                  {lesson.label} dan boshlab
+                  {en ? `starting from ${lesson.label}` : `${lesson.label} dan boshlab`}
                 </option>
               ))}
             </select>
@@ -671,22 +679,21 @@ function Classes({ data, titles, lessons, act }: { data: Data; titles: Record<st
 
           {klass.students.length === 0 ? (
             <p className="mt-3 text-sm text-ink-muted">
-              Hali o&apos;quvchi yo&apos;q. O&apos;quvchilar <span className="font-semibold">/kirish</span> sahifasida shu kod, o&apos;z ismi va PIN bilan
-              qo&apos;shiladi.
+              <T uz={"Hali o'quvchi yo'q. O'quvchilar"} en={"No students yet. Students"} />{" "}<span className="font-semibold"><T uz={"/kirish"} en={"/kirish"} /></span>{" "}<T uz={"sahifasida shu kod, o'z ismi va PIN bilan qo'shiladi."} en={"page and join with this code, their name and a PIN."} />
             </p>
           ) : (
             <div className="mt-3 overflow-x-auto">
               <table className="w-full min-w-[44rem] text-sm">
                 <thead>
                   <tr className="border-b border-line text-left text-xs text-ink-muted">
-                    <th className="py-2 pr-2 font-semibold">O&apos;quvchi</th>
-                    <th className="px-2 font-semibold">Faollik</th>
-                    <th className="px-2 font-semibold">Bugun</th>
-                    <th className="px-2 font-semibold">Seriya</th>
-                    <th className="px-2 font-semibold">Bank</th>
-                    <th className="px-2 font-semibold">SAT</th>
-                    <th className="px-2 font-semibold">Test</th>
-                    <th className="px-2 font-semibold">Zaif darslar</th>
+                    <th className="py-2 pr-2 font-semibold"><T uz={"O'quvchi"} en={"Student"} /></th>
+                    <th className="px-2 font-semibold"><T uz={"Faollik"} en={"Activity"} /></th>
+                    <th className="px-2 font-semibold"><T uz={"Bugun"} en={"Today"} /></th>
+                    <th className="px-2 font-semibold"><T uz={"Seriya"} en={"Streak"} /></th>
+                    <th className="px-2 font-semibold"><T uz={"Bank"} en={"Practice"} /></th>
+                    <th className="px-2 font-semibold"><T uz={"SAT"} en={"SAT"} /></th>
+                    <th className="px-2 font-semibold"><T uz={"Test"} en={"Test"} /></th>
+                    <th className="px-2 font-semibold"><T uz={"Zaif darslar"} en={"Weak lessons"} /></th>
                     <th className="pl-2" />
                   </tr>
                 </thead>
@@ -699,20 +706,20 @@ function Classes({ data, titles, lessons, act }: { data: Data; titles: Record<st
                           <button type="button" className="text-left font-semibold text-heading hover:underline" onClick={() => setOpen(student.id)}>
                             {student.name}
                           </button>
-                          {!student.hasPin && <span className="ml-1 text-xs text-warn">PIN tiklangan</span>}
+                          {!student.hasPin && <span className="ml-1 text-xs text-warn"><T uz={"PIN tiklangan"} en={"PIN reset"} /></span>}
                           {student.placement && (
-                            <span className="ml-1 rounded bg-say-bg px-1 text-xs font-semibold text-brand" title="Daraja aniqlash testi">
-                              {student.placement.level}-daraja
+                            <span className="ml-1 rounded bg-say-bg px-1 text-xs font-semibold text-brand" title={(en ? "Level test" : "Daraja aniqlash testi")}>
+                              {student.placement.level}<T uz={"-daraja"} en={"-level"} />
                             </span>
                           )}
                           {student.step && (
                             <span className="block text-xs text-ink-muted">
-                              Hozir {student.step.code}: {student.step.finished}/{student.step.total}
-                              {student.step.read ? "" : ", o'qildi deb belgilanmagan"}
+                              <T uz={"Hozir"} en={"Now"} />{" "}{student.step.code}: {student.step.finished}/{student.step.total}
+                              {student.step.read ? "" : <T uz={", o'qildi deb belgilanmagan"} en={", not marked as read"} />}
                             </span>
                           )}
                         </td>
-                        <td className="px-2 py-2 text-ink-muted">{ago(student.lastSeen)}</td>
+                        <td className="px-2 py-2 text-ink-muted">{ago(student.lastSeen, en)}</td>
                         <td className={`px-2 py-2 tabular-nums ${s.today >= s.goal ? "text-good" : ""}`}>
                           {s.today}/{s.goal}
                         </td>
@@ -732,22 +739,22 @@ function Classes({ data, titles, lessons, act }: { data: Data; titles: Record<st
                           </span>
                         </td>
                         <td className="py-2 pl-2 whitespace-nowrap">
-                          <button type="button" className="btn h-7 px-1.5" title="Batafsil" onClick={() => setOpen(student.id)}>
+                          <button type="button" className="btn h-7 px-1.5" title={(en ? "Details" : "Batafsil")} onClick={() => setOpen(student.id)}>
                             <UserRound className="size-3.5" aria-hidden />
                           </button>{" "}
                           <button
                             type="button"
                             className="btn h-7 px-1.5"
-                            title="PIN'ni tiklash"
-                            onClick={() => act({ type: "resetPin", studentId: student.id }, `${student.name}ning PIN'i tiklansinmi? Keyingi kirishda u yangi PIN tanlaydi.`)}
+                            title={(en ? "Reset PIN" : "PIN'ni tiklash")}
+                            onClick={() => act({ type: "resetPin", studentId: student.id }, (en ? `Reset ${student.name}'s PIN? They choose a new one at the next sign-in.` : `${student.name}ning PIN'i tiklansinmi? Keyingi kirishda u yangi PIN tanlaydi.`))}
                           >
                             <KeyRound className="size-3.5" aria-hidden />
                           </button>{" "}
                           <button
                             type="button"
                             className="btn h-7 px-1.5 text-bad"
-                            title="O'chirish"
-                            onClick={() => act({ type: "deleteStudent", studentId: student.id }, `${student.name} va uning barcha natijalari o'chirilsinmi?`)}
+                            title={(en ? "Delete" : "O'chirish")}
+                            onClick={() => act({ type: "deleteStudent", studentId: student.id }, (en ? `Delete ${student.name} and all their results?` : `${student.name} va uning barcha natijalari o'chirilsinmi?`))}
                           >
                             <Trash2 className="size-3.5" aria-hidden />
                           </button>
@@ -769,9 +776,11 @@ function Classes({ data, titles, lessons, act }: { data: Data; titles: Record<st
 // ---------------------------------------------------------------------------
 // Weekly report
 
+const NUDGE_EN = "Hello! You have not practised this week. Try at least 10 questions today: every day counts before the exam.";
 const NUDGE = "Assalomu alaykum! Bu hafta mashq qilmadingiz. Bugun kamida 10 ta savol yechib ko'ring, imtihongacha har kun muhim.";
 
 function ClassReportCard({ klass, titles, act }: { klass: ClassView; titles: Record<string, string>; act: Act }) {
+  const en = useEn();
   const today = dayKey(Date.now());
   const report = useMemo(() => classReport(klass, today), [klass, today]);
   const [copied, setCopied] = useState(false);
@@ -789,27 +798,27 @@ function ClassReportCard({ klass, titles, act }: { klass: ClassView; titles: Rec
           <button
             type="button"
             className="btn h-8 px-2 text-xs"
-            title="Ota-onalar guruhiga yuborish uchun"
+            title={(en ? "For posting to the parents' group" : "Ota-onalar guruhiga yuborish uchun")}
             onClick={async () => {
               await navigator.clipboard.writeText(reportText(klass, report)).catch(() => undefined);
               setCopied(true);
               window.setTimeout(() => setCopied(false), 1500);
             }}
           >
-            <Copy className="size-3.5" aria-hidden /> {copied ? "Nusxalandi" : "Matnni nusxalash"}
+            <Copy className="size-3.5" aria-hidden /> {copied ? <T uz={"Nusxalandi"} en={"Copied"} /> : <T uz={"Matnni nusxalash"} en={"Copy text"} />}
           </button>
           <button type="button" className="btn h-8 px-2 text-xs" onClick={() => downloadCsv(klass, titles)}>
-            <Download className="size-3.5" aria-hidden /> CSV
+            <Download className="size-3.5" aria-hidden />{" "}<T uz={"CSV"} en={"CSV"} />
           </button>
         </div>
       </div>
 
       <div className="mt-3 grid grid-cols-2 gap-2 text-center text-sm sm:grid-cols-4">
         {[
-          ["Faol o'quvchilar", `${report.active}/${report.rows.length}`],
-          ["Yechilgan savollar", report.thisWeek],
-          ["O'tgan haftaga nisbatan", change === 0 ? "0" : `${change > 0 ? "+" : "−"}${Math.abs(change)}`],
-          ["Topshirilgan testlar", testsThisWeek],
+          [(en ? "Active students" : "Faol o'quvchilar"), `${report.active}/${report.rows.length}`],
+          [(en ? "Questions solved" : "Yechilgan savollar"), report.thisWeek],
+          [(en ? "Compared with last week" : "O'tgan haftaga nisbatan"), change === 0 ? "0" : `${change > 0 ? "+" : "−"}${Math.abs(change)}`],
+          [(en ? "Tests taken" : "Topshirilgan testlar"), testsThisWeek],
         ].map(([label, value]) => (
           <div key={label} className="rounded-lg bg-surface-2 p-2">
             <p className="font-serif text-2xl tabular-nums text-heading">{value}</p>
@@ -823,11 +832,11 @@ function ClassReportCard({ klass, titles, act }: { klass: ClassView; titles: Rec
           <table className="w-full min-w-[34rem] text-sm">
             <thead>
               <tr className="border-b border-line text-left text-xs text-ink-muted">
-                <th className="py-2 pr-2 font-semibold">O&apos;quvchi</th>
-                <th className="px-2 font-semibold">Bu hafta</th>
-                <th className="px-2 font-semibold">O&apos;tgan hafta</th>
-                <th className="px-2 font-semibold">Faol kunlar</th>
-                <th className="px-2 font-semibold">Testlar</th>
+                <th className="py-2 pr-2 font-semibold"><T uz={"O'quvchi"} en={"Student"} /></th>
+                <th className="px-2 font-semibold"><T uz={"Bu hafta"} en={"This week"} /></th>
+                <th className="px-2 font-semibold"><T uz={"O'tgan hafta"} en={"Last week"} /></th>
+                <th className="px-2 font-semibold"><T uz={"Faol kunlar"} en={"Active days"} /></th>
+                <th className="px-2 font-semibold"><T uz={"Testlar"} en={"Tests"} /></th>
               </tr>
             </thead>
             <tbody>
@@ -837,7 +846,7 @@ function ClassReportCard({ klass, titles, act }: { klass: ClassView; titles: Rec
                   <td className={`px-2 tabular-nums ${row.thisWeek === 0 ? "text-bad" : row.thisWeek >= row.lastWeek ? "text-good" : "text-warn"}`}>{row.thisWeek}</td>
                   <td className="px-2 tabular-nums text-ink-muted">{row.lastWeek}</td>
                   <td className="px-2">
-                    <span className="sr-only">{row.activeDays} kun</span>
+                    <span className="sr-only">{row.activeDays}{" "}<T uz={"kun"} en={"days"} /></span>
                     <span className="flex gap-0.5" aria-hidden>
                       {Array.from({ length: 7 }, (_, index) => (
                         <span key={index} className={`size-2.5 rounded-sm ${index < row.activeDays ? "bg-good" : "bg-hover"}`} />
@@ -854,11 +863,11 @@ function ClassReportCard({ klass, titles, act }: { klass: ClassView; titles: Rec
 
       {report.overdue.length > 0 && (
         <div className="mt-4">
-          <p className="text-sm font-semibold text-heading">Muddati o&apos;tgan topshiriqlar</p>
+          <p className="text-sm font-semibold text-heading"><T uz={"Muddati o'tgan topshiriqlar"} en={"Overdue assignments"} /></p>
           <ul className="mt-1 space-y-1 text-sm">
             {report.overdue.map((row) => (
               <li key={row.id}>
-                <span className="font-semibold">{row.title}</span> <span className="text-ink-muted">(muddat {longDay(row.due)})</span>:{" "}
+                <span className="font-semibold">{row.title}</span> <span className="text-ink-muted"><T uz={"(muddat"} en={"(due"} />{" "}{longDay(row.due)})</span>:{" "}
                 <span className="text-bad">{row.missing.join(", ")}</span>
               </li>
             ))}
@@ -869,17 +878,17 @@ function ClassReportCard({ klass, titles, act }: { klass: ClassView; titles: Rec
       {report.inactive.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center gap-2 rounded-lg bg-bad-bg px-3 py-2 text-sm">
           <span className="flex-1 text-bad">
-            Bu hafta mashq qilmagan: <span className="font-semibold">{report.inactive.join(", ")}</span>
+            <T uz={"Bu hafta mashq qilmagan:"} en={"Did not practise this week:"} />{" "}<span className="font-semibold">{report.inactive.join(", ")}</span>
           </span>
           <button
             type="button"
             className="btn h-8 px-2 text-xs"
             onClick={() => {
-              const text = window.prompt(`${report.inactive.length} o'quvchiga shaxsiy eslatma`, NUDGE);
+              const text = window.prompt((en ? `Personal reminder to ${report.inactive.length} students` : `${report.inactive.length} o'quvchiga shaxsiy eslatma`), en ? NUDGE_EN : NUDGE);
               if (text?.trim()) void act({ type: "sendMessage", studentIds: inactiveIds, text: text.trim() });
             }}
           >
-            <Mail className="size-3.5" aria-hidden /> Eslatma yuborish
+            <Mail className="size-3.5" aria-hidden />{" "}<T uz={"Eslatma yuborish"} en={"Send reminder"} />
           </button>
         </div>
       )}
@@ -888,12 +897,11 @@ function ClassReportCard({ klass, titles, act }: { klass: ClassView; titles: Rec
 }
 
 function Report({ data, titles, act }: { data: Data; titles: Record<string, string>; act: Act }) {
-  if (data.classes.length === 0) return <p className="text-ink-muted">Hali sinf yo&apos;q.</p>;
+  if (data.classes.length === 0) return <p className="text-ink-muted"><T uz={"Hali sinf yo'q."} en={"No classes yet."} /></p>;
   return (
     <div className="space-y-5">
       <p className="text-sm text-ink-muted">
-        Oxirgi 7 kun bo&apos;yicha. &quot;Matnni nusxalash&quot; hisobotni Telegram yoki ota-onalar guruhiga qo&apos;yish uchun nusxalaydi; CSV fayl Excel va Google
-        Sheets&apos;da ochiladi.
+        <T uz={"Oxirgi 7 kun bo'yicha. \"Matnni nusxalash\" hisobotni Telegram yoki ota-onalar guruhiga qo'yish uchun nusxalaydi; CSV fayl Excel va Google Sheets'da ochiladi."} en={"For the last 7 days. “Copy text” copies the report for Telegram or a parents' group; the CSV file opens in Excel and Google Sheets."} />
       </p>
       {data.classes.map((klass) => (
         <ClassReportCard key={klass.id} klass={klass} titles={titles} act={act} />
@@ -911,18 +919,20 @@ function dayFromNow(days: number): string {
 }
 
 type Kind = "lesson" | "sat" | "test";
+const KIND_LABEL_EN: Record<Kind, string> = { lesson: "Lesson questions (bank)", sat: "SAT-style topic", test: "Full practice test" };
 const KIND_LABEL: Record<Kind, string> = { lesson: "Dars savollari (bank)", sat: "SAT uslubidagi mavzu", test: "To'liq amaliy test" };
 
 /** Classes × test variants: which variant is open for which class. One tap opens or closes it. */
 function LockGrid({ data, forms, act }: { data: Data; forms: Option[]; act: Act }) {
+  const en = useEn();
   return (
     <section className="card overflow-x-auto p-4">
-      <h3 className="font-semibold text-heading">Qaysi sinfga qaysi variant ochiq</h3>
-      <p className="mt-1 text-sm text-ink-muted">🔒 ni bossangiz variant shu sinfga ochiladi (topshiriq bo&apos;lib qo&apos;shiladi), ✓ ni bossangiz yana yopiladi.</p>
+      <h3 className="font-semibold text-heading"><T uz={"Qaysi sinfga qaysi variant ochiq"} en={"Which version is open to which class"} /></h3>
+      <p className="mt-1 text-sm text-ink-muted"><T uz={"🔒 ni bossangiz variant shu sinfga ochiladi (topshiriq bo'lib qo'shiladi), ✓ ni bossangiz yana yopiladi."} en={"Press 🔒 to open a version to that class (it is added as an assignment); press ✓ to close it again."} /></p>
       <table className="mt-3 w-full min-w-[28rem] text-sm">
         <thead>
           <tr className="text-left text-ink-muted">
-            <th className="py-1 pr-2 font-semibold">Sinf</th>
+            <th className="py-1 pr-2 font-semibold"><T uz={"Sinf"} en={"Class"} /></th>
             {forms.map((form) => (
               <th key={form.value} className="px-1 py-1 text-center font-semibold">
                 {form.value}
@@ -941,15 +951,15 @@ function LockGrid({ data, forms, act }: { data: Data; forms: Option[]; act: Act 
                   <td key={form.value} className="px-1 py-1 text-center">
                     <button
                       type="button"
-                      aria-label={`${klass.name}: ${form.label} ${open ? "ochiq, yopish" : "yopiq, ochish"}`}
-                      title={open ? "Ochiq — bosing, yopiladi" : "Yopiq — bosing, ochiladi"}
+                      aria-label={`${klass.name}: ${form.label} ${open ? (en ? "open, close" : "ochiq, yopish") : (en ? "closed, open" : "yopiq, ochish")}`}
+                      title={open ? (en ? "Open — press to close" : "Ochiq — bosing, yopiladi") : (en ? "Closed — press to open" : "Yopiq — bosing, ochiladi")}
                       className={`h-8 w-11 rounded-md border text-xs font-semibold ${open ? "border-good bg-good-bg text-good" : "border-line text-ink-muted hover:bg-hover"}`}
                       onClick={async () => {
                         if (!open) {
                           await act({ type: "createAssignments", classIds: [klass.id], kind: "test", refs: [form.value] });
                           return;
                         }
-                        if (!window.confirm(`${klass.name}: ${form.label} yopilsinmi? Topshiriq o'chadi, natijalar qoladi.`)) return;
+                        if (!window.confirm((en ? `${klass.name}: close ${form.label}? The assignment is deleted, results stay.` : `${klass.name}: ${form.label} yopilsinmi? Topshiriq o'chadi, natijalar qoladi.`))) return;
                         for (const row of given) await act({ type: "deleteAssignment", id: row.id });
                       }}
                     >
@@ -967,6 +977,7 @@ function LockGrid({ data, forms, act }: { data: Data; forms: Option[]; act: Act 
 }
 
 function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act: Act }) {
+  const en = useEn();
   const [classIds, setClassIds] = useState<number[]>(() => (data.classes[0] ? [data.classes[0].id] : []));
   const [kind, setKind] = useState<Kind>("lesson");
   const choices = kind === "lesson" ? options.lessons : kind === "sat" ? options.topics : options.forms;
@@ -984,7 +995,7 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
   const shown = query ? choices.filter((row) => row.label.toLowerCase().includes(query.toLowerCase())) : choices;
   const [today] = useState(() => dayKey(Date.now()));
 
-  if (!data.classes.length) return <p className="text-ink-muted">Avval «Sinflar» bo&apos;limida sinf yarating.</p>;
+  if (!data.classes.length) return <p className="text-ink-muted"><T uz={"Avval «Sinflar» bo'limida sinf yarating."} en={"First create a class in “Classes”."} /></p>;
 
   const lockOn = data.testLock !== false;
   const holdOn = data.hold !== false;
@@ -999,16 +1010,16 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
           onChange={(event) =>
             void act(
               { type: "setHold", on: event.target.checked },
-              event.target.checked ? undefined : "Testlar o'quvchilarga ochilsinmi? Topshiriqlar va pastdagi qoida bo'yicha testlar ochiladi.",
+              event.target.checked ? undefined : (en ? "Open tests to students? Tests open according to assignments and the rule below." : "Testlar o'quvchilarga ochilsinmi? Topshiriqlar va pastdagi qoida bo'yicha testlar ochiladi."),
             )
           }
         />
         <span>
-          <span className="font-semibold text-heading">⛔ Hamma test va topshiriqlar yopiq (o&apos;quvchilarga hech narsa ochilmaydi)</span>
+          <span className="font-semibold text-heading"><T uz={"⛔ Hamma test va topshiriqlar yopiq (o'quvchilarga hech narsa ochilmaydi)"} en={"⛔ All tests and assignments are closed (nothing opens for students)"} /></span>
           <span className="mt-1 block text-ink-muted">
             {holdOn
-              ? "Yoqilgan. Hech bir o'quvchi to'liq testni, mini-testni, diagnostika va daraja testini, mashq rejimini, takrorlashni va mashq varag'ini ocha olmaydi, topshiriqlar ro'yxati ham ko'rinmaydi (saytda ham, ilovada ham). O'quvchiga «Test ishlamoqchi bo'lsangiz, sizga faqat o'qituvchi ruxsat bersagina ochiladi» yozuvi chiqadi. Darslar sinfga kirgan o'quvchiga ochiq. Ochish uchun belgini olib tashlang."
-              : "O'chirilgan. Testlar pastdagi qoida bo'yicha ochiq."}
+              ? <T uz={"Yoqilgan. Hech bir o'quvchi to'liq testni, mini-testni, diagnostika va daraja testini, mashq rejimini, takrorlashni va mashq varag'ini ocha olmaydi, topshiriqlar ro'yxati ham ko'rinmaydi (saytda ham, ilovada ham). O'quvchiga «Test ishlamoqchi bo'lsangiz, sizga faqat o'qituvchi ruxsat bersagina ochiladi» yozuvi chiqadi. Darslar sinfga kirgan o'quvchiga ochiq. Ochish uchun belgini olib tashlang."} en={"On. No student can open a full test, mini test, diagnostic, level test, practice, review or worksheet, and the assignment list is hidden (on the site and in the app). The student sees a note that tests open only with the teacher's permission. Lessons stay open to students signed in to a class. Untick to open."} />
+              : <T uz={"O'chirilgan. Testlar pastdagi qoida bo'yicha ochiq."} en={"Off. Tests are open according to the rule below."} />}
           </span>
         </span>
       </label>
@@ -1020,16 +1031,16 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
           onChange={(event) =>
             void act(
               { type: "setTestLock", on: event.target.checked },
-              event.target.checked ? undefined : "Qulf o'chirilsinmi? Hamma o'quvchi va saytga kirgan har kim istalgan to'liq testni ishlay oladi.",
+              event.target.checked ? undefined : (en ? "Turn off the lock? Every student and anyone signed in can take any full test." : "Qulf o'chirilsinmi? Hamma o'quvchi va saytga kirgan har kim istalgan to'liq testni ishlay oladi."),
             )
           }
         />
         <span>
-          <span className="font-semibold text-heading">To&apos;liq amaliy testlar faqat topshiriq bilan ochiladi</span>
+          <span className="font-semibold text-heading"><T uz={"To'liq amaliy testlar faqat topshiriq bilan ochiladi"} en={"Full practice tests open only with an assignment"} /></span>
           <span className="mt-1 block text-ink-muted">
             {lockOn
-              ? "Yoqilgan. O'quvchi to'liq testni faqat siz uning sinfiga shu variantni «To'liq amaliy test» topshirig'i qilib bergandan keyin ishlaydi (saytda ham, ilovada ham). Topshiriqni o'chirsangiz, variant yana yopiladi. Dars savollari, SAT mavzulari va mini-test ochiq qoladi."
-              : "O'chirilgan. Istalgan to'liq testni hamma ishlay oladi."}
+              ? <T uz={"Yoqilgan. O'quvchi to'liq testni faqat siz uning sinfiga shu variantni «To'liq amaliy test» topshirig'i qilib bergandan keyin ishlaydi (saytda ham, ilovada ham). Topshiriqni o'chirsangiz, variant yana yopiladi. Dars savollari, SAT mavzulari va mini-test ochiq qoladi."} en={"On. A student takes a full test only after you assign that version to their class as a “Full practice test” (on the site and in the app). Delete the assignment and the version closes again. Lesson questions, SAT topics and the mini test stay open."} />
+              : <T uz={"O'chirilgan. Istalgan to'liq testni hamma ishlay oladi."} en={"Off. Anyone can take any full test."} />}
           </span>
         </span>
       </label>
@@ -1042,15 +1053,15 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
           if (!chosenClasses.length || !refs.length) return;
           const ok = await act({ type: "createAssignments", classIds: chosenClasses, kind, refs, target, due });
           if (ok) {
-            setDone(`${chosenClasses.length} ta sinfga ${refs.length} ta topshiriq berildi. O'quvchilar saytda va ilovada ko'radi.`);
+            setDone((en ? `${refs.length} assignments given to ${chosenClasses.length} classes. Students see them on the site and in the app.` : `${chosenClasses.length} ta sinfga ${refs.length} ta topshiriq berildi. O'quvchilar saytda va ilovada ko'radi.`));
             setRefs([]);
             setDue("");
           }
         }}
       >
-        <h3 className="font-semibold text-heading">Yangi topshiriq</h3>
+        <h3 className="font-semibold text-heading"><T uz={"Yangi topshiriq"} en={"New assignment"} /></h3>
         <fieldset>
-          <legend className="text-sm font-semibold text-heading">Sinflar</legend>
+          <legend className="text-sm font-semibold text-heading"><T uz={"Sinflar"} en={"Classes"} /></legend>
           <div className="mt-1 flex flex-wrap gap-1.5">
             {data.classes.length > 1 && (
               <button
@@ -1058,7 +1069,7 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
                 className={`rounded-full border px-3 py-1 text-sm ${chosenClasses.length === data.classes.length ? "border-selected bg-selected text-on-selected" : "border-line"}`}
                 onClick={() => setClassIds(chosenClasses.length === data.classes.length ? [] : known)}
               >
-                Hammasi
+                <T uz={"Hammasi"} en={"All"} />
               </button>
             )}
             {data.classes.map((row) => (
@@ -1071,7 +1082,7 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
         </fieldset>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="flex flex-col gap-1 text-sm">
-            <span className="font-semibold text-heading">Turi</span>
+            <span className="font-semibold text-heading"><T uz={"Turi"} en={"Type"} /></span>
             <select
               value={kind}
               onChange={(event) => {
@@ -1083,22 +1094,22 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
             >
               {(Object.keys(KIND_LABEL) as Kind[]).map((value) => (
                 <option key={value} value={value}>
-                  {KIND_LABEL[value]}
+                  {en ? KIND_LABEL_EN[value] : KIND_LABEL[value]}
                 </option>
               ))}
             </select>
           </label>
           {choices.length > 8 && (
             <label className="flex flex-col gap-1 text-sm">
-              <span className="font-semibold text-heading">Qidirish</span>
-              <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={kind === "lesson" ? "Dars raqami yoki nomi" : "Mavzu nomi"} className="field h-10" />
+              <span className="font-semibold text-heading"><T uz={"Qidirish"} en={"Search"} /></span>
+              <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={kind === "lesson" ? (en ? "Lesson number or name" : "Dars raqami yoki nomi") : (en ? "Topic name" : "Mavzu nomi")} className="field h-10" />
             </label>
           )}
         </div>
         <fieldset>
           <legend className="text-sm font-semibold text-heading">
-            {kind === "lesson" ? "Darslar" : kind === "sat" ? "Mavzular" : "Variantlar"}
-            {refs.length > 0 && <span className="ml-1 font-normal text-ink-muted">· {refs.length} ta tanlandi</span>}
+            {kind === "lesson" ? <T uz={"Darslar"} en={"Lessons"} /> : kind === "sat" ? <T uz={"Mavzular"} en={"Topics"} /> : <T uz={"Variantlar"} en={"Versions"} />}
+            {refs.length > 0 && <span className="ml-1 font-normal text-ink-muted">· {refs.length}{" "}<T uz={"ta tanlandi"} en={"selected"} /></span>}
           </legend>
           <div className={`mt-1 grid gap-1 ${kind === "test" ? "grid-cols-3 sm:grid-cols-6" : "max-h-64 overflow-y-auto rounded-lg border border-line p-2 sm:grid-cols-2"}`}>
             {shown.map((row) => (
@@ -1107,23 +1118,23 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
                 <span>{row.label}</span>
               </label>
             ))}
-            {!shown.length && <p className="text-sm text-ink-muted">Mos narsa topilmadi.</p>}
+            {!shown.length && <p className="text-sm text-ink-muted"><T uz={"Mos narsa topilmadi."} en={"Nothing matches."} /></p>}
           </div>
         </fieldset>
         <div className="flex flex-wrap items-end gap-3">
           {kind !== "test" && (
             <label className="flex flex-col gap-1 text-sm">
-              <span className="font-semibold text-heading">Nechta to&apos;g&apos;ri javob</span>
+              <span className="font-semibold text-heading"><T uz={"Nechta to'g'ri javob"} en={"Number of correct answers"} /></span>
               <input type="number" min={1} max={kind === "sat" ? 18 : 100} value={target} onChange={(event) => setTarget(Number(event.target.value))} className="field h-10 w-28" />
             </label>
           )}
           <label className="flex flex-col gap-1 text-sm">
-            <span className="font-semibold text-heading">Muddat (ixtiyoriy)</span>
+            <span className="font-semibold text-heading"><T uz={"Muddat (ixtiyoriy)"} en={"Due date (optional)"} /></span>
             <input type="date" value={due} min={today} onChange={(event) => setDue(event.target.value)} className="field h-10" />
           </label>
           <div className="flex flex-wrap gap-1">
             {[
-              ["Ertaga", 1],
+              [(en ? "Tomorrow" : "Ertaga"), 1],
               ["3 kun", 3],
               ["1 hafta", 7],
             ].map(([label, days]) => (
@@ -1135,8 +1146,8 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <button type="submit" className="btn-primary" disabled={!chosenClasses.length || !refs.length}>
-            <Plus className="size-4" aria-hidden /> Topshiriq berish
-            {chosenClasses.length > 0 && refs.length > 0 && ` (${chosenClasses.length} sinf × ${refs.length})`}
+            <Plus className="size-4" aria-hidden />{" "}<T uz={"Topshiriq berish"} en={"Assign"} />
+            {chosenClasses.length > 0 && refs.length > 0 && <T uz={` (${chosenClasses.length} sinf × ${refs.length})`} en={` (${chosenClasses.length} classes × ${refs.length})`} />}
           </button>
           {done && (
             <p role="status" className="text-sm text-good">
@@ -1146,12 +1157,12 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
         </div>
       </form>
 
-      <div className="flex flex-wrap gap-1" role="group" aria-label="Topshiriqlar filtri">
+      <div className="flex flex-wrap gap-1" role="group" aria-label={(en ? "Assignment filter" : "Topshiriqlar filtri")}>
         {(
           [
-            ["active", "Faol"],
-            ["past", "Muddati o'tgan"],
-            ["all", "Hammasi"],
+            ["active", (en ? "Active" : "Faol")],
+            ["past", (en ? "Overdue" : "Muddati o'tgan")],
+            ["all", (en ? "All" : "Hammasi")],
           ] as const
         ).map(([value, label]) => (
           <button
@@ -1175,7 +1186,7 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
           <section key={klass.id}>
             <h3 className="font-serif text-xl text-heading">{klass.name}</h3>
             {rows.length === 0 ? (
-              <p className="mt-1 text-sm text-ink-muted">{klass.assignments.length ? "Bu ro'yxatda topshiriq yo'q." : "Topshiriq yo'q."}</p>
+              <p className="mt-1 text-sm text-ink-muted">{klass.assignments.length ? <T uz={"Bu ro'yxatda topshiriq yo'q."} en={"No assignments in this list."} /> : <T uz={"Topshiriq yo'q."} en={"No assignments."} />}</p>
             ) : (
               <ul className="mt-2 space-y-2">
                 {rows.map((assignment) => {
@@ -1191,18 +1202,18 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
                         <button type="button" className="min-w-0 flex-1 text-left" onClick={() => setOpen(expanded ? null : assignment.id)} aria-expanded={expanded}>
                           <span className="block font-semibold text-heading">{assignment.title}</span>
                           <span className="text-xs text-ink-muted">
-                            {assignment.kind === "test" ? "topshirish" : `${assignment.target} ta to'g'ri`}
+                            {assignment.kind === "test" ? "topshirish" : <T uz={`${assignment.target} ta to'g'ri`} en={`${assignment.target} correct`} />}
                             {assignment.due && <span className={past ? "text-bad" : undefined}>{` · muddat ${shortDay(assignment.due)}${past ? " (o'tgan)" : ""}`}</span>} · {doneCount}/
-                            {klass.students.length} bajardi
+                            {klass.students.length}{" "}<T uz={"bajardi"} en={"done"} />
                           </span>
                         </button>
                         <span className="h-2 w-24 overflow-hidden rounded-full bg-hover">
                           <span className="block h-full rounded-full bg-good" style={{ width: `${klass.students.length ? (doneCount / klass.students.length) * 100 : 0}%` }} />
                         </span>
                         <Link href={assignmentHref(assignment)} className="btn h-8 px-2 text-xs">
-                          Ochish
+                          <T uz={"Ochish"} en={"Open"} />
                         </Link>
-                        <button type="button" className="btn h-8 px-2 text-bad" aria-label="O'chirish" onClick={() => act({ type: "deleteAssignment", id: assignment.id }, "Topshiriq o'chirilsinmi?")}>
+                        <button type="button" className="btn h-8 px-2 text-bad" aria-label={(en ? "Delete" : "O'chirish")} onClick={() => act({ type: "deleteAssignment", id: assignment.id }, (en ? "Delete this assignment?" : "Topshiriq o'chirilsinmi?"))}>
                           <Trash2 className="size-3.5" aria-hidden />
                         </button>
                       </div>
@@ -1215,17 +1226,17 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
                               if (await act({ type: "updateAssignment", id: assignment.id, due: editDue.due })) setEditDue(null);
                             }}
                           >
-                            <input type="date" value={editDue.due} onChange={(event) => setEditDue({ id: assignment.id, due: event.target.value })} className="field h-8" aria-label="Yangi muddat" />
+                            <input type="date" value={editDue.due} onChange={(event) => setEditDue({ id: assignment.id, due: event.target.value })} className="field h-8" aria-label={(en ? "New due date" : "Yangi muddat")} />
                             <button type="submit" className="btn-primary h-8 px-2 text-xs">
-                              Saqlash
+                              <T uz={"Saqlash"} en={"Save"} />
                             </button>
                             <button type="button" className="btn h-8 px-2 text-xs" onClick={() => setEditDue(null)}>
-                              Bekor
+                              <T uz={"Bekor"} en={"Cancel"} />
                             </button>
                           </form>
                         ) : (
                           <button type="button" className="btn h-8 px-2 text-xs" onClick={() => setEditDue({ id: assignment.id, due: assignment.due ?? dayFromNow(3) })}>
-                            <Pencil className="size-3.5" aria-hidden /> Muddat
+                            <Pencil className="size-3.5" aria-hidden />{" "}<T uz={"Muddat"} en={"Due date"} />
                           </button>
                         )}
                         <button
@@ -1236,7 +1247,7 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
                             act({ type: "sendMessage", studentIds: left.map((student) => student.id), text: remind }, `Hali bajarmagan ${left.length} ta o'quvchiga eslatma yuborilsinmi? Ular uni saytda va ilovada ko'radi.\n\n${remind}`)
                           }
                         >
-                          <Mail className="size-3.5" aria-hidden /> Bajarmaganlarga eslatma ({left.length})
+                          <Mail className="size-3.5" aria-hidden />{" "}<T uz={"Bajarmaganlarga eslatma ("} en={"Reminder to those not done ("} />{left.length})
                         </button>
                         <button
                           type="button"
@@ -1244,7 +1255,7 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
                           disabled={!left.length}
                           onClick={() => void navigator.clipboard?.writeText(`📌 ${assignment.title}\nHali bajarmaganlar:\n${left.map((student, index) => `${index + 1}. ${student.name}`).join("\n")}`)}
                         >
-                          <Copy className="size-3.5" aria-hidden /> Ro&apos;yxatni nusxalash
+                          <Copy className="size-3.5" aria-hidden />{" "}<T uz={"Ro'yxatni nusxalash"} en={"Copy the list"} />
                         </button>
                       </div>
                       {expanded && (
@@ -1275,6 +1286,7 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
 // Announcements
 
 function Notes({ data, act }: { data: Data; act: Act }) {
+  const en = useEn();
   const [message, setMessage] = useState("");
   const [target, setTarget] = useState("all");
   const className = useMemo(() => Object.fromEntries(data.classes.map((row) => [row.id, row.name])), [data.classes]);
@@ -1289,14 +1301,14 @@ function Notes({ data, act }: { data: Data; act: Act }) {
         }}
       >
         <label className="flex flex-col gap-1 text-sm">
-          <span className="font-semibold text-heading">E&apos;lon matni</span>
+          <span className="font-semibold text-heading"><T uz={"E'lon matni"} en={"Announcement text"} /></span>
           <textarea value={message} onChange={(event) => setMessage(event.target.value)} maxLength={500} rows={3} className="field py-2" required />
         </label>
         <div className="flex flex-wrap items-end gap-2">
           <label className="flex flex-col gap-1 text-sm">
-            <span className="font-semibold text-heading">Kimga</span>
+            <span className="font-semibold text-heading"><T uz={"Kimga"} en={"For"} /></span>
             <select value={target} onChange={(event) => setTarget(event.target.value)} className="field h-10">
-              <option value="all">Hammaga (saytning barcha sahifalarida)</option>
+              <option value="all">{en ? "Everyone (on every page of the site)" : "Hammaga (saytning barcha sahifalarida)"}</option>
               {data.classes.map((row) => (
                 <option key={row.id} value={row.id}>
                   Faqat {row.name}
@@ -1305,12 +1317,12 @@ function Notes({ data, act }: { data: Data; act: Act }) {
             </select>
           </label>
           <button type="submit" className="btn-primary h-10">
-            <Megaphone className="size-4" aria-hidden /> E&apos;lon qilish
+            <Megaphone className="size-4" aria-hidden />{" "}<T uz={"E'lon qilish"} en={"Announce"} />
           </button>
         </div>
       </form>
       {data.announcements.length === 0 ? (
-        <p className="text-ink-muted">E&apos;lon yo&apos;q.</p>
+        <p className="text-ink-muted"><T uz={"E'lon yo'q."} en={"No announcements."} /></p>
       ) : (
         <ul className="space-y-2">
           {data.announcements.map((note) => (
@@ -1318,10 +1330,10 @@ function Notes({ data, act }: { data: Data; act: Act }) {
               <div className="min-w-0 flex-1">
                 <p className="whitespace-pre-line text-ink">{note.text}</p>
                 <p className="mt-1 text-xs text-ink-muted">
-                  {note.class_id === null ? "Hammaga" : (className[note.class_id] ?? "sinf")} · {ago(note.created_at)}
+                  {note.class_id === null ? <T uz={"Hammaga"} en={"Everyone"} /> : (className[note.class_id] ?? "sinf")} · {ago(note.created_at, en)}
                 </p>
               </div>
-              <button type="button" className="btn h-8 px-2 text-bad" aria-label="O'chirish" onClick={() => act({ type: "deleteAnnouncement", id: note.id }, "E'lon o'chirilsinmi?")}>
+              <button type="button" className="btn h-8 px-2 text-bad" aria-label={(en ? "Delete" : "O'chirish")} onClick={() => act({ type: "deleteAnnouncement", id: note.id }, (en ? "Delete this announcement?" : "E'lon o'chirilsinmi?"))}>
                 <Trash2 className="size-3.5" aria-hidden />
               </button>
             </li>
@@ -1334,6 +1346,7 @@ function Notes({ data, act }: { data: Data; act: Act }) {
 
 /** A phone notification for every student with the Android app (it checks about every 15 minutes). */
 function AppPushForm({ data, act }: { data: Data; act: Act }) {
+  const en = useEn();
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [link, setLink] = useState("");
@@ -1342,37 +1355,37 @@ function AppPushForm({ data, act }: { data: Data; act: Act }) {
     <section className="card space-y-3 p-4">
       <div>
         <h3 className="flex items-center gap-2 font-semibold text-heading">
-          <Smartphone className="size-4" aria-hidden /> Ilovaga bildirishnoma
+          <Smartphone className="size-4" aria-hidden />{" "}<T uz={"Ilovaga bildirishnoma"} en={"App notification"} />
         </h3>
         <p className="mt-1 text-sm text-ink-muted">
-          Android ilovasi (1.1 va undan yangi) o&apos;rnatilgan hamma o&apos;quvchilarning telefoniga chiqadi, odatda 15 daqiqa ichida. Bosilsa, ilova ochiladi.
+          <T uz={"Android ilovasi (1.1 va undan yangi) o'rnatilgan hamma o'quvchilarning telefoniga chiqadi, odatda 15 daqiqa ichida. Bosilsa, ilova ochiladi."} en={"It reaches the phones of all students with the Android app (1.1 or newer), usually within 15 minutes. Tapping it opens the app."} />
         </p>
       </div>
       <form
         className="space-y-3"
         onSubmit={async (event) => {
           event.preventDefault();
-          if (await act({ type: "sendPush", title, body, link }, "Bildirishnoma ilovasi bor hamma o'quvchilarning telefoniga yuborilsinmi?")) {
+          if (await act({ type: "sendPush", title, body, link }, (en ? "Send the notification to the phones of all students with the app?" : "Bildirishnoma ilovasi bor hamma o'quvchilarning telefoniga yuborilsinmi?"))) {
             setBody("");
             setLink("");
           }
         }}
       >
         <label className="flex flex-col gap-1 text-sm">
-          <span className="font-semibold text-heading">Sarlavha</span>
-          <input value={title} onChange={(event) => setTitle(event.target.value)} maxLength={60} placeholder="SAT Math" className="field h-10" />
+          <span className="font-semibold text-heading"><T uz={"Sarlavha"} en={"Title"} /></span>
+          <input value={title} onChange={(event) => setTitle(event.target.value)} maxLength={60} placeholder={(en ? "SAT Math" : "SAT Math")} className="field h-10" />
         </label>
         <label className="flex flex-col gap-1 text-sm">
-          <span className="font-semibold text-heading">Matn</span>
+          <span className="font-semibold text-heading"><T uz={"Matn"} en={"Text"} /></span>
           <textarea value={body} onChange={(event) => setBody(event.target.value)} maxLength={300} rows={2} className="field py-2" required />
         </label>
         <div className="flex flex-wrap items-end gap-2">
           <label className="flex flex-col gap-1 text-sm">
-            <span className="font-semibold text-heading">Havola (ixtiyoriy)</span>
+            <span className="font-semibold text-heading"><T uz={"Havola (ixtiyoriy)"} en={"Link (optional)"} /></span>
             <input value={link} onChange={(event) => setLink(event.target.value)} maxLength={200} placeholder="/mashq" className="field h-10" />
           </label>
           <button type="submit" className="btn-primary h-10">
-            <Send className="size-4" aria-hidden /> Yuborish
+            <Send className="size-4" aria-hidden />{" "}<T uz={"Yuborish"} en={"Send"} />
           </button>
         </div>
       </form>
@@ -1384,11 +1397,11 @@ function AppPushForm({ data, act }: { data: Data; act: Act }) {
                 <p className="font-semibold text-heading">{row.title}</p>
                 <p className="whitespace-pre-line text-ink">{row.body}</p>
                 <p className="mt-1 text-xs text-ink-muted">
-                  {ago(row.created_at)}
+                  {ago(row.created_at, en)}
                   {row.link ? ` · ${row.link}` : ""}
                 </p>
               </div>
-              <button type="button" className="btn h-8 px-2 text-bad" aria-label="O'chirish" onClick={() => act({ type: "deletePush", id: row.id }, "Bu bildirishnoma ro'yxatdan o'chirilsinmi? Telefonga chiqib bo'lganlari qoladi.")}>
+              <button type="button" className="btn h-8 px-2 text-bad" aria-label={(en ? "Delete" : "O'chirish")} onClick={() => act({ type: "deletePush", id: row.id }, (en ? "Delete this notification from the list? Ones already delivered stay on phones." : "Bu bildirishnoma ro'yxatdan o'chirilsinmi? Telefonga chiqib bo'lganlari qoladi."))}>
                 <Trash2 className="size-3.5" aria-hidden />
               </button>
             </li>
@@ -1403,20 +1416,20 @@ function AppPushForm({ data, act }: { data: Data; act: Act }) {
 // Question reports ("Xato bormi?")
 
 function Errors({ data, act }: { data: Data; act: Act }) {
+  const en = useEn();
   const [showResolved, setShowResolved] = useState(false);
   const open = data.reports.filter((row) => row.resolved_at === null);
   const rows = showResolved ? data.reports : open;
   return (
     <div className="space-y-4">
       <p className="text-sm text-ink-muted">
-        O&apos;quvchilar savol ostidagi &quot;Xato bormi?&quot; tugmasi bilan yuborgan xabarlar. Savolni tekshiring; xato bo&apos;lsa, uni kontentda tuzatish
-        kerak (dasturchiga yoki men orqali), so&apos;ng &quot;Hal qilindi&quot; ni bosing.
+        <T uz={"O'quvchilar savol ostidagi \"Xato bormi?\" tugmasi bilan yuborgan xabarlar. Savolni tekshiring; xato bo'lsa, uni kontentda tuzatish kerak (dasturchiga yoki men orqali), so'ng \"Hal qilindi\" ni bosing."} en={"Messages students sent with the “Found a mistake?” button under a question. Check the question; if there is an error it has to be fixed in the content (by a developer or through me), then press “Resolved”."} />
       </p>
       <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={showResolved} onChange={(event) => setShowResolved(event.target.checked)} /> Hal qilinganlarni ham ko&apos;rsatish
+        <input type="checkbox" checked={showResolved} onChange={(event) => setShowResolved(event.target.checked)} />{" "}<T uz={"Hal qilinganlarni ham ko'rsatish"} en={"Show resolved ones too"} />
       </label>
       {rows.length === 0 ? (
-        <p className="text-ink-muted">{open.length === 0 ? "Ochiq xabar yo'q." : "Xabar yo'q."}</p>
+        <p className="text-ink-muted">{open.length === 0 ? <T uz={"Ochiq xabar yo'q."} en={"No open reports."} /> : <T uz={"Xabar yo'q."} en={"No reports."} />}</p>
       ) : (
         <ul className="space-y-2">
           {rows.map((row) => (
@@ -1429,23 +1442,23 @@ function Errors({ data, act }: { data: Data; act: Act }) {
                         {row.target.title}
                       </Link>
                     ) : (
-                      `${row.kind}: ${row.ref} (savol topilmadi)`
+                      <T uz={`${row.kind}: ${row.ref} (savol topilmadi)`} en={`${row.kind}: ${row.ref} (question not found)`} />
                     )}
                   </p>
                   {row.target && <p className="mt-1 text-sm text-ink-muted">{row.target.promptUz}</p>}
                   <p className="mt-2 whitespace-pre-line rounded-lg bg-surface-2 px-3 py-2 text-sm text-ink">{row.text}</p>
                   <p className="mt-1 text-xs text-ink-muted">
-                    {row.student ? `${row.student}${row.class_name ? ` (${row.class_name})` : ""}` : "Kirmagan foydalanuvchi"} · {ago(row.created_at)}
-                    {row.resolved_at && ` · hal qilindi ${ago(row.resolved_at)}`}
+                    {row.student ? `${row.student}${row.class_name ? ` (${row.class_name})` : ""}` : <T uz={"Kirmagan foydalanuvchi"} en={"Signed-out user"} />} · {ago(row.created_at, en)}
+                    {row.resolved_at && <T uz={` · hal qilindi ${ago(row.resolved_at, en)}`} en={` · resolved ${ago(row.resolved_at, en)}`} />}
                   </p>
                 </div>
                 <div className="flex gap-1.5">
                   {!row.resolved_at && (
                     <button type="button" className="btn h-8 px-2 text-xs" onClick={() => act({ type: "resolveReport", id: row.id })}>
-                      <CheckCircle2 className="size-3.5" aria-hidden /> Hal qilindi
+                      <CheckCircle2 className="size-3.5" aria-hidden />{" "}<T uz={"Hal qilindi"} en={"Resolved"} />
                     </button>
                   )}
-                  <button type="button" className="btn h-8 px-2 text-bad" aria-label="O'chirish" onClick={() => act({ type: "deleteReport", id: row.id }, "Xabar o'chirilsinmi?")}>
+                  <button type="button" className="btn h-8 px-2 text-bad" aria-label={(en ? "Delete" : "O'chirish")} onClick={() => act({ type: "deleteReport", id: row.id }, (en ? "Delete this report?" : "Xabar o'chirilsinmi?"))}>
                     <Trash2 className="size-3.5" aria-hidden />
                   </button>
                 </div>
@@ -1462,6 +1475,7 @@ function Errors({ data, act }: { data: Data; act: Act }) {
 // Settings
 
 function SettingsTab({ onSignedOut }: { onSignedOut: () => void }) {
+  const en = useEn();
   const [password, setPassword] = useState("");
   const [next, setNext] = useState("");
   const [message, setMessage] = useState("");
@@ -1471,21 +1485,21 @@ function SettingsTab({ onSignedOut }: { onSignedOut: () => void }) {
         className="card max-w-md space-y-3 p-4"
         onSubmit={async (event) => {
           event.preventDefault();
-          if (next.length < 8) return setMessage("Yangi parol kamida 8 belgi bo'lsin.");
+          if (next.length < 8) return setMessage((en ? "The new password needs at least 8 characters." : "Yangi parol kamida 8 belgi bo'lsin."));
           const result = await call("/api/admin/session", { action: "password", password, next });
-          setMessage(result.ok ? "Parol o'zgardi. Boshqa qurilmalardagi admin sessiyalari yopildi." : "Joriy parol noto'g'ri.");
+          setMessage(result.ok ? (en ? "Password changed. Admin sessions on other devices were closed." : "Parol o'zgardi. Boshqa qurilmalardagi admin sessiyalari yopildi.") : (en ? "The current password is wrong." : "Joriy parol noto'g'ri."));
           if (result.ok) {
             setPassword("");
             setNext("");
           }
         }}
       >
-        <h3 className="font-serif text-xl text-heading">Parolni o&apos;zgartirish</h3>
-        <input type="password" placeholder="Joriy parol" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" className="field h-10" required />
-        <input type="password" placeholder="Yangi parol (kamida 8 belgi)" value={next} onChange={(event) => setNext(event.target.value)} autoComplete="new-password" className="field h-10" required />
+        <h3 className="font-serif text-xl text-heading"><T uz={"Parolni o'zgartirish"} en={"Change password"} /></h3>
+        <input type="password" placeholder={(en ? "Current password" : "Joriy parol")} value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" className="field h-10" required />
+        <input type="password" placeholder={(en ? "New password (at least 8 characters)" : "Yangi parol (kamida 8 belgi)")} value={next} onChange={(event) => setNext(event.target.value)} autoComplete="new-password" className="field h-10" required />
         {message && <p className="text-sm text-ink-muted">{message}</p>}
         <button type="submit" className="btn-primary">
-          Saqlash
+          <T uz={"Saqlash"} en={"Save"} />
         </button>
       </form>
       <button
@@ -1496,7 +1510,7 @@ function SettingsTab({ onSignedOut }: { onSignedOut: () => void }) {
           onSignedOut();
         }}
       >
-        <LogOut className="size-4" aria-hidden /> Admin paneldan chiqish
+        <LogOut className="size-4" aria-hidden />{" "}<T uz={"Admin paneldan chiqish"} en={"Sign out of the admin panel"} />
       </button>
     </div>
   );
@@ -1504,7 +1518,13 @@ function SettingsTab({ onSignedOut }: { onSignedOut: () => void }) {
 
 // ---------------------------------------------------------------------------
 
-export function AdminPanel({ options }: { options: AdminOptions }) {
+export function AdminPanel({ options: source }: { options: AdminOptions }) {
+  const en = useEn();
+  const options = useMemo(() => {
+    if (!en) return source;
+    const english = (rows: Option[]) => rows.map((row) => ({ ...row, label: row.labelEn ?? row.label }));
+    return { lessons: english(source.lessons), topics: english(source.topics), forms: english(source.forms), titles: source.titlesEn ?? source.titles };
+  }, [en, source]);
   const [session, setSession] = useState<Session | null>(null);
   const [data, setData] = useState<Data | null>(null);
   // The open section survives a reload: #hash first, then the last one used on this device.
@@ -1539,7 +1559,7 @@ export function AdminPanel({ options }: { options: AdminOptions }) {
     const result = await call<Data>(`/api/admin/data?today=${dayKey(Date.now())}`);
     if (result.status === 401) return loadSession();
     if (result.ok) setData(result.data);
-    else setError("Ma'lumotlarni yuklab bo'lmadi.");
+    else setError((en ? "Could not load the data." : "Ma'lumotlarni yuklab bo'lmadi."));
   }, [loadSession]);
 
   useEffect(() => {
@@ -1560,7 +1580,7 @@ export function AdminPanel({ options }: { options: AdminOptions }) {
       }
       if (!result.ok) {
         const code = (result.data as { error?: string }).error;
-        setError(code === "taken" ? "Bu sinfda shu ismli o'quvchi bor." : "Amalni bajarib bo'lmadi. Maydonlarni tekshiring.");
+        setError(code === "taken" ? (en ? "This class already has a student with that name." : "Bu sinfda shu ismli o'quvchi bor.") : (en ? "Could not do that. Check the fields." : "Amalni bajarib bo'lmadi. Maydonlarni tekshiring."));
         return false;
       }
       await loadData();
@@ -1569,14 +1589,13 @@ export function AdminPanel({ options }: { options: AdminOptions }) {
     [loadData, loadSession],
   );
 
-  if (!session) return <p className="mt-8 text-ink-muted">Yuklanmoqda…</p>;
+  if (!session) return <p className="mt-8 text-ink-muted"><T uz={"Yuklanmoqda…"} en={"Loading…"} /></p>;
   if (!session.database) {
     return (
       <div className="card mt-6 space-y-2 p-6 text-ink-muted">
-        <p className="font-semibold text-heading">Ma&apos;lumotlar bazasi ulanmagan.</p>
+        <p className="font-semibold text-heading"><T uz={"Ma'lumotlar bazasi ulanmagan."} en={"The database is not connected."} /></p>
         <p className="text-sm leading-relaxed">
-          Admin panel Cloudflare D1 bazasida ishlaydi (Worker&apos;dagi <code>DB</code> bog&apos;lanishi). Baza birinchi deploy paytida avtomatik
-          yaratiladi. Agar bu xabar deploydan keyin ham chiqsa, Cloudflare panelida Worker sozlamalarini tekshiring.
+          <T uz={"Admin panel Cloudflare D1 bazasida ishlaydi (Worker'dagi"} en={"The admin panel runs on the Cloudflare D1 database (the"} />{" "}<code><T uz={"DB"} en={"DB"} /></code>{" "}<T uz={"bog'lanishi). Baza birinchi deploy paytida avtomatik yaratiladi. Agar bu xabar deploydan keyin ham chiqsa, Cloudflare panelida Worker sozlamalarini tekshiring."} en={"binding in the Worker). The database is created automatically on the first deploy. If this message still appears after deploying, check the Worker settings in the Cloudflare panel."} />
         </p>
       </div>
     );
@@ -1585,8 +1604,8 @@ export function AdminPanel({ options }: { options: AdminOptions }) {
 
   return (
     <div className="mt-6">
-      <nav className="flex flex-wrap gap-1 rounded-lg border border-line bg-surface p-1" aria-label="Admin bo'limlari">
-        {TABS.map(({ id, label, icon: Icon }) => (
+      <nav className="flex flex-wrap gap-1 rounded-lg border border-line bg-surface p-1" aria-label={(en ? "Admin sections" : "Admin bo'limlari")}>
+        {TABS.map(({ id, label, labelEn, icon: Icon }) => (
           <button
             key={id}
             type="button"
@@ -1594,13 +1613,13 @@ export function AdminPanel({ options }: { options: AdminOptions }) {
             aria-current={tab === id ? "page" : undefined}
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm ${tab === id ? "bg-selected font-semibold text-on-selected" : "text-ink hover:bg-hover"}`}
           >
-            <Icon className="size-4" aria-hidden /> {label}
+            <Icon className="size-4" aria-hidden /> {en ? labelEn : label}
             {id === "errors" && data && data.reports.some((row) => row.resolved_at === null) && (
               <span className="rounded-full bg-bad px-1.5 text-xs font-bold text-white">{data.reports.filter((row) => row.resolved_at === null).length}</span>
             )}
           </button>
         ))}
-        <button type="button" className="ml-auto inline-flex items-center gap-1 rounded-md px-2 text-sm text-ink-muted hover:bg-hover" onClick={() => void loadData()} title="Yangilash">
+        <button type="button" className="ml-auto inline-flex items-center gap-1 rounded-md px-2 text-sm text-ink-muted hover:bg-hover" onClick={() => void loadData()} title={(en ? "Refresh" : "Yangilash")}>
           <RefreshCw className="size-4" aria-hidden />
         </button>
       </nav>
@@ -1611,7 +1630,7 @@ export function AdminPanel({ options }: { options: AdminOptions }) {
       )}
       <div className="mt-5">
         {!data ? (
-          <p className="text-ink-muted">Yuklanmoqda…</p>
+          <p className="text-ink-muted"><T uz={"Yuklanmoqda…"} en={"Loading…"} /></p>
         ) : tab === "stats" ? (
           <Stats data={data} titles={options.titles} />
         ) : tab === "classes" ? (
