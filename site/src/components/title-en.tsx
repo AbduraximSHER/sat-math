@@ -6,7 +6,7 @@ import { useTitle } from "@/components/lesson-titles";
 import { useEn } from "@/components/prefs";
 
 const TITLES: Record<string, string> = {
-  "/": "Start with the goal",
+  "/": "SAT Math — Teacher's guide",
   "/darslar": "Lessons",
   "/mashq": "Practice",
   "/mashq/sat": "SAT-style questions",
