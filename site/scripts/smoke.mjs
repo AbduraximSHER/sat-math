@@ -18,8 +18,9 @@ async function waitForServer() {
   throw new Error(`no answer from ${base}`);
 }
 
-async function expectPage(path, status, text) {
-  const response = await fetch(base + path);
+let asTeacher = {};
+async function expectPage(path, status, text, headers = asTeacher) {
+  const response = await fetch(base + path, { headers, redirect: "manual" });
   // React separates adjacent text with <!-- -->; read the text as a person would.
   const body = (await response.text()).replaceAll("<!-- -->", "");
   if (response.status !== status) failures.push(`${path}: status ${response.status}, expected ${status}`);
@@ -30,7 +31,7 @@ async function expectPage(path, status, text) {
 async function expectJson(label, request, check) {
   const response = await fetch(base + request.path, {
     method: request.method ?? "GET",
-    headers: { "Content-Type": "application/json", ...request.headers },
+    headers: { "Content-Type": "application/json", ...(request.headers ?? (request.visitor ? {} : asTeacher)) },
     body: request.body ? JSON.stringify(request.body) : undefined,
   });
   const data = await response.json().catch(() => null);
@@ -40,6 +41,38 @@ async function expectJson(label, request, check) {
 }
 
 await waitForServer();
+
+// The teacher's session (admin password set up here on the fresh local database). Lessons and tests are
+// for signed-in students and the teacher only (middleware.ts), so the page checks below run as the teacher.
+const setup = await fetch(base + "/api/admin/session", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ action: "setup", password: "smoke-" + crypto.randomUUID() }),
+});
+const adminCookie = (setup.headers.get("set-cookie") ?? "").split(";")[0];
+if (!setup.ok || !adminCookie) failures.push(`admin setup: got ${setup.status}`);
+asTeacher = { Cookie: adminCookie };
+
+// A visitor who is not signed in is sent to the sign-in page and gets no questions.
+for (const path of ["/darslar", "/dars/2.6", "/test", "/test/1", "/mini", "/mashq", "/diagnostika", "/daraja", "/takrorlash", "/varaq", "/formulalar"]) {
+  const response = await fetch(base + path, { redirect: "manual" });
+  const where = response.headers.get("location") ?? "";
+  if (response.status !== 307 || !where.includes("/kirish?next=")) failures.push(`visitor ${path}: got ${response.status} ${where}`);
+  else console.log(`ok  visitor ${path} -> sign-in`);
+}
+for (const [label, path, body] of [
+  ["bank", "/api/bank?code=1.9", null],
+  ["sat topic", "/api/sat?topic=slope", null],
+  ["check", "/api/check", { code: "1.1", id: "001", answer: "1" }],
+  ["mini", "/api/check", { mini: true, answers: {} }],
+  ["diagnostic", "/api/diagnostic", { form: 1, answers: {} }],
+  ["placement", "/api/placement", { answers: {} }],
+  ["search index", "/search-index.json", null],
+]) {
+  await expectJson(`visitor: no ${label}`, { path, method: body ? "POST" : "GET", body: body ?? undefined }, (r) => (r.status === 401 ? null : `got ${r.status}`));
+}
+await expectPage("/", 200, "SAT Math", {});
+await expectPage("/kirish", 200, "Sinf kodi", {});
 
 await expectPage("/", 200, "SAT Math");
 await expectPage("/darslar", 200, "Kasr malakasi");
@@ -132,17 +165,9 @@ await expectJson(
 );
 // Full tests open only through the teacher's "test" assignments (lib/test-lock.ts): a visitor is refused,
 // the teacher (admin session, set up here on the fresh local database) can take any variant.
-await expectJson("exam: closed to a visitor who is not signed in", { path: "/api/exam", method: "POST", body: { form: 1, step: "route", m1: {} } }, (r, d) =>
+await expectJson("exam: closed to a visitor who is not signed in", { path: "/api/exam", method: "POST", visitor: true, body: { form: 1, step: "route", m1: {} } }, (r, d) =>
   r.status === 403 && d?.error === "locked" && !("route" in (d ?? {})) ? null : `got ${r.status} ${JSON.stringify(d)}`,
 );
-const setup = await fetch(base + "/api/admin/session", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ action: "setup", password: "smoke-" + crypto.randomUUID() }),
-});
-const adminCookie = (setup.headers.get("set-cookie") ?? "").split(";")[0];
-if (!setup.ok || !adminCookie) failures.push(`admin setup for the exam checks: got ${setup.status}`);
-const asTeacher = { Cookie: adminCookie };
 await expectJson("exam: route step sends no answers", { path: "/api/exam", method: "POST", headers: asTeacher, body: { form: 1, step: "route", m1: {} } }, (r, d) =>
   r.ok && d?.route === "easy" && Object.keys(d).length === 1 ? null : `got ${r.status} ${JSON.stringify(d)}`,
 );
@@ -160,20 +185,20 @@ await expectJson("sat: rejects a bad choice", { path: "/api/sat", method: "POST"
 );
 await expectPage("/admin", 200, "Admin panel");
 await expectPage("/kirish", 200, "Sinf kodi");
-await expectJson("classroom: status", { path: "/api/me" }, (r, d) =>
+await expectJson("classroom: status", { visitor: true, path: "/api/me" }, (r, d) =>
   r.ok && typeof d?.database === "boolean" && d?.student === null ? null : `got ${r.status} ${JSON.stringify(d)}`,
 );
-await expectJson("admin: data needs sign-in", { path: "/api/admin/data" }, (r) => ([401, 503].includes(r.status) ? null : `got ${r.status}`));
-await expectJson("admin: actions need sign-in", { path: "/api/admin/action", method: "POST", body: { type: "createClass", name: "x" } }, (r) =>
+await expectJson("admin: data needs sign-in", { visitor: true, path: "/api/admin/data" }, (r) => ([401, 503].includes(r.status) ? null : `got ${r.status}`));
+await expectJson("admin: actions need sign-in", { visitor: true, path: "/api/admin/action", method: "POST", body: { type: "createClass", name: "x" } }, (r) =>
   [401, 503].includes(r.status) ? null : `got ${r.status}`,
 );
 await expectJson("student: unknown class code", { path: "/api/me", method: "POST", body: { action: "login", code: "ZZZZZZ", name: "Smoke", pin: "1234" } }, (r, d) =>
   (r.status === 401 && d?.error === "no-class") || r.status === 503 ? null : `got ${r.status} ${JSON.stringify(d)}`,
 );
-await expectJson("admin: messages need sign-in", { path: "/api/admin/action", method: "POST", body: { type: "sendMessage", studentId: 1, text: "x" } }, (r) =>
+await expectJson("admin: messages need sign-in", { visitor: true, path: "/api/admin/action", method: "POST", body: { type: "sendMessage", studentId: 1, text: "x" } }, (r) =>
   [401, 503].includes(r.status) ? null : `got ${r.status}`,
 );
-await expectJson("student: marking a message read needs sign-in", { path: "/api/me", method: "POST", body: { action: "read", id: 1 } }, (r) =>
+await expectJson("student: marking a message read needs sign-in", { visitor: true, path: "/api/me", method: "POST", body: { action: "read", id: 1 } }, (r) =>
   [401, 503].includes(r.status) ? null : `got ${r.status}`,
 );
 await expectJson("report: unknown question", { path: "/api/report", method: "POST", body: { kind: "bank", ref: "9.9:001", text: "xato" } }, (r) =>
@@ -194,12 +219,55 @@ for (const [label, path, body] of [
   ["ask: needs sign-in", "/api/my/ask", { body: "Savol" }],
   ["admin: class tools need sign-in", "/api/admin/class", { type: "liveCreate", topic: "slope" }],
 ]) {
-  await expectJson(label, { path, method: "POST", body }, (r) => ([401, 503].includes(r.status) ? null : `got ${r.status}`));
+  await expectJson(label, { path, method: "POST", body, visitor: true }, (r) => ([401, 503].includes(r.status) ? null : `got ${r.status}`));
 }
-await expectJson("live: state needs sign-in", { path: "/api/live/state?id=0123456789abcdef" }, (r) => ([401, 503].includes(r.status) ? null : `got ${r.status}`));
-await expectJson("certificate: needs sign-in", { path: "/api/my/certificate" }, (r) => ([401, 503].includes(r.status) ? null : `got ${r.status}`));
+await expectJson("live: state needs sign-in", { visitor: true, path: "/api/live/state?id=0123456789abcdef" }, (r) => ([401, 503].includes(r.status) ? null : `got ${r.status}`));
+await expectJson("certificate: needs sign-in", { visitor: true, path: "/api/my/certificate" }, (r) => ([401, 503].includes(r.status) ? null : `got ${r.status}`));
 await expectJson("cert: bad code", { path: "/api/cert?c=abc" }, (r) => ([400, 503].includes(r.status) ? null : `got ${r.status}`));
 await expectJson("cert: unknown code", { path: "/api/cert?c=AAAAAAAAAA" }, (r) => ([404, 503].includes(r.status) ? null : `got ${r.status}`));
+
+// "Close everything" (lib/test-lock.ts, on by default): a signed-in student reads lessons but takes no test.
+const act = (body) =>
+  fetch(base + "/api/admin/action", { method: "POST", headers: { "Content-Type": "application/json", ...asTeacher }, body: JSON.stringify(body) }).then((r) => r.json());
+const klass = await act({ type: "createClass", name: "Smoke sinf" });
+const login = await fetch(base + "/api/me", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ action: "login", code: klass.code, name: "Smoke Student", pin: "4821" }),
+});
+const asStudent = { Cookie: (login.headers.get("set-cookie") ?? "").split(";")[0] };
+if (!login.ok || !asStudent.Cookie) failures.push(`student sign-in: got ${login.status}`);
+else {
+  await expectPage("/dars/2.6", 200, "Burchak koeffitsienti", asStudent);
+  await expectPage("/test/1", 200, "1-variant", asStudent);
+  await expectJson("hold: student sees it in /api/me", { path: "/api/me", headers: asStudent }, (r, d) =>
+    r.ok && d?.testLock?.hold === true && Array.isArray(d?.assignments) && d.assignments.length === 0 ? null : `got ${r.status} ${JSON.stringify(d?.testLock)}`,
+  );
+  for (const [label, path, body] of [
+    ["mini-test", "/api/check", { mini: true, answers: {} }],
+    ["diagnostic", "/api/diagnostic", { form: 1, answers: {} }],
+    ["placement", "/api/placement", { answers: {} }],
+    ["full test", "/api/exam", { form: 1, step: "route", m1: {} }],
+  ]) {
+    await expectJson(`hold: student refused ${label}`, { path, method: "POST", headers: asStudent, body }, (r, d) =>
+      r.status === 403 && d?.hold === true && /faqat o'qituvchi ruxsat bersagina/.test(d?.message ?? "") ? null : `got ${r.status} ${JSON.stringify(d)}`,
+    );
+  }
+  await expectJson("hold: lesson questions still check", { path: "/api/check", method: "POST", headers: asStudent, body: { code: "1.1", id: "001", answer: "1" } }, (r, d) =>
+    r.ok && d?.result === "correct" ? null : `got ${r.status}`,
+  );
+  await expectJson("hold: a student cannot open it", { path: "/api/admin/action", method: "POST", headers: asStudent, body: { type: "setHold", on: false } }, (r) =>
+    r.status === 401 ? null : `got ${r.status}`,
+  );
+  const opened = await act({ type: "setHold", on: false });
+  if (!opened.ok) failures.push("teacher could not open the hold");
+  await expectJson("hold off: mini-test opens", { path: "/api/check", method: "POST", headers: asStudent, body: { mini: true, answers: {} } }, (r) => (r.ok ? null : `got ${r.status}`));
+  await expectJson("hold off: full test follows the assignment lock", { path: "/api/exam", method: "POST", headers: asStudent, body: { form: 1, step: "route", m1: {} } }, (r, d) =>
+    r.status === 403 && d?.hold === false ? null : `got ${r.status} ${JSON.stringify(d)}`,
+  );
+  await act({ type: "setHold", on: true });
+  await expectJson("hold on again", { path: "/api/check", method: "POST", headers: asStudent, body: { mini: true, answers: {} } }, (r) => (r.status === 403 ? null : `got ${r.status}`));
+}
 
 if (failures.length) {
   console.error(`\n${failures.length} smoke check(s) failed:\n- ${failures.join("\n- ")}`);

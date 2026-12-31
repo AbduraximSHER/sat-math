@@ -1,5 +1,6 @@
 import { BookOpen, ChevronDown, ClipboardCheck, KeyRound, PenLine, Printer, Target } from "lucide-react";
 import Link from "next/link";
+import { SignedInOnly } from "@/components/hold-gate";
 import { ContinueButton, DiagnosticButton, KnownSync, PlacementButton, StudentPanel, UnitLink, UnitProgress } from "@/components/home-progress";
 import { StudyToday } from "@/components/study-today";
 import { TodayPlan } from "@/components/today-plan";
@@ -138,6 +139,7 @@ export default function HomePage() {
         <h2 id="units" className="font-serif text-2xl text-heading">
           Bo&apos;limlar
         </h2>
+        <SignedInOnly>
         <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-4">
           {guide.units.map((unit) => (
             <UnitLink key={unit.code} href={`/dars/${unit.lessons[0].code}`}>
@@ -152,6 +154,7 @@ export default function HomePage() {
             </UnitLink>
           ))}
         </div>
+        </SignedInOnly>
       </section>
 
       <section className="mt-10" aria-labelledby="exam">

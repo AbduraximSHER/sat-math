@@ -4,7 +4,7 @@ import { db, now, type D1 } from "@/lib/db";
 import { findLesson } from "@/lib/guide";
 import { isPushLink } from "@/lib/app-push";
 import { assignmentTitle, cleanDue, cleanTarget, planAssignments } from "@/lib/assignment-plan";
-import { setTestLock } from "@/lib/test-lock";
+import { setHold, setTestLock } from "@/lib/test-lock";
 
 export const dynamic = "force-dynamic";
 
@@ -54,6 +54,12 @@ export async function POST(request: NextRequest) {
       // Full practice tests open only through "test" assignments while this is on (lib/test-lock.ts).
       if (typeof body.on !== "boolean") return json({ error: "on" }, 400);
       await setTestLock(database, body.on);
+      return json({ ok: true, on: body.on });
+    }
+    case "setHold": {
+      // "Close everything": no test or assignment opens to any student while this is on (lib/test-lock.ts).
+      if (typeof body.on !== "boolean") return json({ error: "on" }, 400);
+      await setHold(database, body.on);
       return json({ ok: true, on: body.on });
     }
     case "newCode": {

@@ -9,7 +9,7 @@ import { listReports } from "@/lib/reports";
 import { skillTotals } from "@/lib/insights";
 import { latestLevels } from "@/lib/placement-store";
 import { dayKey } from "@/lib/study";
-import { testLockOn } from "@/lib/test-lock";
+import { holdOn, testLockOn } from "@/lib/test-lock";
 
 export const dynamic = "force-dynamic";
 
@@ -66,6 +66,7 @@ export async function GET(request: NextRequest) {
 
   return json({
     testLock: await testLockOn(database),
+    hold: await holdOn(database),
     stats: {
       classes: classes.results.length,
       students: students.results.length,

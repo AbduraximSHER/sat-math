@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { MAX_ANSWER_LENGTH, checkAnswer, type Verdict } from "@/lib/answer-check";
 import { loadKeys } from "@/lib/keys";
 import { NO_STORE } from "@/lib/teacher";
+import { holdBlocks, holdResponse } from "@/lib/hold";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +30,7 @@ export async function POST(request: NextRequest) {
   const input = body as Record<string, unknown>;
 
   if (input.mini === true) {
+    if (await holdBlocks(request)) return holdResponse();
     const answers = input.answers;
     if (!answers || typeof answers !== "object" || Array.isArray(answers)) {
       return NextResponse.json({ error: "answers required" }, { status: 400, headers: NO_STORE });

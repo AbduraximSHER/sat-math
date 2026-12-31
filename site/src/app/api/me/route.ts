@@ -9,7 +9,9 @@ import { testLockFor } from "@/lib/test-lock";
 export const dynamic = "force-dynamic";
 
 async function view(database: D1, student: StudentRow, state: StoredState, teacher = false) {
-  const assignments = (await assignmentsFor(database, student.class_id)).map((row) => ({
+  const testLock = await testLockFor(database, teacher, student.class_id);
+  // While the teacher keeps everything closed, the student sees no assignments (lib/test-lock.ts).
+  const assignments = (testLock.hold ? [] : await assignmentsFor(database, student.class_id)).map((row) => ({
     ...row,
     status: assignmentStatus(row, state.progress, state.exams),
   }));
@@ -21,7 +23,8 @@ async function view(database: D1, student: StudentRow, state: StoredState, teach
     announcements: await announcementsFor(database, student.class_id),
     messages: await messagesFor(database, student.id, 5),
     /** Which full practice tests this student may take (lib/test-lock.ts). */
-    testLock: await testLockFor(database, teacher, student.class_id),
+    testLock,
+    teacher,
   };
 }
 
@@ -31,8 +34,8 @@ export async function GET(request: NextRequest) {
   const teacher = await isAdmin(request);
   if (signedIn) return json(await view(signedIn.database, signedIn.student, await loadState(signedIn.database, signedIn.student.id), teacher));
   const database = await db();
-  if (!database) return json({ database: false, student: null, announcements: [] });
-  return json({ database: true, student: null, announcements: await announcementsFor(database, null), testLock: await testLockFor(database, teacher, null) });
+  if (!database) return json({ database: false, student: null, announcements: [], teacher: false });
+  return json({ database: true, student: null, teacher, announcements: await announcementsFor(database, null), testLock: await testLockFor(database, teacher, null) });
 }
 
 /**

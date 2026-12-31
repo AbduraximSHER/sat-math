@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HoldGate } from "@/components/hold-gate";
 import { Suspense } from "react";
 import { PracticeTabs } from "@/components/practice-tabs";
 import { PracticeView } from "@/components/practice-view";
@@ -25,9 +26,11 @@ export default function PracticePage() {
         Savollar bittadan chiqadi. Javob yozing, <kbd className="rounded border border-line px-1">Enter</kbd> bosing. Ikki marta
         xato bo&apos;lsa, yechimni ochish mumkin. Xato qilingan savollar «Xatolarim» ro&apos;yxatiga tushadi.
       </p>
-      <Suspense fallback={<p className="mt-8 text-ink-muted">Yuklanmoqda…</p>}>
-        <PracticeView units={units} />
-      </Suspense>
+      <HoldGate>
+        <Suspense fallback={<p className="mt-8 text-ink-muted">Yuklanmoqda…</p>}>
+          <PracticeView units={units} />
+        </Suspense>
+      </HoldGate>
     </div>
   );
 }

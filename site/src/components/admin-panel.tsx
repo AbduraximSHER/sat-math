@@ -75,6 +75,8 @@ type ReportView = {
 type Data = {
   /** Full practice tests open only through "test" assignments (lib/test-lock.ts). */
   testLock?: boolean;
+  /** "Close everything": no test or assignment opens to any student (lib/test-lock.ts). Missing means on. */
+  hold?: boolean;
   stats: {
     classes: number;
     students: number;
@@ -985,10 +987,32 @@ function Tasks({ data, options, act }: { data: Data; options: AdminOptions; act:
   if (!data.classes.length) return <p className="text-ink-muted">Avval «Sinflar» bo&apos;limida sinf yarating.</p>;
 
   const lockOn = data.testLock !== false;
+  const holdOn = data.hold !== false;
   const toggle = <T,>(list: T[], value: T) => (list.includes(value) ? list.filter((row) => row !== value) : [...list, value]);
   return (
     <div className="space-y-5">
-      <label className="card flex items-start gap-3 p-4 text-sm">
+      <label className="card flex items-start gap-3 border-2 border-amber-500 p-4 text-sm">
+        <input
+          type="checkbox"
+          className="mt-1 size-4"
+          checked={holdOn}
+          onChange={(event) =>
+            void act(
+              { type: "setHold", on: event.target.checked },
+              event.target.checked ? undefined : "Testlar o'quvchilarga ochilsinmi? Topshiriqlar va pastdagi qoida bo'yicha testlar ochiladi.",
+            )
+          }
+        />
+        <span>
+          <span className="font-semibold text-heading">⛔ Hamma test va topshiriqlar yopiq (o&apos;quvchilarga hech narsa ochilmaydi)</span>
+          <span className="mt-1 block text-ink-muted">
+            {holdOn
+              ? "Yoqilgan. Hech bir o'quvchi to'liq testni, mini-testni, diagnostika va daraja testini, mashq rejimini, takrorlashni va mashq varag'ini ocha olmaydi, topshiriqlar ro'yxati ham ko'rinmaydi (saytda ham, ilovada ham). O'quvchiga «Test ishlamoqchi bo'lsangiz, sizga faqat o'qituvchi ruxsat bersagina ochiladi» yozuvi chiqadi. Darslar sinfga kirgan o'quvchiga ochiq. Ochish uchun belgini olib tashlang."
+              : "O'chirilgan. Testlar pastdagi qoida bo'yicha ochiq."}
+          </span>
+        </span>
+      </label>
+      <label className={`card flex items-start gap-3 p-4 text-sm ${holdOn ? "opacity-60" : ""}`}>
         <input
           type="checkbox"
           className="mt-1 size-4"

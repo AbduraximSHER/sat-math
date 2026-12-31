@@ -12,11 +12,18 @@
 import type { D1 } from "@/lib/db";
 
 export const TEST_LOCK_KEY = "test_lock";
+/**
+ * "Close everything": while the teacher keeps this on, no student (and no visitor) may take any test or
+ * assignment: full tests, the mini-test, the diagnostic and the placement test. Lessons stay readable for
+ * signed-in students. Missing row means on.
+ */
+export const HOLD_KEY = "hold";
+export const HOLD_MESSAGE = "Test ishlamoqchi bo'lsangiz, sizga faqat o'qituvchi ruxsat bersagina ochiladi.";
 export const TEST_LOCK_MESSAGE =
   "Bu test hali sizga ochilmagan. O'qituvchingiz uni topshiriq qilib bersa, shu yerda ochiladi.";
 
 /** What a browser or the app needs to know: is the lock on for this visitor, and which variants are open. */
-export type TestLock = { on: boolean; forms: number[] };
+export type TestLock = { on: boolean; forms: number[]; hold?: boolean };
 
 /** The teacher's switch. Missing row means on. */
 export async function testLockOn(database: D1): Promise<boolean> {
@@ -28,6 +35,19 @@ export async function setTestLock(database: D1, on: boolean): Promise<void> {
   await database
     .prepare("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value")
     .bind(TEST_LOCK_KEY, on ? "on" : "off")
+    .run();
+}
+
+/** The teacher's "close everything" switch. Missing row means on. */
+export async function holdOn(database: D1): Promise<boolean> {
+  const row = await database.prepare("SELECT value FROM settings WHERE key = ?").bind(HOLD_KEY).first<{ value: string }>();
+  return row?.value !== "off";
+}
+
+export async function setHold(database: D1, on: boolean): Promise<void> {
+  await database
+    .prepare("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value")
+    .bind(HOLD_KEY, on ? "on" : "off")
     .run();
 }
 
@@ -47,7 +67,9 @@ export async function openForms(database: D1, classId: number): Promise<number[]
  * null for a visitor who is not signed in (every variant is closed to them while the lock is on).
  */
 export async function testLockFor(database: D1, teacher: boolean, classId: number | null): Promise<TestLock> {
-  if (teacher || !(await testLockOn(database))) return { on: false, forms: [] };
+  if (teacher) return { on: false, forms: [] };
+  if (await holdOn(database)) return { on: true, hold: true, forms: [] };
+  if (!(await testLockOn(database))) return { on: false, forms: [] };
   return { on: true, forms: classId == null ? [] : await openForms(database, classId) };
 }
 
@@ -64,8 +86,8 @@ export function keepOpenAttempts<T extends { form: number; finishedAt: number }>
 
 /** Read the lock as the browser received it from /api/me, dropping anything malformed. */
 export function normalizeTestLock(input: unknown): TestLock | null {
-  const value = input as { on?: unknown; forms?: unknown } | null;
+  const value = input as { on?: unknown; forms?: unknown; hold?: unknown } | null;
   if (!value || typeof value.on !== "boolean") return null;
   const forms = Array.isArray(value.forms) ? value.forms.filter((form): form is number => Number.isInteger(form)) : [];
-  return { on: value.on, forms };
+  return value.hold === true ? { on: value.on, forms, hold: true } : { on: value.on, forms };
 }

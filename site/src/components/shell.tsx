@@ -1,6 +1,7 @@
 "use client";
 
 import { Dialog } from "@base-ui/react/dialog";
+import { SignedInOnly } from "@/components/hold-gate";
 import { BookA, ChartColumn, CheckCircle2, ClipboardCheck, Compass, Gauge, Home, Lock, Menu, Printer, Sigma, Target, X, Timer, RotateCcw } from "lucide-react";
 import { AccountBoot, AccountButton, AnnouncementBar } from "@/components/account";
 import { AndroidAppLink } from "@/components/android-app-link";
@@ -326,6 +327,7 @@ function Nav({ units, pathname, onNavigate }: { units: IndexUnit[]; pathname: st
         </div>
       </div>
 
+      <SignedInOnly compact>
       {units.map((unit) => {
         const unitDone = unit.lessons.filter((lesson) => progress.done[lesson.code]).length;
         return (
@@ -374,6 +376,7 @@ function Nav({ units, pathname, onNavigate }: { units: IndexUnit[]; pathname: st
           </div>
         );
       })}
+      </SignedInOnly>
     </nav>
   );
 }

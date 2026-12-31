@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HoldGate } from "@/components/hold-gate";
 import { Suspense } from "react";
 import { PracticeTabs } from "@/components/practice-tabs";
 import { SatPracticeView } from "@/components/sat-practice-view";
@@ -24,9 +25,11 @@ export default function SatPracticePage() {
         {satPractice.levels * 3} tadan savol. Variantni tanlang, tekshiring, keyin to&apos;liq yechimni o&apos;qing. Xato javoblar «SAT
         xatolarim»ga tushadi.
       </p>
-      <Suspense fallback={<p className="mt-8 text-ink-muted">Yuklanmoqda…</p>}>
-        <SatPracticeView topics={topics} domains={domains} />
-      </Suspense>
+      <HoldGate>
+        <Suspense fallback={<p className="mt-8 text-ink-muted">Yuklanmoqda…</p>}>
+          <SatPracticeView topics={topics} domains={domains} />
+        </Suspense>
+      </HoldGate>
     </div>
   );
 }

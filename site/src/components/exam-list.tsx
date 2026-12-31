@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, ClipboardList, Lock } from "lucide-react";
+import { HoldNotice } from "@/components/hold-gate";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ScoreTarget } from "@/components/score-target";
@@ -27,6 +28,7 @@ export function ExamList({ forms }: { forms: number[] }) {
 
   return (
     <div className="mt-6 space-y-6">
+      {lock.hold && <HoldNotice className="" />}
       <div className="grid gap-3 sm:grid-cols-3">
         {forms.map((form) => {
           const top = best(form);
@@ -35,7 +37,7 @@ export function ExamList({ forms }: { forms: number[] }) {
               <div key={form} className="card flex flex-col gap-1 p-4 opacity-70" aria-disabled="true">
                 <Lock className="size-6 text-ink-muted" aria-hidden />
                 <span className="mt-1 font-semibold text-heading">{form}-variant</span>
-                <span className="text-sm text-ink-muted">O&apos;qituvchi topshiriq qilib bersa ochiladi</span>
+                <span className="text-sm text-ink-muted">{lock.hold ? "Hozircha yopiq" : "O'qituvchi topshiriq qilib bersa ochiladi"}</span>
               </div>
             );
           }
