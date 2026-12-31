@@ -85,6 +85,15 @@ export const LESSON_EMBEDS: Record<string, LessonEmbed[]> = {
         "Diskriminant b² − 4ac ning ishorasi kvadrat tenglamaning nechta haqiqiy ildizi borligini qanday aytishi: musbat bo'lsa ikkita, nol bo'lsa bitta, manfiy bo'lsa haqiqiy ildiz yo'q.",
       terms: "discriminant — diskriminant · real solution — haqiqiy ildiz · quadratic formula — kvadrat tenglama formulasi",
     },
+    {
+      youtubeId: "iulx0z1lz8M",
+      title: "Example 1: Using the quadratic formula",
+      channel: "Khan Academy",
+      minutes: 6,
+      blurb:
+        "Kvadrat tenglamani formula bilan yechish, boshidan oxirigacha bitta misolda: a, b, c ni aniqlash, diskriminantni hisoblash va ikki ildizni topish.",
+      terms: "quadratic formula — kvadrat tenglama formulasi · coefficient — koeffitsient · root — ildiz",
+    },
   ],
   "3.4": [
     {
@@ -138,6 +147,15 @@ export const LESSON_EMBEDS: Record<string, LessonEmbed[]> = {
         "Har qadamda bir xil songa ko'payib boradigan miqdor: y = a·bˣ dagi a boshlang'ich qiymat, b esa o'sish ko'paytuvchisi ekanini jadval va grafik orqali ko'rish.",
       terms: "exponential growth — eksponensial o'sish · initial value — boshlang'ich qiymat · growth factor — o'sish ko'paytuvchisi",
     },
+    {
+      youtubeId: "Cy1Pxz_wLfA",
+      title: "Quadratic systems: a line and a parabola",
+      channel: "Khan Academy",
+      minutes: 6,
+      blurb:
+        "Darsning ikkinchi qismi uchun: to'g'ri chiziq va parabola sistemasini grafikda va algebraik usulda yechish, ikkala usulni solishtirish.",
+      terms: "system — sistema · parabola — parabola · intersection — kesishish nuqtasi · substitution — o'rniga qo'yish",
+    },
   ],
   "5.4": [
     {
@@ -159,6 +177,70 @@ export const LESSON_EMBEDS: Record<string, LessonEmbed[]> = {
       blurb:
         "x² + y² + Dx + Ey + F = 0 ko'rinishidagi aylana tenglamasini to'la kvadratga keltirib (x − h)² + (y − k)² = r² ga aylantirish, so'ng markaz va radiusni o'qish.",
       terms: "completing the square — to'la kvadratga keltirish · center — markaz · radius — radius",
+    },
+    {
+      youtubeId: "u8JFdwmBvvQ",
+      title: "Area of a sector given a central angle",
+      channel: "Khan Academy",
+      minutes: 2,
+      blurb:
+        "Markaziy burchak berilganda sektor yuzini topish: sektor butun doiraning burchak/360 qismi. Yoy uzunligi ham xuddi shu nisbat bilan topiladi.",
+      terms: "sector — sektor · central angle — markaziy burchak · arc — yoy",
+    },
+  ],
+  "2.6": [
+    {
+      youtubeId: "V6Xynlqc_tc",
+      title: "Converting linear equations to slope-intercept form",
+      channel: "Khan Academy",
+      minutes: 5,
+      blurb:
+        "Har xil ko'rinishda berilgan to'g'ri chiziq tenglamasini y = mx + b ga keltirish, so'ng burchak koeffitsienti m va y o'qini kesish nuqtasi b ni darhol o'qish.",
+      terms: "slope-intercept form — y = mx + b ko'rinishi · slope — burchak koeffitsienti · y-intercept — y o'qi bilan kesishish",
+    },
+  ],
+  "3.2": [
+    {
+      youtubeId: "u1SAo2GiX8A",
+      title: "Example 2: Factoring quadratics by grouping",
+      channel: "Khan Academy",
+      minutes: 4,
+      blurb:
+        "Bosh koeffitsienti 1 bo'lmagan kvadrat uchhadni guruhlab ko'paytuvchilarga ajratish: o'rta hadni ikkiga bo'lib, juft-juft umumiy ko'paytuvchini chiqarish.",
+      terms: "factor — ko'paytuvchilarga ajratish · grouping — guruhlash · common factor — umumiy ko'paytuvchi",
+    },
+  ],
+  "4.4": [
+    {
+      youtubeId: "OhUkMQtBGmE",
+      title: "Fitting a line to data",
+      channel: "Khan Academy",
+      minutes: 8,
+      blurb:
+        "Sochilma diagrammadagi nuqtalarga mos chiziq o'tkazish va uning tenglamasidan bashorat qilish. SAT'da chiziqning burchak koeffitsienti va kesishish nuqtasi nimani anglatishini so'rashadi.",
+      terms: "scatterplot — sochilma diagramma · line of best fit — eng mos chiziq · predict — bashorat qilish",
+    },
+  ],
+  "5.2": [
+    {
+      youtubeId: "9ThXDY9Y3oU",
+      title: "Similar triangle basics",
+      channel: "Khan Academy",
+      minutes: 9,
+      blurb:
+        "O'xshash uchburchaklar nima: burchaklari teng, tomonlari esa bir xil nisbatda. Mos tomonlarni to'g'ri juftlashni shu videodan o'rganing.",
+      terms: "similar — o'xshash · corresponding sides — mos tomonlar · ratio — nisbat",
+    },
+  ],
+  "5.3": [
+    {
+      youtubeId: "tSHitjFIjd8",
+      title: "45-45-90 triangles",
+      channel: "Khan Academy",
+      minutes: 10,
+      blurb:
+        "Teng yonli to'g'ri burchakli uchburchakda tomonlar nisbati 1 : 1 : √2 ekani va katetdan gipotenuzani, gipotenuzadan katetni topish.",
+      terms: "hypotenuse — gipotenuza · leg — katet · isosceles right triangle — teng yonli to'g'ri burchakli uchburchak",
     },
   ],
 };
