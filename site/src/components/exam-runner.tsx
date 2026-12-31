@@ -1,5 +1,6 @@
 "use client";
 
+import { HOLD_MESSAGE, HOLD_MESSAGE_EN, TEST_LOCK_MESSAGE, TEST_LOCK_MESSAGE_EN } from "@/lib/test-lock";
 import { T } from "@/components/t";
 import { useEn } from "@/components/prefs";
 import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Clock, Eye, EyeOff, Grid3x3, Strikethrough, TriangleAlert, Undo2, X } from "lucide-react";
@@ -24,6 +25,8 @@ function clock(ms: number): string {
 
 class LockedError extends Error {}
 
+const MESSAGE_EN: Record<string, string> = { [HOLD_MESSAGE]: HOLD_MESSAGE_EN, [TEST_LOCK_MESSAGE]: TEST_LOCK_MESSAGE_EN };
+
 async function post<T>(body: unknown): Promise<T> {
   const response = await fetch("/api/exam", {
     method: "POST",
@@ -33,7 +36,8 @@ async function post<T>(body: unknown): Promise<T> {
   if (response.status === 403) {
     // The teacher has not opened this variant (lib/test-lock.ts): say so instead of "no internet".
     const data = (await response.json().catch(() => ({}))) as { message?: string };
-    throw new LockedError(data.message ?? "Bu test hali sizga ochilmagan.");
+    const en = document.documentElement.dataset.lang === "en";
+    throw new LockedError((en ? MESSAGE_EN[data.message ?? ""] : data.message) ?? (en ? TEST_LOCK_MESSAGE_EN : TEST_LOCK_MESSAGE));
   }
   if (!response.ok) throw new Error(String(response.status));
   return (await response.json()) as T;

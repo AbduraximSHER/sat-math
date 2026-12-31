@@ -1,5 +1,6 @@
 "use client";
 
+import { HINT_EN } from "@/lib/content-en";
 import { T } from "@/components/t";
 import { useEn } from "@/components/prefs";
 import { Search, X } from "lucide-react";
@@ -27,7 +28,7 @@ export function GlossaryView({ rows }: { rows: Row[] }) {
   const [query, setQuery] = useState("");
   const needle = fold(query);
   const filtered = useMemo(
-    () => (needle ? rows.filter((row) => fold(`${row.en} ${row.uz} ${row.hint}`).includes(needle)) : rows),
+    () => (needle ? rows.filter((row) => fold(`${row.en} ${row.uz} ${row.hint} ${HINT_EN[row.en] ?? ""}`).includes(needle)) : rows),
     [needle, rows],
   );
 
@@ -75,12 +76,16 @@ export function GlossaryView({ rows }: { rows: Row[] }) {
               <tr key={row.en} id={`t-${slug(row.en)}`} className="scroll-mt-24 bg-surface odd:bg-surface-2 target:bg-warn-bg">
                 <td lang="en" className="border-t border-line px-3 py-2 align-top font-medium">
                   <Highlight text={row.en} needle={needle} />
-                  <span className="mt-0.5 block text-sm font-normal text-ink-muted sm:hidden">{row.hint}</span>
+                  <span className="mt-0.5 block text-sm font-normal text-ink-muted sm:hidden">
+                    <T uz={row.hint} en={HINT_EN[row.en] ?? row.hint} />
+                  </span>
                 </td>
                 <td lang="uz" className="border-t border-line px-3 py-2 align-top text-uz">
                   <Highlight text={row.uz} needle={needle} />
                 </td>
-                <td className="hidden border-t border-line px-3 py-2 align-top text-ink-muted sm:table-cell">{row.hint}</td>
+                <td className="hidden border-t border-line px-3 py-2 align-top text-ink-muted sm:table-cell">
+                  <T uz={row.hint} en={HINT_EN[row.en] ?? row.hint} />
+                </td>
               </tr>
             ))}
           </tbody>

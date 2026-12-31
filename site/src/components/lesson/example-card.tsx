@@ -48,7 +48,7 @@ export function ExampleCard({ example, index, id }: { example: Example; index: n
       <div className="mt-4 rounded-xl border border-line bg-surface p-4">
         <Prompt en={example.promptEn} uz={example.promptUz} />
         {example.gloss && (
-          <p className="mt-2 text-sm italic text-ink-muted">
+          <p className="lang-uz mt-2 text-sm italic text-ink-muted">
             <T uz={"So'zlar:"} en={"Words:"} />{" "}<M>{example.gloss}</M>
           </p>
         )}
