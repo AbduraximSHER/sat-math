@@ -22,6 +22,7 @@ const TITLES: Record<string, string> = {
   "/kirish": "Join your class",
   "/sertifikat": "Check a certificate",
   "/keldim": "Attendance",
+  "/darsda": "In class",
 };
 
 /** Page titles come from the server in Uzbek; while EN is on, the browser tab shows English. */

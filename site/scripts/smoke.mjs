@@ -54,7 +54,7 @@ if (!setup.ok || !adminCookie) failures.push(`admin setup: got ${setup.status}`)
 asTeacher = { Cookie: adminCookie };
 
 // A visitor who is not signed in is sent to the sign-in page and gets no questions.
-for (const path of ["/darslar", "/dars/2.6", "/test", "/test/1", "/mini", "/mashq", "/diagnostika", "/daraja", "/takrorlash", "/varaq", "/formulalar"]) {
+for (const path of ["/darslar", "/dars/2.6", "/test", "/test/1", "/mini", "/mashq", "/diagnostika", "/daraja", "/takrorlash", "/varaq", "/formulalar", "/darsda"]) {
   const response = await fetch(base + path, { redirect: "manual" });
   const where = response.headers.get("location") ?? "";
   if (response.status !== 307 || !where.includes("/kirish?next=")) failures.push(`visitor ${path}: got ${response.status} ${where}`);
@@ -212,7 +212,7 @@ await expectJson("report: needs a message", { path: "/api/report", method: "POST
 await expectJson("teacher: status", { path: "/api/teacher" }, (r, d) =>
   r.ok && typeof d?.required === "boolean" ? null : `got ${r.status}`,
 );
-await expectPage("/keldim", 200, "Keldim");
+await expectPage("/keldim", 200, "Davomat");
 await expectPage("/sertifikat", 200, "Sertifikatni tekshirish");
 for (const [label, path, body] of [
   ["live: join needs sign-in", "/api/live/join", { code: "123456" }],
@@ -242,6 +242,48 @@ if (!login.ok || !asStudent.Cookie) failures.push(`student sign-in: got ${login.
 else {
   await expectPage("/dars/2.6", 200, "Burchak koeffitsienti", asStudent);
   await expectPage("/test/1", 200, "1-variant", asStudent);
+  // «Darsda» on the site: what the Android app used to show on its own screens.
+  await expectPage("/darsda", 200, "Darsda", asStudent);
+  const teacherClass = (body) =>
+    fetch(base + "/api/admin/class", { method: "POST", headers: { "Content-Type": "application/json", ...asTeacher }, body: JSON.stringify(body) }).then((r) => r.json()).catch(() => null);
+  const quiz = await teacherClass({ type: "liveCreate", title: "Smoke quiz", count: 2, secs: 30 });
+  if (!quiz?.code) failures.push(`class page: teacher could not start a quiz ${JSON.stringify(quiz)}`);
+  else {
+    await expectJson("class page: student joins the live quiz", { path: "/api/live/join", method: "POST", headers: asStudent, body: { code: quiz.code } }, (r, d) =>
+      r.ok && d?.id === quiz.id ? null : `got ${r.status} ${JSON.stringify(d)}`,
+    );
+    await teacherClass({ type: "liveNext", id: quiz.id });
+    await expectJson("class page: student sees the question", { path: `/api/live/state?id=${quiz.id}`, headers: asStudent }, (r, d) =>
+      r.ok && d?.state === "q" && Array.isArray(d?.q?.o) && d.q.o.length > 1 && d?.reveal === undefined ? null : `got ${r.status} ${JSON.stringify(d)}`,
+    );
+    await expectJson("class page: student answers", { path: "/api/live/answer", method: "POST", headers: asStudent, body: { id: quiz.id, qi: 0, choice: 0 } }, (r, d) =>
+      r.ok && d?.ok ? null : `got ${r.status} ${JSON.stringify(d)}`,
+    );
+    await teacherClass({ type: "liveEnd", id: quiz.id });
+  }
+  const lesson = await teacherClass({ type: "attStart", title: "Smoke dars" });
+  if (!lesson?.code) failures.push(`class page: teacher could not start attendance ${JSON.stringify(lesson)}`);
+  else {
+    await expectJson("class page: attendance with the QR code", { path: "/api/attend", method: "POST", headers: asStudent, body: { code: lesson.code, lesson: lesson.id, how: "qr" } }, (r, d) =>
+      r.ok && d?.ok ? null : `got ${r.status} ${JSON.stringify(d)}`,
+    );
+    await expectJson("class page: attendance history", { path: "/api/my/attendance", headers: asStudent }, (r, d) =>
+      r.ok && Array.isArray(d?.items) && d.items.length === 1 ? null : `got ${r.status} ${JSON.stringify(d)}`,
+    );
+  }
+  await expectJson("class page: question to the teacher", { path: "/api/my/ask", method: "POST", headers: asStudent, body: { body: "Smoke savol" } }, (r, d) =>
+    r.ok && d?.ok ? null : `got ${r.status} ${JSON.stringify(d)}`,
+  );
+  await expectJson("class page: class rating", { path: "/api/app/board", headers: asStudent }, (r, d) =>
+    r.ok && Array.isArray(d?.items) && d.items.some((row) => row.me) ? null : `got ${r.status} ${JSON.stringify(d)}`,
+  );
+  await expectJson("class page: certificate progress", { path: "/api/my/certificate", headers: asStudent }, (r, d) =>
+    r.ok && d?.ready === false && d?.total > 0 ? null : `got ${r.status} ${JSON.stringify(d)}`,
+  );
+  const today = new Date(Date.now() + 5 * 3_600_000).toISOString().slice(0, 10);
+  await expectJson("class page: minutes on the site reach the teacher", { path: "/api/app/time", method: "POST", headers: asStudent, body: { days: [{ day: today, sec: 120 }], goal: 0 } }, (r, d) =>
+    r.ok && d?.today >= 120 ? null : `got ${r.status} ${JSON.stringify(d)}`,
+  );
   await expectJson("hold: student sees it in /api/me", { path: "/api/me", headers: asStudent }, (r, d) =>
     r.ok && d?.testLock?.hold === true && Array.isArray(d?.assignments) && d.assignments.length === 0 ? null : `got ${r.status} ${JSON.stringify(d?.testLock)}`,
   );

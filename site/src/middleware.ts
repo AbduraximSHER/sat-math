@@ -8,7 +8,7 @@ import { db } from "@/lib/db";
  * from every lesson and test page, and the APIs that hand out lesson and test questions answer 401.
  * The home page, the sign-in page, the admin panel and the app's own endpoints (lesson videos included) stay open.
  */
-const PAGES = /^\/(dars|darslar|test|mashq|takrorlash|mini|varaq|diagnostika|daraja|formulalar|lugat|natijam)(\/|$)/;
+const PAGES = /^\/(dars|darslar|test|mashq|takrorlash|mini|varaq|diagnostika|daraja|formulalar|lugat|natijam|darsda)(\/|$)/;
 const APIS = /^\/(api\/(bank|sat|diagnostic|placement)(\/|$)|search-index\.json$)/;
 
 async function sha256(text: string): Promise<string> {
@@ -54,8 +54,8 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/(dars|darslar|test|mashq|takrorlash|mini|varaq|diagnostika|daraja|formulalar|lugat|natijam)/:path*",
-    "/(dars|darslar|test|mashq|takrorlash|mini|varaq|diagnostika|daraja|formulalar|lugat|natijam)",
+    "/(dars|darslar|test|mashq|takrorlash|mini|varaq|diagnostika|daraja|formulalar|lugat|natijam|darsda)/:path*",
+    "/(dars|darslar|test|mashq|takrorlash|mini|varaq|diagnostika|daraja|formulalar|lugat|natijam|darsda)",
     "/api/(bank|sat|diagnostic|placement)/:path*",
     "/api/(bank|sat|diagnostic|placement)",
     "/search-index.json",

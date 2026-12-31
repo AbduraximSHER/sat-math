@@ -20,6 +20,7 @@ import {
   Timer,
   X,
   type LucideIcon,
+  GraduationCap,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -47,6 +48,7 @@ const MORE: { href: string; label: string; en: string; icon: LucideIcon }[] = [
   { href: "/test", label: "To'liq test", en: "Full test", icon: Timer },
   { href: "/mini", label: "Mini-test", en: "Mini test", icon: ClipboardCheck },
   { href: "/natijam", label: "Natijalarim", en: "My results", icon: ChartColumn },
+  { href: "/darsda", label: "Darsda", en: "In class", icon: GraduationCap },
   { href: "/formulalar", label: "Formulalar", en: "Formulas", icon: Sigma },
   { href: "/lugat", label: "Atamalar", en: "Glossary", icon: BookA },
   { href: "/varaq", label: "Mashq varag'i", en: "Worksheet", icon: Printer },
