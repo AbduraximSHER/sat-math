@@ -9,7 +9,7 @@ import { db } from "@/lib/db";
  * The home page, the sign-in page, the admin panel and the app's own endpoints stay open.
  */
 const PAGES = /^\/(dars|darslar|test|mashq|takrorlash|mini|varaq|diagnostika|daraja|formulalar|lugat|video|natijam)(\/|$)/;
-const APIS = /^\/(api\/(bank|sat|check|diagnostic|placement)(\/|$)|search-index\.json$)/;
+const APIS = /^\/(api\/(bank|sat|diagnostic|placement)(\/|$)|search-index\.json$)/;
 
 async function sha256(text: string): Promise<string> {
   const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
@@ -34,7 +34,9 @@ async function signedIn(request: NextRequest): Promise<boolean> {
 export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
   const page = PAGES.test(path);
-  if (!page && !APIS.test(path)) return NextResponse.next();
+  // The Android app checks lesson and SAT answers (POST /api/check, /api/sat) without a session, so only
+  // the question lists are closed here; grading of tests is closed by the teacher's switch (lib/hold.ts).
+  if (!page && !(APIS.test(path) && !(request.method === "POST" && path.startsWith("/api/sat")))) return NextResponse.next();
   if (await signedIn(request)) return NextResponse.next();
   if (!page) {
     return NextResponse.json(
@@ -54,8 +56,8 @@ export const config = {
   matcher: [
     "/(dars|darslar|test|mashq|takrorlash|mini|varaq|diagnostika|daraja|formulalar|lugat|video|natijam)/:path*",
     "/(dars|darslar|test|mashq|takrorlash|mini|varaq|diagnostika|daraja|formulalar|lugat|video|natijam)",
-    "/api/(bank|sat|check|diagnostic|placement)/:path*",
-    "/api/(bank|sat|check|diagnostic|placement)",
+    "/api/(bank|sat|diagnostic|placement)/:path*",
+    "/api/(bank|sat|diagnostic|placement)",
     "/search-index.json",
   ],
 };

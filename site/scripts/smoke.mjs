@@ -63,14 +63,16 @@ for (const path of ["/darslar", "/dars/2.6", "/test", "/test/1", "/mini", "/mash
 for (const [label, path, body] of [
   ["bank", "/api/bank?code=1.9", null],
   ["sat topic", "/api/sat?topic=slope", null],
-  ["check", "/api/check", { code: "1.1", id: "001", answer: "1" }],
-  ["mini", "/api/check", { mini: true, answers: {} }],
   ["diagnostic", "/api/diagnostic", { form: 1, answers: {} }],
   ["placement", "/api/placement", { answers: {} }],
   ["search index", "/search-index.json", null],
 ]) {
   await expectJson(`visitor: no ${label}`, { path, method: body ? "POST" : "GET", body: body ?? undefined }, (r) => (r.status === 401 ? null : `got ${r.status}`));
 }
+await expectJson("visitor: mini-test closed while everything is closed", { path: "/api/check", method: "POST", visitor: true, body: { mini: true, answers: {} } }, (r, d) =>
+  r.status === 403 && d?.hold === true ? null : `got ${r.status}`,
+);
+await expectJson("visitor (app): SAT answer still checks", { path: "/api/sat", method: "POST", visitor: true, body: { id: "slope-11", choice: "A" } }, (r) => (r.ok ? null : `got ${r.status}`));
 await expectPage("/", 200, "SAT Math", {});
 await expectPage("/kirish", 200, "Sinf kodi", {});
 
