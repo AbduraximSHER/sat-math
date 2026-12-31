@@ -1,8 +1,8 @@
 {
-  "code": 7,
-  "name": "2.2.2",
-  "url": "/downloads/sat-math.apk?v=2.2.2",
-  "sha256": "1cbe20d9d32a81adceffc55e72b8f0d2703191a6870ca1196f24fb9904186d0a",
-  "notes": "To‘liq amaliy testlar endi o‘qituvchi topshiriq qilib bergandan keyin ochiladi. Testlar ishlashi uchun shu versiyaga yangilang.",
-  "min_code": 7
+  "code": 8,
+  "name": "2.2.3",
+  "url": "/downloads/sat-math.apk?v=2.2.3",
+  "sha256": "ac6c199b96d189207459de8b59e4564c3c6d5a51513b268e372dfc3da5afd332",
+  "notes": "Ilova endi faqat sinfga kirgan o‘quvchiga ochiladi. Testlar o‘qituvchi ruxsat berganda ochiladi.",
+  "min_code": 8
 }
