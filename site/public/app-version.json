@@ -1,8 +1,8 @@
 {
-  "code": 9,
-  "name": "2.2.4",
-  "url": "/downloads/sat-math.apk?v=2.2.4",
-  "sha256": "27f6fdafd24db19178fc547447661e4318c9e7fc4901472bf2fd4866025d025f",
-  "notes": "Ilova endi saytdagi har bir o‘zgarishni o‘zi oladi: darslar va savollar har ochilganda saytdan yangilanadi, yangi versiya chiqsa o‘zi yuklab olib, o‘rnatishni taklif qiladi.",
-  "min_code": 9
+  "code": 10,
+  "name": "2.3.0",
+  "url": "/downloads/sat-math.apk?v=2.3.0",
+  "sha256": "e4a80634e7eef9c4c5e59f69049b73bfb46c3bb3192b1666b6c683a292825988",
+  "notes": "Ilova endi saytning o‘zini ochadi: saytda nima bo‘lsa, ilovada ham shunday — har bir o‘zgarish darhol ko‘rinadi. Jonli viktorina, davomat (QR), ustozga savol va sertifikat «Darsda» bo‘limida. Kirish va natijalar saqlanadi.",
+  "min_code": 10
 }
