@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/t";
 import { Dialog } from "@base-ui/react/dialog";
 import { SignedInOnly } from "@/components/hold-gate";
 import { BookA, ChartColumn, CheckCircle2, ClipboardCheck, Compass, Gauge, Home, Lock, Menu, Printer, Sigma, Target, X, Timer, RotateCcw } from "lucide-react";
@@ -31,17 +32,17 @@ const LANGS: { id: Lang; label: string; title: string }[] = [
 ];
 
 const LINKS = [
-  { href: "/", label: "Kirish", icon: Home },
-  { href: "/diagnostika", label: "Diagnostika testi", icon: Compass },
-  { href: "/daraja", label: "Daraja aniqlash testi", icon: Gauge },
-  { href: "/test", label: "To'liq test", icon: Timer },
-  { href: "/mashq", label: "Mashq rejimi", icon: Target },
-  { href: "/takrorlash", label: "Takrorlash", icon: RotateCcw },
-  { href: "/natijam", label: "Natijalarim", icon: ChartColumn },
-  { href: "/formulalar", label: "Formulalar", icon: Sigma },
-  { href: "/lugat", label: "Atamalar", icon: BookA },
-  { href: "/mini", label: "Mini-test", icon: ClipboardCheck },
-  { href: "/varaq", label: "Mashq varag'i", icon: Printer },
+  { href: "/", label: "Bosh sahifa", en: "Home", icon: Home },
+  { href: "/diagnostika", label: "Diagnostika testi", en: "Diagnostic test", icon: Compass },
+  { href: "/daraja", label: "Daraja aniqlash testi", en: "Level test", icon: Gauge },
+  { href: "/test", label: "To'liq test", en: "Full test", icon: Timer },
+  { href: "/mashq", label: "Mashq rejimi", en: "Practice", icon: Target },
+  { href: "/takrorlash", label: "Takrorlash", en: "Review", icon: RotateCcw },
+  { href: "/natijam", label: "Natijalarim", en: "My results", icon: ChartColumn },
+  { href: "/formulalar", label: "Formulalar", en: "Formulas", icon: Sigma },
+  { href: "/lugat", label: "Atamalar", en: "Glossary", icon: BookA },
+  { href: "/mini", label: "Mini-test", en: "Mini test", icon: ClipboardCheck },
+  { href: "/varaq", label: "Mashq varag'i", en: "Worksheet", icon: Printer },
 ];
 
 export function LogoMark({ className = "size-7" }: { className?: string }) {
@@ -209,11 +210,11 @@ export function Shell({ units, children }: { units: IndexUnit[]; children: React
             <Menu className="size-5" aria-hidden />
           </button>
           <HeaderTitle />
-          <Link href="/" className="reading-hide flex items-center gap-2.5 max-[359px]:hidden" aria-label="SAT Math, bosh sahifa">
+          <Link href="/" className="reading-hide flex items-center gap-2.5 max-[379px]:hidden" aria-label="SAT Math, bosh sahifa">
             <LogoMark />
             <span className="hidden font-serif text-xl leading-none text-heading sm:inline">SAT Math</span>
           </Link>
-          <span className="hidden text-sm text-ink-muted xl:inline">O&apos;qituvchi va o&apos;quvchi uchun</span>
+          <span className="hidden text-sm text-ink-muted xl:inline"><T uz="O'quvchi va o'qituvchi uchun" en="For students and teachers" /></span>
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
             <div className="reading-hide flex items-center gap-1.5 sm:gap-2">
               <SearchButton />
@@ -234,8 +235,10 @@ export function Shell({ units, children }: { units: IndexUnit[]; children: React
           <AnnouncementBar />
           {children}
           <footer className="no-print mt-16 border-t border-line pt-6 text-sm leading-relaxed text-ink-muted">
-            Original darslar va savollar. College Board bilan bog&apos;liq emas. Har bir kalit javob SymPy bilan qayta
-            hisoblangan.{" "}
+            <T
+              uz="Original darslar va savollar. College Board bilan bog'liq emas. Har bir kalit javob SymPy bilan qayta hisoblangan."
+              en="Original lessons and questions. Not affiliated with College Board. Every key answer is re-checked with SymPy."
+            />{" "}
             <Link href="/admin" className="underline hover:text-ink">
               Admin panel
             </Link>
@@ -251,7 +254,7 @@ export function Shell({ units, children }: { units: IndexUnit[]; children: React
           <Dialog.Backdrop className="fixed inset-0 z-40 bg-black/45 transition-opacity duration-300 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
           <Dialog.Popup className="fixed inset-y-0 left-0 z-50 w-[var(--drawer)] overflow-y-auto bg-raised p-4 shadow-2xl outline-none transition-transform duration-300 ease-out data-[ending-style]:-translate-x-full data-[starting-style]:-translate-x-full">
             <div className="mb-3 flex items-center justify-between">
-              <Dialog.Title className="font-serif text-lg text-heading">Darslar</Dialog.Title>
+              <Dialog.Title className="font-serif text-lg text-heading"><T uz="Darslar" en="Lessons" /></Dialog.Title>
               <Dialog.Close className="inline-flex size-9 items-center justify-center rounded-lg border border-line bg-surface hover:bg-hover">
                 <X className="size-4" aria-hidden />
                 <span className="sr-only">Yopish</span>
@@ -293,7 +296,7 @@ function Nav({ units, pathname, onNavigate }: { units: IndexUnit[]; pathname: st
   return (
     <nav ref={box} className="space-y-5 text-sm" aria-label="Sayt bo'limlari">
       <ul className="space-y-0.5">
-        {LINKS.map(({ href, label, icon: Icon }) => {
+        {LINKS.map(({ href, label, en, icon: Icon }) => {
           const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
           return (
             <li key={href}>
@@ -306,7 +309,7 @@ function Nav({ units, pathname, onNavigate }: { units: IndexUnit[]; pathname: st
                 }`}
               >
                 <Icon className="size-4 opacity-80" aria-hidden />
-                {label}
+                <T uz={label} en={en} />
               </Link>
             </li>
           );
@@ -317,7 +320,7 @@ function Nav({ units, pathname, onNavigate }: { units: IndexUnit[]; pathname: st
 
       <div className="rounded-lg border border-line bg-surface px-3 py-2.5">
         <div className="flex items-baseline justify-between text-xs">
-          <span className="font-semibold text-ink">O&apos;tilgan darslar</span>
+          <span className="font-semibold text-ink"><T uz="O'tilgan darslar" en="Lessons done" /></span>
           <span className="text-ink-muted">
             {doneCount}/{total}
           </span>
@@ -334,7 +337,7 @@ function Nav({ units, pathname, onNavigate }: { units: IndexUnit[]; pathname: st
           <div key={unit.code}>
             <p className="flex items-baseline justify-between gap-2 px-2 text-xs font-semibold tracking-wide text-brand">
               <span>
-                {unit.code}-bo&apos;lim. {unit.titleUz}
+                <T uz={`${unit.code}-bo'lim. ${unit.titleUz}`} en={`Unit ${unit.code}. ${unit.titleEn}`} />
               </span>
               {unitDone > 0 && (
                 <span className="shrink-0 font-normal text-ink-muted">
@@ -360,7 +363,7 @@ function Nav({ units, pathname, onNavigate }: { units: IndexUnit[]; pathname: st
                       <span className={`w-8 shrink-0 font-semibold tabular-nums ${active ? "" : "text-ink-muted"}`}>
                         {lesson.code}
                       </span>
-                      <span className="min-w-0 flex-1">{lesson.titleUz}</span>
+                      <span className="min-w-0 flex-1"><T uz={lesson.titleUz} en={lesson.titleEn} /></span>
                       {locked(lesson.code) && <Lock className="mt-0.5 size-3.5 shrink-0 text-ink-muted" aria-label="yopiq" />}
                       {done && (
                         <CheckCircle2

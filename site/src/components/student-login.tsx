@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/t";
 import { CloudCheck, LogOut, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -14,13 +15,21 @@ const ERRORS: Record<string, string> = {
   network: "Internet aloqasini tekshiring.",
 };
 
+const ERRORS_EN: Record<string, string> = {
+  "no-class": "No class has this code. Ask your teacher for it again.",
+  "wrong-pin": "Wrong PIN. Try again.",
+  "bad-input": "The class code has 6 characters, the name at least 2 letters and the PIN 4–8 digits.",
+  "no-database": "The class system is not connected yet.",
+  network: "Check your internet connection.",
+};
+
 export function StudentLogin() {
   const { loaded, me, syncing, syncError } = useAccount();
   const [code, setCode] = useState("");
   const [name, setName] = useState("");
   const [pin, setPin] = useState("");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<React.ReactNode>("");
   const [welcome, setWelcome] = useState("");
 
   if (!loaded) return <p className="mt-8 text-ink-muted">Yuklanmoqda…</p>;
@@ -91,14 +100,15 @@ export function StudentLogin() {
       }
       setWelcome(result.created ? "Sinfga qo'shildingiz! PIN'ni eslab qoling." : "Xush kelibsiz! Natijalaringiz qurilmaga yuklandi.");
     }
-    else if (result.error === "locked") setError(`Juda ko'p noto'g'ri urinish. ${result.minutes ?? 10} daqiqadan keyin qayta urining.`);
-    else setError(ERRORS[result.error] ?? ERRORS.network);
+    else if (result.error === "locked")
+      setError(<T uz={`Juda ko'p noto'g'ri urinish. ${result.minutes ?? 10} daqiqadan keyin qayta urining.`} en={`Too many wrong tries. Try again in ${result.minutes ?? 10} minutes.`} />);
+    else setError(<T uz={ERRORS[result.error] ?? ERRORS.network} en={ERRORS_EN[result.error] ?? ERRORS_EN.network} />);
   }
 
   return (
     <form onSubmit={submit} className="card mt-6 max-w-md space-y-4 p-5">
       <label className="flex flex-col gap-1 text-sm">
-        <span className="font-semibold text-heading">Sinf kodi</span>
+        <span className="font-semibold text-heading"><T uz="Sinf kodi" en="Class code" /></span>
         <input
           value={code}
           onChange={(event) => setCode(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6))}
@@ -111,11 +121,11 @@ export function StudentLogin() {
         />
       </label>
       <label className="flex flex-col gap-1 text-sm">
-        <span className="font-semibold text-heading">Ism va familiya</span>
+        <span className="font-semibold text-heading"><T uz="Ism va familiya" en="Full name" /></span>
         <input value={name} onChange={(event) => setName(event.target.value)} maxLength={60} autoComplete="name" className="field h-11" required />
       </label>
       <label className="flex flex-col gap-1 text-sm">
-        <span className="font-semibold text-heading">PIN (4–8 raqam)</span>
+        <span className="font-semibold text-heading"><T uz="PIN (4–8 raqam)" en="PIN (4–8 digits)" /></span>
         <input
           value={pin}
           onChange={(event) => setPin(event.target.value.replace(/\D/g, "").slice(0, 8))}
@@ -132,11 +142,13 @@ export function StudentLogin() {
         </p>
       )}
       <button type="submit" className="btn-primary w-full" disabled={busy}>
-        {busy ? "Kirilmoqda…" : "Kirish"}
+        <T uz={busy ? "Kirilmoqda…" : "Kirish"} en={busy ? "Signing in…" : "Sign in"} />
       </button>
       <p className="text-xs leading-relaxed text-ink-muted">
-        Birinchi marta kirsangiz, shu ism va PIN bilan sinfga qo&apos;shilasiz. Keyingi safar xuddi shunday yozing. PIN&apos;ni unutsangiz,
-        o&apos;qituvchingiz uni tiklaydi. Shu qurilmadagi natijalaringiz akkauntga qo&apos;shiladi.
+        <T
+          uz="Birinchi marta kirsangiz, shu ism va PIN bilan sinfga qo'shilasiz. Keyingi safar xuddi shunday yozing. PIN'ni unutsangiz, o'qituvchingiz uni tiklaydi. Shu qurilmadagi natijalaringiz akkauntga qo'shiladi."
+          en="The first time, this name and PIN add you to the class. Type them the same way next time. If you forget the PIN, your teacher can reset it. Results on this device are added to your account."
+        />
       </p>
     </form>
   );

@@ -1,3 +1,4 @@
+import { SavedWhere } from "@/components/saved-where";
 import type { Metadata } from "next";
 import { DiagnosticCard } from "@/components/diagnostic-card";
 import { MasteryList } from "@/components/mastery-view";
@@ -10,7 +11,7 @@ import { satPractice } from "@/lib/sat-practice";
 
 export const metadata: Metadata = {
   title: "Natijalarim",
-  description: "Shu brauzerdagi natijalar: darslar bo'yicha yechilgan savollar, xatolar ro'yxati va natijani boshqa qurilmaga ko'chirish.",
+  description: "Natijalaringiz: darslar bo'yicha yechilgan savollar, xatolar ro'yxati va natijani boshqa qurilmaga ko'chirish.",
   alternates: { canonical: "/natijam" },
 };
 
@@ -28,8 +29,7 @@ export default function ResultsPage() {
       <p className="text-sm font-bold tracking-wide text-brand">O&apos;QUVCHI UCHUN</p>
       <h1 className="mt-1 font-serif text-[2.1rem] leading-tight text-heading sm:text-[2.5rem]">Natijalarim</h1>
       <p className="prose-text mt-2 text-ink-muted">
-        Natijalar faqat shu brauzerda saqlanadi, serverga yuborilmaydi. Boshqa telefon yoki kompyuterga o&apos;tsangiz, pastdagi
-        «Ko&apos;chirish» kodidan foydalaning.
+        <SavedWhere /> Sinfsiz boshqa qurilmaga o&apos;tkazish uchun pastdagi «Ko&apos;chirish» kodidan foydalaning.
       </p>
       <TodayPlan satSkill={satSkill} titles={titles} order={order} />
       <DiagnosticCard />

@@ -1,7 +1,8 @@
 "use client";
 
-import { CheckCircle2, ClipboardList, Mail, Megaphone, UserRound, X } from "lucide-react";
-import { HOLD_MESSAGE } from "@/lib/test-lock";
+import { T } from "@/components/t";
+import { CheckCircle2, ClipboardList, Lock, Mail, Megaphone, UserRound, X } from "lucide-react";
+import { HOLD_MESSAGE, HOLD_MESSAGE_EN } from "@/lib/test-lock";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { loadAccount, markRead, useAccount, type AssignmentView } from "@/lib/account";
@@ -27,7 +28,7 @@ export function AccountButton() {
       title={student ? `${student.name} · ${student.className}` : "Sinfga kirish"}
     >
       <UserRound className="size-4" aria-hidden />
-      <span className="hidden max-w-[9rem] truncate sm:inline">{student ? student.name.split(" ")[0] : "Kirish"}</span>
+      <span className="hidden max-w-[9rem] truncate sm:inline">{student ? student.name.split(" ")[0] : <T uz="Kirish" en="Sign in" />}</span>
     </Link>
   );
 }
@@ -54,11 +55,11 @@ export function AnnouncementBar() {
         <div key={`m${message.id}`} role="status" className="flex items-start gap-3 rounded-lg border border-brand/40 bg-surface-2 px-4 py-3 text-sm">
           <Mail className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden />
           <p className="flex-1 leading-relaxed whitespace-pre-line text-ink">
-            <span className="mr-1 font-semibold text-heading">Ustozingizdan shaxsiy xabar:</span>
+            <span className="mr-1 font-semibold text-heading"><T uz="Ustozingizdan shaxsiy xabar:" en="A message from your teacher:" /></span>
             {message.text}
           </p>
           <button type="button" className="btn h-7 shrink-0 px-2 text-xs" onClick={() => void markRead(message.id)}>
-            O&apos;qidim
+            <T uz="O'qidim" en="Got it" />
           </button>
         </div>
       ))}
@@ -66,7 +67,7 @@ export function AnnouncementBar() {
         <div key={note.id} role="status" className="flex items-start gap-3 rounded-lg border border-gold/40 bg-key-bg px-4 py-3 text-sm">
           <Megaphone className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
           <p className="flex-1 leading-relaxed whitespace-pre-line text-ink">
-            {note.class_id !== null && <span className="mr-1 font-semibold text-heading">Sinfingizga:</span>}
+            {note.class_id !== null && <span className="mr-1 font-semibold text-heading"><T uz="Sinfingizga:" en="For your class:" /></span>}
             {note.text}
           </p>
           <button
@@ -108,8 +109,11 @@ function AssignmentRow({ row }: { row: AssignmentView }) {
         <span className="min-w-0 flex-1">
           <span className="block truncate font-semibold text-heading">{row.title}</span>
           <span className="text-xs text-ink-muted">
-            {row.kind === "test" ? (score ? `Natija: ${score}` : "Hali topshirilmagan") : `${done}/${target} ta to'g'ri`}
-            {row.due && ` · muddat ${shortDay(row.due)}`}
+            <T
+              uz={row.kind === "test" ? (score ? `Natija: ${score}` : "Hali topshirilmagan") : `${done}/${target} ta to'g'ri`}
+              en={row.kind === "test" ? (score ? `Score: ${score}` : "Not taken yet") : `${done}/${target} correct`}
+            />
+            {row.due && <T uz={` · muddat ${shortDay(row.due)}`} en={` · due ${row.due}`} />}
           </span>
         </span>
         {row.kind !== "test" && (
@@ -130,10 +134,11 @@ export function AssignmentsPanel() {
     return (
       <section className="mt-6" aria-labelledby="topshiriqlar">
         <h3 id="topshiriqlar" className="font-serif text-xl text-heading">
-          Topshiriqlar · {me.student.className}
+          <T uz="Topshiriqlar" en="Assignments" /> · {me.student.className}
         </h3>
         <p className="card mt-3 p-4 text-sm text-ink" role="status">
-          🔒 {HOLD_MESSAGE}
+          <Lock className="mr-1.5 inline size-4 align-text-bottom text-ink-muted" aria-hidden />
+          <T uz={HOLD_MESSAGE} en={HOLD_MESSAGE_EN} />
         </p>
       </section>
     );
@@ -143,7 +148,7 @@ export function AssignmentsPanel() {
     <section className="mt-6" aria-labelledby="topshiriqlar">
       <div className="flex items-baseline justify-between">
         <h3 id="topshiriqlar" className="font-serif text-xl text-heading">
-          Topshiriqlar · {me.student.className}
+          <T uz="Topshiriqlar" en="Assignments" /> · {me.student.className}
         </h3>
         <Link href="/kirish" className="text-sm text-brand hover:underline">
           {me.student.name}
@@ -156,7 +161,7 @@ export function AssignmentsPanel() {
           ))}
         </ul>
       ) : (
-        <p className="mt-2 text-sm text-ink-muted">Hozircha topshiriq yo&apos;q.</p>
+        <p className="mt-2 text-sm text-ink-muted"><T uz="Hozircha topshiriq yo'q." en="No assignments yet." /></p>
       )}
     </section>
   );
@@ -169,9 +174,7 @@ export function MessagesPanel() {
   if (!rows.length) return null;
   return (
     <section className="mt-6" aria-labelledby="xabarlar">
-      <h3 id="xabarlar" className="font-serif text-xl text-heading">
-        Ustozdan xabarlar
-      </h3>
+      <h3 id="xabarlar" className="font-serif text-xl text-heading"><T uz="Ustozdan xabarlar" en="Messages from your teacher" /></h3>
       <ul className="mt-3 space-y-2">
         {rows.map((row) => (
           <li key={row.id} className={`card p-3 text-sm ${row.read_at === null ? "border-brand" : ""}`}>
@@ -180,7 +183,7 @@ export function MessagesPanel() {
               {new Date(row.created_at).toLocaleDateString("en-GB")}
               {row.read_at === null && (
                 <button type="button" className="text-brand hover:underline" onClick={() => void markRead(row.id)}>
-                  O&apos;qilgan deb belgilash
+                  <T uz="O'qilgan deb belgilash" en="Mark as read" />
                 </button>
               )}
             </p>

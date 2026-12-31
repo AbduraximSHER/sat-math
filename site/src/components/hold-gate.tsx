@@ -1,20 +1,21 @@
 "use client";
 
+import { T } from "@/components/t";
 import { Lock } from "lucide-react";
 import Link from "next/link";
 import { useHold, useSignedIn } from "@/lib/account";
-import { HOLD_MESSAGE } from "@/lib/test-lock";
+import { HOLD_MESSAGE, HOLD_MESSAGE_EN } from "@/lib/test-lock";
 
 /** The notice a student sees while the teacher keeps every test and assignment closed. */
 export function HoldNotice({ className = "mt-6" }: { className?: string }) {
   return (
     <div className={`card space-y-3 p-6 text-center ${className}`} role="status">
       <Lock className="mx-auto size-8 text-ink-muted" aria-hidden />
-      <p className="font-semibold text-heading">Testlar hozircha yopiq</p>
-      <p className="text-ink">{HOLD_MESSAGE}</p>
+      <p className="font-semibold text-heading"><T uz="Testlar hozircha yopiq" en="Tests are closed for now" /></p>
+      <p className="text-ink"><T uz={HOLD_MESSAGE} en={HOLD_MESSAGE_EN} /></p>
       <p className="text-sm">
         <Link href="/darslar" className="text-brand underline">
-          Darslarga o&apos;tish
+          <T uz="Darslarga o'tish" en="Go to lessons" />
         </Link>
       </p>
     </div>
@@ -39,9 +40,9 @@ export function SignedInOnly({ children, compact = false }: { children: React.Re
   if (signedIn) return <>{children}</>;
   return (
     <p className={`rounded-lg border border-line bg-surface ${compact ? "px-3 py-2.5 text-xs" : "card mt-4 p-4 text-sm"} text-ink-muted`}>
-      Darslar va testlarni ko&apos;rish uchun{" "}
+      <T uz="Darslar va testlarni ko'rish uchun" en="To see lessons and tests," />{" "}
       <Link href="/kirish" className="font-semibold text-brand underline">
-        sinfga kiring
+        <T uz="sinfga kiring" en="join your class" />
       </Link>
       .
     </p>
