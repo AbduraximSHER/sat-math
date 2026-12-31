@@ -26,7 +26,8 @@ function versionOf(part: Part): Promise<string> {
   return next;
 }
 
-const CACHE = { "Cache-Control": "public, max-age=300" };
+// No caching: the app looks every time it opens, so a change on the site (even one comma) reaches it at once.
+const CACHE = { "Cache-Control": "no-cache" };
 
 export async function GET(request: NextRequest) {
   const part = request.nextUrl.searchParams.get("part");
