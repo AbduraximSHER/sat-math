@@ -177,6 +177,8 @@ Video darslar `site/public/videos/` da turadi va dars sahifasida «Video dars» 
 - `Dars-1.9-darslik.mp4` — **to'liq darslik** (30 daqiqa, 900p, ovoz va subtitr bilan): maqsadlar, atamalar, har bir qoidaning geometriyasi va isboti, ildizni baholash, soxta yechimlar, hayotiy misol, SAT mashq, xatolar va uyga vazifa. Ssenariy: `guide/video/lesson19_v2.py`.
 - `Dars-1.9.mp4` — qisqa variant (16 daqiqa, 1080p). Ssenariy: `guide/video/lesson19.py`.
 
+**Qiyin darslar uchun YouTube videolari.** 2.7, 3.3, 3.4, 3.6, 3.7, 3.8, 5.4 va 5.7 darslarida Khan Academy'ning inglizcha videolari ham bor (`site/src/lib/videos.ts` dagi `LESSON_EMBEDS`). Har bir kartada o'zbekcha izoh va kalit so'zlar turadi. Sahifa faqat rasmni ko'rsatadi, o'quvchi «play» bosgandagina video youtube-nocookie.com dan yuklanadi. Yangi video qo'shish: `LESSON_EMBEDS` ga dars kodi bilan `youtubeId`, nom, daqiqa, izoh va kalit so'zlarni yozing.
+
 **Oldinga surish.** Cloudflare statik fayllari `Range` so'rovini qabul qilmaydi (butun faylni qaytaradi), shuning uchun video oldinga surilmaydi. Shu sabab sahifa videoni `/video/<fayl>` orqali oladi (`site/src/app/video/[file]/route.ts`): u faylni oqim sifatida o'qib, faqat so'ralgan baytlarni (206) beradi. Fayl hajmi `site/src/lib/videos.ts` dagi `bytes` da turadi; video almashsa, shuni yangilang (test fayl hajmi bilan solishtiradi).
 
 **Hajm chegarasi.** Cloudflare Workers har bir statik faylni 25 MiB gacha beradi. Har bir video shundan kichik bo'lishi kerak. Ssenariy 1080p yozadi, uzun darsni saytga qo'yishdan oldin siqing:
