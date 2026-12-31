@@ -234,6 +234,12 @@ function LiveQuiz() {
 }
 
 type BarcodeDetectorLike = { detect: (source: HTMLVideoElement) => Promise<{ rawValue: string }[]> };
+/** Inside the Android app the app's own camera reads the QR code and hands the text to window.__abQr. */
+type AppBridge = { AbApp?: { scanQr?: () => void }; __abQr?: ((text: string | null) => void) | null };
+
+function appScanner(): boolean {
+  return typeof (window as unknown as AppBridge).AbApp?.scanQr === "function";
+}
 
 function Attendance() {
   const en = useEn();
@@ -251,7 +257,7 @@ function Attendance() {
   }, []);
   useEffect(() => {
     void load();
-    setCanScan("BarcodeDetector" in window && Boolean(navigator.mediaDevices?.getUserMedia));
+    setCanScan(appScanner() || ("BarcodeDetector" in window && Boolean(navigator.mediaDevices?.getUserMedia)));
     return () => stop.current?.();
   }, [load]);
 
@@ -269,6 +275,18 @@ function Attendance() {
   const scan = async () => {
     if (scanning) {
       stop.current?.();
+      return;
+    }
+    if (appScanner()) {
+      const bridge = window as unknown as AppBridge;
+      bridge.__abQr = (text) => {
+        bridge.__abQr = null;
+        if (text == null) return;
+        const hit = parseAttendanceQr(text);
+        if (hit) void send(hit.code, hit.lesson, "qr");
+        else setMessage({ text: en ? "This is not an attendance QR code. Type the code." : "Bu davomat QR kodi emas. Kodni yozing.", good: false });
+      };
+      bridge.AbApp?.scanQr?.();
       return;
     }
     try {
