@@ -5,6 +5,7 @@ import { summarize } from "@/lib/classroom";
 import { loadState, messagesFor, satSkill } from "@/lib/class-data";
 import { db } from "@/lib/db";
 import { skillTotals } from "@/lib/insights";
+import { placementState } from "@/lib/placement-store";
 import { dayKey } from "@/lib/study";
 
 export const dynamic = "force-dynamic";
@@ -30,5 +31,7 @@ export async function GET(request: NextRequest) {
     updatedAt: state.updated_at,
     messages: await messagesFor(database, id, 30),
     app: await appTimeFor(database, id, Date.now()),
+    /** Daraja aniqlash testi: the newest result, earlier levels, and whether a retake is allowed. */
+    placement: await placementState(database, id),
   });
 }

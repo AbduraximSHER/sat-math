@@ -44,6 +44,7 @@ await waitForServer();
 await expectPage("/", 200, "SAT Math");
 await expectPage("/darslar", 200, "Kasr malakasi");
 await expectPage("/diagnostika", 200, "Diagnostika testi");
+await expectPage("/daraja", 200, "Daraja aniqlash testi");
 await expectPage("/dars/0.1", 200, "DARS 0.1");
 await expectPage("/dars/2.6", 200, "Burchak koeffitsienti");
 await expectPage("/dars/1.10", 200, "DARS 1.10");
@@ -120,6 +121,14 @@ await expectJson("keys: no grading specs leak", { path: "/api/keys?code=2.6" }, 
 });
 await expectJson("diagnostic: grades 15 questions", { path: "/api/diagnostic", method: "POST", body: { form: 1, answers: {} } }, (r, d) =>
   r.status !== 200 ? `status ${r.status}` : Object.keys(d.results).length !== 15 ? "expected 15 results" : null,
+);
+await expectJson("placement: asks for the first stage", { path: "/api/placement", method: "POST", body: { answers: {} } }, (r, d) =>
+  r.ok && d?.done === false && d?.stage === 1 ? null : `got ${r.status} ${JSON.stringify(d)}`,
+);
+await expectJson(
+  "placement: six blanks end at level 1 for a visitor",
+  { path: "/api/placement", method: "POST", body: { answers: Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [`p1-0${n}`, ""])) } },
+  (r, d) => (r.ok && d?.done === true && d?.outcome?.level === 1 && d?.saved === false && Object.keys(d.results).length === 6 ? null : `got ${r.status} ${JSON.stringify(d).slice(0, 200)}`),
 );
 // Full tests open only through the teacher's "test" assignments (lib/test-lock.ts): a visitor is refused,
 // the teacher (admin session, set up here on the fresh local database) can take any variant.

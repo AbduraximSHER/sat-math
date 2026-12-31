@@ -1,7 +1,7 @@
 "use client";
 
 import { Dialog } from "@base-ui/react/dialog";
-import { BookA, ChartColumn, CheckCircle2, ClipboardCheck, Compass, Home, Lock, Menu, Printer, Sigma, Target, X, Timer, RotateCcw } from "lucide-react";
+import { BookA, ChartColumn, CheckCircle2, ClipboardCheck, Compass, Gauge, Home, Lock, Menu, Printer, Sigma, Target, X, Timer, RotateCcw } from "lucide-react";
 import { AccountBoot, AccountButton, AnnouncementBar } from "@/components/account";
 import { AndroidAppLink } from "@/components/android-app-link";
 import Link from "next/link";
@@ -32,6 +32,7 @@ const LANGS: { id: Lang; label: string; title: string }[] = [
 const LINKS = [
   { href: "/", label: "Kirish", icon: Home },
   { href: "/diagnostika", label: "Diagnostika testi", icon: Compass },
+  { href: "/daraja", label: "Daraja aniqlash testi", icon: Gauge },
   { href: "/test", label: "To'liq test", icon: Timer },
   { href: "/mashq", label: "Mashq rejimi", icon: Target },
   { href: "/takrorlash", label: "Takrorlash", icon: RotateCcw },

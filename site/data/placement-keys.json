@@ -1,0 +1,170 @@
+{
+  "p1-01": {
+    "answer": "5/6",
+    "solutionEn": "The common denominator is 6: 4/6 + 1/6 = 5/6.",
+    "solutionUz": "Umumiy maxraj 6: 4/6 + 1/6 = 5/6.",
+    "check": {
+      "kind": "number",
+      "value": "5/6"
+    }
+  },
+  "p1-02": {
+    "answer": "0",
+    "solutionEn": "Brackets first: 2 + 4 = 6. Then multiply: 3 · 6 = 18. Last, 18 − 18 = 0.",
+    "solutionUz": "Avval qavs: 2 + 4 = 6. Keyin ko'paytirish: 3 · 6 = 18. Oxirida 18 − 18 = 0.",
+    "correct": "B"
+  },
+  "p1-03": {
+    "answer": "5",
+    "solutionEn": "|−9| = 9 and |2 − 6| = |−4| = 4, so 9 − 4 = 5.",
+    "solutionUz": "|−9| = 9 va |2 − 6| = |−4| = 4, demak 9 − 4 = 5.",
+    "correct": "C"
+  },
+  "p1-04": {
+    "answer": "12",
+    "solutionEn": "15% = 15/100, and 15/100 · 80 = 12.",
+    "solutionUz": "15% = 15/100, va 15/100 · 80 = 12.",
+    "check": {
+      "kind": "number",
+      "value": "12"
+    }
+  },
+  "p1-05": {
+    "answer": "15",
+    "solutionEn": "One pen costs 6 ÷ 4 = $1.50, so 10 pens cost 10 · 1.50 = $15.",
+    "solutionUz": "Bitta ruchka 6 ÷ 4 = 1.50 dollar, demak 10 ta ruchka 10 · 1.50 = 15 dollar.",
+    "correct": "A"
+  },
+  "p1-06": {
+    "answer": "6",
+    "solutionEn": "Multiplying adds exponents and dividing subtracts them: 5 + 3 − 2 = 6.",
+    "solutionUz": "Ko'paytirishda daraja ko'rsatkichlari qo'shiladi, bo'lishda ayiriladi: 5 + 3 − 2 = 6.",
+    "correct": "D"
+  },
+  "p2-01": {
+    "answer": "7",
+    "solutionEn": "Subtract 2x from both sides: 3x − 7 = 14. Add 7: 3x = 21, so x = 7.",
+    "solutionUz": "Ikki tomondan 2x ni ayiring: 3x − 7 = 14. 7 ni qo'shing: 3x = 21, demak x = 7.",
+    "check": {
+      "kind": "number",
+      "value": "7"
+    }
+  },
+  "p2-02": {
+    "answer": "7x − 7",
+    "solutionEn": "4(2x − 3) = 8x − 12, and the minus in front of the bracket changes both signs: −x + 5. So 8x − 12 − x + 5 = 7x − 7.",
+    "solutionUz": "4(2x − 3) = 8x − 12, qavs oldidagi minus ikkala ishorani o'zgartiradi: −x + 5. Demak 8x − 12 − x + 5 = 7x − 7.",
+    "correct": "B"
+  },
+  "p2-03": {
+    "answer": "−5",
+    "solutionEn": "3 − 2x > 11 gives −2x > 8. Dividing by −2 flips the sign: x < −4. Only −5 is less than −4.",
+    "solutionUz": "3 − 2x > 11 dan −2x > 8. Manfiy songa (−2) bo'lganda belgi teskari bo'ladi: x < −4. Faqat −5 soni −4 dan kichik.",
+    "correct": "A"
+  },
+  "p2-04": {
+    "answer": "2",
+    "solutionEn": "Slope = (11 − 3)/(5 − 1) = 8/4 = 2.",
+    "solutionUz": "Burchak koeffitsienti = (11 − 3)/(5 − 1) = 8/4 = 2.",
+    "correct": "C"
+  },
+  "p2-05": {
+    "answer": "3",
+    "solutionEn": "Add the equations: 3x = 12, so x = 4. Then 4 − y = 1, so y = 3.",
+    "solutionUz": "Tenglamalarni qo'shing: 3x = 12, demak x = 4. Keyin 4 − y = 1, demak y = 3.",
+    "check": {
+      "kind": "number",
+      "value": "3"
+    }
+  },
+  "p2-06": {
+    "answer": "C = 2k + 3",
+    "solutionEn": "The $2 is paid k times, so 2k; the $3 is paid once. C = 2k + 3.",
+    "solutionUz": "2 dollar k marta to'lanadi: 2k; 3 dollar bir marta. C = 2k + 3.",
+    "correct": "D"
+  },
+  "p3-01": {
+    "answer": "(x − 7)(x + 2)",
+    "solutionEn": "Find two numbers with product −14 and sum −5: −7 and 2. So x^2 − 5x − 14 = (x − 7)(x + 2).",
+    "solutionUz": "Ko'paytmasi −14, yig'indisi −5 bo'lgan ikki son: −7 va 2. Demak x^2 − 5x − 14 = (x − 7)(x + 2).",
+    "correct": "C"
+  },
+  "p3-02": {
+    "answer": "7",
+    "solutionEn": "Factor: (x − 7)(x + 4) = 0, so x = 7 or x = −4. The positive solution is 7.",
+    "solutionUz": "Ko'paytuvchilarga ajrating: (x − 7)(x + 4) = 0, demak x = 7 yoki x = −4. Musbat yechim 7.",
+    "check": {
+      "kind": "number",
+      "value": "7"
+    }
+  },
+  "p3-03": {
+    "answer": "17",
+    "solutionEn": "f(−2) = 3 · 4 − 2 · (−2) + 1 = 12 + 4 + 1 = 17. Note (−2)^2 = 4, not −4.",
+    "solutionUz": "f(−2) = 3 · 4 − 2 · (−2) + 1 = 12 + 4 + 1 = 17. E'tibor bering: (−2)^2 = 4, −4 emas.",
+    "correct": "D"
+  },
+  "p3-04": {
+    "answer": "80",
+    "solutionEn": "80 · 1.25 = 100, then 100 · 0.80 = 80. The two changes are taken from different amounts, so they do not add up to +5%.",
+    "solutionUz": "80 · 1.25 = 100, keyin 100 · 0.80 = 80. Ikki o'zgarish har xil sondan olinadi, shuning uchun +5% bo'lmaydi.",
+    "correct": "B"
+  },
+  "p3-05": {
+    "answer": "18",
+    "solutionEn": "The sum of all five is 5 · 12 = 60. The four known numbers add to 42, so the fifth is 60 − 42 = 18.",
+    "solutionUz": "Beshala sonning yig'indisi 5 · 12 = 60. Ma'lum to'rttasining yig'indisi 42, demak beshinchisi 60 − 42 = 18.",
+    "check": {
+      "kind": "number",
+      "value": "18"
+    }
+  },
+  "p3-06": {
+    "answer": "7/12",
+    "solutionEn": "There are 4 + 5 + 3 = 12 marbles, and 4 + 3 = 7 are not blue. The probability is 7/12.",
+    "solutionUz": "Jami 4 + 5 + 3 = 12 ta shar, ulardan 4 + 3 = 7 tasi ko'k emas. Ehtimol 7/12.",
+    "correct": "B"
+  },
+  "p4-01": {
+    "answer": "P(t) = 500 · 2^(t/3)",
+    "solutionEn": "The count is multiplied by 2 once every 3 hours, so after t hours it has doubled t/3 times: P(t) = 500 · 2^(t/3).",
+    "solutionUz": "Son har 3 soatda bir marta 2 ga ko'payadi, t soatda t/3 marta: P(t) = 500 · 2^(t/3).",
+    "correct": "B"
+  },
+  "p4-02": {
+    "answer": "6",
+    "solutionEn": "Complete the square: x^2 − 8x + 22 = (x − 4)^2 + 6. A square is never negative, so the minimum is 6, at x = 4.",
+    "solutionUz": "To'liq kvadratga keltiring: x^2 − 8x + 22 = (x − 4)^2 + 6. Kvadrat manfiy bo'lmaydi, demak eng kichik qiymat 6 (x = 4 da).",
+    "check": {
+      "kind": "number",
+      "value": "6"
+    }
+  },
+  "p4-03": {
+    "answer": "x = 9",
+    "solutionEn": "Square both sides: 2x + 7 = x^2 − 8x + 16, so x^2 − 10x + 9 = 0 and x = 1 or x = 9. Check: x = 1 gives √9 = 3 but 1 − 4 = −3, so it is extraneous. Only x = 9 works: √25 = 5 = 9 − 4.",
+    "solutionUz": "Ikki tomonni kvadratga oshiring: 2x + 7 = x^2 − 8x + 16, ya'ni x^2 − 10x + 9 = 0, x = 1 yoki x = 9. Tekshiring: x = 1 da √9 = 3, lekin 1 − 4 = −3, bu chet yechim. Faqat x = 9: √25 = 5 = 9 − 4.",
+    "correct": "B"
+  },
+  "p4-04": {
+    "answer": "24",
+    "solutionEn": "AB is the hypotenuse. BC^2 = 26^2 − 10^2 = 676 − 100 = 576, so BC = 24.",
+    "solutionUz": "AB gipotenuza. BC^2 = 26^2 − 10^2 = 676 − 100 = 576, demak BC = 24.",
+    "check": {
+      "kind": "number",
+      "value": "24"
+    }
+  },
+  "p4-05": {
+    "answer": "15/17",
+    "solutionEn": "sin P = opposite/hypotenuse = 8/17. The adjacent side is √(17^2 − 8^2) = 15, so cos P = 15/17.",
+    "solutionUz": "sin P = qarama-qarshi katet/gipotenuza = 8/17. Yopishgan katet √(17^2 − 8^2) = 15, demak cos P = 15/17.",
+    "correct": "C"
+  },
+  "p4-06": {
+    "answer": "5",
+    "solutionEn": "Complete both squares: (x − 3)^2 + (y + 2)^2 = 12 + 9 + 4 = 25. The radius is √25 = 5.",
+    "solutionUz": "Ikkalasini to'liq kvadratga keltiring: (x − 3)^2 + (y + 2)^2 = 12 + 9 + 4 = 25. Radius √25 = 5.",
+    "correct": "A"
+  }
+}

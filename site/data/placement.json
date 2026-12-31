@@ -1,0 +1,675 @@
+{
+  "pass": 4,
+  "stages": [
+    {
+      "id": "base",
+      "en": "Foundations: fractions, percents, exponents",
+      "uz": "Asos: kasr, foiz, daraja"
+    },
+    {
+      "id": "algebra",
+      "en": "Algebra: linear equations and lines",
+      "uz": "Algebra: chiziqli tenglama va to'g'ri chiziq"
+    },
+    {
+      "id": "advanced",
+      "en": "Advanced math and data",
+      "uz": "Yuqori matematika va ma'lumot tahlili"
+    },
+    {
+      "id": "sat",
+      "en": "SAT level: mixed harder questions",
+      "uz": "SAT darajasi: aralash qiyinroq savollar"
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "en": "Beginner",
+      "uz": "Boshlang'ich",
+      "note": "Kasr, foiz va darajadan boshlang: keyingi hamma mavzular shularga tayanadi."
+    },
+    {
+      "level": 2,
+      "en": "Foundations",
+      "uz": "Asos bor",
+      "note": "Son hissi yaxshi. Endi algebra: chiziqli tenglama va to'g'ri chiziq."
+    },
+    {
+      "level": 3,
+      "en": "Intermediate",
+      "uz": "O'rta",
+      "note": "Algebra mustahkam. Endi kvadrat tenglama, funksiya, foiz o'zgarishi va statistika."
+    },
+    {
+      "level": 4,
+      "en": "Upper intermediate",
+      "uz": "Yuqori",
+      "note": "Asosiy mavzular yaxshi. Endi SAT'ning qiyin savollari: parabola, ildizli tenglama, geometriya."
+    },
+    {
+      "level": 5,
+      "en": "SAT ready",
+      "uz": "SAT'ga tayyor",
+      "note": "Hamma bosqichdan o'tdingiz. To'liq amaliy testlar bilan ballingizni bilib oling."
+    }
+  ],
+  "items": [
+    {
+      "id": "p1-01",
+      "number": 1,
+      "stage": 1,
+      "level": 1,
+      "skill": "0.1",
+      "domain": "base",
+      "type": "spr",
+      "promptEn": "What is the value of 2/3 + 1/6?",
+      "promptUz": "2/3 + 1/6 ning qiymati nechaga teng?"
+    },
+    {
+      "id": "p1-02",
+      "number": 2,
+      "stage": 1,
+      "level": 1,
+      "skill": "1.2",
+      "domain": "base",
+      "type": "mc",
+      "promptEn": "What is the value of 18 − 3 · (2 + 4)?",
+      "promptUz": "18 − 3 · (2 + 4) ning qiymati nechaga teng?",
+      "choices": [
+        {
+          "letter": "A",
+          "en": "90",
+          "uz": "90"
+        },
+        {
+          "letter": "B",
+          "en": "0",
+          "uz": "0"
+        },
+        {
+          "letter": "C",
+          "en": "12",
+          "uz": "12"
+        },
+        {
+          "letter": "D",
+          "en": "6",
+          "uz": "6"
+        }
+      ]
+    },
+    {
+      "id": "p1-03",
+      "number": 3,
+      "stage": 1,
+      "level": 1,
+      "skill": "1.1",
+      "domain": "base",
+      "type": "mc",
+      "promptEn": "What is the value of |−9| − |2 − 6|?",
+      "promptUz": "|−9| − |2 − 6| ning qiymati nechaga teng?",
+      "choices": [
+        {
+          "letter": "A",
+          "en": "13",
+          "uz": "13"
+        },
+        {
+          "letter": "B",
+          "en": "−13",
+          "uz": "−13"
+        },
+        {
+          "letter": "C",
+          "en": "5",
+          "uz": "5"
+        },
+        {
+          "letter": "D",
+          "en": "3",
+          "uz": "3"
+        }
+      ]
+    },
+    {
+      "id": "p1-04",
+      "number": 4,
+      "stage": 1,
+      "level": 1,
+      "skill": "1.4",
+      "domain": "base",
+      "type": "spr",
+      "promptEn": "What is 15% of 80?",
+      "promptUz": "80 ning 15% i nechaga teng?"
+    },
+    {
+      "id": "p1-05",
+      "number": 5,
+      "stage": 1,
+      "level": 1,
+      "skill": "1.7",
+      "domain": "base",
+      "type": "mc",
+      "promptEn": "If 4 pens cost $6, how many dollars do 10 pens cost at the same price per pen?",
+      "promptUz": "4 ta ruchka 6 dollar tursa, xuddi shu narxda 10 ta ruchka necha dollar turadi?",
+      "choices": [
+        {
+          "letter": "A",
+          "en": "15",
+          "uz": "15"
+        },
+        {
+          "letter": "B",
+          "en": "24",
+          "uz": "24"
+        },
+        {
+          "letter": "C",
+          "en": "12",
+          "uz": "12"
+        },
+        {
+          "letter": "D",
+          "en": "60",
+          "uz": "60"
+        }
+      ]
+    },
+    {
+      "id": "p1-06",
+      "number": 6,
+      "stage": 1,
+      "level": 1,
+      "skill": "1.8",
+      "domain": "base",
+      "type": "mc",
+      "promptEn": "For x ≠ 0, the expression x^5 · x^3 ÷ x^2 is equivalent to x^n. What is the value of n?",
+      "promptUz": "x ≠ 0 bo'lganda x^5 · x^3 ÷ x^2 ifoda x^n ga teng. n nechaga teng?",
+      "choices": [
+        {
+          "letter": "A",
+          "en": "10",
+          "uz": "10"
+        },
+        {
+          "letter": "B",
+          "en": "13",
+          "uz": "13"
+        },
+        {
+          "letter": "C",
+          "en": "30",
+          "uz": "30"
+        },
+        {
+          "letter": "D",
+          "en": "6",
+          "uz": "6"
+        }
+      ]
+    },
+    {
+      "id": "p2-01",
+      "number": 7,
+      "stage": 2,
+      "level": 2,
+      "skill": "2.2",
+      "domain": "algebra",
+      "type": "spr",
+      "promptEn": "If 5x − 7 = 2x + 14, what is the value of x?",
+      "promptUz": "Agar 5x − 7 = 2x + 14 bo'lsa, x ning qiymati nechaga teng?"
+    },
+    {
+      "id": "p2-02",
+      "number": 8,
+      "stage": 2,
+      "level": 2,
+      "skill": "2.1",
+      "domain": "algebra",
+      "type": "mc",
+      "promptEn": "Which expression is equivalent to 4(2x − 3) − (x − 5)?",
+      "promptUz": "Qaysi ifoda 4(2x − 3) − (x − 5) ga teng kuchli?",
+      "choices": [
+        {
+          "letter": "A",
+          "en": "7x − 17",
+          "uz": "7x − 17"
+        },
+        {
+          "letter": "B",
+          "en": "7x − 7",
+          "uz": "7x − 7"
+        },
+        {
+          "letter": "C",
+          "en": "9x − 17",
+          "uz": "9x − 17"
+        },
+        {
+          "letter": "D",
+          "en": "7x + 7",
+          "uz": "7x + 7"
+        }
+      ]
+    },
+    {
+      "id": "p2-03",
+      "number": 9,
+      "stage": 2,
+      "level": 2,
+      "skill": "2.4",
+      "domain": "algebra",
+      "type": "mc",
+      "promptEn": "Which of the following values of x satisfies the inequality 3 − 2x > 11?",
+      "promptUz": "x ning quyidagi qiymatlaridan qaysi biri 3 − 2x > 11 tengsizlikni qanoatlantiradi?",
+      "choices": [
+        {
+          "letter": "A",
+          "en": "−5",
+          "uz": "−5"
+        },
+        {
+          "letter": "B",
+          "en": "−4",
+          "uz": "−4"
+        },
+        {
+          "letter": "C",
+          "en": "0",
+          "uz": "0"
+        },
+        {
+          "letter": "D",
+          "en": "5",
+          "uz": "5"
+        }
+      ]
+    },
+    {
+      "id": "p2-04",
+      "number": 10,
+      "stage": 2,
+      "level": 2,
+      "skill": "2.6",
+      "domain": "algebra",
+      "type": "mc",
+      "promptEn": "A line in the xy-plane passes through the points (1, 3) and (5, 11). What is the slope of the line?",
+      "promptUz": "xy tekisligidagi to'g'ri chiziq (1, 3) va (5, 11) nuqtalardan o'tadi. Uning burchak koeffitsienti nechaga teng?",
+      "choices": [
+        {
+          "letter": "A",
+          "en": "1/2",
+          "uz": "1/2"
+        },
+        {
+          "letter": "B",
+          "en": "8",
+          "uz": "8"
+        },
+        {
+          "letter": "C",
+          "en": "2",
+          "uz": "2"
+        },
+        {
+          "letter": "D",
+          "en": "−2",
+          "uz": "−2"
+        }
+      ]
+    },
+    {
+      "id": "p2-05",
+      "number": 11,
+      "stage": 2,
+      "level": 2,
+      "skill": "2.7",
+      "domain": "algebra",
+      "type": "spr",
+      "promptEn": "2x + y = 11\nx − y = 1\nIf (x, y) is the solution to the system above, what is the value of y?",
+      "promptUz": "2x + y = 11\nx − y = 1\nAgar (x, y) yuqoridagi sistemaning yechimi bo'lsa, y nechaga teng?"
+    },
+    {
+      "id": "p2-06",
+      "number": 12,
+      "stage": 2,
+      "level": 2,
+      "skill": "2.5",
+      "domain": "algebra",
+      "type": "mc",
+      "promptEn": "A taxi charges a fixed fee of $3 plus $2 for each kilometer. Which equation gives the total cost C, in dollars, of a ride of k kilometers?",
+      "promptUz": "Taksi har bir safar uchun 3 dollar va har kilometr uchun 2 dollar oladi. k kilometrlik yo'lning umumiy narxi C (dollarda) qaysi tenglama bilan beriladi?",
+      "choices": [
+        {
+          "letter": "A",
+          "en": "C = 3k + 2",
+          "uz": "C = 3k + 2"
+        },
+        {
+          "letter": "B",
+          "en": "C = 5k",
+          "uz": "C = 5k"
+        },
+        {
+          "letter": "C",
+          "en": "C = 2(k + 3)",
+          "uz": "C = 2(k + 3)"
+        },
+        {
+          "letter": "D",
+          "en": "C = 2k + 3",
+          "uz": "C = 2k + 3"
+        }
+      ]
+    },
+    {
+      "id": "p3-01",
+      "number": 13,
+      "stage": 3,
+      "level": 3,
+      "skill": "3.2",
+      "domain": "advanced",
+      "type": "mc",
+      "promptEn": "Which of the following is equivalent to x^2 − 5x − 14?",
+      "promptUz": "Quyidagilardan qaysi biri x^2 − 5x − 14 ga teng kuchli?",
+      "choices": [
+        {
+          "letter": "A",
+          "en": "(x + 7)(x − 2)",
+          "uz": "(x + 7)(x − 2)"
+        },
+        {
+          "letter": "B",
+          "en": "(x − 14)(x + 1)",
+          "uz": "(x − 14)(x + 1)"
+        },
+        {
+          "letter": "C",
+          "en": "(x − 7)(x + 2)",
+          "uz": "(x − 7)(x + 2)"
+        },
+        {
+          "letter": "D",
+          "en": "(x − 7)(x − 2)",
+          "uz": "(x − 7)(x − 2)"
+        }
+      ]
+    },
+    {
+      "id": "p3-02",
+      "number": 14,
+      "stage": 3,
+      "level": 3,
+      "skill": "3.3",
+      "domain": "advanced",
+      "type": "spr",
+      "promptEn": "What is the positive solution to the equation x^2 − 3x − 28 = 0?",
+      "promptUz": "x^2 − 3x − 28 = 0 tenglamaning musbat yechimi nechaga teng?"
+    },
+    {
+      "id": "p3-03",
+      "number": 15,
+      "stage": 3,
+      "level": 3,
+      "skill": "2.8",
+      "domain": "algebra",
+      "type": "mc",
+      "promptEn": "The function f is defined by f(x) = 3x^2 − 2x + 1. What is the value of f(−2)?",
+      "promptUz": "f funksiya f(x) = 3x^2 − 2x + 1 ko'rinishida berilgan. f(−2) nechaga teng?",
+      "choices": [
+        {
+          "letter": "A",
+          "en": "9",
+          "uz": "9"
+        },
+        {
+          "letter": "B",
+          "en": "−7",
+          "uz": "−7"
+        },
+        {
+          "letter": "C",
+          "en": "5",
+          "uz": "5"
+        },
+        {
+          "letter": "D",
+          "en": "17",
+          "uz": "17"
+        }
+      ]
+    },
+    {
+      "id": "p3-04",
+      "number": 16,
+      "stage": 3,
+      "level": 3,
+      "skill": "1.5",
+      "domain": "base",
+      "type": "mc",
+      "promptEn": "The price of a jacket was $80. The price was increased by 25%, and then the new price was decreased by 20%. What is the final price, in dollars?",
+      "promptUz": "Kurtkaning narxi 80 dollar edi. Narx 25% ga oshirildi, keyin yangi narx 20% ga kamaytirildi. Oxirgi narx necha dollar?",
+      "choices": [
+        {
+          "letter": "A",
+          "en": "84",
+          "uz": "84"
+        },
+        {
+          "letter": "B",
+          "en": "80",
+          "uz": "80"
+        },
+        {
+          "letter": "C",
+          "en": "76",
+          "uz": "76"
+        },
+        {
+          "letter": "D",
+          "en": "85",
+          "uz": "85"
+        }
+      ]
+    },
+    {
+      "id": "p3-05",
+      "number": 17,
+      "stage": 3,
+      "level": 3,
+      "skill": "4.3",
+      "domain": "data",
+      "type": "spr",
+      "promptEn": "The mean of five numbers is 12. Four of the numbers are 8, 10, 15, and 9. What is the fifth number?",
+      "promptUz": "Beshta sonning o'rta arifmetigi 12 ga teng. Ulardan to'rttasi 8, 10, 15 va 9. Beshinchi son nechaga teng?"
+    },
+    {
+      "id": "p3-06",
+      "number": 18,
+      "stage": 3,
+      "level": 3,
+      "skill": "4.5",
+      "domain": "data",
+      "type": "mc",
+      "promptEn": "A bag contains 4 red, 5 blue, and 3 green marbles. One marble is chosen at random. What is the probability that it is not blue?",
+      "promptUz": "Xaltada 4 ta qizil, 5 ta ko'k va 3 ta yashil shar bor. Tasodifan bitta shar olinadi. Uning ko'k bo'lmaslik ehtimoli qancha?",
+      "choices": [
+        {
+          "letter": "A",
+          "en": "5/12",
+          "uz": "5/12"
+        },
+        {
+          "letter": "B",
+          "en": "7/12",
+          "uz": "7/12"
+        },
+        {
+          "letter": "C",
+          "en": "5/7",
+          "uz": "5/7"
+        },
+        {
+          "letter": "D",
+          "en": "1/3",
+          "uz": "1/3"
+        }
+      ]
+    },
+    {
+      "id": "p4-01",
+      "number": 19,
+      "stage": 4,
+      "level": 4,
+      "skill": "3.8",
+      "domain": "advanced",
+      "type": "mc",
+      "promptEn": "A population of bacteria doubles every 3 hours. There are 500 bacteria now. Which function gives the number of bacteria t hours from now?",
+      "promptUz": "Bakteriyalar soni har 3 soatda ikki barobar ortadi. Hozir 500 ta bakteriya bor. t soatdan keyingi bakteriyalar sonini qaysi funksiya beradi?",
+      "choices": [
+        {
+          "letter": "A",
+          "en": "P(t) = 500 · 2^(3t)",
+          "uz": "P(t) = 500 · 2^(3t)"
+        },
+        {
+          "letter": "B",
+          "en": "P(t) = 500 · 2^(t/3)",
+          "uz": "P(t) = 500 · 2^(t/3)"
+        },
+        {
+          "letter": "C",
+          "en": "P(t) = 500 · 3^(t/2)",
+          "uz": "P(t) = 500 · 3^(t/2)"
+        },
+        {
+          "letter": "D",
+          "en": "P(t) = 500 + 2t/3",
+          "uz": "P(t) = 500 + 2t/3"
+        }
+      ]
+    },
+    {
+      "id": "p4-02",
+      "number": 20,
+      "stage": 4,
+      "level": 4,
+      "skill": "3.4",
+      "domain": "advanced",
+      "type": "spr",
+      "promptEn": "The function f is defined by f(x) = x^2 − 8x + 22. What is the minimum value of f(x)?",
+      "promptUz": "f funksiya f(x) = x^2 − 8x + 22 ko'rinishida berilgan. f(x) ning eng kichik qiymati nechaga teng?"
+    },
+    {
+      "id": "p4-03",
+      "number": 21,
+      "stage": 4,
+      "level": 4,
+      "skill": "3.7",
+      "domain": "advanced",
+      "type": "mc",
+      "promptEn": "What is the solution to the equation √(2x + 7) = x − 4?",
+      "promptUz": "√(2x + 7) = x − 4 tenglamaning yechimi qaysi?",
+      "choices": [
+        {
+          "letter": "A",
+          "en": "x = 1",
+          "uz": "x = 1"
+        },
+        {
+          "letter": "B",
+          "en": "x = 9",
+          "uz": "x = 9"
+        },
+        {
+          "letter": "C",
+          "en": "x = 1 and x = 9",
+          "uz": "x = 1 va x = 9"
+        },
+        {
+          "letter": "D",
+          "en": "There is no solution.",
+          "uz": "Yechim yo'q."
+        }
+      ]
+    },
+    {
+      "id": "p4-04",
+      "number": 22,
+      "stage": 4,
+      "level": 4,
+      "skill": "5.3",
+      "domain": "geometry",
+      "type": "spr",
+      "promptEn": "In right triangle ABC, angle C measures 90°. If AC = 10 and AB = 26, what is the length of BC?",
+      "promptUz": "ABC to'g'ri burchakli uchburchakda C burchak 90°. Agar AC = 10 va AB = 26 bo'lsa, BC ning uzunligi nechaga teng?"
+    },
+    {
+      "id": "p4-05",
+      "number": 23,
+      "stage": 4,
+      "level": 4,
+      "skill": "5.4",
+      "domain": "geometry",
+      "type": "mc",
+      "promptEn": "In right triangle PQR, angle R measures 90°. If sin P = 8/17, what is the value of cos P?",
+      "promptUz": "PQR to'g'ri burchakli uchburchakda R burchak 90°. Agar sin P = 8/17 bo'lsa, cos P nechaga teng?",
+      "choices": [
+        {
+          "letter": "A",
+          "en": "8/15",
+          "uz": "8/15"
+        },
+        {
+          "letter": "B",
+          "en": "9/17",
+          "uz": "9/17"
+        },
+        {
+          "letter": "C",
+          "en": "15/17",
+          "uz": "15/17"
+        },
+        {
+          "letter": "D",
+          "en": "17/8",
+          "uz": "17/8"
+        }
+      ]
+    },
+    {
+      "id": "p4-06",
+      "number": 24,
+      "stage": 4,
+      "level": 4,
+      "skill": "5.7",
+      "domain": "geometry",
+      "type": "mc",
+      "promptEn": "A circle in the xy-plane has the equation x^2 + y^2 − 6x + 4y − 12 = 0. What is the radius of the circle?",
+      "promptUz": "xy tekisligidagi aylana tenglamasi x^2 + y^2 − 6x + 4y − 12 = 0. Aylananing radiusi nechaga teng?",
+      "choices": [
+        {
+          "letter": "A",
+          "en": "5",
+          "uz": "5"
+        },
+        {
+          "letter": "B",
+          "en": "25",
+          "uz": "25"
+        },
+        {
+          "letter": "C",
+          "en": "12",
+          "uz": "12"
+        },
+        {
+          "letter": "D",
+          "en": "√12",
+          "uz": "√12"
+        }
+      ]
+    }
+  ]
+}

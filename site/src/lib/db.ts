@@ -189,6 +189,20 @@ const SCHEMA = [
      key TEXT PRIMARY KEY,
      value TEXT NOT NULL
    )`,
+  // Daraja aniqlash testi (/daraja): one row per finished test; a retake row lets the student take it once more.
+  `CREATE TABLE IF NOT EXISTS placements (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+     level INTEGER NOT NULL,
+     outcome TEXT NOT NULL,
+     answers TEXT NOT NULL,
+     created_at INTEGER NOT NULL
+   )`,
+  `CREATE TABLE IF NOT EXISTS placement_retakes (
+     student_id INTEGER PRIMARY KEY REFERENCES students(id) ON DELETE CASCADE,
+     created_at INTEGER NOT NULL
+   )`,
+  `CREATE INDEX IF NOT EXISTS placements_student ON placements(student_id, id)`,
   `CREATE INDEX IF NOT EXISTS live_code ON live_sessions(code, created_at)`,
   `CREATE INDEX IF NOT EXISTS att_student ON att_marks(student_id, at)`,
   `CREATE INDEX IF NOT EXISTS questions_student ON questions(student_id, created_at)`,
