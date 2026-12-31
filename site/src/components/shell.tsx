@@ -6,9 +6,10 @@ import { useEn } from "@/components/prefs";
 import { T } from "@/components/t";
 import { Dialog } from "@base-ui/react/dialog";
 import { SignedInOnly } from "@/components/hold-gate";
-import { BookA, ChartColumn, CheckCircle2, ClipboardCheck, Compass, Gauge, Home, Lock, Menu, Printer, Sigma, Target, X, Timer, RotateCcw } from "lucide-react";
+import { BookA, ChartColumn, CheckCircle2, ClipboardCheck, Compass, Gauge, GraduationCap, Home, Lock, Menu, Printer, Sigma, Target, X, Timer, RotateCcw } from "lucide-react";
 import { AccountBoot, AccountButton, AnnouncementBar } from "@/components/account";
 import { AndroidAppLink } from "@/components/android-app-link";
+import { StudyTime } from "@/components/study-time";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef } from "react";
@@ -42,6 +43,7 @@ const LINKS = [
   { href: "/mashq", label: "Mashq rejimi", en: "Practice", icon: Target },
   { href: "/takrorlash", label: "Takrorlash", en: "Review", icon: RotateCcw },
   { href: "/natijam", label: "Natijalarim", en: "My results", icon: ChartColumn },
+  { href: "/darsda", label: "Darsda", en: "In class", icon: GraduationCap },
   { href: "/formulalar", label: "Formulalar", en: "Formulas", icon: Sigma },
   { href: "/lugat", label: "Atamalar", en: "Glossary", icon: BookA },
   { href: "/mini", label: "Mini-test", en: "Mini test", icon: ClipboardCheck },
@@ -198,6 +200,7 @@ export function Shell({ units, children }: { units: IndexUnit[]; children: React
   return (
     <div className="min-h-dvh overflow-x-clip bg-paper text-ink">
       <AccountBoot />
+      <StudyTime />
       <a
         href="#main"
         className="sr-only z-50 rounded-lg bg-selected px-4 py-2 text-on-selected focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
