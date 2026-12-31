@@ -4,6 +4,8 @@ import { assignmentsFor, loadState, parseState, satSkill } from "@/lib/class-dat
 import type { D1 } from "@/lib/db";
 import { findLesson } from "@/lib/guide";
 import { skillTotals } from "@/lib/insights";
+import { levelInfo } from "@/lib/placement";
+import { latestLevels, placementState } from "@/lib/placement-store";
 import { classReport, reportText } from "@/lib/report";
 import { dayKey } from "@/lib/study";
 
@@ -33,13 +35,14 @@ const stateOf = (row: Row) => parseState({ progress: row.progress ?? "{}", exams
 async function listStudents(database: D1, args: Record<string, unknown>) {
   const query = plain(String(args.query ?? ""));
   const klass = plain(String(args.class ?? ""));
-  const rows = (await studentRows(database)).filter((row) => plain(row.name).includes(query) && plain(row.class_name).includes(klass));
+  const [all, levels] = await Promise.all([studentRows(database), latestLevels(database)]);
+  const rows = all.filter((row) => plain(row.name).includes(query) && plain(row.class_name).includes(klass));
   return {
     total: rows.length,
     students: rows.slice(0, 200).map((row) => {
       const state = stateOf(row);
       const s = summarize(state.progress, state.exams, satSkill, today());
-      return { id: row.id, name: row.name, class: row.class_name, last_seen: localTime(row.last_seen), bank_solved: s.bankSolved, sat_correct: s.satCorrect, sat_answered: s.satAnswered, tests: s.tests, last_score: s.lastScore, best_score: s.bestScore };
+      return { id: row.id, name: row.name, class: row.class_name, last_seen: localTime(row.last_seen), bank_solved: s.bankSolved, sat_correct: s.satCorrect, sat_answered: s.satAnswered, tests: s.tests, last_score: s.lastScore, best_score: s.bestScore, placement_level: levels.get(row.id)?.level ?? null };
     }),
   };
 }
@@ -51,7 +54,7 @@ async function getStudent(database: D1, args: Record<string, unknown>) {
     .bind(Number.isInteger(id) ? id : -1)
     .first<{ id: number; name: string; class_id: number; last_seen: number | null; class_name: string }>();
   if (!student) throw new ToolError("Bunday o'quvchi yo'q. id ni list_students dan oling.");
-  const [state, assignments] = await Promise.all([loadState(database, id), assignmentsFor(database, student.class_id)]);
+  const [state, assignments, placed] = await Promise.all([loadState(database, id), assignmentsFor(database, student.class_id), placementState(database, id)]);
   const s = summarize(state.progress, state.exams, satSkill, today());
   return {
     student: { id: student.id, name: student.name, class: student.class_name, last_seen: localTime(student.last_seen) },
@@ -63,6 +66,18 @@ async function getStudent(database: D1, args: Record<string, unknown>) {
     lessons: skillTotals(state.progress, satSkill, state.exams.slice(0, 3).map((row) => row.skills)).map((row) => ({ code: row.code, title: title(row.code), correct: row.correct, total: row.total, pct: percent(row.share) })),
     tests: state.exams.map((row) => ({ form: row.form, finished_at: localTime(row.finishedAt), score: row.score.point, low: row.score.low, high: row.score.high, domains: row.domains })),
     assignments: assignments.map((row) => ({ title: row.title, due: row.due, ...assignmentStatus(row, state.progress, state.exams) })),
+    placement: placed.latest
+      ? {
+          level: placed.latest.outcome.level,
+          level_name: levelInfo(placed.latest.outcome.level).uz,
+          taken_at: localTime(placed.latest.at),
+          stages: placed.latest.outcome.stages,
+          start_lesson: placed.latest.outcome.start ? { code: placed.latest.outcome.start, title: title(placed.latest.outcome.start) } : null,
+          review_lessons: placed.latest.outcome.review.map((code) => ({ code, title: title(code) })),
+          earlier: placed.history.slice(1).map((row) => ({ level: row.level, taken_at: localTime(row.at) })),
+          retake_allowed: placed.retake,
+        }
+      : null,
   };
 }
 
@@ -96,11 +111,11 @@ const word = (description: string) => ({ type: "string", description, maxLength:
 
 export const TOOLS = [
   {
-    spec: { name: "list_students", title: "O'quvchilar", description: "O'quvchilar ro'yxati: id, sinf, yechilgan savollar, testlar soni, oxirgi va eng yaxshi ball.", inputSchema: { type: "object", properties: { query: word("Ism bo'lagi"), class: word("Sinf nomi") } }, annotations: READ_ONLY },
+    spec: { name: "list_students", title: "O'quvchilar", description: "O'quvchilar ro'yxati: id, sinf, yechilgan savollar, testlar soni, oxirgi va eng yaxshi ball, daraja testi natijasi (1–5).", inputSchema: { type: "object", properties: { query: word("Ism bo'lagi"), class: word("Sinf nomi") } }, annotations: READ_ONLY },
     run: listStudents,
   },
   {
-    spec: { name: "get_student", title: "O'quvchi natijalari", description: "Bitta o'quvchi: ballar, har dars bo'yicha foiz, zaif darslar, testlar tarixi va topshiriqlar.", inputSchema: { type: "object", properties: { student_id: { type: "integer", description: "id (list_students dan)" } }, required: ["student_id"] }, annotations: READ_ONLY },
+    spec: { name: "get_student", title: "O'quvchi natijalari", description: "Bitta o'quvchi: ballar, har dars bo'yicha foiz, zaif darslar, testlar tarixi, topshiriqlar va daraja aniqlash testi natijasi.", inputSchema: { type: "object", properties: { student_id: { type: "integer", description: "id (list_students dan)" } }, required: ["student_id"] }, annotations: READ_ONLY },
     run: getStudent,
   },
   {

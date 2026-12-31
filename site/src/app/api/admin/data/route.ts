@@ -7,6 +7,7 @@ import { db } from "@/lib/db";
 import { currentLesson, lessonWork } from "@/lib/gate";
 import { listReports } from "@/lib/reports";
 import { skillTotals } from "@/lib/insights";
+import { latestLevels } from "@/lib/placement-store";
 import { dayKey } from "@/lib/study";
 import { testLockOn } from "@/lib/test-lock";
 
@@ -22,7 +23,7 @@ export async function GET(request: NextRequest) {
   if (!(await isAdmin(request))) return json({ error: "signed-out" }, 401);
   const today = request.nextUrl.searchParams.get("today") ?? dayKey(Date.now());
 
-  const [classes, students, assignments, announcements, reports, pushes] = await Promise.all([
+  const [classes, students, assignments, announcements, reports, pushes, levels] = await Promise.all([
     database.prepare("SELECT c.id, c.name, c.code, c.created_at, g.start AS gate FROM classes c LEFT JOIN class_gates g ON g.class_id = c.id ORDER BY c.created_at DESC").all<ClassRow>(),
     database
       .prepare(
@@ -33,6 +34,7 @@ export async function GET(request: NextRequest) {
     database.prepare("SELECT id, class_id, text, created_at FROM announcements ORDER BY created_at DESC").all<Announcement>(),
     listReports(database),
     database.prepare("SELECT id, title, body, link, created_at FROM app_push ORDER BY id DESC LIMIT 20").all<AppPush>(),
+    latestLevels(database),
   ]);
 
   const states = new Map(
@@ -89,6 +91,8 @@ export async function GET(request: NextRequest) {
             /** Where the student is when lessons open one after another. */
             step: lesson ? { code: lesson, ...lessonWork(state.progress, lesson) } : null,
             summary: summarize(state.progress, state.exams, satSkill, today),
+            /** Newest placement test level, 1 to 5, or null before the test. */
+            placement: levels.get(row.id) ?? null,
           };
         }),
         assignments: classAssignments.map((assignment) => ({

@@ -684,8 +684,10 @@ def main() -> int:
 
     export_site(render_figures=False, bank=bank)
     from guide.exam import write_exams, write_practice
+    from guide.placement import write_placement
 
-    for path in (*write_exams(), *write_practice()):
+    # The placement test checks its prompts against the files above, so it is written last.
+    for path in (*write_exams(), *write_practice(), *write_placement()):
         print(f"Wrote {path}")
     print(f"Wrote {DIST / 'SAT-Math-Teacher-Guide.docx'}")
     for name in dict.fromkeys(UNIT_FILES.values()):

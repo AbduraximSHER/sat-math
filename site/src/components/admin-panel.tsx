@@ -28,9 +28,11 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { assignmentHref, shortDay } from "@/components/account";
 import { ClassTab } from "@/components/admin-class";
+import { LevelSteps, StageRows } from "@/components/placement-view";
 import type { Assignment, AssignmentStatus, StudentSummary } from "@/lib/classroom";
 import type { LessonWork } from "@/lib/gate";
 import type { SkillRow } from "@/lib/insights";
+import { levelInfo, type PlacementRecord } from "@/lib/placement";
 import { classCsv, classReport, csvName, longDay, reportText } from "@/lib/report";
 import { dayKey } from "@/lib/study";
 
@@ -38,7 +40,16 @@ type Option = { value: string; label: string };
 export type AdminOptions = { lessons: Option[]; topics: Option[]; forms: Option[]; titles: Record<string, string> };
 
 type Session = { database: boolean; setup: boolean; signedIn: boolean; needsTeacherPin?: boolean };
-type StudentView = { id: number; name: string; lastSeen: number | null; hasPin: boolean; summary: StudentSummary; step?: (LessonWork & { code: string }) | null };
+type StudentView = {
+  id: number;
+  name: string;
+  lastSeen: number | null;
+  hasPin: boolean;
+  summary: StudentSummary;
+  step?: (LessonWork & { code: string }) | null;
+  /** Newest placement test level, 1 to 5. */
+  placement?: { level: number; at: number } | null;
+};
 type ClassView = {
   id: number;
   name: string;
@@ -287,7 +298,73 @@ type Detail = {
   messages: { id: number; text: string; created_at: number; read_at: number | null }[];
   /** Time in the Android app (only while the app is open), by Tashkent day. */
   app?: { today: number; week: number; month: number; goal: number; days: { day: string; sec: number }[] };
+  placement?: { latest: PlacementRecord | null; history: { at: number; level: number }[]; canTake: boolean; retake: boolean };
 };
+
+/** The student's placement test: level, stages, where to start, and a retake switch. */
+function PlacementCard({ id, placement, titles, act, onChange }: { id: number; placement: NonNullable<Detail["placement"]>; titles: Record<string, string>; act: Act; onChange: () => void }) {
+  const latest = placement.latest;
+  const allow = async (value: boolean) => {
+    if (await act({ type: "allowPlacementRetake", studentId: id, allow: value })) onChange();
+  };
+  return (
+    <div>
+      <p className="text-sm font-semibold text-heading">Daraja aniqlash testi</p>
+      {!latest ? (
+        <p className="mt-1 text-sm text-ink-muted">Hali topshirmagan. Havola: /daraja (sinfga kirgan holda).</p>
+      ) : (
+        <div className="mt-2 space-y-3 rounded-lg border border-line p-3 text-sm">
+          <div className="flex items-baseline justify-between gap-2">
+            <p className="font-serif text-xl text-heading">
+              {latest.outcome.level}-daraja · {levelInfo(latest.outcome.level).uz}
+            </p>
+            <span className="text-xs text-ink-muted">{new Date(latest.at).toLocaleDateString("en-GB")}</span>
+          </div>
+          <LevelSteps level={latest.outcome.level} />
+          <StageRows outcome={latest.outcome} />
+          <p>
+            <span className="text-ink-muted">Boshlash darsi: </span>
+            {latest.outcome.start ? (
+              <Link href={`/dars/${latest.outcome.start}`} className="font-semibold text-brand hover:underline">
+                {latest.outcome.start}. {titles[latest.outcome.start]}
+              </Link>
+            ) : (
+              "hamma bosqichdan o'tdi, to'liq testlar"
+            )}
+          </p>
+          {latest.outcome.review.length > 0 && (
+            <p>
+              <span className="text-ink-muted">Takrorlash: </span>
+              {latest.outcome.review.join(", ")}
+            </p>
+          )}
+          {placement.history.length > 1 && (
+            <p className="text-xs text-ink-muted">
+              Oldingi urinishlar:{" "}
+              {placement.history
+                .slice(1)
+                .map((row) => `${row.level}-daraja (${new Date(row.at).toLocaleDateString("en-GB")})`)
+                .join(", ")}
+            </p>
+          )}
+        </div>
+      )}
+      {latest &&
+        (placement.retake ? (
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+            <span className="text-good">Qayta topshirishga ruxsat berilgan.</span>
+            <button type="button" className="btn h-8" onClick={() => void allow(false)}>
+              Bekor qilish
+            </button>
+          </div>
+        ) : (
+          <button type="button" className="btn mt-2 h-8" onClick={() => void allow(true)}>
+            <RefreshCw className="size-3.5" aria-hidden /> Qayta topshirishga ruxsat
+          </button>
+        ))}
+    </div>
+  );
+}
 
 const minutes = (sec: number) => (sec >= 3600 ? `${Math.floor(sec / 3600)} soat ${Math.round((sec % 3600) / 60)} daq` : `${Math.round(sec / 60)} daq`);
 
@@ -401,6 +478,7 @@ function StudentDrawer({ id, titles, act, onClose }: { id: number; titles: Recor
                 ))}
               </div>
             </div>
+            {detail.placement && <PlacementCard id={id} placement={detail.placement} titles={titles} act={act} onChange={load} />}
             {detail.app && detail.app.days.length > 0 && <AppTimeCard app={detail.app} />}
             <div>
               <p className="text-sm font-semibold text-heading">Testlar</p>
@@ -620,6 +698,11 @@ function Classes({ data, titles, lessons, act }: { data: Data; titles: Record<st
                             {student.name}
                           </button>
                           {!student.hasPin && <span className="ml-1 text-xs text-warn">PIN tiklangan</span>}
+                          {student.placement && (
+                            <span className="ml-1 rounded bg-say-bg px-1 text-xs font-semibold text-brand" title="Daraja aniqlash testi">
+                              {student.placement.level}-daraja
+                            </span>
+                          )}
                           {student.step && (
                             <span className="block text-xs text-ink-muted">
                               Hozir {student.step.code}: {student.step.finished}/{student.step.total}

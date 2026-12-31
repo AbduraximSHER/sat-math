@@ -69,6 +69,14 @@ export async function POST(request: NextRequest) {
       ]);
       return json({ ok: true });
     }
+    case "allowPlacementRetake": {
+      // One more try at the placement test; earlier results stay.
+      const student = await database.prepare("SELECT id FROM students WHERE id = ?").bind(id(body.studentId)).first<{ id: number }>();
+      if (!student) return json({ error: "not-found" }, 404);
+      if (body.allow === false) await database.prepare("DELETE FROM placement_retakes WHERE student_id = ?").bind(student.id).run();
+      else await database.prepare("INSERT OR IGNORE INTO placement_retakes (student_id, created_at) VALUES (?, ?)").bind(student.id, now()).run();
+      return json({ ok: true });
+    }
     case "resetPin": {
       const studentId = id(body.studentId);
       await database.batch([

@@ -1,6 +1,6 @@
 import { BookOpen, ChevronDown, ClipboardCheck, KeyRound, PenLine, Printer, Target } from "lucide-react";
 import Link from "next/link";
-import { ContinueButton, DiagnosticButton, KnownSync, StudentPanel, UnitLink, UnitProgress } from "@/components/home-progress";
+import { ContinueButton, DiagnosticButton, KnownSync, PlacementButton, StudentPanel, UnitLink, UnitProgress } from "@/components/home-progress";
 import { StudyToday } from "@/components/study-today";
 import { TodayPlan } from "@/components/today-plan";
 import { AssignmentsPanel } from "@/components/account";
@@ -104,6 +104,7 @@ export default function HomePage() {
             <p className="mt-2 font-serif text-2xl text-ink-muted">O&apos;qituvchi va o&apos;quvchi uchun</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <DiagnosticButton />
+              <PlacementButton />
               <Link href="/darslar" className="btn h-11 px-4 text-base">
                 <BookOpen className="size-5" aria-hidden /> Darslar
               </Link>
@@ -111,7 +112,10 @@ export default function HomePage() {
                 <Printer className="size-5" aria-hidden /> Mashq varag&apos;i
               </Link>
             </div>
-            <p className="mt-3 text-sm text-ink-muted">15 savol, 20 daqiqa: qaysi darsdan boshlashni ko&apos;rsatadi.</p>
+            <p className="mt-3 text-sm text-ink-muted">
+              Diagnostika: 15 savol, qaysi darsdan boshlashni ko&apos;rsatadi. Daraja testi: 4 bosqich, darajangizni (1–5) aniqlaydi, natija
+              o&apos;qituvchiga boradi.
+            </p>
             <p className="prose-text mt-6 max-w-2xl">{about}</p>
           </div>
           {stats("grid grid-cols-2 gap-2 md:grid-cols-1")}
