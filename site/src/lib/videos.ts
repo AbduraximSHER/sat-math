@@ -124,8 +124,8 @@ export const LESSON_EMBEDS: Record<string, LessonEmbed[]> = {
       channel: "Khan Academy",
       minutes: 0,
       blurb:
-        "Soxta yechim nega paydo bo'ladi: kvadratga ko'tarish yoki o'zgaruvchiga ko'paytirish teskari qaytarib bo'lmaydigan qadam, shuning uchun har bir javobni asl tenglamaga qo'yib tekshirish shart. SAT aynan shu tuzoqni qo'yadi.",
-      terms: "extraneous solution — soxta yechim · original equation — asl tenglama · check — tekshirish",
+        "Chet ildiz (soxta yechim) nega paydo bo'ladi: kvadratga ko'tarish yoki o'zgaruvchiga ko'paytirish teskari qaytarib bo'lmaydigan qadam, shuning uchun har bir javobni asl tenglamaga qo'yib tekshirish shart. SAT aynan shu tuzoqni qo'yadi.",
+      terms: "extraneous solution — chet ildiz · original equation — asl tenglama · check — tekshirish",
     },
   ],
   "3.8": [
