@@ -31,7 +31,7 @@ export function AndroidAppLink() {
       <Smartphone className="size-4 shrink-0 text-brand" aria-hidden />
       <span className="min-w-0 leading-snug">
         <span className="block text-sm font-semibold"><T uz={"Android ilova"} en={"Android app"} /></span>
-        <span className="block text-xs text-ink-muted"><T uz={"Yangi 2.1: jonli viktorina, QR davomat, ustozga savol va sertifikat. APK, Play Store kerak emas"} en={"New in 2.1: live quiz, QR attendance, questions to your teacher and a certificate. APK, no Play Store needed"} /></span>
+        <span className="block text-xs text-ink-muted"><T uz={"Darslar, topshiriqlar va jonli viktorina telefoningizda. Ilova o'zi yangilanadi. APK, Play Store kerak emas"} en={"Lessons, assignments and live quizzes on your phone. The app updates itself. APK, no Play Store needed"} /></span>
       </span>
     </a>
   );
