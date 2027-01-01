@@ -2,7 +2,6 @@
 import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { checkAnswer } from "@/lib/answer-check";
-import { diagnostic } from "@/lib/diagnostic";
 import { exams } from "@/lib/exam";
 import { itemResult } from "@/lib/exam-grade";
 import { allLessons } from "@/lib/guide";
@@ -41,10 +40,9 @@ describe("placement questions", () => {
     expect(JSON.stringify(placement)).not.toMatch(/"(answer|correct|solutionEn|check)"/);
   });
 
-  it("shares no question with the practice tests, the diagnostic or the SAT practice set", () => {
+  it("shares no question with the practice tests or the SAT practice set", () => {
     const used = new Set([
       ...exams.forms.flatMap((form) => Object.values(form.modules).flat()).map((item) => item.promptEn),
-      ...diagnostic.forms.flat().map((item) => item.promptEn),
       ...satPractice.items.map((item) => item.promptEn),
     ]);
     for (const item of placement.items) expect(used.has(item.promptEn), item.id).toBe(false);

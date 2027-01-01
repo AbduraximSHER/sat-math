@@ -13,7 +13,6 @@ const TITLES: Record<string, string> = {
   "/takrorlash": "Review",
   "/test": "Full practice test",
   "/mini": "Mini test",
-  "/diagnostika": "Diagnostic test",
   "/daraja": "Level test",
   "/natijam": "My results",
   "/lugat": "Glossary",

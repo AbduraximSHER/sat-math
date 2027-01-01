@@ -1,7 +1,7 @@
 import { T } from "@/components/t";
 import { SavedWhere } from "@/components/saved-where";
 import type { Metadata } from "next";
-import { DiagnosticCard } from "@/components/diagnostic-card";
+import { PlacementCard } from "@/components/placement-card";
 import { MasteryList } from "@/components/mastery-view";
 import { ResultsView } from "@/components/results-view";
 import { TodayPlan } from "@/components/today-plan";
@@ -34,7 +34,7 @@ export default function ResultsPage() {
         <SavedWhere />{" "}<T uz={"Sinfsiz boshqa qurilmaga o'tkazish uchun pastdagi «Ko'chirish» kodidan foydalaning."} en={"To move them to another device without a class, use the transfer code below."} />
       </p>
       <TodayPlan satSkill={satSkill} titles={titles} titlesEn={titlesEn} order={order} />
-      <DiagnosticCard />
+      <PlacementCard titles={titles} order={order} />
       <StudyToday planHref="#reja" />
 
       <section className="mt-10" aria-labelledby="ozlashtirish">

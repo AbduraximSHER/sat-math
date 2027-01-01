@@ -2,7 +2,7 @@
 
 import { BookOpen, LogIn, Printer } from "lucide-react";
 import Link from "next/link";
-import { ContinueButton, DiagnosticButton, PlacementButton } from "@/components/home-progress";
+import { ContinueButton, PlacementButton } from "@/components/home-progress";
 import { T } from "@/components/t";
 import { useHold, useSignedIn } from "@/lib/account";
 
@@ -31,10 +31,7 @@ export function HomeActions({ titles, order }: { titles: Record<string, string>;
         {closed ? (
           <ContinueButton titles={titles} order={order} />
         ) : (
-          <>
-            <DiagnosticButton />
-            <PlacementButton />
-          </>
+          <PlacementButton />
         )}
         <Link href="/darslar" className="btn h-11 px-4 text-base">
           <BookOpen className="size-5" aria-hidden /> <T uz="Darslar" en="Lessons" />
@@ -49,8 +46,8 @@ export function HomeActions({ titles, order }: { titles: Record<string, string>;
         {closed ? (
           <T uz="Darsni o'qing, misollarni ko'ring va oxiridagi savollarni yeching. Testlarni o'qituvchingiz ochadi." en="Read the lesson, follow the examples and solve the questions at the end. Your teacher opens the tests." />
         ) : <T
-          uz="Diagnostika: 15 savol, qaysi darsdan boshlashni ko'rsatadi. Daraja testi: 4 bosqich, darajangizni (1–5) aniqlaydi, natija o'qituvchiga boradi."
-          en="Diagnostic: 15 questions that show which lesson to start with. Level test: 4 stages that find your level (1–5); your teacher gets the result."
+          uz="Daraja testi: 4 bosqich, 20–30 daqiqa. Darajangiz (1–5) va qaysi darsdan boshlash chiqadi, natija o'qituvchiga boradi."
+          en="Level test: 4 stages, 20–30 minutes. You get your level (1–5) and the lesson to start with; your teacher gets the result."
         />}
       </p>
     </>

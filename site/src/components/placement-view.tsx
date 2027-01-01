@@ -24,7 +24,7 @@ import {
   type PlacementOutcome,
   type PlacementRecord,
 } from "@/lib/placement";
-import { recordActivity } from "@/lib/progress";
+import { recordActivity, recordPlacement } from "@/lib/progress";
 
 type Lesson = { code: string; title: string };
 /** The test in progress: the stage shown, the question within it, every answer so far ("" is "I don't know"). */
@@ -228,7 +228,10 @@ export function PlacementView({ lessons }: { lessons: Lesson[] }) {
       // A signed-in student sees what the teacher sees, not a test taken earlier on this device without signing in.
       if (data.signedIn) {
         setRecord(data.latest ?? null);
-        if (data.latest) writeItem(RECORD, JSON.stringify(data.latest));
+        if (data.latest) {
+          writeItem(RECORD, JSON.stringify(data.latest));
+          recordPlacement(data.latest.at, data.latest.outcome);
+        }
       }
     } catch {
       setServer({ signedIn: false });
@@ -280,6 +283,7 @@ export function PlacementView({ lessons }: { lessons: Lesson[] }) {
       const finished: PlacementRecord = { at: data.at, outcome: data.outcome, results: data.results };
       writeItem(RECORD, JSON.stringify(finished));
       recordActivity(Object.values(data.results).filter((row) => row.result !== "blank").length);
+      recordPlacement(finished.at, finished.outcome);
       setRecord(finished);
       if (data.saved) setServer((previous) => ({ ...(previous ?? { signedIn: true }), latest: finished, canTake: false }));
       setSaved(null);

@@ -2,7 +2,7 @@
 
 import { T } from "@/components/t";
 import { useEffect } from "react";
-import { ArrowRight, ChartColumn, Compass, Gauge, ListChecks, PlayCircle, Sigma, Target, Timer } from "lucide-react";
+import { ArrowRight, ChartColumn, Gauge, ListChecks, PlayCircle, Sigma, Target, Timer } from "lucide-react";
 import Link from "next/link";
 import { isNewcomer, nextLesson, openGaps } from "@/lib/plan";
 import { mistakesOf, solvedCount, useProgress } from "@/lib/progress";
@@ -42,18 +42,13 @@ export function ContinueButton({ titles, order }: { titles: Record<string, strin
   );
 }
 
-/** The first step for someone new. */
+/** The first step for someone new: the one test that finds where to start. */
 export function PlacementButton() {
   return (
-    <Link href="/daraja" className="btn h-11 px-4 text-base">
-      <Gauge className="size-5" aria-hidden /><T uz="Daraja aniqlash testi" en="Level test" /></Link>
-  );
-}
-
-export function DiagnosticButton() {
-  return (
-    <Link href="/diagnostika" className="btn-primary h-11 px-5 text-base">
-      <Compass className="size-5" aria-hidden /><T uz="Diagnostikadan boshlash" en="Start with the diagnostic" /></Link>
+    <Link href="/daraja" className="btn-primary h-11 px-5 text-base">
+      <Gauge className="size-5" aria-hidden />
+      <T uz="Darajani aniqlashdan boshlash" en="Start with the level test" />
+    </Link>
   );
 }
 

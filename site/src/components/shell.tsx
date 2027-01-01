@@ -6,7 +6,7 @@ import { useEn } from "@/components/prefs";
 import { T } from "@/components/t";
 import { Dialog } from "@base-ui/react/dialog";
 import { SignedInOnly } from "@/components/hold-gate";
-import { BookA, ChartColumn, CheckCircle2, ClipboardCheck, Compass, Gauge, GraduationCap, Home, Lock, Menu, Printer, Sigma, Target, X, Timer, RotateCcw } from "lucide-react";
+import { BookA, ChartColumn, CheckCircle2, ClipboardCheck, Gauge, GraduationCap, Home, Lock, Menu, Printer, Sigma, Target, X, Timer, RotateCcw } from "lucide-react";
 import { AccountBoot, AccountButton, AnnouncementBar } from "@/components/account";
 import { AndroidAppLink } from "@/components/android-app-link";
 import { StudyTime } from "@/components/study-time";
@@ -37,7 +37,6 @@ const LANGS: { id: Lang; label: string; title: string; titleEn: string }[] = [
 
 const LINKS = [
   { href: "/", label: "Bosh sahifa", en: "Home", icon: Home },
-  { href: "/diagnostika", label: "Diagnostika testi", en: "Diagnostic test", icon: Compass },
   { href: "/daraja", label: "Daraja aniqlash testi", en: "Level test", icon: Gauge },
   { href: "/test", label: "To'liq test", en: "Full test", icon: Timer },
   { href: "/mashq", label: "Mashq rejimi", en: "Practice", icon: Target },

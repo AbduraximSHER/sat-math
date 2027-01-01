@@ -8,8 +8,8 @@ import { db } from "@/lib/db";
  * from every lesson and test page, and the APIs that hand out lesson and test questions answer 401.
  * The home page, the sign-in page, the admin panel and the app's own endpoints (lesson videos included) stay open.
  */
-const PAGES = /^\/(dars|darslar|test|mashq|takrorlash|mini|varaq|diagnostika|daraja|formulalar|lugat|natijam|darsda)(\/|$)/;
-const APIS = /^\/(api\/(bank|sat|diagnostic|placement)(\/|$)|search-index\.json$)/;
+const PAGES = /^\/(dars|darslar|test|mashq|takrorlash|mini|varaq|daraja|formulalar|lugat|natijam|darsda)(\/|$)/;
+const APIS = /^\/(api\/(bank|sat|placement)(\/|$)|search-index\.json$)/;
 
 async function sha256(text: string): Promise<string> {
   const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
@@ -54,10 +54,10 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/(dars|darslar|test|mashq|takrorlash|mini|varaq|diagnostika|daraja|formulalar|lugat|natijam|darsda)/:path*",
-    "/(dars|darslar|test|mashq|takrorlash|mini|varaq|diagnostika|daraja|formulalar|lugat|natijam|darsda)",
-    "/api/(bank|sat|diagnostic|placement)/:path*",
-    "/api/(bank|sat|diagnostic|placement)",
+    "/(dars|darslar|test|mashq|takrorlash|mini|varaq|daraja|formulalar|lugat|natijam|darsda)/:path*",
+    "/(dars|darslar|test|mashq|takrorlash|mini|varaq|daraja|formulalar|lugat|natijam|darsda)",
+    "/api/(bank|sat|placement)/:path*",
+    "/api/(bank|sat|placement)",
     "/search-index.json",
   ],
 };
