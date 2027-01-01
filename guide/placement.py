@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_PATH = ROOT / "site" / "data" / "placement.json"
 KEYS_PATH = ROOT / "site" / "data" / "placement-keys.json"
-OTHER_DATA = ["exams.json", "diagnostic.json", "sat-practice.json"]
+OTHER_DATA = ["exams.json", "sat-practice.json"]
 
 M = "\u2212"  # the minus sign used everywhere on the site
 PASS = 4

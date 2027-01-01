@@ -9,7 +9,7 @@ import {
   BookOpen,
   ChartColumn,
   ClipboardCheck,
-  Compass,
+  Gauge,
   Home,
   LayoutGrid,
   Printer,
@@ -44,7 +44,7 @@ const TABS: { id: PageTab; label: string; en: string; icon: LucideIcon }[] = [
 ];
 
 const MORE: { href: string; label: string; en: string; icon: LucideIcon }[] = [
-  { href: "/diagnostika", label: "Diagnostika", en: "Diagnostic", icon: Compass },
+  { href: "/daraja", label: "Daraja testi", en: "Level test", icon: Gauge },
   { href: "/test", label: "To'liq test", en: "Full test", icon: Timer },
   { href: "/mini", label: "Mini-test", en: "Mini test", icon: ClipboardCheck },
   { href: "/natijam", label: "Natijalarim", en: "My results", icon: ChartColumn },

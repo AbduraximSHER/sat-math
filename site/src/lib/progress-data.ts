@@ -32,7 +32,9 @@ export type Progress = {
   target?: number;
   /** The lesson opened most recently, for "continue". */
   last?: string;
-  /** The newest diagnostic test: 1 for each lesson answered right, 0 for a miss. */
+  /** The level test (/daraja): the level, the lesson to start from and earlier lessons to revise. Drives the daily plan. */
+  placement?: { at: number; level: number; start: string | null; review: string[] };
+  /** Result of the old 15-question diagnostic (removed; the level test replaced it): 1 for each lesson answered right, 0 for a miss. */
   diagnostic?: { at: number; form: number; skills: Record<string, 0 | 1> };
 };
 
@@ -53,6 +55,15 @@ function cleanDiagnostic(value: unknown): Progress["diagnostic"] {
   const skills: Record<string, 0 | 1> = {};
   for (const [code, result] of Object.entries(value.skills).slice(0, 60)) if (/^\d\.\d{1,2}$/.test(code) && (result === 0 || result === 1)) skills[code] = result;
   return Object.keys(skills).length ? { at: value.at, form: value.form === 2 ? 2 : 1, skills } : undefined;
+}
+
+const isCode = (value: unknown): value is string => typeof value === "string" && /^\d\.\d{1,2}$/.test(value);
+
+function cleanPlacement(value: unknown): Progress["placement"] {
+  if (!isObject(value) || typeof value.at !== "number" || !Number.isFinite(value.at)) return undefined;
+  const level = value.level;
+  if (typeof level !== "number" || !Number.isInteger(level) || level < 1 || level > 5) return undefined;
+  return { at: value.at, level, start: isCode(value.start) ? value.start : null, review: Array.isArray(value.review) ? value.review.filter(isCode).slice(0, 30) : [] };
 }
 
 /** Accept stored or imported progress, dropping anything malformed. */
@@ -94,6 +105,8 @@ export function normalizeProgress(input: unknown): Progress {
   const target = cleanTarget(input.target);
   if (target) progress.target = target;
   if (typeof input.last === "string") progress.last = input.last;
+  const placement = cleanPlacement(input.placement);
+  if (placement) progress.placement = placement;
   const diagnostic = cleanDiagnostic(input.diagnostic);
   if (diagnostic) progress.diagnostic = diagnostic;
   return progress;
@@ -130,6 +143,8 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
   if (target) merged.target = target;
   const last = a.last ?? b.last;
   if (last) merged.last = last;
+  const placement = (a.placement?.at ?? 0) >= (b.placement?.at ?? 0) ? a.placement : b.placement;
+  if (placement) merged.placement = placement;
   const diagnostic = (a.diagnostic?.at ?? 0) >= (b.diagnostic?.at ?? 0) ? a.diagnostic : b.diagnostic;
   if (diagnostic) merged.diagnostic = diagnostic;
   return merged;

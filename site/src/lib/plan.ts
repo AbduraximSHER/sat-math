@@ -9,7 +9,7 @@ import { daysUntil, dueReviews } from "@/lib/study";
 
 export type PlanTask = {
   id: string;
-  kind: "diagnostic" | "review" | "gap" | "weak" | "next" | "test";
+  kind: "placement" | "review" | "gap" | "weak" | "next" | "test";
   title: string;
   detail: string;
   href: string;
@@ -55,19 +55,23 @@ export function nextLesson(progress: Progress, order: string[], titles: Record<s
   return order.find(open);
 }
 
-/** Solved bank questions after which a missed diagnostic lesson no longer counts as a gap. */
+/** Solved bank questions after which a lesson missed in the level test no longer counts as a gap. */
 const GAP_SOLVED = 8;
 
-/** Lessons missed in the diagnostic and not covered since, in teaching order. */
+/**
+ * Lessons missed in the level test and not covered since: the one to start from, then the earlier
+ * ones to revise. An older diagnostic result counts only for a student who has not taken the level test.
+ */
 export function openGaps(progress: Progress, order: string[]): string[] {
   const skills = progress.diagnostic?.skills ?? {};
   const solved = (code: string) => Object.values(progress.bank[code] ?? {}).filter((status) => status === "ok").length;
-  return order.filter((code) => skills[code] === 0 && !progress.done[code] && solved(code) < GAP_SOLVED);
+  const missed = progress.placement ? [progress.placement.start, ...progress.placement.review] : order.filter((code) => skills[code] === 0);
+  return missed.filter((code): code is string => code !== null && order.includes(code) && !progress.done[code] && solved(code) < GAP_SOLVED);
 }
 
 /** Nothing answered and no lesson covered yet: we do not know where this student stands. */
 export function isNewcomer(progress: Progress): boolean {
-  return !progress.diagnostic && !progress.last && [progress.done, progress.bank, progress.sat, progress.review, progress.days].every((rows) => Object.keys(rows).length === 0);
+  return !progress.placement && !progress.diagnostic && !progress.last && [progress.done, progress.bank, progress.sat, progress.review, progress.days].every((rows) => Object.keys(rows).length === 0);
 }
 
 export function dailyPlan({ progress, today, weak, order, titles, titlesEn = titles, lastTestDay, closed = false }: PlanInput): PlanTask[] {
@@ -76,13 +80,13 @@ export function dailyPlan({ progress, today, weak, order, titles, titlesEn = tit
 
   if (!closed && isNewcomer(progress) && !lastTestDay)
     tasks.push({
-      id: "diagnostic",
-      kind: "diagnostic",
-      title: "Diagnostika testi: 15 ta savol",
-      detail: "Qaysi darsdan boshlash kerakligini ko'rsatadi.",
-      en: { title: "Diagnostic test: 15 questions", detail: "Shows which lesson to start with." },
-      href: "/diagnostika",
-      minutes: 20,
+      id: "placement",
+      kind: "placement",
+      title: "Daraja aniqlash testi",
+      detail: "Darajangiz va qaysi darsdan boshlash chiqadi. Natija o'qituvchiga boradi.",
+      en: { title: "Level test", detail: "Shows your level and the lesson to start with. Your teacher gets the result." },
+      href: "/daraja",
+      minutes: 25,
     });
 
   const due = dueReviews(progress.review, today).length;
@@ -127,14 +131,14 @@ export function dailyPlan({ progress, today, weak, order, titles, titlesEn = tit
       id: "gap",
       kind: "gap",
       title: `${gap}-dars: ${titles[gap]}`,
-      detail: "Diagnostikada shu mavzuda xato bo'lgan. Darsni o'qib, mashq qiling.",
-      en: { title: `Lesson ${gap}: ${titlesEn[gap]}`, detail: "The diagnostic showed a mistake here. Read the lesson and practise." },
+      detail: "Daraja testida shu mavzuda xato bo'lgan. Darsni o'qib, mashq qiling.",
+      en: { title: `Lesson ${gap}: ${titlesEn[gap]}`, detail: "You missed this topic in the level test. Read the lesson and practise." },
       href: `/dars/${gap}`,
       minutes: 20,
     });
   }
   const next = nextLesson(progress, order, titles, weakCodes);
-  // After the diagnostic the first gap is the next lesson, until the student has a lesson of their own going.
+  // After the level test the first gap is the next lesson, until the student has a lesson of their own going.
   if (next && (left === null || left > 7) && !(gap && !progress.last))
     tasks.push({
       id: "next",

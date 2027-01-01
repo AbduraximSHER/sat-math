@@ -6,7 +6,7 @@ import { CloudCheck, Eye, EyeOff, LogOut, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { AssignmentsPanel, MessagesPanel } from "@/components/account";
-import { ContinueButton, DiagnosticButton } from "@/components/home-progress";
+import { ContinueButton, PlacementButton } from "@/components/home-progress";
 import { isNewcomer } from "@/lib/plan";
 import { useProgress } from "@/lib/progress";
 import { signIn, signOut, syncNow, useAccount, useHold } from "@/lib/account";
@@ -43,14 +43,14 @@ function FirstStep({ titles, order, next }: { titles: Record<string, string>; or
         ) : closed ? (
           <T uz="Darsni o'qing, misollarni ko'ring va oxiridagi savollarni yeching. Testlarni o'qituvchingiz ochadi." en="Read the lesson, follow the examples and solve the questions at the end. Your teacher opens the tests." />
         ) : (
-          <T uz="15 ta savol qaysi darsdan boshlashni ko'rsatadi. Taxminan 20 daqiqa." en="15 questions show which lesson to start with. About 20 minutes." />
+          <T uz="Qisqa test darajangizni va qaysi darsdan boshlashni ko'rsatadi. Taxminan 20–30 daqiqa, natija o'qituvchiga boradi." en="A short test shows your level and which lesson to start with. About 20–30 minutes; your teacher gets the result." />
         )}
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         {next ? (
           <Link href={next} className="btn-primary h-11 px-5 text-base"><T uz="Ochmoqchi bo'lgan sahifaga o'tish" en="Go to the page you wanted" /></Link>
         ) : fresh && !closed ? (
-          <DiagnosticButton />
+          <PlacementButton />
         ) : (
           <ContinueButton titles={titles} order={order} />
         )}

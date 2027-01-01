@@ -14,7 +14,7 @@ import type { D1 } from "@/lib/db";
 export const TEST_LOCK_KEY = "test_lock";
 /**
  * "Close everything": while the teacher keeps this on, no student (and no visitor) may take any test or
- * assignment: full tests, the mini-test, the diagnostic and the placement test. Lessons stay readable for
+ * assignment: full tests, the mini-test and the placement test. Lessons stay readable for
  * signed-in students. Missing row means on.
  */
 export const HOLD_KEY = "hold";

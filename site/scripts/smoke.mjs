@@ -54,7 +54,7 @@ if (!setup.ok || !adminCookie) failures.push(`admin setup: got ${setup.status}`)
 asTeacher = { Cookie: adminCookie };
 
 // A visitor who is not signed in is sent to the sign-in page and gets no questions.
-for (const path of ["/darslar", "/dars/2.6", "/test", "/test/1", "/mini", "/mashq", "/diagnostika", "/daraja", "/takrorlash", "/varaq", "/formulalar", "/darsda"]) {
+for (const path of ["/darslar", "/dars/2.6", "/test", "/test/1", "/mini", "/mashq", "/daraja", "/takrorlash", "/varaq", "/formulalar", "/darsda"]) {
   const response = await fetch(base + path, { redirect: "manual" });
   const where = response.headers.get("location") ?? "";
   if (response.status !== 307 || !where.includes("/kirish?next=")) failures.push(`visitor ${path}: got ${response.status} ${where}`);
@@ -63,7 +63,6 @@ for (const path of ["/darslar", "/dars/2.6", "/test", "/test/1", "/mini", "/mash
 for (const [label, path, body] of [
   ["bank", "/api/bank?code=1.9", null],
   ["sat topic", "/api/sat?topic=slope", null],
-  ["diagnostic", "/api/diagnostic", { form: 1, answers: {} }],
   ["placement", "/api/placement", { answers: {} }],
   ["search index", "/search-index.json", null],
 ]) {
@@ -78,7 +77,6 @@ await expectPage("/kirish", 200, "Sinf kodi", {});
 
 await expectPage("/", 200, "SAT Math");
 await expectPage("/darslar", 200, "Kasr malakasi");
-await expectPage("/diagnostika", 200, "Diagnostika testi");
 await expectPage("/daraja", 200, "Daraja aniqlash testi");
 await expectPage("/dars/0.1", 200, "DARS 0.1");
 await expectPage("/dars/2.6", 200, "Burchak koeffitsienti");
@@ -154,9 +152,12 @@ await expectJson("keys: no grading specs leak", { path: "/api/keys?code=2.6" }, 
   if (d.bank?.length !== 100) return "bank keys missing";
   return d.bank.some((row) => "check" in row) ? "grading spec sent to the browser" : null;
 });
-await expectJson("diagnostic: grades 15 questions", { path: "/api/diagnostic", method: "POST", body: { form: 1, answers: {} } }, (r, d) =>
-  r.status !== 200 ? `status ${r.status}` : Object.keys(d.results).length !== 15 ? "expected 15 results" : null,
-);
+{
+  const response = await fetch(base + "/diagnostika", { redirect: "manual" });
+  const where = response.headers.get("location") ?? "";
+  if (response.status !== 308 || !where.endsWith("/daraja")) failures.push(`old diagnostic link: got ${response.status} ${where}`);
+  else console.log("ok  old diagnostic link -> /daraja");
+}
 await expectJson("placement: asks for the first stage", { path: "/api/placement", method: "POST", body: { answers: {} } }, (r, d) =>
   r.ok && d?.done === false && d?.stage === 1 ? null : `got ${r.status} ${JSON.stringify(d)}`,
 );
@@ -289,7 +290,6 @@ else {
   );
   for (const [label, path, body] of [
     ["mini-test", "/api/check", { mini: true, answers: {} }],
-    ["diagnostic", "/api/diagnostic", { form: 1, answers: {} }],
     ["placement", "/api/placement", { answers: {} }],
     ["full test", "/api/exam", { form: 1, step: "route", m1: {} }],
   ]) {

@@ -22,6 +22,10 @@ const contentSecurityPolicy = [{ key: "Content-Security-Policy", value: "frame-a
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    // The level test replaced the separate diagnostic test.
+    return [{ source: "/diagnostika", destination: "/daraja", permanent: true }];
+  },
   async rewrites() {
     return [{ source: "/favicon.ico", destination: "/icon" }];
   },
