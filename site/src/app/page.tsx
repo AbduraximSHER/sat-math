@@ -116,7 +116,7 @@ export default function HomePage() {
             <p className="mt-2 font-serif text-2xl text-ink-muted">
               <T uz="O'quvchi va o'qituvchi uchun" en="For students and teachers" />
             </p>
-            <HomeActions />
+            <HomeActions titles={titles} order={order} />
             <p className="prose-text mt-6 max-w-2xl">{about}</p>
           </div>
           {stats("grid grid-cols-2 gap-2 md:grid-cols-1", false)}

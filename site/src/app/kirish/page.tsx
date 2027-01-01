@@ -1,6 +1,7 @@
 import { T } from "@/components/t";
 import type { Metadata } from "next";
 import { StudentLogin } from "@/components/student-login";
+import { allLessons } from "@/lib/guide";
 
 export const metadata: Metadata = {
   title: "Sinfga kirish",
@@ -10,6 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default function SignInPage() {
+  const order = allLessons().map(({ lesson }) => lesson.code);
+  const titles = Object.fromEntries(allLessons().map(({ lesson }) => [lesson.code, lesson.titleUz]));
   return (
     <div className="reading mx-auto max-w-3xl">
       <h1 className="font-serif text-[2.1rem] leading-tight text-heading sm:text-[2.5rem]">
@@ -24,7 +27,7 @@ export default function SignInPage() {
       <p className="prose-text mt-2 text-ink-muted">
         <T uz="Darslar va testlar faqat sinfga kirgan o'quvchiga ko'rinadi." en="Only students who have joined a class can see lessons and tests." />
       </p>
-      <StudentLogin />
+      <StudentLogin titles={titles} order={order} />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { inviteText } from "@/lib/invite";
 import { T } from "@/components/t";
 import { useEn } from "@/components/prefs";
 import {
@@ -613,6 +614,15 @@ function Classes({ data, titles, lessons, act }: { data: Data; titles: Record<st
         </button>
       </form>
 
+      {data.classes.length > 0 && data.hold !== false && (
+        <p className="rounded-lg border border-line bg-surface-2 px-4 py-3 text-sm text-ink">
+          <T
+            uz="Hozir hamma test, mashq rejimi va topshiriqlar yopiq. O'quvchilar darslarni o'qiydi va dars oxiridagi savollarni yechadi. Ochish: «Topshiriqlar» bo'limidagi birinchi belgi."
+            en="All tests, practice and assignments are closed now. Students can read lessons and solve the questions at the end of each. To open them, use the first switch in “Assignments”."
+          />
+        </p>
+      )}
+
       {data.classes.length === 0 && <p className="text-ink-muted"><T uz={"Hali sinf yo'q. Sinf yarating va o'quvchilarga uning kodini bering."} en={"No classes yet. Create one and give students its code."} /></p>}
 
       {data.classes.map((klass) => (
@@ -628,12 +638,12 @@ function Classes({ data, titles, lessons, act }: { data: Data; titles: Record<st
                 type="button"
                 className="btn h-8 px-2 text-xs"
                 onClick={async () => {
-                  await navigator.clipboard.writeText((en ? `${window.location.origin}/kirish — class code: ${klass.code}` : `${window.location.origin}/kirish — sinf kodi: ${klass.code}`)).catch(() => undefined);
+                  await navigator.clipboard.writeText(inviteText(window.location.origin, klass, en)).catch(() => undefined);
                   setCopied(klass.code);
                   window.setTimeout(() => setCopied(""), 1500);
                 }}
               >
-                <Copy className="size-3.5" aria-hidden /> {copied === klass.code ? <T uz={"Nusxalandi"} en={"Copied"} /> : <T uz={"Nusxa"} en={"Copy"} />}
+                <Copy className="size-3.5" aria-hidden /> {copied === klass.code ? <T uz={"Nusxalandi"} en={"Copied"} /> : <T uz={"Taklif matni"} en={"Invitation"} />}
               </button>
               {klass.students.length > 0 && (
                 <button type="button" className="btn h-8 px-2 text-xs" title={(en ? "Download the table for Excel" : "Jadvalni Excel uchun yuklab olish")} onClick={() => downloadCsv(klass, titles)}>

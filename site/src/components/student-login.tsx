@@ -2,11 +2,14 @@
 
 import { useEn } from "@/components/prefs";
 import { T } from "@/components/t";
-import { CloudCheck, LogOut, RefreshCw } from "lucide-react";
+import { CloudCheck, Eye, EyeOff, LogOut, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { AssignmentsPanel, MessagesPanel } from "@/components/account";
-import { signIn, signOut, syncNow, useAccount } from "@/lib/account";
+import { ContinueButton, DiagnosticButton } from "@/components/home-progress";
+import { isNewcomer } from "@/lib/plan";
+import { useProgress } from "@/lib/progress";
+import { signIn, signOut, syncNow, useAccount, useHold } from "@/lib/account";
 
 const ERRORS: Record<string, string> = {
   "no-class": "Bunday sinf kodi topilmadi. Kodni o'qituvchingizdan qayta so'rang.",
@@ -24,7 +27,40 @@ const ERRORS_EN: Record<string, string> = {
   network: "Check your internet connection.",
 };
 
-export function StudentLogin() {
+/** What to do right after signing in: one clear button, never one that leads to a closed page. */
+function FirstStep({ titles, order, next }: { titles: Record<string, string>; order: string[]; next: string }) {
+  const progress = useProgress();
+  const closed = useHold().on;
+  const fresh = isNewcomer(progress);
+  return (
+    <section className="card border-line-brand bg-say-bg p-5" aria-labelledby="birinchi-qadam">
+      <h2 id="birinchi-qadam" className="font-serif text-xl text-heading">
+        {fresh ? <T uz="Shu yerdan boshlang" en="Start here" /> : <T uz="Davom eting" en="Carry on" />}
+      </h2>
+      <p className="mt-1 text-sm text-ink">
+        {!fresh ? (
+          <T uz="To'xtagan joyingizdan davom eting." en="Pick up where you stopped." />
+        ) : closed ? (
+          <T uz="Darsni o'qing, misollarni ko'ring va oxiridagi savollarni yeching. Testlarni o'qituvchingiz ochadi." en="Read the lesson, follow the examples and solve the questions at the end. Your teacher opens the tests." />
+        ) : (
+          <T uz="15 ta savol qaysi darsdan boshlashni ko'rsatadi. Taxminan 20 daqiqa." en="15 questions show which lesson to start with. About 20 minutes." />
+        )}
+      </p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {next ? (
+          <Link href={next} className="btn-primary h-11 px-5 text-base"><T uz="Ochmoqchi bo'lgan sahifaga o'tish" en="Go to the page you wanted" /></Link>
+        ) : fresh && !closed ? (
+          <DiagnosticButton />
+        ) : (
+          <ContinueButton titles={titles} order={order} />
+        )}
+        <Link href="/darslar" className="btn h-11 px-4 text-base"><T uz="Hamma darslar" en="All lessons" /></Link>
+      </div>
+    </section>
+  );
+}
+
+export function StudentLogin({ titles, order }: { titles: Record<string, string>; order: string[] }) {
   const en = useEn();
   const { loaded, me, syncing, syncError } = useAccount();
   const [code, setCode] = useState("");
@@ -33,6 +69,8 @@ export function StudentLogin() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<React.ReactNode>("");
   const [welcome, setWelcome] = useState("");
+  const [showPin, setShowPin] = useState(false);
+  const [next, setNext] = useState("");
 
   if (!loaded) return <p className="mt-8 text-ink-muted"><T uz={"Yuklanmoqda…"} en={"Loading…"} /></p>;
   if (me && !me.database) {
@@ -47,7 +85,8 @@ export function StudentLogin() {
     return (
       <div className="mt-6 space-y-4">
         {welcome && <p className="rounded-lg border border-good/40 bg-good-bg px-4 py-3 text-sm text-good">{welcome}</p>}
-        <div className="card flex flex-wrap items-center gap-4 p-5">
+        <FirstStep titles={titles} order={order} next={next} />
+        <div className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
           <div className="min-w-0 flex-1">
             <p className="font-serif text-2xl text-heading">{me.student.name}</p>
             <p className="text-sm text-ink-muted">
@@ -70,6 +109,8 @@ export function StudentLogin() {
                 await signOut();
                 setBusy(false);
                 setWelcome("");
+                setNext("");
+                setPin("");
               }}
               disabled={busy}
             >
@@ -94,12 +135,15 @@ export function StudentLogin() {
     setBusy(false);
     if (result.ok) {
       // Sent here from a lesson or test page (middleware.ts): go back to it.
-      const next = new URLSearchParams(window.location.search).get("next") ?? "";
-      if (/^\/[a-z]/.test(next) && !next.startsWith("//")) {
-        window.location.assign(next);
+      // A new account stays here first, so the student sees the name and PIN they just chose.
+      const wanted = new URLSearchParams(window.location.search).get("next") ?? "";
+      const target = /^\/[a-z]/.test(wanted) && !wanted.startsWith("//") ? wanted : "";
+      if (target && !result.created) {
+        window.location.assign(target);
         return;
       }
-      setWelcome(result.created ? (en ? "You joined the class! Remember your PIN." : "Sinfga qo'shildingiz! PIN'ni eslab qoling.") : (en ? "Welcome back! Your results were loaded onto this device." : "Xush kelibsiz! Natijalaringiz qurilmaga yuklandi."));
+      setNext(target);
+      setWelcome(result.created ? (en ? `You joined the class! Your name: ${name.trim()}, PIN: ${pin}. Write them down: you sign in with them next time.` : `Sinfga qo'shildingiz! Ismingiz: ${name.trim()}, PIN: ${pin}. Yozib qo'ying: keyingi safar shu ikkisi bilan kirasiz.`) : (en ? "Welcome back! Your results were loaded onto this device." : "Xush kelibsiz! Natijalaringiz qurilmaga yuklandi."));
     }
     else if (result.error === "locked")
       setError(<T uz={`Juda ko'p noto'g'ri urinish. ${result.minutes ?? 10} daqiqadan keyin qayta urining.`} en={`Too many wrong tries. Try again in ${result.minutes ?? 10} minutes.`} />);
@@ -127,15 +171,20 @@ export function StudentLogin() {
       </label>
       <label className="flex flex-col gap-1 text-sm">
         <span className="font-semibold text-heading"><T uz="PIN (4–8 raqam)" en="PIN (4–8 digits)" /></span>
+        <span className="relative">
         <input
           value={pin}
           onChange={(event) => setPin(event.target.value.replace(/\D/g, "").slice(0, 8))}
-          type="password"
+          type={showPin ? "text" : "password"}
           inputMode="numeric"
           autoComplete="current-password"
-          className="field h-11 tracking-widest"
+          className="field h-11 w-full pr-12 tracking-widest"
           required
         />
+        <button type="button" className="absolute inset-y-0 right-0 grid w-11 place-items-center text-ink-muted hover:text-ink" aria-pressed={showPin} aria-label={en ? "Show PIN" : "PIN'ni ko'rsatish"} onClick={() => setShowPin(!showPin)}>
+          {showPin ? <EyeOff className="size-5" aria-hidden /> : <Eye className="size-5" aria-hidden />}
+        </button>
+        </span>
       </label>
       {error && (
         <p role="alert" className="text-sm text-bad">

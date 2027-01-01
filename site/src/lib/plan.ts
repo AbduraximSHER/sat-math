@@ -30,6 +30,8 @@ export type PlanInput = {
   titlesEn?: Record<string, string>;
   /** Day (YYYY-MM-DD) of the newest finished practice test, if any. */
   lastTestDay: string | null;
+  /** The teacher keeps every test closed (lib/test-lock.ts): plan only what opens, the lessons themselves. */
+  closed?: boolean;
 };
 
 /** Reviews shown per day: more when the exam is close. */
@@ -68,11 +70,11 @@ export function isNewcomer(progress: Progress): boolean {
   return !progress.diagnostic && !progress.last && [progress.done, progress.bank, progress.sat, progress.review, progress.days].every((rows) => Object.keys(rows).length === 0);
 }
 
-export function dailyPlan({ progress, today, weak, order, titles, titlesEn = titles, lastTestDay }: PlanInput): PlanTask[] {
+export function dailyPlan({ progress, today, weak, order, titles, titlesEn = titles, lastTestDay, closed = false }: PlanInput): PlanTask[] {
   const left = progress.examDate ? daysUntil(progress.examDate, today) : null;
   const tasks: PlanTask[] = [];
 
-  if (isNewcomer(progress) && !lastTestDay)
+  if (!closed && isNewcomer(progress) && !lastTestDay)
     tasks.push({
       id: "diagnostic",
       kind: "diagnostic",
@@ -84,7 +86,7 @@ export function dailyPlan({ progress, today, weak, order, titles, titlesEn = tit
     });
 
   const due = dueReviews(progress.review, today).length;
-  const reviewCount = Math.min(due, reviewCap(left));
+  const reviewCount = closed ? 0 : Math.min(due, reviewCap(left));
   if (reviewCount > 0)
     tasks.push({
       id: "review",
@@ -109,9 +111,9 @@ export function dailyPlan({ progress, today, weak, order, titles, titlesEn = tit
       id: `weak-${row.code}`,
       kind: "weak",
       title: `${row.code}-dars: ${titles[row.code]}`,
-      detail: `Zaif mavzu (${Math.round(row.share * 100)}%). Moslashuvchan mashq: ${count} ta savol.`,
-      en: { title: `Lesson ${row.code}: ${titlesEn[row.code]}`, detail: `Weak topic (${Math.round(row.share * 100)}%). Adaptive practice: ${count} questions.` },
-      href: `/mashq?dars=${row.code}&daraja=moslashuvchan`,
+      detail: closed ? `Zaif mavzu (${Math.round(row.share * 100)}%). Dars oxiridagi savollardan ${count} ta.` : `Zaif mavzu (${Math.round(row.share * 100)}%). Moslashuvchan mashq: ${count} ta savol.`,
+      en: { title: `Lesson ${row.code}: ${titlesEn[row.code]}`, detail: closed ? `Weak topic (${Math.round(row.share * 100)}%). Do ${count} questions at the end of the lesson.` : `Weak topic (${Math.round(row.share * 100)}%). Adaptive practice: ${count} questions.` },
+      href: closed ? `/dars/${row.code}#bank` : `/mashq?dars=${row.code}&daraja=moslashuvchan`,
       minutes: Math.round(count * 1.5),
       count,
     });
@@ -149,6 +151,7 @@ export function dailyPlan({ progress, today, weak, order, titles, titlesEn = tit
 
   const sinceTest = lastTestDay ? -daysUntil(lastTestDay, today) : null;
   const examNear = left !== null && left >= 0 && left <= 28;
+  if (closed) return tasks;
   if ((examNear && (sinceTest === null || sinceTest >= 7)) || (left === null && Object.keys(progress.done).length >= 10 && (sinceTest === null || sinceTest >= 14)))
     tasks.push({
       id: "test",

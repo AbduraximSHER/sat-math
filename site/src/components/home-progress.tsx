@@ -6,6 +6,7 @@ import { ArrowRight, ChartColumn, Compass, Gauge, ListChecks, PlayCircle, Sigma,
 import Link from "next/link";
 import { isNewcomer, nextLesson, openGaps } from "@/lib/plan";
 import { mistakesOf, solvedCount, useProgress } from "@/lib/progress";
+import { useHold } from "@/lib/account";
 import { useGate } from "@/lib/use-gate";
 
 /** Keeps <html data-known> right after the first answers; before paint the script in prefs.tsx sets it. */
@@ -95,8 +96,10 @@ export function StudentPanel({ titles }: { titles: Record<string, string> }) {
   const last = progress.last && titles[progress.last] ? progress.last : null;
   const satDone = Object.keys(progress.sat).length;
   const satWrong = Object.values(progress.sat).filter((status) => status === "no").length;
+  const closed = useHold().on;
   return (
     <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3">
+      {!closed && <>
       <Link href="/test" className="card group flex flex-col gap-1 p-3.5 hover:border-brand sm:p-4">
         <Timer className="size-6 text-brand" aria-hidden />
         <span className="mt-1 font-semibold text-heading"><T uz="To'liq amaliy test" en="Full practice test" /></span>
@@ -129,6 +132,7 @@ export function StudentPanel({ titles }: { titles: Record<string, string> }) {
           <T uz={mistakes ? "Xato qilingan savollarni qayta yeching." : "Xato qilingan savollar shu yerga yig'iladi."} en={mistakes ? "Solve the questions you got wrong." : "Questions you get wrong collect here."} />
         </span>
       </Link>
+      </>}
       <Link href="/formulalar" className="card group flex flex-col gap-1 p-3.5 hover:border-brand sm:p-4">
         <Sigma className="size-6 text-brand" aria-hidden />
         <span className="mt-1 font-semibold text-heading"><T uz="Formulalar" en="Formulas" /></span>
