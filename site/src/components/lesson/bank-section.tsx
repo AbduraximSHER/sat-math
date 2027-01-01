@@ -11,6 +11,7 @@ import { SavedWhere } from "@/components/saved-where";
 import { usePrefs } from "@/components/prefs";
 import { Prompt } from "@/components/text";
 import { useTeacherData } from "@/components/teacher-key";
+import { WhenOpen } from "@/components/hold-gate";
 import { AnswerBox } from "@/components/answer-box";
 import type { BankItem } from "@/lib/guide";
 import { resetBank, solvedCount, useProgress, type BankStatus } from "@/lib/progress";
@@ -98,6 +99,7 @@ export function BankSection({ code, items }: { code: string; items: BankItem[] }
             <option value="open">{en ? "Unsolved" : "Yechilmaganlar"}</option>
             <option value="solved">{en ? "Solved" : "Yechilganlar"}</option>
           </select>
+          <WhenOpen>
           <Link href={`/mashq?dars=${encodeURIComponent(code)}`} className="btn ml-auto h-8 text-xs">
             <Target className="size-3.5" aria-hidden />
             <T uz={"Bittadan yechish"} en={"Solve one by one"} />
@@ -110,6 +112,7 @@ export function BankSection({ code, items }: { code: string; items: BankItem[] }
             <Printer className="size-3.5" aria-hidden />
             <T uz={"Varaq qilish"} en={"Make a worksheet"} />
           </Link>
+          </WhenOpen>
         </div>
         <div className="flex items-center gap-3">
           <div className="h-2 flex-1 overflow-hidden rounded-full bg-hover" aria-hidden>

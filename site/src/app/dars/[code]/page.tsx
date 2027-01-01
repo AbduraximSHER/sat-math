@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { WhenOpen } from "@/components/hold-gate";
 import { BankSection } from "@/components/lesson/bank-section";
 import { DoneToggle } from "@/components/lesson/done-toggle";
 import { ExampleCard } from "@/components/lesson/example-card";
@@ -96,12 +97,20 @@ export default async function LessonPage({ params }: { params: Promise<{ code: s
               {lesson.examples.length}{" "}<T uz={"misol ·"} en={"examples ·"} />{" "}{lesson.practice.length}{" "}<T uz={"mashq ·"} en={"practice ·"} />{" "}{lesson.bank.length}{" "}<T uz={"bank"} en={"in the bank"} />
             </span>
             <DoneToggle code={lesson.code} />
+            <WhenOpen
+              instead={
+                <a href="#bank" className="no-print chip h-8 px-3 hover:text-ink">
+                  <Target className="size-3.5" aria-hidden />{" "}<T uz={"Mashq qilish"} en={"Practise"} />
+                </a>
+              }
+            >
             <Link href={`/mashq?dars=${encodeURIComponent(lesson.code)}`} className="no-print chip h-8 px-3 hover:text-ink">
               <Target className="size-3.5" aria-hidden />{" "}<T uz={"Mashq qilish"} en={"Practise"} />
             </Link>
             <Link href={`/varaq?dars=${encodeURIComponent(lesson.code)}`} className="no-print chip h-8 px-3 hover:text-ink">
               <Printer className="size-3.5" aria-hidden />{" "}<T uz={"Varaq"} en={"Worksheet"} />
             </Link>
+            </WhenOpen>
           </div>
         </header>
 

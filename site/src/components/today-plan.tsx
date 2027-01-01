@@ -10,6 +10,7 @@ import { skillTotals, weakSkills } from "@/lib/insights";
 import { dailyPlan, type PlanTask } from "@/lib/plan";
 import { useProgress } from "@/lib/progress";
 import { dayKey } from "@/lib/study";
+import { useHold } from "@/lib/account";
 import { useGate } from "@/lib/use-gate";
 
 const ICON: Record<PlanTask["kind"], typeof Target> = { diagnostic: Compass, review: RotateCcw, gap: BookOpen, weak: Target, next: BookOpen, test: ClipboardCheck };
@@ -20,6 +21,7 @@ export function TodayPlan({ satSkill, titles, titlesEn, order }: { satSkill: Rec
   const history = useExamHistory();
   const today = useToday();
   const { current, locked } = useGate();
+  const closed = useHold().on;
   const tasks = useMemo(() => {
     if (!today) return [];
     const rows = skillTotals(progress, satSkill, history.slice(0, 3).map((attempt) => attempt.skills));
@@ -34,8 +36,9 @@ export function TodayPlan({ satSkill, titles, titlesEn, order }: { satSkill: Rec
       titles,
       titlesEn,
       lastTestDay: history[0] ? dayKey(history[0].finishedAt) : null,
+      closed,
     });
-  }, [progress, history, today, satSkill, titles, order, current, locked, titlesEn]);
+  }, [progress, history, today, satSkill, titles, order, current, locked, titlesEn, closed]);
 
   if (!today) return <div className="mt-4 h-24" aria-hidden />;
   const minutes = tasks.filter((task) => task.kind !== "test").reduce((sum, task) => sum + task.minutes, 0);

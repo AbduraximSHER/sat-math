@@ -4,11 +4,14 @@ import { T } from "@/components/t";
 import { ArrowRight, Compass } from "lucide-react";
 import Link from "next/link";
 import { BlockBars } from "@/components/diagnostic-view";
+import { useHold } from "@/lib/account";
 import { useProgress } from "@/lib/progress";
 
 /** On the results page: an invitation before the diagnostic, its short result after it. */
 export function DiagnosticCard() {
   const { diagnostic } = useProgress();
+  const hold = useHold();
+  if (!diagnostic && (!hold.ready || hold.on)) return null;
   if (!diagnostic)
     return (
       <Link href="/diagnostika" className="card mt-4 flex items-center gap-4 border-line-brand bg-say-bg p-4 hover:border-brand">
